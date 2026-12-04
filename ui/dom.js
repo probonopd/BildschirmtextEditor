@@ -25,7 +25,7 @@ export function el(tag, props, ...children) {
       node.textContent = value;
     } else if (key.startsWith('on') && typeof value === 'function') {
       node.addEventListener(key.slice(2), value);
-    } else if (key.startsWith('data-') || key.startsWith('aria-') || key === 'role') {
+    } else if (key.startsWith('data-') || key.startsWith('aria-') || key === 'role' || key === 'list') {
       node.setAttribute(key, value === true ? 'true' : String(value));
     } else {
       /** @type {any} */ (node)[key] = value;

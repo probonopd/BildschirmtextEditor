@@ -1,0 +1,45 @@
+/*
+ * Copyright (c) 2026 Simon Peter
+ *
+ * SPDX-License-Identifier: BSD-2-Clause
+ */
+
+/**
+ * @file The page shown on first start: a menu in the style of a 1980s provider's Leitseite,
+ * built with the same templates the editor offers, so the first thing a visitor sees is what
+ * a Btx page looks like (title bar, numbered choices, a mosaic graphic, hint bar).
+ */
+
+import { menuPage } from '../core/templates.js';
+import { applyOp } from '../core/edit.js';
+
+/** Foreground colors of the graphic: red, yellow, green, cyan, blue, magenta. */
+const SKYLINE_COLORS = [1, 3, 2, 6, 4, 5];
+/** Block mosaic codes: bottom row only, bottom two rows, all three rows (reference 4.4). */
+const SKYLINE_BLOCKS = [0x70, 0x7c, 0x5f];
+
+/** @returns {import('../core/types').PageDocument} */
+export function welcomeDocument() {
+  const doc = menuPage({
+    title: 'Bildschirmtext Editor',
+    subtitle: 'Seiten bauen, Bytes verstehen',
+    items: [
+      { key: '1', label: 'Beispielseiten', target: '1a' },
+      { key: '2', label: 'Neue Seite', target: '2a' },
+      { key: '3', label: 'Bild importieren', target: '3a' },
+      { key: '4', label: 'Lehrgang', target: '4a' },
+    ],
+    leaders: true,
+    hint: 'Ihre Wahl',
+  });
+  // A skyline made of block mosaics: one foreground color per cell is all the format allows,
+  // which is why the bars are colored cell by cell.
+  /** @type {Extract<import('../core/types').EditOp, {type: 'cells'}>['changes']} */
+  const changes = [];
+  for (let c = 2; c < 38; c++) {
+    const code = SKYLINE_BLOCKS[(c * 7 + (c >> 2)) % 3];
+    changes.push({ row: 19, col: c, glyph: { set: 'mosaic2', code }, attr: { fg: SKYLINE_COLORS[Math.floor(c / 3) % SKYLINE_COLORS.length] } });
+  }
+  applyOp(doc, { type: 'cells', changes });
+  return doc;
+}

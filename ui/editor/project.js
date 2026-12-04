@@ -1,0 +1,248 @@
+/*
+ * Copyright (c) 2026 Simon Peter
+ *
+ * SPDX-License-Identifier: BSD-2-Clause
+ */
+
+/**
+ * @file The open project (core/project.js): a provider's pages that link to each other.
+ * The controller keeps the project in the app state, makes the session edit the document
+ * of the selected page, and offers the operations the Pages panel needs. Edits go straight
+ * into the page documents, so the project is always up to date.
+ */
+
+import {
+  createProject, addPage, removePage, renamePage, projectToJson, projectFromJson, nextSubPage,
+} from '../../core/project.js';
+import { zipStore } from '../../core/io/zip.js';
+import { exportProject } from '../../core/io/serverexport.js';
+import { importServerZip } from '../../core/io/serverimport.js';
+
+/** @typedef {import('../../core/types').Project} Project */
+/** @typedef {import('../../core/types').PageDocument} PageDocument */
+/** @typedef {import('./session.js').Session} Session */
+/** @typedef {ReturnType<typeof import('../state.js').createStore<import('../model.js').AppState>>} AppStore */
+
+const KEY = 'btx-editor:project-autosave:v1';
+const TOUCH_DELAY_MS = 400;
+const SAVE_DELAY_MS = 1000;
+
+/**
+ * An unused page id near `from`: the next sub-page letter, otherwise the next free
+ * "<base><n>a" (choice n of the start page leads to <base>na, reference docs/learn/projects.md).
+ *
+ * @param {Project} project
+ * @param {string} [from]
+ * @returns {string}
+ */
+export function suggestPageId(project, from) {
+  const next = from ? nextSubPage(from) : null;
+  if (next && !project.pages[next]) {
+    return next;
+  }
+  for (let n = 1; n < 1000; n++) {
+    const id = `${project.base}${n}a`;
+    if (!project.pages[id]) {
+      return id;
+    }
+  }
+  return `${project.base}0a`;
+}
+
+/**
+ * @param {AppStore} app
+ * @param {Session} session
+ */
+export function createProjectController(app, session) {
+  /** @type {Project | null} */
+  let project = null;
+  /** @type {ReturnType<typeof setTimeout> | null} */
+  let touchTimer = null;
+  /** @type {ReturnType<typeof setTimeout> | null} */
+  let saveTimer = null;
+
+  function touchNow() {
+    touchTimer = null;
+    app.set({ projectRev: app.get().projectRev + 1 });
+    scheduleSave();
+  }
+
+  function touch() {
+    if (touchTimer) {
+      clearTimeout(touchTimer);
+    }
+    touchTimer = setTimeout(touchNow, TOUCH_DELAY_MS);
+  }
+
+  function scheduleSave() {
+    if (!project) {
+      return;
+    }
+    if (saveTimer) {
+      clearTimeout(saveTimer);
+    }
+    saveTimer = setTimeout(() => {
+      try {
+        if (project) {
+          localStorage.setItem(KEY, JSON.stringify({ json: projectToJson(project), savedAt: Date.now() }));
+        }
+      } catch {
+        // Private window or full storage: autosave is a convenience only.
+      }
+    }, SAVE_DELAY_MS);
+  }
+
+  session.onChange(() => {
+    if (project) {
+      touch();
+    }
+  });
+
+  /** @param {string} id */
+  function select(id) {
+    const page = project?.pages[id];
+    if (!project || !page) {
+      throw new Error(`No page ${id}.`);
+    }
+    session.open(page.doc, id);
+    app.set({ currentPage: id });
+  }
+
+  /** @param {Project} next */
+  function load(next) {
+    project = next;
+    app.set({ project: next, projectRev: app.get().projectRev + 1 });
+    select(next.start);
+    scheduleSave();
+  }
+
+  const controller = {
+    get project() { return project; },
+
+    /**
+     * @param {{name: string, base: string, publisherName?: string, publisherColor?: number}} opts
+     * @param {boolean} [fromCurrent] use the page being edited as the Leitseite
+     */
+    create(opts, fromCurrent = false) {
+      const p = createProject(opts);
+      if (fromCurrent) {
+        p.pages[p.start].doc = session.doc;
+      }
+      load(p);
+    },
+
+    /** @param {Project} p */
+    open: load,
+    select,
+
+    /**
+     * @param {string} id
+     * @param {string} title
+     * @param {PageDocument} [doc]
+     */
+    add(id, title, doc) {
+      if (!project) {
+        throw new Error('No project is open.');
+      }
+      addPage(project, id, { title, doc });
+      touchNow();
+    },
+
+    /** @param {string} id @returns {number} links removed */
+    remove(id) {
+      if (!project) {
+        return 0;
+      }
+      const wasCurrent = app.get().currentPage === id;
+      const { removedLinks } = removePage(project, id);
+      if (wasCurrent) {
+        select(project.start);
+      }
+      touchNow();
+      return removedLinks.length;
+    },
+
+    /** @param {string} oldId @param {string} newId @returns {number} links updated */
+    rename(oldId, newId) {
+      if (!project) {
+        return 0;
+      }
+      const n = renamePage(project, oldId, newId);
+      if (app.get().currentPage === oldId) {
+        select(newId);
+      }
+      touchNow();
+      return n;
+    },
+
+    /** @param {string} id */
+    setStart(id) {
+      if (project && project.pages[id]) {
+        project.start = id;
+        touchNow();
+      }
+    },
+
+    /** @param {string} id @param {string} title */
+    setTitle(id, title) {
+      if (project?.pages[id]) {
+        project.pages[id].title = title;
+        touchNow();
+      }
+    },
+
+    /** Leave the project; the page being edited stays as a single page. */
+    close() {
+      project = null;
+      app.set({ project: null, currentPage: null, projectRev: app.get().projectRev + 1 });
+      try {
+        localStorage.removeItem(KEY);
+      } catch {
+        // Nothing stored.
+      }
+    },
+
+    touch: touchNow,
+    json: () => (project ? projectToJson(project) : ''),
+
+    /** @param {string} text */
+    openJson(text) {
+      load(projectFromJson(text));
+    },
+
+    /** @returns {Uint8Array} the ZIP of the bildschirmtext server data directory */
+    exportZip() {
+      if (!project) {
+        throw new Error('No project is open.');
+      }
+      return zipStore(exportProject(project));
+    },
+
+    /**
+     * @param {Uint8Array} zip
+     * @returns {string[]} warnings of the import
+     */
+    importZip(zip) {
+      const { project: p, warnings } = importServerZip(zip);
+      load(p);
+      return warnings;
+    },
+
+    /** @returns {{project: Project, savedAt: number} | null} */
+    loadAutosave() {
+      try {
+        const raw = localStorage.getItem(KEY);
+        if (!raw) {
+          return null;
+        }
+        const data = JSON.parse(raw);
+        return { project: projectFromJson(data.json), savedAt: Number(data.savedAt) || 0 };
+      } catch {
+        return null;
+      }
+    },
+  };
+  return controller;
+}
+
+/** @typedef {ReturnType<typeof createProjectController>} ProjectController */

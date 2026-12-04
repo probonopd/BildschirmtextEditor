@@ -13,6 +13,7 @@ import { el, clear } from './dom.js';
 import { hexBytes, detail, hex2 } from './format.js';
 import { viewState } from './model.js';
 import { computeHighlight } from './highlight.js';
+import { intentText, intentFinder } from './intent.js';
 
 /** @typedef {import('./model.js').AppState} AppState */
 /** @typedef {ReturnType<typeof import('./state.js').createStore<AppState>>} Store */
@@ -52,10 +53,12 @@ export function createByteView(root, store) {
     renderedStep = -1;
     const doc = app.doc;
     if (!doc) {
+      list.append(el('p', { class: 'hint pad', text: 'Nothing loaded yet. Pick a sample, open a .cept file or start a new page: every byte of the page will be listed here with its meaning.' }));
       return;
     }
     const lang = app.lang;
     const frag = document.createDocumentFragment();
+    const why = intentFinder(doc.intents);
     let i = 0;
     while (i < doc.tokens.length) {
       const t = doc.tokens[i];
@@ -64,7 +67,7 @@ export function createByteView(root, store) {
         while (j < doc.tokens.length && isTextChar(doc.tokens[j])) {
           j++;
         }
-        frag.append(buildRun(doc, i, j));
+        frag.append(buildRun(doc, i, j, why));
         i = j;
         continue;
       }
@@ -78,6 +81,7 @@ export function createByteView(root, store) {
           el('span', { class: 'name', text: entry.name[lang] }),
           detail(t) || glyphNote(doc, i) ? el('span', { class: 'param', text: detail(t) || glyphNote(doc, i) }) : null,
           el('span', { class: 'short', text: entry.short[lang] })),
+        intentLine(why(t.offset)),
         doc.traces[i]?.notes.length
           ? el('span', { class: 'notes' }, ...doc.traces[i].notes.map((n) => el('span', { class: 'note', text: n, title: `Decoder note: ${n}` })))
           : null);
@@ -91,12 +95,18 @@ export function createByteView(root, store) {
     renderedLang = lang;
   }
 
+  /** @param {import('../core/types').Intent | null} intent */
+  function intentLine(intent) {
+    return intent ? el('span', { class: 'why', text: `Why: ${intentText(intent)}` }) : null;
+  }
+
   /**
    * @param {import('./model.js').Doc} doc
    * @param {number} from
    * @param {number} to exclusive
+   * @param {(offset: number) => import('../core/types').Intent | null} why
    */
-  function buildRun(doc, from, to) {
+  function buildRun(doc, from, to, why) {
     const first = doc.tokens[from];
     const last = doc.tokens[to - 1];
     const raw = doc.bytes.subarray(first.offset, last.offset + last.length);
@@ -105,7 +115,7 @@ export function createByteView(root, store) {
       const t = /** @type {import('../core/types').CharToken} */ (doc.tokens[k]);
       const note = glyphNote(doc, k);
       // A character that landed in another set (mosaic, DRCS, G2) is not the letter it looks like.
-      const span = el('span', { class: `ch${note && !note.startsWith('primary') ? ' ch-other' : ''}`, 'data-t': k, text: String.fromCharCode(t.byte), title: note || null });
+      const span = el('span', { class: `ch${note && !note.startsWith('primary') ? ' ch-other' : ''}`, 'data-t': k, text: String.fromCharCode(t.byte), title: [note, charWhy(why(t.offset))].filter(Boolean).join(' - ') || null });
       tokenEls.set(k, span);
       text.append(span);
     }
@@ -113,11 +123,16 @@ export function createByteView(root, store) {
       el('span', { class: 'off', text: String(first.offset) }),
       el('span', { class: 'hex', text: hexBytes(raw, MAX_HEX) }),
       el('span', { class: 'mn', text: 'TEXT' }),
-      el('span', { class: 'desc' }, el('span', { class: 'name', text: `${to - from} char${to - from === 1 ? '' : 's'}` }), text));
+      el('span', { class: 'desc' }, el('span', { class: 'name', text: `${to - from} char${to - from === 1 ? '' : 's'}` }), text, intentLine(why(first.offset))));
     for (let k = from; k < to; k++) {
       rowEls.set(k, row);
     }
     return row;
+  }
+
+  /** @param {import('../core/types').Intent | null} intent */
+  function charWhy(intent) {
+    return intent && intent.row !== undefined && intent.col !== undefined ? `row ${intent.row + 1}, column ${intent.col + 1}` : '';
   }
 
   /**
@@ -233,7 +248,7 @@ export function createByteView(root, store) {
     }
     updateHighlights(app);
     // Hovering a cell brings the bytes that made it into view; that is the point of the link.
-    if (app.hoverCell !== prev.hoverCell && app.hoverCell && app.doc) {
+    if (app.hoverCell !== prev.hoverCell && app.hoverCell && app.doc && !app.dragging) {
       const s = viewState(app);
       const t = s ? s.cells[app.hoverCell[0]][app.hoverCell[1]].glyphToken : -1;
       if (t >= 0) {
@@ -244,6 +259,8 @@ export function createByteView(root, store) {
       rowEls.get(app.selToken)?.scrollIntoView({ block: 'nearest' });
     }
   });
+
+  build(store.get());
 
   return { get doc() { return renderedDoc; }, get lang() { return renderedLang; } };
 }

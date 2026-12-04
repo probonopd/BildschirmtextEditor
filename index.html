@@ -3,18 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bildschirmtext Viewer</title>
+  <title>Bildschirmtext Editor</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="ui/style.css">
 </head>
-<body>
+<body data-mode="view">
   <header class="topbar">
+    <div class="modes" role="group" aria-label="Mode">
+      <button class="btn mode" id="mode-view" type="button" aria-pressed="true" title="View: the page exactly as the byte stream makes it, with every byte explained">View</button>
+      <button class="btn mode" id="mode-edit" type="button" aria-pressed="false" title="Edit: change the page visually; the bytes are generated for you">Edit</button>
+      <button class="btn mode" id="mode-browse" type="button" aria-pressed="false" title="Browse: click through a project like on a terminal in 1985 (needs a project)">Browse</button>
+      <button class="btn mode" id="mode-bytes" type="button" aria-pressed="false" title="Bytes: change the byte stream itself and watch the page follow">Bytes</button>
+    </div>
+    <button class="btn" id="new-page" type="button" title="Start with an empty 40 x 24 page">New page</button>
     <label class="field">Sample
       <select id="sample"><option value="">Load sample...</option></select>
     </label>
     <label class="btn file-btn">Open files...
-      <input type="file" id="file" multiple accept=".cept,.meta,.pal,.inc,.glob,.bin">
+      <input type="file" id="file" multiple accept=".cept,.meta,.pal,.inc,.glob,.bin,.json,.zip">
     </label>
+    <button class="btn" id="save-json" type="button" title="Save the page as a .btxpage.json file that the editor can open again">Save page</button>
+    <button class="btn" id="import-image" type="button" title="Turn a picture into mosaics or custom characters (opens the Edit mode)">Import image</button>
     <button class="btn" id="export-png" type="button" title="Save the page as 960 x 720 PNG">PNG</button>
     <button class="btn" id="export-cept" type="button" title="Save the byte stream">.cept</button>
     <label class="field">Text
@@ -22,7 +31,31 @@
     </label>
     <span id="status" role="status" aria-live="polite"></span>
   </header>
+  <div id="banners" class="banners"></div>
+  <div id="toolbar" class="toolbar edit-only" role="group" aria-label="Edit tools"></div>
   <main>
+    <aside class="col-edit edit-only" aria-label="Editing panels">
+      <details class="panel" id="pages-panel" open>
+        <summary class="panel-head"><h2>Pages</h2></summary>
+        <div id="pages-body" class="panel-body"></div>
+      </details>
+      <details class="panel" open>
+        <summary class="panel-head"><h2>Colors</h2></summary>
+        <div id="palette-body" class="panel-body"></div>
+      </details>
+      <details class="panel" open>
+        <summary class="panel-head"><h2>Attributes</h2></summary>
+        <div id="attributes-body" class="panel-body"></div>
+      </details>
+      <details class="panel" open>
+        <summary class="panel-head"><h2>Characters</h2></summary>
+        <div id="chars-body" class="panel-body"></div>
+      </details>
+      <details class="panel" open>
+        <summary class="panel-head"><h2>Problems</h2><span class="hint" id="problems-count"></span></summary>
+        <div id="problems-body" class="panel-body"></div>
+      </details>
+    </aside>
     <section class="col-left" aria-label="Page and decoder">
       <div class="panel">
         <div class="panel-head">
@@ -30,18 +63,26 @@
           <div class="toggles" id="toggles"></div>
         </div>
         <div id="page" class="panel-body page-body"></div>
-        <div id="stepper" class="stepper" role="group" aria-label="Stepper"></div>
+        <div id="stepper" class="stepper viewer-only" role="group" aria-label="Stepper"></div>
       </div>
-      <div class="panel">
+      <div class="panel browse-only">
+        <div class="panel-head"><h2>Browse</h2></div>
+        <div id="browse-body" class="panel-body"></div>
+      </div>
+      <div class="panel viewer-only">
         <div class="panel-head"><h2>Cell</h2></div>
         <div id="inspector" class="panel-body"></div>
       </div>
-      <details class="panel" open>
+      <details class="panel viewer-only" open>
         <summary class="panel-head"><h2>Decoder state</h2></summary>
         <div id="state" class="panel-body"></div>
       </details>
     </section>
-    <section class="col-right" aria-label="Bytes and explanation">
+    <section class="col-right viewer-only" aria-label="Bytes and explanation">
+      <div class="panel bytes-only">
+        <div class="panel-head"><h2>Edit bytes</h2></div>
+        <div id="stream-body" class="panel-body"></div>
+      </div>
       <div class="panel bytes-panel">
         <div class="panel-head"><h2>Bytes</h2><span class="hint" id="byte-count"></span></div>
         <div id="bytes" class="panel-body scroll"></div>
@@ -52,6 +93,56 @@
       </div>
     </section>
   </main>
+  <div id="boot-notice" class="boot-notice" role="alert" hidden></div>
+  <script>
+    // Classic script on purpose: it runs where ES modules do not (file:// in Chrome).
+    (function () {
+      // TODO: set to the GitHub Pages address once the site is published.
+      var HOSTED_URL = 'https://probonopd.github.io/BildschirmtextEditor/';
+      var box = document.getElementById('boot-notice');
+      /** @param {'local' | 'error'} kind @param {string} [detail] */
+      function show(kind, detail) {
+        if (window.__btxStarted || !box) { return; }
+        box.hidden = false;
+        var local = kind === 'local';
+        // A module that does not provide an expected export usually means the browser mixed
+        // cached old files with new ones after an update.
+        var stale = !!detail && /export|module|import/i.test(detail);
+        box.innerHTML =
+          '<div class="boot-card"><h2>' + (local ? 'This page needs a web server' : 'The editor could not start') + '</h2>' +
+          '<p>' + (local
+            ? 'You opened <code>index.html</code> straight from a folder. Browsers refuse to run JavaScript modules and to load data files from local files, so the editor cannot start here. Use the single-file version <code>bildschirmtext-editor.html</code> (see the README), or one of the options below.'
+            : 'A script failed to load or to run.') + '</p>' +
+          (detail ? '<pre class="boot-error"></pre>' : '') +
+          (stale ? '<p>This often happens when the browser keeps old files after an update. Reload without the cache: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> (<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> on a Mac).</p>' : '') +
+          '<p><strong>Option 1:</strong> use the hosted version: <a href="' + HOSTED_URL + '">' + HOSTED_URL + '</a></p>' +
+          '<p><strong>Option 2:</strong> serve this folder locally. In a terminal in this folder run</p>' +
+          '<pre>node tools/serve.mjs</pre>' +
+          '<p>and open <a href="http://localhost:8000">http://localhost:8000</a>. It tells the browser not to cache, so updates always show. <code>python3 -m http.server</code> works too, but may need a reload without the cache after updates.</p></div>';
+        var pre = box.querySelector('.boot-error');
+        if (pre) { pre.textContent = detail; }
+      }
+      if (location.protocol === 'file:') {
+        show('local');
+        return;
+      }
+      // Errors while the module graph loads (missing file, syntax error, missing export) reach
+      // the window error event or the module script's error event. Waiting for a fixed time
+      // would also fire on slow connections, so only real errors show the notice.
+      window.addEventListener('error', function (e) {
+        if (window.__btxStarted) { return; }
+        var t = e.target;
+        if (t && t.tagName === 'SCRIPT') {
+          show('error', 'Could not load ' + (t.src || 'a script') + '.');
+        } else {
+          show('error', String(e.message || e.error || 'Unknown error'));
+        }
+      }, true);
+      window.addEventListener('unhandledrejection', function (e) {
+        if (!window.__btxReady) { show('error', String(e.reason && e.reason.stack || e.reason)); }
+      });
+    })();
+  </script>
   <script type="module" src="ui/main.js"></script>
 </body>
 </html>

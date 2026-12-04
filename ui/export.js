@@ -23,7 +23,7 @@ function download(blob, filename) {
 
 /** @param {string} name */
 function baseName(name) {
-  return name.replace(/[^A-Za-z0-9_.-]+/g, '_').replace(/\.(cept|meta)$/, '') || 'page';
+  return name.replace(/[^A-Za-z0-9_.-]+/g, '_').replace(/\.(cept|meta|json)$/, '').replace(/\.btxpage$/, '') || 'page';
 }
 
 /**
@@ -53,4 +53,21 @@ export function exportPng(source, name) {
  */
 export function exportCept(bytes, name) {
   download(new Blob([/** @type {BlobPart} */ (bytes)], { type: 'application/octet-stream' }), `${baseName(name)}.cept`);
+}
+
+/**
+ * @param {string} text
+ * @param {string} name
+ */
+export function exportPageJson(text, name) {
+  download(new Blob([text], { type: 'application/json' }), `${baseName(name)}.btxpage.json`);
+}
+
+/**
+ * @param {Uint8Array | string} data
+ * @param {string} filename
+ * @param {string} type media type
+ */
+export function exportFile(data, filename, type) {
+  download(new Blob([/** @type {BlobPart} */ (data)], { type }), filename);
 }

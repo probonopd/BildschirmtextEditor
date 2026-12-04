@@ -69,7 +69,7 @@ export function createInspector(root, store) {
     const s = viewState(app);
     const cell = app.hoverCell ?? app.selCell;
     if (!s || !cell || !s.cells[cell[0]]?.[cell[1]]) {
-      root.append(el('p', { class: 'hint', text: 'Hover a cell on the page to inspect it. Click to keep it selected.' }));
+      root.append(el('p', { class: 'hint', text: 'Hover or click a cell on the page to see its character, colors and attributes, and the bytes that made them.' }));
       return;
     }
     const [r, c] = cell;

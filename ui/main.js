@@ -21,12 +21,18 @@ import { createStepper } from './stepper.js';
 import { createStatePanel } from './statepanel.js';
 import { loadFiles, wireFileInputs } from './files.js';
 import { SAMPLES, fetchSample, isValidSamplePath } from './samples.js';
-import { exportPng, exportCept } from './export.js';
+import { exportPng, exportCept, exportPageJson } from './export.js';
+import { createEditor } from './editor/index.js';
 import { demoStream, DEMO_NAME } from './demo.js';
+import { welcomeDocument } from './welcome.js';
+import { encode } from '../core/encoder.js';
 
 const HASH_KEY = 'sample';
+const DEMO_OPTION = '__demo__';
 
 async function main() {
+  // The notice for browsers that blocked this module watches for this flag (index.html).
+  /** @type {any} */ (window).__btxStarted = true;
   const catalog = await loadCatalog();
   const store = createStore({ ...INITIAL_STATE });
   const status = $('#status');
@@ -46,12 +52,24 @@ async function main() {
    */
   function show(bytes, name) {
     const doc = createDoc(bytes, name, catalog);
-    $('#byte-count').textContent = `${bytes.length} bytes, ${doc.tokens.length} tokens`;
-    document.title = `${name} - Bildschirmtext Viewer`;
     store.set({ doc, step: doc.tokens.length, selCell: null, selToken: null, hoverCell: null, hoverToken: null, playing: false });
+    // Every loaded page is also adopted as the editable document; the viewer keeps showing
+    // the original bytes until the user enters Edit mode.
+    editor.adoptLoaded(doc);
   }
 
+  // Size and transmission time of the stream that is shown. Serial lines of the time carried
+  // 1200 bit/s, and a byte takes 10 bits (start, 8 data, stop).
+  store.subscribe((app, prev) => {
+    if (app.doc !== prev.doc && app.doc) {
+      const n = app.doc.bytes.length;
+      $('#byte-count').textContent = `${n} bytes, ${app.doc.tokens.length} tokens, ${((n * 10) / 1200).toFixed(1)} s at 1200 bit/s`;
+      document.title = `${app.doc.name} - Bildschirmtext Editor`;
+    }
+  });
+
   const page = createPageView($('#page'), store);
+  const editor = createEditor({ app: store, catalog, pageView: page, say });
   createByteView($('#bytes'), store);
   createInspector($('#inspector'), store);
   createExplain($('#explain'), store);
@@ -76,6 +94,7 @@ async function main() {
 
   // Samples
   const select = /** @type {HTMLSelectElement} */ ($('#sample'));
+  select.append(el('option', { value: DEMO_OPTION, text: 'Demo page (offline) - every byte is traceable' }));
   for (const s of SAMPLES) {
     select.append(el('option', { value: s.path, text: `${s.title} - ${s.teaches}` }));
   }
@@ -91,7 +110,10 @@ async function main() {
     }
   }
   select.addEventListener('change', () => {
-    if (select.value) {
+    if (select.value === DEMO_OPTION) {
+      history.replaceState(null, '', location.pathname + location.search);
+      show(demoStream(), DEMO_NAME);
+    } else if (select.value) {
       location.hash = `${HASH_KEY}=${select.value}`;
     }
   });
@@ -111,6 +133,26 @@ async function main() {
   /** @param {File[]} files */
   async function openFiles(files) {
     try {
+      const json = files.find((f) => f.name.toLowerCase().endsWith('.json'));
+      const zip = files.find((f) => f.name.toLowerCase().endsWith('.zip'));
+      if (json || zip) {
+        const f = /** @type {File} */ (json ?? zip);
+        if (zip && !json) {
+          const warnings = editor.importZip(new Uint8Array(await f.arrayBuffer()));
+          say(warnings.length > 0 ? `Imported ${f.name} with warnings: ${warnings.join(' ')}` : `Imported ${f.name}`);
+        } else {
+          const text = await f.text();
+          if (JSON.parse(text)?.format === 'btx-project') {
+            editor.openProject(text);
+          } else {
+            editor.openJson(text, f.name);
+          }
+          say(`Opened ${f.name}`);
+        }
+        select.value = '';
+        history.replaceState(null, '', location.pathname + location.search);
+        return;
+      }
       const loaded = await loadFiles(files);
       show(loaded.bytes, loaded.name);
       select.value = '';
@@ -133,15 +175,34 @@ async function main() {
   });
   $('#export-cept').addEventListener('click', () => {
     const app = store.get();
-    if (app.doc) {
-      exportCept(app.doc.bytes, app.doc.name);
+    // In edit mode the file must hold the current document, not the last debounced encoding.
+    const bytes = app.mode === 'edit' ? editor.bytes() : app.doc?.bytes;
+    if (!bytes) {
+      say('The page cannot be encoded yet; see the Problems panel.', true);
+      return;
+    }
+    exportCept(bytes, app.mode === 'edit' ? editor.session.name : app.doc?.name ?? 'page');
+  });
+  $('#save-json').addEventListener('click', () => exportPageJson(editor.json(), editor.session.name));
+  $('#import-image').addEventListener('click', () => editor.importImage());
+  $('#new-page').addEventListener('click', () => editor.newPage());
+
+  // Modes
+  /** @type {[string, 'view' | 'edit' | 'bytes' | 'browse'][]} */
+  const modes = [['#mode-view', 'view'], ['#mode-edit', 'edit'], ['#mode-browse', 'browse'], ['#mode-bytes', 'bytes']];
+  for (const [selector, mode] of modes) {
+    $(selector).addEventListener('click', () => editor.setMode(mode));
+  }
+  store.subscribe((app) => {
+    for (const [selector, mode] of modes) {
+      $(selector).setAttribute('aria-pressed', String(app.mode === mode));
     }
   });
 
   // Keyboard: arrows step the decoder unless the focus is on a control that uses them.
   document.addEventListener('keydown', (e) => {
     const target = /** @type {HTMLElement} */ (e.target);
-    if (e.ctrlKey || e.metaKey || e.altKey || target.closest('.page-stage, input, select, textarea')) {
+    if (e.ctrlKey || e.metaKey || e.altKey || target.closest('.page-stage, input, select, textarea, dialog') || store.get().mode === 'edit') {
       return;
     }
     const app = store.get();
@@ -163,7 +224,8 @@ async function main() {
   });
 
   if (!fromHash()) {
-    show(demoStream(), DEMO_NAME);
+    show(encode(welcomeDocument()).bytes, 'welcome.cept');
+    editor.offerRestore();
   }
 }
 

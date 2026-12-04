@@ -26,7 +26,7 @@ export function createExplain(root, store) {
     const index = app.hoverToken ?? app.selToken;
     const doc = app.doc;
     if (!doc || index === null || !doc.tokens[index]) {
-      root.append(el('p', { class: 'hint', text: 'Select a token in the byte view, or a cell on the page, to read what it does.' }));
+      root.append(el('p', { class: 'hint', text: 'Select a token in the byte list or a cell on the page to see what it does.' }));
       return;
     }
     const t = doc.tokens[index];

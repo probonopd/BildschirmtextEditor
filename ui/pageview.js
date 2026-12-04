@@ -11,11 +11,31 @@
 
 import { render, WIDTH, HEIGHT } from '../core/render.js';
 import { el } from './dom.js';
-import { viewState } from './model.js';
+import { viewState, displayState } from './model.js';
 import { computeHighlight, cellKey } from './highlight.js';
 
 /** @typedef {import('./model.js').AppState} AppState */
 /** @typedef {ReturnType<typeof import('./state.js').createStore<AppState>>} Store */
+
+/**
+ * @typedef {object} OverlayGeometry
+ * @property {number} cw cell width in CSS pixels
+ * @property {number} ch cell height in CSS pixels
+ * @property {number} rows
+ * @property {number} cols
+ */
+
+/**
+ * @typedef {object} PageView
+ * @property {() => Uint8ClampedArray | null} getRgba
+ * @property {HTMLCanvasElement} canvas
+ * @property {HTMLElement} stage the element that receives pointer and keyboard input
+ * @property {(e: MouseEvent) => {fx: number, fy: number, row: number, col: number} | null} locate
+ *   position in cells (fractional) and the cell under a mouse event, clamped to the page
+ * @property {(fn: (g: CanvasRenderingContext2D, geo: OverlayGeometry) => void) => void} addOverlay
+ *   draw on top of the page (selection, cursor, previews) after the highlights
+ * @property {() => void} redrawOverlay
+ */
 
 const MAX_WIDTH = 960;
 // The flash clock ticks in sixths of a second: the fast flash has three phases per 0.5 s.
@@ -24,7 +44,7 @@ const FLASH_TICKS_PER_SECOND = 6;
 /**
  * @param {HTMLElement} root panel body the page view fills
  * @param {Store} store
- * @returns {{getRgba: () => Uint8ClampedArray | null, canvas: HTMLCanvasElement}}
+ * @returns {PageView}
  */
 export function createPageView(root, store) {
   const canvas = /** @type {HTMLCanvasElement} */ (el('canvas', { width: WIDTH, height: HEIGHT, class: 'page-canvas' }));
@@ -39,6 +59,8 @@ export function createPageView(root, store) {
   const ctx2d = /** @type {CanvasRenderingContext2D} */ (canvas.getContext('2d'));
   const octx = /** @type {CanvasRenderingContext2D} */ (overlay.getContext('2d'));
 
+  /** @type {((g: CanvasRenderingContext2D, geo: OverlayGeometry) => void)[]} */
+  const overlays = [];
   /** @type {Uint8ClampedArray | null} */
   let rgba = null;
   let dirty = true;
@@ -76,10 +98,11 @@ export function createPageView(root, store) {
 
   function drawOverlay() {
     const app = store.get();
-    const s = viewState(app);
+    const s = displayState(app);
+    const vs = viewState(app);
     octx.setTransform(1, 0, 0, 1, 0, 0);
     octx.clearRect(0, 0, overlay.width, overlay.height);
-    if (!s || !app.doc) {
+    if (!s) {
       return;
     }
     const dpr = overlay.width / cssWidth;
@@ -121,14 +144,23 @@ export function createPageView(root, store) {
         }
       }
     };
-    paint(computeHighlight(app.doc, s, app.selCell, app.selToken), 'rgba(80,200,255,0.25)', '#50c8ff');
-    paint(computeHighlight(app.doc, s, app.hoverCell, app.hoverToken), 'rgba(255,200,50,0.3)', '#ffc832');
+    // The links between cells and bytes always come from the decoded stream, in edit mode
+    // too: the encoder's output decodes to the very page that is being edited.
+    if (vs && app.doc) {
+      paint(computeHighlight(app.doc, vs, app.selCell, app.selToken), 'rgba(80,200,255,0.25)', '#50c8ff');
+      paint(computeHighlight(app.doc, vs, app.hoverCell, app.hoverToken), 'rgba(255,200,50,0.3)', '#ffc832');
+    }
+    for (const hook of overlays) {
+      octx.save();
+      hook(octx, { cw, ch, rows: s.rows, cols: s.cols });
+      octx.restore();
+    }
   }
 
   /** @param {number} timeSeconds */
   function draw(timeSeconds) {
     const app = store.get();
-    const s = viewState(app);
+    const s = displayState(app);
     if (!s) {
       ctx2d.clearRect(0, 0, WIDTH, HEIGHT);
       rgba = null;
@@ -139,7 +171,7 @@ export function createPageView(root, store) {
   }
 
   function refreshFlashFlag() {
-    const s = viewState(store.get());
+    const s = displayState(store.get());
     hasFlash = !!s && s.cells.some((row) => row.some((cell) => cell.attr.flash !== 'steady'));
   }
 
@@ -157,7 +189,7 @@ export function createPageView(root, store) {
 
   /** @param {MouseEvent} e */
   function cellAt(e) {
-    const s = viewState(store.get());
+    const s = displayState(store.get());
     if (!s) {
       return null;
     }
@@ -176,7 +208,7 @@ export function createPageView(root, store) {
    * @returns {[number, number]}
    */
   function toOrigin(cell) {
-    const s = viewState(store.get());
+    const s = displayState(store.get());
     if (!s) {
       return cell;
     }
@@ -205,6 +237,10 @@ export function createPageView(root, store) {
   });
   stage.addEventListener('pointerleave', () => store.set({ hoverCell: null }));
   stage.addEventListener('click', (e) => {
+    if (store.get().mode !== 'view') {
+      // In the editing modes the tools own the mouse (ui/editor/tools.js).
+      return;
+    }
     const cell = cellAt(e);
     if (!cell) {
       return;
@@ -221,7 +257,7 @@ export function createPageView(root, store) {
 
   stage.addEventListener('keydown', (e) => {
     const s = viewState(store.get());
-    if (!s) {
+    if (!s || store.get().mode !== 'view') {
       return;
     }
     const moves = /** @type {Record<string, [number, number]>} */ ({
@@ -240,7 +276,7 @@ export function createPageView(root, store) {
   });
 
   store.subscribe((app, prev) => {
-    const stateChanged = app.doc !== prev.doc || app.step !== prev.step;
+    const stateChanged = app.doc !== prev.doc || app.step !== prev.step || app.pageRev !== prev.pageRev || app.mode !== prev.mode || app.page !== prev.page;
     if (stateChanged) {
       refreshFlashFlag();
     }
@@ -254,5 +290,26 @@ export function createPageView(root, store) {
   layout();
   requestAnimationFrame(frame);
 
-  return { getRgba: () => rgba, canvas };
+  /** @param {MouseEvent} e */
+  function locate(e) {
+    const s = displayState(store.get());
+    if (!s) {
+      return null;
+    }
+    const box = stage.getBoundingClientRect();
+    const fx = Math.max(0, Math.min(s.cols - 1e-6, ((e.clientX - box.left) / box.width) * s.cols));
+    const fy = Math.max(0, Math.min(s.rows - 1e-6, ((e.clientY - box.top) / box.height) * s.rows));
+    return { fx, fy, row: Math.floor(fy), col: Math.floor(fx) };
+  }
+
+  return {
+    getRgba: () => rgba,
+    canvas,
+    stage,
+    locate,
+    addOverlay: (fn) => {
+      overlays.push(fn);
+    },
+    redrawOverlay: drawOverlay,
+  };
 }

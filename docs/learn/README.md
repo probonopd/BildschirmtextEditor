@@ -25,6 +25,7 @@ guided tour; the other documents are references and companions.
 | [Control codes](control-codes.md) | Every control function the editor knows, by category |
 | [Fonts](fonts.md) | How glyphs are stored and where the XCept font comes from |
 | [Pictures](images.md) | How images got onto Bildschirmtext: mosaics, custom characters and the color map |
+| [Using the editor](using-the-editor.md) | The editing tools and what each one teaches about the format |
 | [Projects](projects.md) | A provider's offering of linked pages, modeled as a project |
 
 ## Reference
