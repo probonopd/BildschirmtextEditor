@@ -1,8 +1,9 @@
 # The documentation as Btx pages
 
-The chapters of the guided tour are also available as a Bildschirmtext offering, so you can read
-the explanation of the format the way a 1983 subscriber would have: on a 40 x 24 screen, in
-colored text, with `*19835#` to jump to a chapter. The Markdown stays the source; the pages are
+The chapters of the guided tour are also available as a German Bildschirmtext offering (Btx was a
+German service, so every page reads German), so you can read the explanation of the format the way
+a 1983 subscriber would have: on a 40 x 24 screen, in
+colored text, with `*19835#` to jump to a chapter. The source is the German translation in `docs/learn/format/de/` (the English chapters in `docs/learn/format/` are the English documentation; keep both in step). The Markdown stays the source; the pages are
 generated, and a test makes sure the generated files in `samples/btx-docs/` match the Markdown.
 
 ![All pages of the Btx-Lehrgang on one sheet](../images/btx-docs-overview.png)
@@ -14,7 +15,7 @@ npm run docs:btx                          # every enabled site (takes about 15 s
 node tools/docs-to-btx.mjs --site btx-docs
 ```
 
-Run it after you change a chapter in `docs/learn/format/` or an image it references, and commit
+Run it after you change a chapter in `docs/learn/format/de/` or an image it references, and commit
 the result. `npm test` regenerates everything in a temporary directory and compares the bytes,
 so a forgotten regeneration fails CI. The run is deterministic: no dates, sorted file names.
 
@@ -77,7 +78,9 @@ in `tools/docs-to-btx/build.mjs` (`planPicture`) from the `pictures` policy of t
    live. Side-by-side inputs share a page while their colors, DCLUTs and custom characters agree
    and they fit in 40 columns (`serial-vs-parallel`); otherwise each input gets its own page
    with its own caption (`color-redefine`, `drcs-color`). An example taller than the picture
-   area (`overview`) is the page itself, without the frame. If an example clashes with the
+   area (`overview`) is the page itself, without the frame. If an example contains text, its German variant (`de` in the example, see
+   `germanExamples()`) is used on the Btx pages; `make-images.mjs` renders those variants to
+   `docs/images/format/de/` for the German Markdown. If an example clashes with the
    frame (it redefines a color the page uses) the picture goes to rule 2.
 2. **Reviewed conversion.** Any other picture (an oracle comparison, a photo, a diagram) is
    converted only when its entry in `verdicts` says `keep: true`. Each entry has a one-line

@@ -5,6 +5,8 @@ guided tour; the other documents are references and companions.
 
 ## Guided tour: how a Bildschirmtext page works
 
+The chapters are also available in German: [Btx-Lehrgang](format/de/README.md). The Btx offering `*1983#` is generated from the German version.
+
 | Chapter | Summary |
 |---|---|
 | [1. Overview](format/01-overview.md) | What Btx was, the decoder as a small machine, the 40 x 24 grid of 12 x 10 dots, layers, CEPT Profile 1 |

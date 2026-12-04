@@ -12,12 +12,12 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { historySite } from './history-site.mjs';
-import { EXAMPLES } from '../../docs/images/format/examples.mjs';
+import { germanExamples } from '../../docs/images/format/examples.mjs';
 
 /** @typedef {import('./build.mjs').SiteConfig} SiteConfig */
 
 /**
- * Verdicts for the pictures of docs/learn/format that are not CEPT examples (those are shown
+ * Verdicts for the pictures of docs/learn/format/de that are not CEPT examples (those are shown
  * as the example itself, see tools/docs-to-btx/pictures.mjs). Each was looked at on its
  * Btx page; a picture that is not listed is converted and dropped when the conversion
  * error is above `maxError` (2; the pictures below that were all recognizable, those above
@@ -44,16 +44,17 @@ export function sites(root) {
       config: {
         name: 'btx-docs',
         title: 'Btx-Lehrgang',
-        subtitle: 'Das CEPT-Format',
+        subtitle: 'Wie eine Btx-Seite funktioniert',
         publisherName: 'Btx-Lehrgang',
         publisherColor: 7,
         base: '1983',
-        input: 'docs/learn/format',
+        // Btx was a German service, so the offering is the German translation of the chapters.
+        input: 'docs/learn/format/de',
         out: 'samples/btx-docs',
         contactSheet: 'docs/images/btx-docs-overview.png',
         lang: 'de',
-        hyphenate: false,
-        pictures: { examples: EXAMPLES, verdicts: FORMAT_PICTURES, maxError: 2 },
+        hyphenate: true,
+        pictures: { examples: germanExamples(), verdicts: FORMAT_PICTURES, maxError: 2 },
       },
       enabled: true,
     },

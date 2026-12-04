@@ -21,7 +21,7 @@ import { firstDifference, isBlank } from '../../core/screen.js';
 import { render, WIDTH } from '../../core/render.js';
 import { createDocument } from '../../core/document.js';
 import { exampleParts, groupParts, placeParts } from '../../tools/docs-to-btx/pictures.mjs';
-import { EXAMPLES } from '../../docs/images/format/examples.mjs';
+import { EXAMPLES, germanExamples } from '../../docs/images/format/examples.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -233,7 +233,7 @@ test('btx-docs pictures: a native page shows the example cell for cell', () => {
   const natives = report.graphics.filter((g) => g.mode === 'native');
   assert.ok(natives.length >= 20);
   for (const g of natives) {
-    const example = EXAMPLES[(g.src.split('/').pop() ?? '').replace(/\.png$/, '')];
+    const example = germanExamples()[(g.src.split('/').pop() ?? '').replace(/\.png$/, '')];
     const parts = exampleParts(example);
     const page = render(project.pages[g.page].doc);
     if (!g.regions) {
@@ -301,4 +301,27 @@ test('pictures: an unreviewed picture is dropped when its conversion error is hi
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test('btx-docs is German: every English chapter has a translation and the German pictures exist', () => {
+  const english = readdirSync(join(ROOT, 'docs/learn/format')).filter((f) => /^\d\d-.*\.md$/.test(f));
+  const german = readdirSync(join(ROOT, 'docs/learn/format/de')).filter((f) => /^\d\d-.*\.md$/.test(f));
+  assert.deepEqual(german, english);
+  for (const file of german) {
+    const text = readFileSync(join(ROOT, 'docs/learn/format/de', file), 'utf8');
+    assert.ok(!/[–—]/.test(text), `${file}: no en or em dashes`);
+    for (const [, src] of text.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)) {
+      assert.ok(existsSync(resolve(ROOT, 'docs/learn/format/de', src)), `${file}: ${src} exists`);
+    }
+  }
+  const de = germanExamples();
+  for (const [name, ex] of Object.entries(EXAMPLES)) {
+    assert.deepEqual(de[name].hex.length, ex.hex.length, `${name}: the German variant has the same inputs`);
+    if (ex.de?.hex) {
+      assert.ok(existsSync(join(ROOT, 'docs/images/format/de', `${name}.png`)), `${name}: German picture rendered`);
+    }
+  }
+  const config = sites(ROOT).find((s) => s.config.name === 'btx-docs')?.config;
+  assert.equal(config?.input, 'docs/learn/format/de');
+  assert.equal(config?.lang, 'de');
 });
