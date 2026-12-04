@@ -21,6 +21,9 @@ export default {
   'app.newPage.title': 'Mit einer leeren Seite von 40 x 24 Zeichen beginnen',
   'app.sample.label': 'Beispiel',
   'app.sample.placeholder': 'Beispiel laden ...',
+  'app.offeringGroup': 'Btx-Angebote',
+  'app.offering.btx-docs': 'Btx-Lehrgang ({page})',
+  'app.offering.btx-history': 'Die Geschichte von Bildschirmtext ({page})',
   'app.demoOption': 'Demoseite (offline) - jedes Byte nachvollziehbar',
   'app.openFiles': 'Dateien öffnen ...',
   'app.savePage': 'Seite speichern',
@@ -63,6 +66,8 @@ export default {
 
   // Status line, errors
   'app.status.loading': '{path} wird geladen ...',
+  'app.status.loadingOffering': 'Das Btx-Angebot {name} wird geladen (etwa 1 MB) ...',
+  'app.status.offeringOpened': 'Btx-Angebot {name} geoeffnet: Ziffern, # und *Seite# wie am Terminal eingeben',
   'app.status.imported': '{name} importiert',
   'app.status.importedWarnings': '{name} importiert mit Warnungen: {warnings}',
   'app.status.opened': '{name} geöffnet',
@@ -70,6 +75,8 @@ export default {
   'app.status.startupFailed': 'Start fehlgeschlagen: {message}',
   'app.error.offline': '{url} nicht erreichbar (offline?)',
   'app.error.samplePath': 'Kein Beispielpfad: {path}',
+  'app.error.noGzip': 'Dieser Browser kann gzip-Dateien nicht entpacken (DecompressionStream fehlt); bitte ein aktuelles Chrome, Firefox oder Safari verwenden.',
+  'app.error.noOffering': 'Unbekanntes Btx-Angebot: {id}',
   'app.error.noFile': 'Keine Datei ausgewählt',
   'app.error.needCept': '{meta} braucht auch die Auswahl von {cept}',
   'app.error.needPal': 'Die Seite nutzt die Farbtafel {name}; wählen Sie sie ebenfalls aus',
@@ -82,6 +89,7 @@ export default {
   'app.welcome.new': 'Neue Seite',
   'app.welcome.import': 'Bild importieren',
   'app.welcome.tutorial': 'Lehrgang',
+  'app.welcome.history': 'Geschichte',
   'app.welcome.hint': 'Ihre Wahl',
 
   // Beispiele

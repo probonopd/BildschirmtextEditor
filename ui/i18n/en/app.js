@@ -21,6 +21,9 @@ export default {
   'app.newPage.title': 'Start with an empty 40 x 24 page',
   'app.sample.label': 'Sample',
   'app.sample.placeholder': 'Load sample...',
+  'app.offeringGroup': 'Btx offerings',
+  'app.offering.btx-docs': 'Btx course ({page})',
+  'app.offering.btx-history': 'The history of Bildschirmtext ({page})',
   'app.demoOption': 'Demo page (offline) - every byte is traceable',
   'app.openFiles': 'Open files...',
   'app.savePage': 'Save page',
@@ -63,6 +66,8 @@ export default {
 
   // Status line, errors
   'app.status.loading': 'Loading {path} ...',
+  'app.status.loadingOffering': 'Loading the Btx offering {name} (about 1 MB) ...',
+  'app.status.offeringOpened': 'Btx offering {name} opened: type digits, # and *page# as on a terminal',
   'app.status.imported': 'Imported {name}',
   'app.status.importedWarnings': 'Imported {name} with warnings: {warnings}',
   'app.status.opened': 'Opened {name}',
@@ -70,6 +75,8 @@ export default {
   'app.status.startupFailed': 'Startup failed: {message}',
   'app.error.offline': 'Cannot reach {url} (offline?)',
   'app.error.samplePath': 'Not a sample path: {path}',
+  'app.error.noGzip': 'This browser cannot decompress gzip files (DecompressionStream is missing); use a current Chrome, Firefox or Safari.',
+  'app.error.noOffering': 'Unknown Btx offering: {id}',
   'app.error.noFile': 'No file selected',
   'app.error.needCept': '{meta} needs {cept} to be selected as well',
   'app.error.needPal': 'The page uses the palette {name}; select it as well',
@@ -81,7 +88,8 @@ export default {
   'app.welcome.samples': 'Sample pages',
   'app.welcome.new': 'New page',
   'app.welcome.import': 'Import image',
-  'app.welcome.tutorial': 'Tutorial',
+  'app.welcome.tutorial': 'Course',
+  'app.welcome.history': 'History',
   'app.welcome.hint': 'Your choice',
 
   // Samples

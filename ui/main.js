@@ -27,9 +27,12 @@ import { exportPng, exportCept, exportPageJson } from './export.js';
 import { createEditor } from './editor/index.js';
 import { demoStream, DEMO_NAME } from './demo.js';
 import { welcomeDocument } from './welcome.js';
+import { OFFERINGS, isOffering, offeringLabel, fetchOffering } from './offerings.js';
 import { encode } from '../core/encoder.js';
 
 const HASH_KEY = 'sample';
+const OFFERING_KEY = 'offering';
+const WELCOME_NAME = 'welcome.cept';
 const DEMO_OPTION = '__demo__';
 
 /**
@@ -116,6 +119,29 @@ async function main() {
   for (const s of SAMPLES) {
     select.append(el('option', { value: s.path, text: sampleLabel(s) }));
   }
+  // Offerings are whole projects, not single pages; the prefix keeps their values apart
+  // from the sample paths.
+  const OFFERING_PREFIX = 'offering:';
+  const offeringGroup = el('optgroup', { label: t('app.offeringGroup') });
+  for (const o of OFFERINGS) {
+    offeringGroup.append(el('option', { value: OFFERING_PREFIX + o.id, text: offeringLabel(o) }));
+  }
+  select.append(offeringGroup);
+  /** @param {string} id */
+  async function loadOffering(id) {
+    const offering = OFFERINGS.find((o) => o.id === id);
+    if (!offering) {
+      return;
+    }
+    say(t('app.status.loadingOffering', { name: offeringLabel(offering) }));
+    try {
+      const project = await fetchOffering(id);
+      await editor.openOffering(project);
+      say(t('app.status.offeringOpened', { name: offeringLabel(offering) }));
+    } catch (e) {
+      say(errorText(e), true);
+    }
+  }
   /** @param {string} path */
   async function loadSample(path) {
     say(t('app.status.loading', { path }));
@@ -131,12 +157,25 @@ async function main() {
     if (select.value === DEMO_OPTION) {
       history.replaceState(null, '', location.pathname + location.search);
       show(demoStream(), DEMO_NAME);
+    } else if (select.value.startsWith(OFFERING_PREFIX)) {
+      location.hash = `${OFFERING_KEY}=${select.value.slice(OFFERING_PREFIX.length)}`;
     } else if (select.value) {
       location.hash = `${HASH_KEY}=${select.value}`;
     }
   });
+  /** @returns {string | null} the offering named by the address, if any */
+  function offeringFromHash() {
+    const id = new URLSearchParams(location.hash.slice(1)).get(OFFERING_KEY);
+    return id && isOffering(id) ? id : null;
+  }
+  /** @returns {Promise<boolean> | boolean} whether the address named something to load */
   function fromHash() {
     const params = new URLSearchParams(location.hash.slice(1));
+    const offeringId = offeringFromHash();
+    if (offeringId) {
+      select.value = OFFERING_PREFIX + offeringId;
+      return loadOffering(offeringId).then(() => true);
+    }
     const path = params.get(HASH_KEY);
     if (path && isValidSamplePath(path)) {
       select.value = SAMPLES.some((s) => s.path === path) ? path : '';
@@ -205,11 +244,14 @@ async function main() {
       data.name = app.doc.name;
       data.bytes = btoa(Array.from(app.doc.bytes, (b) => String.fromCharCode(b)).join(''));
     }
-    if (editor.projects.project) {
-      data.project = editor.projects.json();
-    } else if (editor.session.dirty) {
-      data.page = editor.json();
-      data.pageName = editor.session.name;
+    // An offering is fetched again from the address; its megabytes would not fit the storage.
+    if (!offeringFromHash()) {
+      if (editor.projects.project) {
+        data.project = editor.projects.json();
+      } else if (editor.session.dirty) {
+        data.page = editor.json();
+        data.pageName = editor.session.name;
+      }
     }
     try {
       sessionStorage.setItem(HANDOFF_KEY, JSON.stringify(data));
@@ -282,13 +324,33 @@ async function main() {
     e.preventDefault();
   });
 
+  // The welcome page is a menu of this editor: its choices work from the keyboard like on a
+  // terminal. They only apply while that page is shown (not while a project is browsed, where
+  // the digits belong to the project's own menus) and no control has the keyboard.
+  document.addEventListener('keydown', (e) => {
+    const target = /** @type {HTMLElement} */ (e.target);
+    const app = store.get();
+    if (e.ctrlKey || e.metaKey || e.altKey || target.closest('input, select, textarea, dialog') || app.doc?.name !== WELCOME_NAME || app.project || app.mode !== 'view') {
+      return;
+    }
+    switch (e.key) {
+      case '1': select.focus(); break;
+      case '2': editor.newPage(); break;
+      case '3': editor.importImage(); break;
+      case '4': location.hash = `${OFFERING_KEY}=${OFFERINGS[0].id}`; break;
+      case '5': location.hash = `${OFFERING_KEY}=${OFFERINGS[1].id}`; break;
+      default: return;
+    }
+    e.preventDefault();
+  });
+
   const handoff = takeHandoff();
   if (handoff) {
-    if (!fromHash()) {
+    if (!(await fromHash())) {
       if (handoff.bytes) {
         show(Uint8Array.from(atob(handoff.bytes), (c) => c.charCodeAt(0)), handoff.name);
       } else {
-        show(encode(welcomeDocument()).bytes, 'welcome.cept');
+        show(encode(welcomeDocument()).bytes, WELCOME_NAME);
       }
     }
     if (handoff.project) {
@@ -297,8 +359,8 @@ async function main() {
       editor.openJson(handoff.page, handoff.pageName);
     }
     await editor.setMode(handoff.mode);
-  } else if (!fromHash()) {
-    show(encode(welcomeDocument()).bytes, 'welcome.cept');
+  } else if (!(await fromHash())) {
+    show(encode(welcomeDocument()).bytes, WELCOME_NAME);
     editor.offerRestore();
   }
 }

@@ -42,6 +42,7 @@ recreate BTX pages, not only look at them.
 | Colors | Palette editor for the 32-color table (4096 possible colors) |
 | DRCS | Pixel editor for custom characters in all sizes and color depths |
 | Learning | Annotated byte view, two-way linking between cells and bytes, step-by-step decoding, explanations of each control code |
+| Offerings | A Btx course and a history of Bildschirmtext open from the sample menu (or keys 4 and 5 on the welcome page) as browsable projects, also from the single-file build |
 | Pages | Link editor (`*page#` navigation), provider metadata |
 | Import | `.cept` streams, bildschirmtext server page sets, historic page dumps, edit.tf teletext pages |
 | Export | `.cept`, server page sets (`.cept`, `.meta`, `.pal`, `.inc`, `a.glob`), PNG, shareable URL |

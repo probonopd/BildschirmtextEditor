@@ -161,6 +161,15 @@ export function createEditor({ app, catalog, pageView, say }) {
     setMode('edit');
   }
 
+  /**
+   * Open a ready-made project (a Btx offering) and click through it like on a terminal.
+   * @param {import('../../core/types').Project} project
+   */
+  async function openOffering(project) {
+    projects.open(project, false);
+    await setMode('browse');
+  }
+
   /** @param {Uint8Array} zip @returns {string[]} warnings */
   function importZip(zip) {
     const warnings = projects.importZip(zip);
@@ -256,6 +265,7 @@ export function createEditor({ app, catalog, pageView, say }) {
     newPage,
     openJson,
     openProject,
+    openOffering,
     importZip,
     projects,
     /** @param {Blob} [file] */

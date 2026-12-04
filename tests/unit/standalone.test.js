@@ -20,3 +20,14 @@ test('the single-file build embeds every module and leaves no relative imports',
     assert.doesNotMatch(source, /import\.meta\.url/, `${path} still uses import.meta.url`);
   }
 });
+
+test('the single-file build embeds both Btx offerings as base64 gzip', async () => {
+  const { collectBinaryData } = await import('../../tools/build-standalone.mjs');
+  const { OFFERINGS } = await import('../../ui/offerings.js');
+  const binary = collectBinaryData();
+  for (const offering of OFFERINGS) {
+    assert.ok(offering.file in binary, `${offering.file} is not embedded`);
+    // gzip magic bytes 1f 8b, base64 "H4sI"
+    assert.ok(binary[offering.file].startsWith('H4sI'), `${offering.file} is not gzip`);
+  }
+});

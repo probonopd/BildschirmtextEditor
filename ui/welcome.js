@@ -29,6 +29,7 @@ export function welcomeDocument() {
       { key: '2', label: t('app.welcome.new'), target: '2a' },
       { key: '3', label: t('app.welcome.import'), target: '3a' },
       { key: '4', label: t('app.welcome.tutorial'), target: '4a' },
+      { key: '5', label: t('app.welcome.history'), target: '5a' },
     ],
     leaders: true,
     hint: t('app.welcome.hint'),

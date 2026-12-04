@@ -109,12 +109,18 @@ export function createProjectController(app, session) {
     app.set({ currentPage: id });
   }
 
-  /** @param {Project} next */
-  function load(next) {
+  /**
+   * @param {Project} next
+   * @param {boolean} [autosave] false for generated offerings: they can be fetched again, so
+   *   storing megabytes of them would only offer to "restore" them on the next visit
+   */
+  function load(next, autosave = true) {
     project = next;
     app.set({ project: next, projectRev: app.get().projectRev + 1 });
     select(next.start);
-    scheduleSave();
+    if (autosave) {
+      scheduleSave();
+    }
   }
 
   const controller = {
@@ -132,7 +138,10 @@ export function createProjectController(app, session) {
       load(p);
     },
 
-    /** @param {Project} p */
+    /**
+     * @param {Project} p
+     * @param {boolean} [autosave]
+     */
     open: load,
     select,
 
