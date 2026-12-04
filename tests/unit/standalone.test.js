@@ -1,0 +1,22 @@
+/*
+ * Copyright (c) 2026 Simon Peter
+ *
+ * SPDX-License-Identifier: BSD-2-Clause
+ */
+
+// The single-file build must embed the whole module graph with every relative import
+// rewritten, or it fails to start from file:// with no server to fall back on.
+
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { collectModules } from '../../tools/build-standalone.mjs';
+
+test('the single-file build embeds every module and leaves no relative imports', () => {
+  const modules = collectModules('ui/main.js');
+  assert.ok(modules.has('core/terminal.js'));
+  assert.ok(modules.has('core/encoder.js'));
+  for (const [path, source] of modules) {
+    assert.doesNotMatch(source, /\bfrom\s*['"]\.{1,2}\//, `${path} still has a relative import`);
+    assert.doesNotMatch(source, /import\.meta\.url/, `${path} still uses import.meta.url`);
+  }
+});

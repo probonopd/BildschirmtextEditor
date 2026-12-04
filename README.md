@@ -33,7 +33,7 @@ recreate BTX pages, not only look at them.
 - Not a BTX server or network emulation (use the bildschirmtext project for that).
 - Geometric (vector) graphics, photographic mode and telesoftware are out of scope for now.
 
-## Planned features
+## Features
 
 | Area | Features |
 |---|---|
@@ -58,17 +58,36 @@ The bildschirmtext server stores a page in several files:
 | `.inc` | CEPT include with DRCS character sets and screen colors |
 | `a.glob` | JSON provider-wide metadata, overrides `.meta` |
 
-## Viewer
+## Running the editor
 
-Serve the repository with any static web server (`python3 -m http.server`) and open `index.html`. See [using the viewer](docs/learn/using-the-viewer.md).
+Three ways, all without installing anything but a browser (and Node.js for the second):
+
+1. **Hosted:** GitHub Pages serves the repository as it is.
+2. **Locally:** `node tools/serve.mjs` (or `npm run serve`) in this folder, then open
+   http://localhost:8000. It tells the browser not to cache, so updates always show.
+   Any static server works; `python3 -m http.server` may need a reload without the cache
+   (Ctrl+Shift+R) after updates.
+3. **Single file:** `npm run standalone` writes `dist/bildschirmtext-editor.html`, which runs
+   straight from disk (double-click), even offline except for the online samples.
+
+Opening `index.html` directly from disk does not work: browsers refuse to run JavaScript
+modules from `file://`. The page says so and offers the options above.
+
+User guides: [viewer](docs/learn/using-the-viewer.md), [editor](docs/learn/using-the-editor.md).
+All learning material: [docs/learn/](docs/learn/README.md).
 
 ## Status
 
-Research phase. Nothing usable yet.
+Working: viewer, editor, multi-page projects with server export, image import, and the
+learning guides. The decoder matches the reference decoder pixel for pixel on 512 of 604
+corpus pages (the rest are documented reference decoder limitations), and every corpus page
+survives decode, edit model and encode unchanged.
 
-- [docs/research.md](docs/research.md): standards, existing decoders and editors, and the plan.
-- [tools/oracle/](tools/oracle/): wrapper around the XCept-based
-  [btx_decoder](https://github.com/probonopd/btx_decoder), used as a reference decoder for testing.
+- [docs/research.md](docs/research.md): standards, existing decoders and editors, servers.
+- [docs/architecture.md](docs/architecture.md) and [docs/design/core.md](docs/design/core.md): how it is built.
+- [docs/cept-reference.md](docs/cept-reference.md): byte-level reference of CEPT Profile 1.
+- [docs/wanted-documents.md](docs/wanted-documents.md): sources only found in libraries.
+- [tools/](tools/README.md): corpus, reference decoder, comparison and conversion tools.
 
 ## References
 

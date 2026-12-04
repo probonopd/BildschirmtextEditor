@@ -7,3 +7,6 @@ node_modules/
 !/core/
 !/core/**
 !/docs/design/core.md
+
+# Single-file build (npm run standalone)
+dist/

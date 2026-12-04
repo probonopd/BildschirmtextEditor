@@ -122,7 +122,8 @@
         var pre = box.querySelector('.boot-error');
         if (pre) { pre.textContent = detail; }
       }
-      if (location.protocol === 'file:') {
+      // The single-file build (tools/build-standalone.mjs) runs fine from file:// and sets this flag.
+      if (location.protocol === 'file:' && !window.__btxStandalone) {
         show('local');
         return;
       }
