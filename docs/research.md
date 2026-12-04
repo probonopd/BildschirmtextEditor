@@ -9,14 +9,19 @@ Status: research 2026-12-04. Items marked (U) are unverified.
 - Free ETSI PDFs:
   - ETS 300 072 presentation layer: https://www.etsi.org/deliver/etsi_i_ets/300001_300099/300072/01_60/ets_300072e01p.pdf
   - Amendment A1: https://www.etsi.org/deliver/etsi_i_ets/300001_300099/300072/01_40_47/ets_300072e01p_a1o.pdf
-  - ETS 300 073 geometric: https://www.etsi.org/deliver/etsi_i_ets/300001_300099/300073/01_60/ets_300073e01p.pdf
-  - ETS 300 074 transparent data, ETS 300 075 processable data, ETS 300 076 TFI (same URL scheme)
-- Local copies (not in git, ETSI copyright): `docs/specs/*.pdf`, OCR text `docs/specs/*.ocr.txt`.
-  ETS 300 072 = T/CD 06-01 as amended to Oct 1988 (236 scanned pages); no scan of 1981/1983 original found.
+  - ETS 300 073, "Videotex presentation layer data syntax; Geometric Display" (CEPT T/TE 06-02), November 1990: https://www.etsi.org/deliver/etsi_i_ets/300001_300099/300073/01_60/ets_300073e01p.pdf
+  - ETS 300 074, "Videotex presentation layer data syntax; transparent data" (CEPT T/TE 06-03), November 1990;
+    ETS 300 075, "Terminal Equipment (TE); Videotex processable data" (T/TE 06-04), November 1990;
+    ETS 300 076, "Terminal Equipment (TE); Videotex; Terminal Facility Identifier (TFI)", third edition, December 1994
+    (same URL scheme, see tools/fetch-specs.sh)
+- ETS 300 072 = T/CD 06-01 as amended to Oct 1988 (236 scanned pages); no scan of 1981/1983 original found.
+  The full bibliography is in the "Sources" section of cept-reference.md.
 - ITU-T T.101 (1988) Annex C (Data Syntax II, corresponds to CEPT): https://www.itu.int/rec/T-REC-T.101-198811-S
 - Bundespost/FTZ technical guidelines: not found online. pagetable.com/docs/btx/ blocks scripted access;
-  books there (German): "Das grosse Buch zu BTX", "Bildschirmtext. Ihr Fernsehgeraet wird zum Computer",
-  "Bildschirmtext erfolgreich einsetzen".
+  books there (German): Jürgen Baums, "Das große Buch zu Btx" (DATA BECKER 1987); Klaus Peter Ziegler,
+  "Bildschirmtext. Ihr Fernsehgerät wird zum Computer" (Otto Maier Verlag 1984); Martin Milwich and Albert Ruff,
+  "Bildschirmtext erfolgreich einsetzen" (Kiehl Verlag 1986); Olaf Winkler, "Amiga & BTX. Bildschirmtext
+  leichtgemacht" (Markt&Technik 1991). Full data in the history footnotes (docs/history/).
 - Practical byte reference: https://github.com/bildschirmtext/bildschirmtext/blob/master/doc/CEPT-Codes%20f%C3%BCr%20BTX.md
 - Books: https://www.pagetable.com/docs/btx/books/ ("Das grosse Buch zu BTX" etc.)
 

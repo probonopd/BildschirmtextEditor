@@ -62,7 +62,7 @@ Technisch begann Deutschland als Prestel-Land. Der Feldversuch von 1980 lief lau
 
 [^8]: Wikipedia (de), "Bildschirmtext", https://de.wikipedia.org/wiki/Bildschirmtext (dort zitiert u. a. Der Spiegel Nr. 32/1980), abgerufen 2026-12.
 
-[^9]: "Das große Buch zu Btx", DATA BECKER, Düsseldorf 1987 (ISBN 3-89011-056-8; Autorenname im Textlayer nicht sicher lesbar; lokale Textfassung docs/specs/books/; Original: https://www.pagetable.com/docs/btx/books/), S. 453 f.
+[^9]: Jürgen Baums, "Das große Buch zu Btx", DATA BECKER, Düsseldorf 1987 (ISBN 3-89011-056-8; Digitalisat: https://www.pagetable.com/docs/btx/books/Das%20grosse%20Buch%20zu%20BTX.pdf), S. 453 f.
 
 [^10]: "T-ONLINE: BTX-Urgestein geht", CIO.de, 28.1.2002, https://www.cio.de/article/3653315/btx-urgestein-geht.html, abgerufen 2026-12.
 

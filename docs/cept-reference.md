@@ -1,14 +1,40 @@
 # CEPT Videotex presentation layer data syntax - reference for decoder, renderer, encoder
 
-Target: German Bildschirmtext (Btx), CEPT Profile 1. Primary source: ITU-T T.101 Annex C
-"Data Syntax II" (= CEPT T/CD 06-01), file `specs/ITU-T101-AnnexC-history.txt` / `.pdf`.
-Secondary: T.101 main body (`specs/T-REC-T.101-198811.txt`), community byte list
-(`specs/CEPT-Codes für BTX.md`, "CB" below). ETS 300 072 (Nov 1990; = CEPT T/TE 06-01 Issue 6, Oct 1988;
-formerly T/CD 06-01) HAS BEEN CONSULTED (OCR `specs/ets_300072e01p.ocr.txt`, page images
-`specs/ocr/ets_300072e01p/p-NNN.png`, draft amendment prA1 May 1996 `specs/ets_300072e01p_a1o.pdf`).
+Target: German Bildschirmtext (Btx), CEPT Profile 1. Primary source: [T101C] (ITU-T T.101 Annex C
+"Data Syntax II" = CEPT T/CD 06-01). Secondary: [T101] main body and the community byte list [CB]. [ETS072]
+(Nov 1990; = CEPT T/TE 06-01 Issue 6, Oct 1988; formerly T/CD 06-01) HAS BEEN CONSULTED, together with the
+draft amendment [ETS072A1] (May 1996).
 Main finding: ETS Annex A is the same document as T.101 Annex C (same Part/clause numbering, same tables,
 same wording). "ETS agrees" below therefore means "identical clause"; the real differences are collected in
 section 7.1 (items marked ETS) and the new sections 3.2.1, 4.9 and 7.3.
+
+## Sources
+
+All documents are public; locations inside them are cited by printed page and clause as in the original.
+`sh tools/fetch-specs.sh` downloads them for local work (they are not part of this repository).
+
+- [T101C] CCITT (ITU-T) Recommendation T.101, Annex C, "Data Syntax II for international interactive videotex
+  service" (= CEPT T/CD 06-01), in: CCITT Blue Book, Annex to Fascicle VII.5, Annex II, Melbourne 1988
+  (document COM VIII-131-E), International Telecommunication Union, Geneva. Scan from the ITU Library and
+  Archives: https://search.itu.int/history/HistoryDigitalCollectionDocLibrary/4.260.43.en.1045.pdf
+  "AC" = this Annex; "PDF p." = page of that PDF file (1-based), "P1 p." = printed page of Part 1.
+- [T101] ITU-T (CCITT) Recommendation T.101 (11/1988), "International interworking for videotex services"
+  (Malaga-Torremolinos 1984; amended at Melbourne 1988), Blue Book Fascicle VII.5, reedition by ITU.
+  https://www.itu.int/rec/T-REC-T.101-198811-S
+- [ETS072] ETSI ETS 300 072, "Terminal Equipment (TE); Videotex presentation layer protocol; Videotex
+  presentation layer data syntax", First edition, November 1990, European Telecommunications Standards
+  Institute, Sophia Antipolis. "ETS" = its Annex A (Data Syntax), cited as "ETS P<part> <clause> p.<printed page>".
+  https://www.etsi.org/deliver/etsi_i_ets/300001_300099/300072/01_60/ets_300072e01p.pdf
+- [ETS072A1] ETSI, "Amendment A1 to ETS 300 072", draft prA1, May 1996 (reference RE/TE-01040).
+  https://www.etsi.org/deliver/etsi_i_ets/300001_300099/300072/01_40_47/ets_300072e01p_a1o.pdf
+- [ETS076] ETSI ETS 300 076, "Terminal Equipment (TE); Videotex; Terminal Facility Identifier (TFI)",
+  Third edition, December 1994 (Part 10 of the data syntax).
+  https://www.etsi.org/deliver/etsi_i_ets/300001_300099/300076/03_60/ets_300076e03p.pdf
+- [CB] Peter Marschat, "CEPT-Codes für BTX" (community byte list of the alphamosaic C0 commands), in the
+  bildschirmtext project, doc/CEPT-Codes für BTX.md.
+  https://github.com/bildschirmtext/bildschirmtext/blob/master/doc/CEPT-Codes%20f%C3%BCr%20BTX.md
+
+---------------------------------------------------------------------------------------------------
 
 Conventions
 - "AC P1 3.3" = Annex C, Part 1, section 3.3. Parts: 0 General, 1 Alphamosaic, 2 Geometric,
@@ -17,11 +43,11 @@ Conventions
 - Column/row notation "c/r" = column c (b7..b5), row r (b4..b1): byte = c*16 + r. 4/1 = 0x41.
 - PDF page = printed page + 4 for Part 0/1 (Table 5 printed p.81 = PDF p.85), see the table list at the end of section 8.
 - "ETS P1 3.2 (p.75)" = ETS 300 072 Annex A, Part 1, clause 3.2, printed page 75 (Part 4, 5, 6, 8, 11 pages are
-  per-part). Page image of Part 1 printed page N = `p-(N+21).png` (Table 8 = p.81 = p-102.png; Tables 9-13 = p-103..107).
+  per-part; Table 8 = p.81, Tables 9-13 = pp.82-86).
   "ETS AnnB" = Annex B (Conformance, Issue 5 May 1988), "ETS AnnC" = Annex C (Profiles, Issue 6 Oct 1988).
 - (U) = still unknown or uncertain after consulting both Annex C and ETS 300 072 (not specified in either, or
   figure unreadable); (derived) = deduced by us from the text, not stated.
-- The text layer has OCR errors; every table below was checked against the PDF page image unless marked (U).
+- Both scans are images with machine-read text; every table below was checked against the page image unless marked (U).
 - US = 0x1F (1/15), ESC = 0x1B, CSI = 0x9B (8-bit) or ESC 0x5B (7-bit).
 
 ---------------------------------------------------------------------------------------------------
@@ -394,7 +420,7 @@ Coding: FSH 4/8 (88), STD 4/9 (89) as C1 (both modes) and full row/screen; the a
 | CSI 3/5 4/1 | 9B 35 41 | ICF | increment flash: 3-phase fast flash whose phase increments for each successive character (enlarged chars count as one) -> apparent motion to the right |
 | CSI 3/6 4/1 | 9B 36 41 | DCF | decrement flash: phase decrements, motion to the left |
 
-- DCF is dropped by the OCR text of 3.5.7 but present in the PDF text layer (pdf p.98) and in T.101 main A.3.x (CSI 3/6 4/1); CB agrees (9B 36 41).
+- DCF is dropped by the OCR text of 3.5.7 but present in the printed page (PDF p.98) and in T.101 main A.3.x (CSI 3/6 4/1); CB agrees (9B 36 41).
 - Applying any state control "defaults to the normal 50% 1 Hz rate" (2.3.5 note). State x rate = the "18 flash modes" of CB (3 states + steady, 3 phases, 2 move) (U on exact count).
 - With INVERT the polarity of the flashing clock is also inverted (1.3.7).
 - Phases (ETS P1 1.3.5 p.9): rates are "50% ON/OFF ratio at about 1 Hz" and "33% ON, 1st/2nd/3rd phase at about 2 Hz" (three phases = the on-third is the first, second or third third of the period). "ON" = the state defined by the flash state (normal: fg shows, off: bg shows; IVF: opposite phase; RIF: alternate color from the paired table). ICF/DCF: phase changes per character within a string of three adjacent characters (enlarged characters count once). Resolved: 1 Hz = 0.5 s on + 0.5 s off; 2 Hz fast flash = period 0.5 s, on for one third (derived). Exact tolerance and phase alignment of the three phases to a global clock (U). The flash controls as FULL SCREEN/ROW controls are only FSH and STD (2.3.5(a)); IVF/RIF/rates only serial/parallel.
@@ -489,7 +515,7 @@ Btx use: system messages on row 24 (CB 14). ETS P8 3.3 adds: "color look up tabl
 - Used for photographic/geometric; not needed for an alphamosaic page editor. Full definition is Part 7 = ETS 300 074 (ETS 300 072 only says "Refer to T/TE 06-03"); the text above is from Annex C and not re-verified.
 
 #### 3.9.5 Terminal Facility Identifier (Part 10)
-- Request profile: `US 2/0 4/0`. Terminal replies `US 2/0 <bytes from columns 4-7> ... 4/0`: profile code 6/0 = alphamosaic profile 1, 6/1 = P2, 6/2 = P3, 6/3 = P4; 6/8, 6/9 geometric; 7/15 = escape followed by capability bytes (`0 1 1 0 1 1 1 1`-style: b6 extension, bits for telesoftware, transparent mode, 80-column, chipcard (bit assignment (U): the TFI is Part 10 = ETS 300 076, not contained in ETS 300 072; see `specs/ets_300076e03p.pdf`)).
+- Request profile: `US 2/0 4/0`. Terminal replies `US 2/0 <bytes from columns 4-7> ... 4/0`: profile code 6/0 = alphamosaic profile 1, 6/1 = P2, 6/2 = P3, 6/3 = P4; 6/8, 6/9 geometric; 7/15 = escape followed by capability bytes (`0 1 1 0 1 1 1 1`-style: b6 extension, bits for telesoftware, transparent mode, 80-column, chipcard (bit assignment (U): the TFI is Part 10 = ETS 300 076, not contained in ETS 300 072; see [ETS076])).
 - Conformance reply uses part codes 4/1 (alphamosaic, P1), 4/2 geometric, 4/3 photo, 4/4 DRCS, 4/5 color, 4/6 format, 4/7 transparent, 4/8 reset, 4/9 telesoftware, 4/10 TFI, 4/11 timing, terminator 4/0. E.g. parts 1,4,5,6,8,10 = `US 2/0 4/1 4/4 4/5 4/6 4/8 4/10 4/0`.
 - "Can you execute this VPDE": service sends `US 2/0 <header without US> US 2/1`; reply `US 2/0 2/0` = yes, `US 2/0 2/1` = no. Example 8x10 DRCS: `US 2/0 2/3 2/0 4/9 US 2/1`.
 - No response -> assume the network's basic terminal.
@@ -579,7 +605,7 @@ Attributes on DRCS (4 P4 6.0): all attributes apply normally to DRCS; lined does
 
 ## 4. Character set tables
 
-### 4.1 G0 primary set (Table 8, PDF p.90, verified on image; ETS P1 3.4.1 p.80, Table 8 p.81 = p-102.png, re-verified on the ETS image: identical layout)
+### 4.1 G0 primary set (Table 8, PDF p.90, verified on image; ETS P1 3.4.1 p.80, Table 8 p.81, re-verified on the ETS image: identical layout)
 Standard ASCII layout, except the marked national positions ("not guaranteed in international communication, may be replaced by national application oriented variants", note 2):
 
 | Pos | Char | | Pos | Char | | Pos | Char |
@@ -594,7 +620,7 @@ All other positions as ASCII (2/1 !, 2/2 ", 2/5 %, 2/6 &, 2/7 ', 2/8-2/15 ( ) * 
 ETS check (resolved as far as the ETS goes): Table 8 note 2 (p.81) says exactly "may be replaced by national application oriented variants"; the ETS contains NO national variant table either (German values Ä Ö Ü ä ö ü ß § at the (n) positions are in neither Annex C nor ETS 300 072; (U) for the German assignment - needs the German Btx spec, not available here). The ETS identification table (P1 2.1.1 pp.34-36) names the Latin-1/ASCII meaning of each (n) position: 2/3 number sign SM01 (and also G2 2/6), 2/4 "general currency sign" SC01 (shown as the currency sign symbol in Table 8; $ is G2 2/4 SC03, pound G2 2/3 SC02), 4/0 commercial at SM05, 5/11-5/13 brackets SM06-SM08, 5/14 "arrowhead upwards" SM43 (the glyph is ^), 6/0 "upper reverse solidus" SM44 (the glyph is a grave accent mark), 7/11 { SM11, 7/12 "central vertical bar jointive" SM13 (|), 7/13 } SM14, 7/14 "upper bar" SM47 (overline), 5/15 "lower bar" SM48 (or square, note 1).
 NEW discrepancy: in the ETS Table 8 image (p-102) the "@" at 4/0 carries NO note-2 mark, although AnnB 1.1.1 (and Annex C) list 4/0 among the positions that may be fall-back characters. Treat 4/0 as national-variant-capable (as the conformance text and Annex C table do).
 
-### 4.2 G2 supplementary set (Table 9, PDF p.91, verified on image; ETS P1 Table 9 p.82 = p-103.png, re-verified, identical)
+### 4.2 G2 supplementary set (Table 9, PDF p.91, verified on image; ETS P1 Table 9 p.82, re-verified, identical)
 `-` = reserved/unused (cross hatch). Diacritics in column 4 are non-spacing (4.3).
 
 | c\r | 2 | 3 | 4 (diacritics) | 5 | 6 | 7 |
@@ -630,7 +656,7 @@ Resolved with the ETS identification tables (P1 2.1.1 pp.31-36): 3/2 = superscri
 - Mark geometry in the cell: not specified (font concern); the table positions of marks in Table 9 (low marks cedilla/ogonek at 4/11, 4/14 below baseline) are the only hint.
 - Renderer: draw the base letter glyph and overlay the mark. Marks over capitals sit higher; the cell is 12x10 dots, accented capitals need the full cell height: font-level concern (U: exact glyph shapes unspecified).
 
-### 4.4 G1 second supplementary mosaic set (Table 11, PDF p.93, verified on image) (default G1; ETS P1 Table 11 p.84 = p-105.png, 2.1.2 pp.37-49, re-verified at 300 dpi)
+### 4.4 G1 second supplementary mosaic set (Table 11, PDF p.93, verified on image) (default G1; ETS P1 Table 11 p.84, 2.1.2 pp.37-49, re-verified at 300 dpi)
 **Block mosaics (contiguous font)**: positions 2/1-3/15 and 6/0-7/14, plus 5/15. Cell = 2 columns x 3 rows of sextants.
 
 Bit-to-sextant mapping, derived from the table and verified on all four corners:
@@ -672,12 +698,12 @@ Counts (ETS 3.4.1 p.80): G1 = 63 block mosaics + 28 smoothed + 2 line vertical b
 (4/14 and 5/14: the earlier (U) "grid of 3 rows" is resolved by the ETS names SM45/SM46, p.35 and the image: the glyph is a bar at the left/right of the cell; its exact width is not specified (U).)
 
 
-### 4.5 L set (first supplementary mosaic set, Table 10, PDF p.92, verified; ETS P1 Table 10 p.83 = p-104.png, re-verified)
+### 4.5 L set (first supplementary mosaic set, Table 10, PDF p.92, verified; ETS P1 Table 10 p.83, re-verified)
 - Columns 2, 3, 6, 7: same 63 block mosaics as G1 with the same bit mapping (2/0 blank; here 7/15 renders as the full block, G1 renders 7/15 empty: confirmed on the ETS images p-104 and p-105; ETS 3.4.1 item 3 p.80: "63 block mosaic characters and 32 text characters").
 - Columns 4 and 5: identical to G0 columns 4 and 5 (@ A-Z [ \ ] ^ _ with the same national-variant notes, 5/15 low bar or square as note 1). Entering the L set gives uppercase text + mosaics without any designation; lower-case letters are not reachable in the L set (columns 6-7 are mosaics).
 - Entry/exit: section 2.5.
 
-### 4.6 G3 third supplementary mosaic set (Table 12, PDF p.94; ETS P1 Table 12 p.85 = p-106.png, 2.1.2 pp.45-48)
+### 4.6 G3 third supplementary mosaic set (Table 12, PDF p.94; ETS P1 Table 12 p.85, 2.1.2 pp.45-48)
 Positions: 4/0-4/15 and 5/0-5/14 line-drawing/misc, 6/0-7/13 smoothed mosaics; everything else reserved (cross hatch): 2/x, 3/x, 5/15, 6/14, 6/15, 7/14, 7/15 (7/15 is plain blank in the image).
 Glyph geometry re-read from the ETS image at 300 dpi (normalized cell: x and y 0..1, y downward, stroke widths approximate; the guide grid of 2 columns x 3 rows is part of the picture and not part of the glyph). "thin" = hairline stroke, "thick" = band about one third of the cell height.
 
@@ -726,7 +752,7 @@ Up to 94 characters (2/1-7/14), designated into G0-G3 like any set (2.4). See 3.
 ### 4.8 Cell size (from DRCS preferences, Profile 1)
 Preferred matrix 12 x 10 dots per cell (40 columns x 24 rows = 480 x 240 dots); 12 x 12 for the 20-row format. Alphanumeric glyph bitmaps are not defined by Annex C ("the actual dimension of the separation space is not defined"). Display area aspect ratio 4:3.
 
-### 4.9 Greek primary set (ETS only; Table 13, P1 p.86 = p-107.png; optional, not Btx)
+### 4.9 Greek primary set (ETS only; Table 13, P1 p.86; optional, not Btx)
 Same layout as Table 8 except columns 4-7: 4/1 A, 4/2 B, 4/3 Gamma, 4/4 Delta, 4/5 E, 4/6 Z, 4/7 H, 4/8 Theta, 4/9 I, 4/10 K, 4/11 Lambda, 4/12 M, 4/13 N, 4/14 Xi, 4/15 O, 5/0 Pi, 5/1 P, 5/2 reserved (note 1: terminals must read 5/2 as capital Sigma), 5/3 Sigma, 5/4 T, 5/5 Upsilon, 5/6 Phi, 5/7 Chi, 5/8 Psi, 5/9 Omega, 6/1-7/9 small letters alpha...omega with 7/2 final sigma, 3/x and 2/x as Table 8, 5/10 and 7/10 reserved (note 2), 5/11-5/15 and 7/11-7/14 as Table 8 (brackets, backslash, caret, lower bar, braces, bar, overline); 4/0 @, 6/0 reserved (note 2), 7/0 small pi. Designation `ESC 2/8 2/1 4/0` (section 2.4). Greek accents are made with G2 4/2 (acute) and 4/0 (diaeresis+acute), 4/8 (diaeresis).
 
 ---------------------------------------------------------------------------------------------------
@@ -843,7 +869,7 @@ ETS P8 3.1-3.2 (pp.2-3) list exactly the same actions as Annex C and do not ment
 | 5 | Part 11 intro | writes "US 2/4" in the intro | | typo; US 2/14 in Part 0 and the example |
 | 6 | Auto page request `9B 2i 73/72`, `1F 3D` key definition, `1F 3C`, `1F 3E` teleprograms | not in Annex C (US 3/12 private, 3/14 telesoftware, 3/13 unassigned) | Mupid-specific | out of scope; decoder skips unknown US blocks |
 | 7 | Geometric VPCE | US 3/1 = geometric 3D, US 3/2 = geometric 2D, US 3/0 reserved (Montpellier) | `1F 30` = Grafik (C1), `1F 31` = Grafik (C2) | CB's numbering differs (older/Montpellier variant); out of scope |
-| 8 | DCF | OCR of 3.5.7 omits DCF; PDF text layer + T.101 main have `CSI 3/6 4/1` | 9B 36 41 | consistent; included |
+| 8 | DCF | OCR of 3.5.7 omits DCF; PDF p.98 + T.101 main have `CSI 3/6 4/1` | 9B 36 41 | consistent; included |
 | 9 | Abbreviations | MKT (2.3.9) vs MMT (3.5.3); HCW vs HCU; BBD vs "BBO"; ASK/ABK vs ANK | -- | ETS 2.3.9 p.63 and 3.5.3 p.89 both read MMT, 2.4.3 HCW: MKT/HCU were OCR; use MMT, HCW, BBD, ABK/ANK |
 | 10 | RPT count | 6 LSB of parameter, char not counted (ETS P1 3.2.1 p.75 identical) | 41..7F = 1..63 | consistent; 4/0 = 0 (derived, 6 LSB = 0) |
 | 11 | GR range | 3.1.4: columns 10-14; 3.1.3/P8: columns 10-15; 3.8.1: 10/1-15/14 (ETS identical) | A0-FF | A1-FE are characters; A0 and FF are not (Table 9 2/0 and 7/15 empty) |
@@ -885,7 +911,7 @@ Resolved by ETS or by the ETS page images (see the sections named):
 8. Wraparound OFF at the border (U, ETS silent). Define FORMAT: screen contents undefined afterwards (resolved).
 9. APB/APU without a scroll area: wrap (derived from 2.2 + 2.3.12).
 10. Color DRCS plane examples: resolved (3.9.6, ETS P4 4.1.2 p.11); DCLUT defaults for 4/8/16 colors: resolved.
-11. TFI capability bit assignment: not in ETS 300 072 (Part 10 = ETS 300 076, `specs/ets_300076e03p.pdf`) (U here).
+11. TFI capability bit assignment: not in ETS 300 072 (Part 10 = ETS 300 076, [ETS076]) (U here).
 12. Second repertory / ISO 2375 registered DRCS finals: formula 2/(k+i), k = 8 or 12 (ETS P4 5.0); registered finals not listed (U).
 13. Photographic/geometric content: out of scope (ETS 300 073, Part 3).
 14. Serial control cell content: ETS App.B Ex.2 vs P1 2.3 (item 31 above) (U).
@@ -896,7 +922,7 @@ Resolved by ETS or by the ETS page images (see the sections named):
 
 ## 8. Appendix: source locations
 
-PDF pages of `ITU-T101-AnnexC-history.pdf` (1-based):
+PDF pages of [T101C] (1-based):
 | Item | PDF page | Printed page |
 |---|---|---|
 | Table 1 (invert/transparent truth table) | 23 | P1 p.19 |
@@ -914,21 +940,21 @@ PDF pages of `ITU-T101-AnnexC-history.pdf` (1-based):
 | Table 12 G3 | 94 | P1 p.90 |
 | 3.5 CSI controls (3.5.7 flash on pdf 98) | 96-99 | P1 pp.92-95 |
 | Mosaic repertory ID tables MG/SG/DG | ~50-61 | P1 pp.46-57 |
-| Part 4 DRCS | text lines 14600-15250 (c.txt) | Part 4 pp.317-330 |
+| Part 4 DRCS | | Part 4 pp.317-330 |
 | Part 5-8, 10, 11 | | pp.331-351 |
-
-ETS 300 072 (`specs/ocr/ets_300072e01p/p-NNN.png`, 472 pages in the folder; Part 1 printed page N = p-(N+21)):
-| Item | image | printed page |
-|---|---|---|
-| Table 1 (invert truth table) | p-028 | P1 p.7 |
-| Table 2 / Table 3 (default initiation / attributes) | p-034 / p-035 | P1 pp.13-14 |
-| Table 4 (default color map) | p-038 | P1 p.17 |
-| Alphanumeric repertoire / symbols | p-040..p-057 | P1 pp.19-36 |
-| Block, smoothed, line-drawing mosaic ID tables | p-059, p-063..p-070 | P1 pp.38-49 |
-| Tables 5, 6, 7 (C0, serial C1, parallel C1) | p-097, p-099, p-100 | P1 pp.76-79 |
-| Tables 8-13 (G0, G2, L, G1, G3, Greek) | p-102..p-107 | P1 pp.81-86 |
-| Appendix B examples | p-122, p-123 | App.B pp.B-1, B-2 |
-| Part 4 DRCS / Part 5 color / Part 6 / Part 8 / Part 11 | p-1xx per part | pp. per part |
-| Annex B conformance, Annex C profiles | end of file | AnnB pp.1-8, AnnC pp.1-4 |
-Amendment prA1: `specs/ets_300072e01p_a1o.pdf` (text layer).
 | App.1 conformance / App.2 profiles | | pp.352-362 |
+
+[ETS072] (Part 1 printed page numbers):
+| Item | printed page |
+|---|---|
+| Table 1 (invert truth table) | P1 p.7 |
+| Table 2 / Table 3 (default initiation / attributes) | P1 pp.13-14 |
+| Table 4 (default color map) | P1 p.17 |
+| Alphanumeric repertoire / symbols | P1 pp.19-36 |
+| Block, smoothed, line-drawing mosaic ID tables | P1 pp.38-49 |
+| Tables 5, 6, 7 (C0, serial C1, parallel C1) | P1 pp.76-79 |
+| Tables 8-13 (G0, G2, L, G1, G3, Greek) | P1 pp.81-86 |
+| Appendix B examples | App.B pp.B-1, B-2 |
+| Part 4 DRCS / Part 5 color / Part 6 / Part 8 / Part 11 | pp. per part |
+| Annex B conformance, Annex C profiles | AnnB pp.1-8, AnnC pp.1-4 |
+Amendment: [ETS072A1].

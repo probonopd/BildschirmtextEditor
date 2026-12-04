@@ -45,7 +45,7 @@ Folgende Orte wurden bewusst nicht aufgenommen, weil die gelesenen Quellen sie n
 
 [^5]: Wikipedia (de), "Fernmeldetechnisches Zentralamt", https://de.wikipedia.org/wiki/Fernmeldetechnisches_Zentralamt (dort zitiert u. a. Michael Reuter, "40 Jahre FTZ und PTZ in Darmstadt", 1989), abgerufen 2026-12.
 
-[^6]: "Das große Buch zu Btx", DATA BECKER, Düsseldorf 1987 (ISBN 3-89011-056-8; Autorenname im Textlayer nicht sicher lesbar; lokale Textfassung docs/specs/books/; Original: https://www.pagetable.com/docs/btx/books/), S. 453 f.
+[^6]: Jürgen Baums, "Das große Buch zu Btx", DATA BECKER, Düsseldorf 1987 (ISBN 3-89011-056-8; Digitalisat: https://www.pagetable.com/docs/btx/books/Das%20grosse%20Buch%20zu%20BTX.pdf), S. 453 f.
 
 [^7]: Hagen Schönrich, "Mit der Post in die Zukunft. Der Bildschirmtext in der Bundesrepublik Deutschland von 1977 bis 2001" (Geschichte der technischen Kultur 12, Paderborn 2021), Zusammenfassung der Dissertationsschrift, https://tu-dresden.de/gsw/phil/ige/tgwg/ressourcen/dateien/gh/Schoenrich-Bildschirmtext_Abstract.pdf, abgerufen 2026-12.
 
@@ -57,7 +57,7 @@ Folgende Orte wurden bewusst nicht aufgenommen, weil die gelesenen Quellen sie n
 
 [^11]: Deutscher Bundestag, Drucksache 9/404 vom 7.4.1981, Antwort der Bundesregierung auf die Kleine Anfrage 9/294 "Datenschutz und neue Medientechnologien", https://dserver.bundestag.de/btd/09/004/0900404.pdf, abgerufen 2026-12.
 
-[^12]: Klaus Peter Ziegler, "Bildschirmtext. Ihr Fernsehgerät wird zum Computer" (Ravensburger Freizeit-Taschenbücher 174), Otto Maier Verlag, Ravensburg 1984 (lokale Textfassung docs/specs/books/ gelesen; Fundort des Originals laut docs/research.md: https://www.pagetable.com/docs/btx/books/, dort nicht abgerufen), S. 24 f.
+[^12]: Klaus Peter Ziegler, "Bildschirmtext. Ihr Fernsehgerät wird zum Computer" (Ravensburger Freizeit-Taschenbücher 174), Otto Maier Verlag, Ravensburg 1984 (ISBN 3-473-43174-5; Digitalisat: https://www.pagetable.com/docs/btx/books/Bildschirmtext.%20Ihr%20Fernsehgeraet%20wird%20zum%20Computer.pdf), S. 24 f.
 
 [^13]: GitHub, bildschirmtext/bildschirmtext (README; Maintainer Michael Steil), https://github.com/bildschirmtext/bildschirmtext, abgerufen 2026-12.
 
@@ -73,7 +73,7 @@ Folgende Orte wurden bewusst nicht aufgenommen, weil die gelesenen Quellen sie n
 
 [^19]: "Loewe behält die Nase vorn", Computerwoche, 16.9.1983, https://www.computerwoche.de/article/2855250/loewe-behaelt-die-nase-vorn.html, abgerufen 2026-12.
 
-[^20]: "Das große Buch zu Btx", DATA BECKER, Düsseldorf 1987 (ISBN 3-89011-056-8; Autorenname im Textlayer nicht sicher lesbar; lokale Textfassung docs/specs/books/; Original: https://www.pagetable.com/docs/btx/books/), S. 26.
+[^20]: Jürgen Baums, "Das große Buch zu Btx", DATA BECKER, Düsseldorf 1987 (ISBN 3-89011-056-8; Digitalisat: https://www.pagetable.com/docs/btx/books/Das%20grosse%20Buch%20zu%20BTX.pdf), S. 26.
 
 [^21]: GitHub, bildschirmtext/btx_decoder (README), https://github.com/bildschirmtext/btx_decoder, abgerufen 2026-12.
 

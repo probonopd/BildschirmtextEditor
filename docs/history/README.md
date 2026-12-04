@@ -25,7 +25,7 @@ Jedes Kapitel ist für sich lesbar und endet mit einer Tabelle "Personen und Ort
 
 ## Quellenpolitik
 
-Jede Tatsachenbehauptung (Namen, Daten, Zahlen, Orte) hat eine Fußnote. Bevorzugt wurden zeitgenössische und primäre Quellen: Bundestagsdrucksachen, Computerwoche, Die Zeit, vier deutsche Btx-Bücher von 1984 bis 1991 (als lokale Textfassungen unter docs/specs/books; Seitenzahlen sind die gedruckten Seiten, soweit erkennbar), Veröffentlichungen von Museen und Archiven, ein Konferenzprogramm und die Projektseiten der Wiederbeleber. Wikipedia wurde nur dort verwendet, wo keine bessere Quelle gelesen werden konnte; solche Fußnoten sind als Wikipedia-Seiten gekennzeichnet und nennen deren eigene Belege, soweit sie auf der Seite sichtbar waren. Alle verlinkten Seiten wurden im Dezember 2026 tatsächlich abgerufen; wo eine Seite nicht erreichbar war (siehe unten), wurde die Aussage weggelassen oder als unbelegt gekennzeichnet. Abweichende Angaben verschiedener Quellen stehen im Text nebeneinander.
+Jede Tatsachenbehauptung (Namen, Daten, Zahlen, Orte) hat eine Fußnote. Bevorzugt wurden zeitgenössische und primäre Quellen: Bundestagsdrucksachen, Computerwoche, Die Zeit, vier deutsche Btx-Bücher von 1984 bis 1991 (als Digitalisate bei pagetable.com, Links in den Fußnoten; Seitenzahlen sind die gedruckten Seiten, soweit erkennbar), Veröffentlichungen von Museen und Archiven, ein Konferenzprogramm und die Projektseiten der Wiederbeleber. Wikipedia wurde nur dort verwendet, wo keine bessere Quelle gelesen werden konnte; solche Fußnoten sind als Wikipedia-Seiten gekennzeichnet und nennen deren eigene Belege, soweit sie auf der Seite sichtbar waren. Alle verlinkten Seiten wurden im Dezember 2026 tatsächlich abgerufen; wo eine Seite nicht erreichbar war (siehe unten), wurde die Aussage weggelassen oder als unbelegt gekennzeichnet. Abweichende Angaben verschiedener Quellen stehen im Text nebeneinander.
 
 ## Bekannte Lücken und Widersprüche
 
@@ -52,9 +52,9 @@ Recherche und Text: Claude Code (Sonnet 5.5), Stand Dezember 2026 für das Proje
 
 [^4]: Deutscher Bundestag, Drucksache 9/404 vom 7.4.1981, Antwort der Bundesregierung auf die Kleine Anfrage 9/294 "Datenschutz und neue Medientechnologien", https://dserver.bundestag.de/btd/09/004/0900404.pdf, abgerufen 2026-12.
 
-[^5]: Klaus Peter Ziegler, "Bildschirmtext. Ihr Fernsehgerät wird zum Computer" (Ravensburger Freizeit-Taschenbücher 174), Otto Maier Verlag, Ravensburg 1984 (lokale Textfassung docs/specs/books/ gelesen; Fundort des Originals laut docs/research.md: https://www.pagetable.com/docs/btx/books/, dort nicht abgerufen), S. 24 f.
+[^5]: Klaus Peter Ziegler, "Bildschirmtext. Ihr Fernsehgerät wird zum Computer" (Ravensburger Freizeit-Taschenbücher 174), Otto Maier Verlag, Ravensburg 1984 (ISBN 3-473-43174-5; Digitalisat: https://www.pagetable.com/docs/btx/books/Bildschirmtext.%20Ihr%20Fernsehgeraet%20wird%20zum%20Computer.pdf), S. 24 f.
 
-[^6]: Martin Milwich und Albert Ruff, "Bildschirmtext erfolgreich einsetzen. Einsatzmöglichkeiten in Klein- und Mittelbetrieben", Kiehl Verlag, Ludwigshafen 1986 (lokale Textfassung docs/specs/books/ gelesen; Fundort des Originals laut docs/research.md: https://www.pagetable.com/docs/btx/books/, dort nicht abgerufen), S. 14 f.
+[^6]: Martin Milwich und Albert Ruff, "Bildschirmtext erfolgreich einsetzen. Einsatzmöglichkeiten in Klein- und Mittelbetrieben", Kiehl Verlag, Ludwigshafen 1986 (ISBN 3-470-56741-3; Digitalisat: https://www.pagetable.com/docs/btx/books/Bildschirmtext%20erfolgreich%20einsetzen.pdf), S. 14 f.
 
 [^7]: Detlef Borchers, "40 years ago: the Btx hack celebrates a happy birthday", heise online, 18.11.2024, https://heise.de/-10040281 (maschinenübersetzte Fassung des deutschen Originals), abgerufen 2026-12.
 

@@ -51,19 +51,19 @@ Der Versuch endete nicht mit einem Knall, sondern fließend. Nach einem Ratgeber
 
 [^4]: Wikipedia (de), "Bildschirmtext", https://de.wikipedia.org/wiki/Bildschirmtext (dort zitiert u. a. Der Spiegel Nr. 32/1980), abgerufen 2026-12.
 
-[^5]: Olaf Winkler, "Amiga & BTX. Bildschirmtext leichtgemacht", Markt&Technik Verlag, Haar bei München 1991 (lokale Textfassung docs/specs/books/ gelesen; Fundort des Originals laut docs/research.md: https://www.pagetable.com/docs/btx/books/, dort nicht abgerufen), S. 10.
+[^5]: Olaf Winkler, "Amiga & BTX. Bildschirmtext leichtgemacht", Markt&Technik Verlag, Haar bei München 1991 (ISBN 3-87791-182-X; Digitalisat: https://www.pagetable.com/docs/btx/books/Amiga%20%26%20BTX.%20Bildschirmtext%20leichtgemacht.pdf), S. 10.
 
-[^6]: Klaus Peter Ziegler, "Bildschirmtext. Ihr Fernsehgerät wird zum Computer" (Ravensburger Freizeit-Taschenbücher 174), Otto Maier Verlag, Ravensburg 1984 (lokale Textfassung docs/specs/books/ gelesen; Fundort des Originals laut docs/research.md: https://www.pagetable.com/docs/btx/books/, dort nicht abgerufen), S. 43.
+[^6]: Klaus Peter Ziegler, "Bildschirmtext. Ihr Fernsehgerät wird zum Computer" (Ravensburger Freizeit-Taschenbücher 174), Otto Maier Verlag, Ravensburg 1984 (ISBN 3-473-43174-5; Digitalisat: https://www.pagetable.com/docs/btx/books/Bildschirmtext.%20Ihr%20Fernsehgeraet%20wird%20zum%20Computer.pdf), S. 43.
 
-[^7]: Klaus Peter Ziegler, "Bildschirmtext. Ihr Fernsehgerät wird zum Computer" (Ravensburger Freizeit-Taschenbücher 174), Otto Maier Verlag, Ravensburg 1984 (lokale Textfassung docs/specs/books/ gelesen; Fundort des Originals laut docs/research.md: https://www.pagetable.com/docs/btx/books/, dort nicht abgerufen), S. 43 f.
+[^7]: Klaus Peter Ziegler, "Bildschirmtext. Ihr Fernsehgerät wird zum Computer" (Ravensburger Freizeit-Taschenbücher 174), Otto Maier Verlag, Ravensburg 1984 (ISBN 3-473-43174-5; Digitalisat: https://www.pagetable.com/docs/btx/books/Bildschirmtext.%20Ihr%20Fernsehgeraet%20wird%20zum%20Computer.pdf), S. 43 f.
 
-[^8]: Klaus Peter Ziegler, "Bildschirmtext. Ihr Fernsehgerät wird zum Computer" (Ravensburger Freizeit-Taschenbücher 174), Otto Maier Verlag, Ravensburg 1984 (lokale Textfassung docs/specs/books/ gelesen; Fundort des Originals laut docs/research.md: https://www.pagetable.com/docs/btx/books/, dort nicht abgerufen), S. 44.
+[^8]: Klaus Peter Ziegler, "Bildschirmtext. Ihr Fernsehgerät wird zum Computer" (Ravensburger Freizeit-Taschenbücher 174), Otto Maier Verlag, Ravensburg 1984 (ISBN 3-473-43174-5; Digitalisat: https://www.pagetable.com/docs/btx/books/Bildschirmtext.%20Ihr%20Fernsehgeraet%20wird%20zum%20Computer.pdf), S. 44.
 
-[^9]: Klaus Peter Ziegler, "Bildschirmtext. Ihr Fernsehgerät wird zum Computer" (Ravensburger Freizeit-Taschenbücher 174), Otto Maier Verlag, Ravensburg 1984 (lokale Textfassung docs/specs/books/ gelesen; Fundort des Originals laut docs/research.md: https://www.pagetable.com/docs/btx/books/, dort nicht abgerufen), S. 46.
+[^9]: Klaus Peter Ziegler, "Bildschirmtext. Ihr Fernsehgerät wird zum Computer" (Ravensburger Freizeit-Taschenbücher 174), Otto Maier Verlag, Ravensburg 1984 (ISBN 3-473-43174-5; Digitalisat: https://www.pagetable.com/docs/btx/books/Bildschirmtext.%20Ihr%20Fernsehgeraet%20wird%20zum%20Computer.pdf), S. 46.
 
-[^10]: Klaus Peter Ziegler, "Bildschirmtext. Ihr Fernsehgerät wird zum Computer" (Ravensburger Freizeit-Taschenbücher 174), Otto Maier Verlag, Ravensburg 1984 (lokale Textfassung docs/specs/books/ gelesen; Fundort des Originals laut docs/research.md: https://www.pagetable.com/docs/btx/books/, dort nicht abgerufen), S. 22.
+[^10]: Klaus Peter Ziegler, "Bildschirmtext. Ihr Fernsehgerät wird zum Computer" (Ravensburger Freizeit-Taschenbücher 174), Otto Maier Verlag, Ravensburg 1984 (ISBN 3-473-43174-5; Digitalisat: https://www.pagetable.com/docs/btx/books/Bildschirmtext.%20Ihr%20Fernsehgeraet%20wird%20zum%20Computer.pdf), S. 22.
 
-[^11]: Klaus Peter Ziegler, "Bildschirmtext. Ihr Fernsehgerät wird zum Computer" (Ravensburger Freizeit-Taschenbücher 174), Otto Maier Verlag, Ravensburg 1984 (lokale Textfassung docs/specs/books/ gelesen; Fundort des Originals laut docs/research.md: https://www.pagetable.com/docs/btx/books/, dort nicht abgerufen), S. 22 f.
+[^11]: Klaus Peter Ziegler, "Bildschirmtext. Ihr Fernsehgerät wird zum Computer" (Ravensburger Freizeit-Taschenbücher 174), Otto Maier Verlag, Ravensburg 1984 (ISBN 3-473-43174-5; Digitalisat: https://www.pagetable.com/docs/btx/books/Bildschirmtext.%20Ihr%20Fernsehgeraet%20wird%20zum%20Computer.pdf), S. 22 f.
 
 [^12]: "Quelques jalons concernant la naissance et le développement de la télématique et du Minitel en France jusqu'en 1985" (Chronologie télématique France), Universität Bordeaux Montaigne (resendem), https://resendem.u-bordeaux-montaigne.fr/IMG/pdf/Chronologie_telematique_France.pdf (als PDF heruntergeladen und mit pdftotext gelesen), abgerufen 2026-12.
 

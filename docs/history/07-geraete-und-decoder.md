@@ -48,27 +48,27 @@ Die Österreicher bauten sich einen eigenen, intelligenteren Decoder, den MUPID 
 
 [^3]: Wikimedia Commons, Metadaten per MediaWiki-API-Abfrage (https://commons.wikimedia.org/w/api.php?action=query&prop=imageinfo&iiprop=extmetadata ...); abgerufen 2026-12.
 
-[^4]: "Das große Buch zu Btx", DATA BECKER, Düsseldorf 1987 (ISBN 3-89011-056-8; Autorenname im Textlayer nicht sicher lesbar; lokale Textfassung docs/specs/books/; Original: https://www.pagetable.com/docs/btx/books/), S. 53.
+[^4]: Jürgen Baums, "Das große Buch zu Btx", DATA BECKER, Düsseldorf 1987 (ISBN 3-89011-056-8; Digitalisat: https://www.pagetable.com/docs/btx/books/Das%20grosse%20Buch%20zu%20BTX.pdf), S. 53.
 
-[^5]: Klaus Peter Ziegler, "Bildschirmtext. Ihr Fernsehgerät wird zum Computer" (Ravensburger Freizeit-Taschenbücher 174), Otto Maier Verlag, Ravensburg 1984 (lokale Textfassung docs/specs/books/ gelesen; Fundort des Originals laut docs/research.md: https://www.pagetable.com/docs/btx/books/, dort nicht abgerufen), S. 24.
+[^5]: Klaus Peter Ziegler, "Bildschirmtext. Ihr Fernsehgerät wird zum Computer" (Ravensburger Freizeit-Taschenbücher 174), Otto Maier Verlag, Ravensburg 1984 (ISBN 3-473-43174-5; Digitalisat: https://www.pagetable.com/docs/btx/books/Bildschirmtext.%20Ihr%20Fernsehgeraet%20wird%20zum%20Computer.pdf), S. 24.
 
 [^6]: "Btx-Decoder für CEPT kostet tausend Mark", Computerwoche, 11.2.1983, https://www.computerwoche.de/article/2846314/btx-decoder-fuer-cept-kostet-tausend-mark.html, abgerufen 2026-12.
 
-[^7]: Klaus Peter Ziegler, "Bildschirmtext. Ihr Fernsehgerät wird zum Computer" (Ravensburger Freizeit-Taschenbücher 174), Otto Maier Verlag, Ravensburg 1984 (lokale Textfassung docs/specs/books/ gelesen; Fundort des Originals laut docs/research.md: https://www.pagetable.com/docs/btx/books/, dort nicht abgerufen), S. 13.
+[^7]: Klaus Peter Ziegler, "Bildschirmtext. Ihr Fernsehgerät wird zum Computer" (Ravensburger Freizeit-Taschenbücher 174), Otto Maier Verlag, Ravensburg 1984 (ISBN 3-473-43174-5; Digitalisat: https://www.pagetable.com/docs/btx/books/Bildschirmtext.%20Ihr%20Fernsehgeraet%20wird%20zum%20Computer.pdf), S. 13.
 
 [^8]: "Loewe behält die Nase vorn", Computerwoche, 16.9.1983, https://www.computerwoche.de/article/2855250/loewe-behaelt-die-nase-vorn.html, abgerufen 2026-12.
 
 [^9]: Hagen Schönrich, "Mit der Post in die Zukunft. Der Bildschirmtext in der Bundesrepublik Deutschland von 1977 bis 2001" (Geschichte der technischen Kultur 12, Paderborn 2021), Zusammenfassung der Dissertationsschrift, https://tu-dresden.de/gsw/phil/ige/tgwg/ressourcen/dateien/gh/Schoenrich-Bildschirmtext_Abstract.pdf, abgerufen 2026-12.
 
-[^10]: "Das große Buch zu Btx", DATA BECKER, Düsseldorf 1987 (ISBN 3-89011-056-8; Autorenname im Textlayer nicht sicher lesbar; lokale Textfassung docs/specs/books/; Original: https://www.pagetable.com/docs/btx/books/), S. 26.
+[^10]: Jürgen Baums, "Das große Buch zu Btx", DATA BECKER, Düsseldorf 1987 (ISBN 3-89011-056-8; Digitalisat: https://www.pagetable.com/docs/btx/books/Das%20grosse%20Buch%20zu%20BTX.pdf), S. 26.
 
-[^11]: "Das große Buch zu Btx", DATA BECKER, Düsseldorf 1987 (ISBN 3-89011-056-8; Autorenname im Textlayer nicht sicher lesbar; lokale Textfassung docs/specs/books/; Original: https://www.pagetable.com/docs/btx/books/), S. 13.
+[^11]: Jürgen Baums, "Das große Buch zu Btx", DATA BECKER, Düsseldorf 1987 (ISBN 3-89011-056-8; Digitalisat: https://www.pagetable.com/docs/btx/books/Das%20grosse%20Buch%20zu%20BTX.pdf), S. 13.
 
 [^12]: Museum für Kommunikation Nürnberg (Museumsstiftung Post und Telekommunikation), "Bildschirmtext, ein Videotex-System: Ein Netzwerk vor dem Internet" (Google Arts & Culture, Kuratorin Elke Schimanski), https://artsandculture.google.com/story/mwVROPu6jgAeLA, abgerufen 2026-12.
 
 [^13]: Jürgen Hill, "Btx: Als Content noch Geld kostete", Computerwoche, 7.1.2002, https://www.computerwoche.de/article/2640911/btx-als-content-noch-geld-kostete.html, abgerufen 2026-12.
 
-[^14]: Olaf Winkler, "Amiga & BTX. Bildschirmtext leichtgemacht", Markt&Technik Verlag, Haar bei München 1991 (lokale Textfassung docs/specs/books/ gelesen; Fundort des Originals laut docs/research.md: https://www.pagetable.com/docs/btx/books/, dort nicht abgerufen), Titelei.
+[^14]: Olaf Winkler, "Amiga & BTX. Bildschirmtext leichtgemacht", Markt&Technik Verlag, Haar bei München 1991 (ISBN 3-87791-182-X; Digitalisat: https://www.pagetable.com/docs/btx/books/Amiga%20%26%20BTX.%20Bildschirmtext%20leichtgemacht.pdf), Titelei.
 
 [^15]: Hermann Maurer, "BTX und MUPID" (und Abschnitt "Videotex" von Luca Thanei), Austria-Forum (AEIOU), https://austria-forum.org/af/AEIOU/BTX_und_MUPID, abgerufen 2026-12.
 

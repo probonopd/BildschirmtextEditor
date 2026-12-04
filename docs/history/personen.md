@@ -97,7 +97,7 @@
 
 [^9]: Detlef Borchers, "40 years ago: the Btx hack celebrates a happy birthday", heise online, 18.11.2024, https://heise.de/-10040281 (maschinenübersetzte Fassung des deutschen Originals), abgerufen 2026-12.
 
-[^10]: "Das große Buch zu Btx", DATA BECKER, Düsseldorf 1987 (ISBN 3-89011-056-8; Autorenname im Textlayer nicht sicher lesbar; lokale Textfassung docs/specs/books/; Original: https://www.pagetable.com/docs/btx/books/), S. 453 f.
+[^10]: Jürgen Baums, "Das große Buch zu Btx", DATA BECKER, Düsseldorf 1987 (ISBN 3-89011-056-8; Digitalisat: https://www.pagetable.com/docs/btx/books/Das%20grosse%20Buch%20zu%20BTX.pdf), S. 453 f.
 
 [^11]: Wikipedia (de), "Fernmeldetechnisches Zentralamt", https://de.wikipedia.org/wiki/Fernmeldetechnisches_Zentralamt (dort zitiert u. a. Michael Reuter, "40 Jahre FTZ und PTZ in Darmstadt", 1989), abgerufen 2026-12.
 
@@ -107,7 +107,7 @@
 
 [^14]: "Feeling für den Bildschirmtext", Computerwoche, 25.1.1980, https://www.computerwoche.de/article/2886070/feeling-fuer-den-bildschirmtext.html, abgerufen 2026-12.
 
-[^15]: "Das große Buch zu Btx", DATA BECKER, Düsseldorf 1987 (ISBN 3-89011-056-8; Autorenname im Textlayer nicht sicher lesbar; lokale Textfassung docs/specs/books/; Original: https://www.pagetable.com/docs/btx/books/), S. 26.
+[^15]: Jürgen Baums, "Das große Buch zu Btx", DATA BECKER, Düsseldorf 1987 (ISBN 3-89011-056-8; Digitalisat: https://www.pagetable.com/docs/btx/books/Das%20grosse%20Buch%20zu%20BTX.pdf), S. 26.
 
 [^16]: Bericht zur 8. Dafta in Köln (Titel laut URL-Adresse: "dafta mit lifetest hacker knacken btx system"), Computerwoche, 23.11.1984, https://www.computerwoche.de/article/2843663/dafta-mit-lifetest-hacker-knacken-btx-system.html, abgerufen 2026-12.
 
@@ -123,11 +123,11 @@
 
 [^22]: Hermann Maurer, "BTX und MUPID" (und Abschnitt "Videotex" von Luca Thanei), Austria-Forum (AEIOU), https://austria-forum.org/af/AEIOU/BTX_und_MUPID, abgerufen 2026-12.
 
-[^23]: Klaus Peter Ziegler, "Bildschirmtext. Ihr Fernsehgerät wird zum Computer" (Ravensburger Freizeit-Taschenbücher 174), Otto Maier Verlag, Ravensburg 1984 (lokale Textfassung docs/specs/books/ gelesen; Fundort des Originals laut docs/research.md: https://www.pagetable.com/docs/btx/books/, dort nicht abgerufen), Titelei.
+[^23]: Klaus Peter Ziegler, "Bildschirmtext. Ihr Fernsehgerät wird zum Computer" (Ravensburger Freizeit-Taschenbücher 174), Otto Maier Verlag, Ravensburg 1984 (ISBN 3-473-43174-5; Digitalisat: https://www.pagetable.com/docs/btx/books/Bildschirmtext.%20Ihr%20Fernsehgeraet%20wird%20zum%20Computer.pdf), Titelei.
 
-[^24]: Olaf Winkler, "Amiga & BTX. Bildschirmtext leichtgemacht", Markt&Technik Verlag, Haar bei München 1991 (lokale Textfassung docs/specs/books/ gelesen; Fundort des Originals laut docs/research.md: https://www.pagetable.com/docs/btx/books/, dort nicht abgerufen), Titelei.
+[^24]: Olaf Winkler, "Amiga & BTX. Bildschirmtext leichtgemacht", Markt&Technik Verlag, Haar bei München 1991 (ISBN 3-87791-182-X; Digitalisat: https://www.pagetable.com/docs/btx/books/Amiga%20%26%20BTX.%20Bildschirmtext%20leichtgemacht.pdf), Titelei.
 
-[^25]: Martin Milwich und Albert Ruff, "Bildschirmtext erfolgreich einsetzen. Einsatzmöglichkeiten in Klein- und Mittelbetrieben", Kiehl Verlag, Ludwigshafen 1986 (lokale Textfassung docs/specs/books/ gelesen; Fundort des Originals laut docs/research.md: https://www.pagetable.com/docs/btx/books/, dort nicht abgerufen), Titelei.
+[^25]: Martin Milwich und Albert Ruff, "Bildschirmtext erfolgreich einsetzen. Einsatzmöglichkeiten in Klein- und Mittelbetrieben", Kiehl Verlag, Ludwigshafen 1986 (ISBN 3-470-56741-3; Digitalisat: https://www.pagetable.com/docs/btx/books/Bildschirmtext%20erfolgreich%20einsetzen.pdf), Titelei.
 
 [^26]: Jürgen Hill, "Btx: Als Content noch Geld kostete", Computerwoche, 7.1.2002, https://www.computerwoche.de/article/2640911/btx-als-content-noch-geld-kostete.html, abgerufen 2026-12.
 
