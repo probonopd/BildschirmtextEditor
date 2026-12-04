@@ -12,7 +12,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { historySite } from './history-site.mjs';
-import { germanExamples } from '../../docs/images/format/examples.mjs';
+import { EXAMPLES, germanExamples } from '../../docs/images/format/examples.mjs';
 
 /** @typedef {import('./build.mjs').SiteConfig} SiteConfig */
 
@@ -59,6 +59,24 @@ export function sites(root) {
       enabled: true,
     },
     {
+      // The same course in English, for browsers that are not German.
+      config: {
+        name: 'btx-docs-en',
+        title: 'Btx Course',
+        subtitle: 'How a Btx page works',
+        publisherName: 'Btx Course',
+        publisherColor: 7,
+        base: '1983',
+        input: 'docs/learn/format',
+        out: 'samples/btx-docs-en',
+        contactSheet: 'docs/images/btx-docs-en-overview.png',
+        lang: 'en',
+        hyphenate: false,
+        pictures: { examples: EXAMPLES, verdicts: FORMAT_PICTURES, maxError: 2 },
+      },
+      enabled: true,
+    },
+    {
       // 1977: the Btx presentation at the Internationale Funkausstellung. Switched on as
       // soon as the German history chapters exist.
       config: {
@@ -77,6 +95,28 @@ export function sites(root) {
         ...historySite(root),
       },
       enabled: existsSync(join(root, 'docs/history/README.md')),
+    },
+    {
+      // The English history. NOT built yet: the lead switches it on after the logo work in
+      // history-site.mjs is finished. historySite() still carries German texts and the German
+      // file names (zeitleiste.md, personen.md, orte.md, "Bis 1979"); they have to learn the
+      // English ones (docs/history/en/timeline.md, people.md, places.md) first.
+      config: {
+        name: 'btx-history-en',
+        title: 'Btx History',
+        subtitle: 'From Prestel to 2001',
+        publisherName: 'Btx History',
+        publisherColor: 7,
+        base: '1977',
+        input: 'docs/history/en',
+        out: 'samples/btx-history-en',
+        contactSheet: 'docs/images/btx-history-en-overview.png',
+        lang: 'en',
+        hyphenate: false,
+        chapterTitle: (title) => title.replace(/^Chapter \d+:\s*/, '').split(': ')[0].replace(/ \(.*\)$/, ''),
+        ...historySite(root),
+      },
+      enabled: false,
     },
   ];
 }

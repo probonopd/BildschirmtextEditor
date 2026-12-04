@@ -80,7 +80,7 @@ export const TEXTS = {
   en: {
     back: 'Back: *#',
     index: 'Index: 0',
-    next: 'next: #',
+    next: 'Continue with #',
     choose: 'Your choice',
     price: '0,00 DM',
     chapter: 'Chapter',

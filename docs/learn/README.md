@@ -31,6 +31,7 @@ The chapters are also available in German: [Btx-Lehrgang](format/de/README.md). 
 | [Kurzanleitung (deutsch)](de/README.md) | Die Oberfläche auf Deutsch |
 | [Projects](projects.md) | A provider's offering of linked pages, modeled as a project |
 | [The documentation as Btx pages](btx-docs.md) | How these chapters are converted into a 1983-style Btx site, and how to regenerate it |
+| [The history of Bildschirmtext](../history/en/README.md) | People, places and machines from Prestel to 2001 (German original: [Geschichte](../history/README.md)) |
 
 ## Reference
 

@@ -107,6 +107,18 @@ keys, cyan secondary text, a blue hint bar with "Zurück: *#  Übersicht: 0  wei
 frame comes from `core/templates.js`, the colors and texts from `tools/docs-to-btx/style.mjs`.
 Navigation texts are German (`de`) or English (`en`) independent of the language of the content.
 
+## The English course
+
+`btx-docs-en` is the same offering in English for everyone whose interface language is not German
+(Btx pages follow the language of the UI). It is generated from the English chapters in
+`docs/learn/format/` with the English example texts (`EXAMPLES` in `docs/images/format/examples.mjs`,
+no `de` variant), base number 1983 as well, hints in period style ("Back: *#  Index: 0  Continue with #",
+"Your choice"), output in `samples/btx-docs-en/` (same artifacts, named `btx-docs-en.*`) and the
+sheet `docs/images/btx-docs-en-overview.png`. `npm run docs:btx` builds it too, the tests check
+it like the German one. The English history is translated in `docs/history/en/`; its site
+`btx-history-en` is configured in `sites.mjs` but switched off until the history builder
+is finished.
+
 ## Other sites
 
 `tools/docs-to-btx/sites.mjs` lists the configured sites: this one (`btx-docs`, base 1983) and

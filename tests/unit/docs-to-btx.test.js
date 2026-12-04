@@ -168,16 +168,15 @@ test('history site: Leitseite, map, timeline, photos and credits are all there a
 });
 
 test('btx logo: cut into 12 x 10 cells, identical cells share a character', async () => {
-  const { LOGO_LARGE, LOGO_SMALL, cutLogo, placeBtxLogo } = await import('../../tools/history-graphics/btx-logo.mjs');
+  const { LOGO_LARGE, cutLogo, placeBtxLogo } = await import('../../tools/history-graphics/btx-logo.mjs');
   assert.deepEqual([cutLogo(LOGO_LARGE).cols, cutLogo(LOGO_LARGE).rows], [13, 7]);
-  assert.deepEqual([cutLogo(LOGO_SMALL).cols, cutLogo(LOGO_SMALL).rows], [4, 2]);
   const { createDocument } = await import('../../core/document.js');
   const { validate } = await import('../../core/encoder.js');
   const doc = createDocument();
-  placeBtxLogo(doc, { size: 'large', row: 7, col: 16 });
+  placeBtxLogo(doc, { row: 7, col: 16 });
   const before = Object.keys(doc.drcs['1/40'].glyphs).length;
   assert.ok(before < 91, 'duplicates are shared');
-  placeBtxLogo(doc, { size: 'large', row: 7, col: 16 });
+  placeBtxLogo(doc, { row: 7, col: 16 });
   assert.equal(Object.keys(doc.drcs['1/40'].glyphs).length, before, 'placing it again defines nothing new');
   assert.deepEqual(validate(doc), []);
 });
@@ -397,6 +396,6 @@ test('docs/history/en translates every German history file with the same footnot
     assert.ok(en.some((t) => JSON.stringify(notes(t)) === JSON.stringify(notes(de)) && heads(t) === heads(de)), `${file}: an English file has the same footnotes and headings`);
   }
   for (const f of english) {
-    assert.ok(!/[–—]/.test(readFileSync(join(ROOT, 'docs/history/en', f), 'utf8')), `${f}: no en or em dashes`);
+    assert.ok(!/[\u2013\u2014]/.test(readFileSync(join(ROOT, 'docs/history/en', f), 'utf8')), `${f}: no en or em dashes`);
   }
 });

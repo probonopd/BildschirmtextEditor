@@ -4,6 +4,8 @@ Eine Geschichte des deutschen Bildschirmtextes (Btx) und seiner Wurzeln, erzähl
 
 Der Kern der Geschichte in einem Absatz: Der Brite Sam Fedida erfand bei der Post Viewdata, aus dem 1979 Prestel wurde;[^1][^2] die Deutsche Bundespost führte das System nach Feldversuchen in Berlin und Düsseldorf/Neuss (ab 1980) am 1. September 1983 bundesweit ein, mit IBM-Zentrale in Ulm;[^3][^4][^5] die Nutzerzahlen blieben weit hinter den Prognosen zurück;[^6] der CCC zeigte 1984 Sicherheitslücken;[^7] ab 1993 hieß der Dienst Datex-J, ab 1995 T-Online, und am 31. Dezember 2001 endete das klassische Btx.[^8][^9][^10]
 
+English translation: [docs/history/en/](en/README.md).
+
 ## Inhaltsverzeichnis
 
 1. [Viewdata in Martlesham Heath](01-viewdata-in-martlesham-heath.md): Fedida, die Post-Forschungsstation, Ceefax und Oracle, Prestel
