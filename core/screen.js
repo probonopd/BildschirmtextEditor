@@ -31,7 +31,8 @@ import { TRANSPARENT } from './terminal.js';
  * @returns {boolean}
  */
 export function isBlank(g) {
-  if (g.code === 0x20 && g.set !== 'drcs') {
+  // A diacritical mark on a space is the mark on its own (reference 4.3), not a blank.
+  if (g.code === 0x20 && g.set !== 'drcs' && !g.diacritic) {
     return true;
   }
   return false;

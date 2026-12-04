@@ -178,3 +178,9 @@ test('mosaic codes and sextants convert both ways', () => {
   assert.equal(codeFromSextants([true, true, true, true, true, true]), 0x5f);
   assert.equal(codeFromSextants([false, false, false, false, false, false]), null);
 });
+
+test('a diacritic on a space is the isolated mark and survives encoding (4.3)', () => {
+  const doc = createDocument();
+  applyOp(doc, { type: 'cells', changes: [{ row: 3, col: 3, glyph: { set: 'primary', code: 0x20, diacritic: 0x44 } }] });
+  roundtrip(doc);
+});
