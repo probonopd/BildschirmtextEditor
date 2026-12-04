@@ -54,7 +54,8 @@ test('the renderer matches the reference decoder on most corpus pages', {
       identical++;
     }
   }
-  // 513 of 604 at the time of writing; the rest are known XCept limitations
-  // (docs/learn/format/09-real-decoders.md). A drop means a regression.
-  assert.ok(identical >= 513, `${identical} of ${total} identical`);
+  // 512 of 604 at the time of writing; the rest are known XCept limitations
+  // (docs/learn/format/09-real-decoders.md), including DEL with G1 invoked, which XCept draws
+  // as a box and the standard as a solid block. A drop means a regression.
+  assert.ok(identical >= 512, `${identical} of ${total} identical`);
 });
