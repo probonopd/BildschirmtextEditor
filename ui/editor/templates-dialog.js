@@ -13,7 +13,7 @@ import { menuPage, textPages, projectIndex } from '../../core/templates.js';
 import { createDocument } from '../../core/document.js';
 import { nextSubPage } from '../../core/project.js';
 import { t } from '../i18n.js';
-import { formDialog } from './banner.js';
+import { formDialog } from './notices.js';
 import { errorText } from './core-text.js';
 import { suggestPageId } from './project.js';
 

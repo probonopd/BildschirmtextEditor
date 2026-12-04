@@ -24,20 +24,20 @@ import { createProblems } from './problems.js';
 import { createEncodeSync } from './encodesync.js';
 import { createStreamEdit } from './streamedit.js';
 import { createAutosave, loadAutosave, clearAutosave, parseDocument } from './persist.js';
-import { showBanner, confirmDialog } from './banner.js';
+import { showBanner, confirmDialog } from './notices.js';
 import { createProjectController, suggestPageId } from './project.js';
 import { createPagesPanel } from './pages-panel.js';
 import { newPageDialog } from './templates-dialog.js';
 import { createImageImport } from './import-image.js';
 import { createBrowse } from '../browse.js';
 
-/** @typedef {ReturnType<typeof import('../state.js').createStore<import('../model.js').AppState>>} AppStore */
+/** @typedef {ReturnType<typeof import('../store.js').createStore<import('../model.js').AppState>>} AppStore */
 
 /**
  * @param {object} deps
  * @param {AppStore} deps.app
  * @param {import('../../core/catalog-types').Catalog} deps.catalog
- * @param {import('../pageview.js').PageView} deps.pageView
+ * @param {import('../screen-canvas.js').PageView} deps.pageView
  * @param {(message: string, isError?: boolean) => void} deps.say
  */
 export function createEditor({ app, catalog, pageView, say }) {

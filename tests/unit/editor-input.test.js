@@ -11,7 +11,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { glyphForChar, charForGlyph } from '../../ui/editor/charmap.js';
-import { linePixels, pixelChanges, cellSextants } from '../../ui/editor/pixels.js';
+import { linePixels, pixelChanges, cellSextants } from '../../ui/editor/sextant-grid.js';
 import { rectOf, fillChanges, clearChanges, brushChanges, copyRegion, pasteChanges, attributesFrom, advanceFor } from '../../ui/editor/ops.js';
 import { drcsStep, blankDrcsGlyph, codeBudget, nextFreeCode, transformGlyph } from '../../ui/editor/drcsmodel.js';
 import { lint } from '../../ui/editor/lint.js';

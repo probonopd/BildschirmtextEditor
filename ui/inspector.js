@@ -16,7 +16,7 @@ import { colorOf, render } from '../core/render.js';
 import { TRANSPARENT } from '../core/terminal.js';
 
 /** @typedef {import('./model.js').AppState} AppState */
-/** @typedef {ReturnType<typeof import('./state.js').createStore<AppState>>} Store */
+/** @typedef {ReturnType<typeof import('./store.js').createStore<AppState>>} Store */
 
 /** The attributes of a cell in the order the inspector lists them; labels are viewer.attr.<id>. */
 export const ATTRIBUTE_IDS = ['fg', 'bg', 'size', 'flash', 'conceal', 'lined', 'invert', 'box', 'marked', 'protected'];

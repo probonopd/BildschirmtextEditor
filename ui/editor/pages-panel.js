@@ -15,7 +15,7 @@ import { t } from '../i18n.js';
 import { issueText, errorText } from './core-text.js';
 import { validateProject, linkGraph } from '../../core/project.js';
 import { exportFile } from '../export.js';
-import { formDialog, confirmDialog, showBanner } from './banner.js';
+import { formDialog, confirmDialog, showBanner } from './notices.js';
 import { suggestPageId } from './project.js';
 import { renderLinkEditor } from './links.js';
 import { drawLinkMap } from './linkmap.js';
@@ -23,7 +23,7 @@ import { newFromTemplate } from './templates-dialog.js';
 
 /** @typedef {import('./project.js').ProjectController} ProjectController */
 /** @typedef {import('./session.js').Session} Session */
-/** @typedef {ReturnType<typeof import('../state.js').createStore<import('../model.js').AppState>>} AppStore */
+/** @typedef {ReturnType<typeof import('../store.js').createStore<import('../model.js').AppState>>} AppStore */
 
 const COLOR_NAMES = ['black', 'red', 'green', 'yellow', 'blue', 'magenta', 'cyan', 'white'];
 

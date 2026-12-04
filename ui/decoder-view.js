@@ -17,7 +17,7 @@ import { rgbCss, rgbHex, CHARSET_NAMES, colorName, flashName, sizeName, modeName
 import { TRANSPARENT } from '../core/terminal.js';
 
 /** @typedef {import('./model.js').AppState} AppState */
-/** @typedef {ReturnType<typeof import('./state.js').createStore<AppState>>} Store */
+/** @typedef {ReturnType<typeof import('./store.js').createStore<AppState>>} Store */
 
 /**
  * @param {number[]} rgb

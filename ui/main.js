@@ -11,16 +11,16 @@
 
 import { loadCatalog } from '../core/catalog.js';
 import { byteSummary } from './format.js';
-import { createStore } from './state.js';
+import { createStore } from './store.js';
 import { INITIAL_STATE, createDoc } from './model.js';
 import { $, el } from './dom.js';
 import { t, hasKey, getLang, setLang, initI18n, LANGUAGES } from './i18n.js';
-import { createPageView } from './pageview.js';
+import { createPageView } from './screen-canvas.js';
 import { createByteView } from './byteview.js';
 import { createInspector } from './inspector.js';
 import { createExplain } from './explain.js';
 import { createStepper } from './stepper.js';
-import { createStatePanel } from './statepanel.js';
+import { createStatePanel } from './decoder-view.js';
 import { loadFiles, wireFileInputs } from './files.js';
 import { SAMPLES, fetchSample, isValidSamplePath, sampleLabel } from './samples.js';
 import { exportPng, exportCept, exportPageJson } from './export.js';

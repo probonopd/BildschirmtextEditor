@@ -12,7 +12,7 @@ import { el } from './dom.js';
 import { t } from './i18n.js';
 
 /** @typedef {import('./model.js').AppState} AppState */
-/** @typedef {ReturnType<typeof import('./state.js').createStore<AppState>>} Store */
+/** @typedef {ReturnType<typeof import('./store.js').createStore<AppState>>} Store */
 
 /**
  * @param {HTMLElement} root

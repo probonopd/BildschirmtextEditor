@@ -15,7 +15,7 @@ import { el, clear } from './dom.js';
 import { t } from './i18n.js';
 import { createBrowser, pressKey, browseFrame } from './browse-model.js';
 
-/** @typedef {ReturnType<typeof import('./state.js').createStore<import('./model.js').AppState>>} AppStore */
+/** @typedef {ReturnType<typeof import('./store.js').createStore<import('./model.js').AppState>>} AppStore */
 
 /**
  * @param {HTMLElement} root

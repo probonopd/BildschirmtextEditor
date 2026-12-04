@@ -13,7 +13,7 @@
 import { el, clear } from '../dom.js';
 import { rgbCss } from '../format.js';
 import { t } from '../i18n.js';
-import { linePixels } from './pixels.js';
+import { linePixels } from './sextant-grid.js';
 import {
   DRCS_SIZES, DRCS_DEPTHS, DRCS_CODE_COUNT, drcsStep, blankDrcsGlyph, codeBudget, nextFreeCode, transformGlyph, cloneGlyph,
 } from './drcsmodel.js';

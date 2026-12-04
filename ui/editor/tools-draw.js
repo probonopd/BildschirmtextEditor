@@ -7,10 +7,10 @@
 /**
  * @file The drawing tools: mosaic pencil, stamp, rectangle fill, attribute brush and
  * eyedropper. Each turns mouse positions into cell changes with the pure builders of
- * pixels.js and ops.js; a drag is one stroke, so it is one undo step.
+ * sextant-grid.js and ops.js; a drag is one stroke, so it is one undo step.
  */
 
-import { linePixels, pixelChanges } from './pixels.js';
+import { linePixels, pixelChanges } from './sextant-grid.js';
 import { t } from '../i18n.js';
 import { rectOf, paintable, fillChanges, brushChanges, PAINTABLE } from './ops.js';
 import { charsetName } from './charmap.js';

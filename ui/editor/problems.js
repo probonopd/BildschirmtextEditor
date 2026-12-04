@@ -42,7 +42,7 @@ export function problemMessage(problem) {
   const match = extractor ? problem.message.match(extractor.pattern) : null;
   return extractor && match ? t(`editor.problem.${problem.code}`, extractor.params(match)) : problem.message;
 }
-/** @typedef {ReturnType<typeof import('../state.js').createStore<import('../model.js').AppState>>} AppStore */
+/** @typedef {ReturnType<typeof import('../store.js').createStore<import('../model.js').AppState>>} AppStore */
 
 /**
  * @param {HTMLElement} root

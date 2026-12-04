@@ -16,7 +16,7 @@ import { viewState, displayState } from './model.js';
 import { computeHighlight, cellKey } from './highlight.js';
 
 /** @typedef {import('./model.js').AppState} AppState */
-/** @typedef {ReturnType<typeof import('./state.js').createStore<AppState>>} Store */
+/** @typedef {ReturnType<typeof import('./store.js').createStore<AppState>>} Store */
 
 /**
  * @typedef {object} OverlayGeometry

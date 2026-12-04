@@ -22,7 +22,7 @@ import { importServerZip } from '../../core/io/serverimport.js';
 /** @typedef {import('../../core/types').Project} Project */
 /** @typedef {import('../../core/types').PageDocument} PageDocument */
 /** @typedef {import('./session.js').Session} Session */
-/** @typedef {ReturnType<typeof import('../state.js').createStore<import('../model.js').AppState>>} AppStore */
+/** @typedef {ReturnType<typeof import('../store.js').createStore<import('../model.js').AppState>>} AppStore */
 
 const KEY = 'btx-editor:project-autosave:v1';
 const TOUCH_DELAY_MS = 400;

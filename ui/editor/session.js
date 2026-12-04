@@ -12,7 +12,7 @@
 
 import { applyOp, History } from '../../core/edit.js';
 import { createDocument } from '../../core/document.js';
-import { createStore } from '../state.js';
+import { createStore } from '../store.js';
 import { viewState } from '../model.js';
 import { attributesFrom } from './ops.js';
 import { t } from '../i18n.js';
@@ -24,7 +24,7 @@ import { t } from '../i18n.js';
 /** @typedef {import('../../core/types').DocCell} DocCell */
 /** @typedef {import('./ops.js').Rect} Rect */
 /** @typedef {import('../model.js').AppState} AppState */
-/** @typedef {ReturnType<typeof import('../state.js').createStore<AppState>>} AppStore */
+/** @typedef {ReturnType<typeof import('../store.js').createStore<AppState>>} AppStore */
 
 /**
  * @typedef {'select' | 'pencil' | 'stamp' | 'rect' | 'brush' | 'pick'} ToolId

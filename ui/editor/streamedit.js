@@ -16,7 +16,7 @@ import { createDoc } from '../model.js';
 import { hex2 } from '../format.js';
 import { t } from '../i18n.js';
 
-/** @typedef {ReturnType<typeof import('../state.js').createStore<import('../model.js').AppState>>} AppStore */
+/** @typedef {ReturnType<typeof import('../store.js').createStore<import('../model.js').AppState>>} AppStore */
 
 const DEBOUNCE_MS = 150;
 

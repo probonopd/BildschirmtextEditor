@@ -14,7 +14,7 @@ import { t, pick } from './i18n.js';
 import { hex2, byteRoles, detail, noteText, modeName, CATEGORY_NAMES } from './format.js';
 
 /** @typedef {import('./model.js').AppState} AppState */
-/** @typedef {ReturnType<typeof import('./state.js').createStore<AppState>>} Store */
+/** @typedef {ReturnType<typeof import('./store.js').createStore<AppState>>} Store */
 
 /**
  * @param {HTMLElement} root

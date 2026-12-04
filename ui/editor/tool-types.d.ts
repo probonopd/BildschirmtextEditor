@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: BSD-2-Clause
  */
 
-import type { OverlayGeometry } from '../pageview.js';
+import type { OverlayGeometry } from '../screen-canvas.js';
 
 /** A mouse position, in cells and in mosaic pixels (2 x 3 per cell). */
 export interface Point {

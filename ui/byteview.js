@@ -17,7 +17,7 @@ import { computeHighlight } from './highlight.js';
 import { intentText, intentFinder } from './intent.js';
 
 /** @typedef {import('./model.js').AppState} AppState */
-/** @typedef {ReturnType<typeof import('./state.js').createStore<AppState>>} Store */
+/** @typedef {ReturnType<typeof import('./store.js').createStore<AppState>>} Store */
 
 /** Longest run of hex bytes shown for one row, like tools/ceptdump.mjs. */
 const MAX_HEX = 10;

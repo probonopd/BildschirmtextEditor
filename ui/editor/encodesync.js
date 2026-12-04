@@ -15,7 +15,7 @@ import { createDoc } from '../model.js';
 import { lint } from './lint.js';
 
 /** @typedef {import('./session.js').Session} Session */
-/** @typedef {ReturnType<typeof import('../state.js').createStore<import('../model.js').AppState>>} AppStore */
+/** @typedef {ReturnType<typeof import('../store.js').createStore<import('../model.js').AppState>>} AppStore */
 
 const DEBOUNCE_MS = 150;
 

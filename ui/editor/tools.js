@@ -16,9 +16,9 @@ import { t } from '../i18n.js';
 
 /** @typedef {import('./session.js').Session} Session */
 /** @typedef {import('./session.js').ToolId} ToolId */
-/** @typedef {import('../pageview.js').PageView} PageView */
+/** @typedef {import('../screen-canvas.js').PageView} PageView */
 /** @typedef {import('./tool-types').Tool} Tool */
-/** @typedef {ReturnType<typeof import('../state.js').createStore<import('../model.js').AppState>>} AppStore */
+/** @typedef {ReturnType<typeof import('../store.js').createStore<import('../model.js').AppState>>} AppStore */
 
 /**
  * Tool descriptions for the toolbar; the order is the order of the buttons. Label and tip

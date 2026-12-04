@@ -18,4 +18,5 @@ jobs:
       - run: npx tsc -p .
       - run: tools/fetch-corpus.sh
       - run: tools/oracle/build.sh
+      - run: node tools/adblock-check.mjs --fetch
       - run: npm test

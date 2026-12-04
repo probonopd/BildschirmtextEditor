@@ -15,7 +15,7 @@ import { spaceGlyph } from '../../core/terminal.js';
 import { t } from '../i18n.js';
 
 /** @typedef {import('./session.js').Session} Session */
-/** @typedef {import('../pageview.js').PageView} PageView */
+/** @typedef {import('../screen-canvas.js').PageView} PageView */
 /** @typedef {import('./tool-types').Tool} Tool */
 /** @typedef {import('./ops.js').Rect} Rect */
 
