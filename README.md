@@ -1,5 +1,11 @@
 # Bildschirmtext Editor
 
+**[Open the editor in your browser: probonopd.github.io/BildschirmtextEditor](https://probonopd.github.io/BildschirmtextEditor/)**
+(no installation; English and German)
+
+- [Btx-Lehrgang: how a Btx page works, as a Btx offering](https://probonopd.github.io/BildschirmtextEditor/#offering=btx-docs)
+- [Die Geschichte von Bildschirmtext, as a Btx offering](https://probonopd.github.io/BildschirmtextEditor/#offering=btx-history)
+
 An editor for Bildschirmtext (BTX) pages that also explains how BTX works.
 
 Bildschirmtext was the videotex service of the Deutsche Bundespost, from 1983 until 2001.
