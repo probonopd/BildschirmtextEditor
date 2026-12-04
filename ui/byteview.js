@@ -136,9 +136,18 @@ export function createByteView(root, store, actions) {
   function fillHex(cell, raw, offset) {
     clear(cell);
     for (const line of splitLines(raw)) {
+      // One element per byte, so that a click can tell which byte to edit.
+      /** @type {(Node | string)[]} */
+      const bytes = [];
+      Array.from(line.bytes).forEach((b, i) => {
+        if (i > 0) {
+          bytes.push(' ');
+        }
+        bytes.push(el('span', { class: 'hx-b', 'data-i': String(line.offset + i), text: hex2(b) }));
+      });
       cell.append(el('span', { class: 'hx-line' },
         line.offset > 0 ? el('span', { class: 'hx-off', text: String(offset + line.offset) }) : null,
-        Array.from(line.bytes, hex2).join(' ')));
+        ...bytes));
     }
   }
 
@@ -337,8 +346,10 @@ export function createByteView(root, store, actions) {
   /**
    * @param {HTMLElement} row
    * @param {'replace' | 'insert'} kind
+   * @param {number} [byteIndex] byte within the token that was clicked; it is selected so
+   *   that typing replaces just that byte
    */
-  function startEdit(row, kind) {
+  function startEdit(row, kind, byteIndex) {
     const range = ranges.get(row);
     if (!actions || !range || !renderedDoc) {
       return;
@@ -393,7 +404,16 @@ export function createByteView(root, store, actions) {
       }
     });
     area.focus();
-    area.select();
+    if (byteIndex !== undefined && kind === 'replace') {
+      // Position of the byte in hexText(): BYTES_PER_LINE bytes per line, "XX " each, the
+      // last one of a line followed by a newline instead of a space.
+      const at = Math.floor(byteIndex / BYTES_PER_LINE) * BYTES_PER_LINE * 3 + (byteIndex % BYTES_PER_LINE) * 3;
+      area.setSelectionRange(at, at + 2);
+    } else {
+      // Never select everything: a single byte of a long unit must be editable without
+      // retyping the rest.
+      area.setSelectionRange(0, 0);
+    }
   }
 
   /**
@@ -454,7 +474,8 @@ export function createByteView(root, store, actions) {
       return;
     }
     if (act === 'edit' || (!act && target.closest('.hex'))) {
-      startEdit(row, 'replace');
+      const clicked = /** @type {HTMLElement | null} */ (target.closest('.hx-b'));
+      startEdit(row, 'replace', clicked ? Number(clicked.dataset.i) : undefined);
     } else if (act === 'insert') {
       startEdit(row, 'insert');
     } else if (act === 'delete') {
