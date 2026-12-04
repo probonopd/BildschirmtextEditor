@@ -27,12 +27,15 @@ import { exportPng, exportCept, exportPageJson } from './export.js';
 import { createEditor } from './editor/index.js';
 import { demoStream, DEMO_NAME } from './demo.js';
 import { welcomeDocument } from './welcome.js';
+import { findHotspots } from './page-links.js';
 import { OFFERINGS, isOffering, offeringLabel, fetchOffering } from './offerings.js';
 import { encode } from '../core/encoder.js';
 
 const HASH_KEY = 'sample';
 const OFFERING_KEY = 'offering';
 const WELCOME_NAME = 'welcome.cept';
+/** The welcome page's choices, as links so that ui/page-links.js finds them on the page. */
+const WELCOME_LINKS = { 1: 'samples', 2: 'new', 3: 'import', 4: 'course', 5: 'history' };
 const DEMO_OPTION = '__demo__';
 
 /**
@@ -73,7 +76,10 @@ async function main() {
    */
   function show(bytes, name) {
     const doc = createDoc(bytes, name, catalog);
-    store.set({ doc, step: doc.tokens.length, selCell: null, selToken: null, hoverCell: null, hoverToken: null, playing: false });
+    // Only the welcome page has clickable choices among single pages; project pages get theirs
+    // from ui/editor/project.js and Browse mode from ui/browse.js.
+    const hotspots = name === WELCOME_NAME ? findHotspots(welcomeDocument(), WELCOME_LINKS) : [];
+    store.set({ doc, step: doc.tokens.length, selCell: null, selToken: null, hoverCell: null, hoverToken: null, playing: false, hotspots });
     // Every loaded page is also adopted as the editable document; the viewer keeps showing
     // the original bytes until the user enters Edit mode.
     editor.adoptLoaded(doc);
@@ -324,6 +330,24 @@ async function main() {
     e.preventDefault();
   });
 
+  /**
+   * Carry out a choice of the welcome page.
+   *
+   * @param {string} key
+   * @returns {boolean} whether the key was a choice
+   */
+  function welcomeChoice(key) {
+    switch (key) {
+      case '1': select.focus(); break;
+      case '2': editor.newPage(); break;
+      case '3': editor.importImage(); break;
+      case '4': location.hash = `${OFFERING_KEY}=${OFFERINGS[0].id}`; break;
+      case '5': location.hash = `${OFFERING_KEY}=${OFFERINGS[1].id}`; break;
+      default: return false;
+    }
+    return true;
+  }
+
   // The welcome page is a menu of this editor: its choices work from the keyboard like on a
   // terminal. They only apply while that page is shown (not while a project is browsed, where
   // the digits belong to the project's own menus) and no control has the keyboard.
@@ -333,15 +357,19 @@ async function main() {
     if (e.ctrlKey || e.metaKey || e.altKey || target.closest('input, select, textarea, dialog') || app.doc?.name !== WELCOME_NAME || app.project || app.mode !== 'view') {
       return;
     }
-    switch (e.key) {
-      case '1': select.focus(); break;
-      case '2': editor.newPage(); break;
-      case '3': editor.importImage(); break;
-      case '4': location.hash = `${OFFERING_KEY}=${OFFERINGS[0].id}`; break;
-      case '5': location.hash = `${OFFERING_KEY}=${OFFERINGS[1].id}`; break;
-      default: return;
+    if (welcomeChoice(e.key)) {
+      e.preventDefault();
     }
-    e.preventDefault();
+  });
+
+  // A click on a choice of the welcome page does what its key does (ui/page-links.js finds
+  // the choices on the page; ui/screen-canvas.js reports the click).
+  document.addEventListener('btx-hotspot', (e) => {
+    const { keys, mode } = /** @type {CustomEvent<{keys: string[], mode: string}>} */ (e).detail;
+    const app = store.get();
+    if (mode === 'view' && app.doc?.name === WELCOME_NAME && !app.project) {
+      welcomeChoice(keys[0]);
+    }
   });
 
   const handoff = takeHandoff();
