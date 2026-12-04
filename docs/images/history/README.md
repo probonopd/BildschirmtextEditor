@@ -49,3 +49,11 @@ Three further photos (Viewdata page 1978, MUPID decoder, Adastral Park at Martle
 were converted once and then dropped: at Btx resolution they were no longer recognizable,
 and a picture nobody can make out teaches nothing. Only pictures that survive the conversion
 are used.
+
+## Btx logo
+
+The telephone logo on the Leitseite (and the small one in its title row) is our own pixel
+drawing, made after the historic Bildschirmtext logo of the Deutsche Bundespost (a trademark of
+its time), to show the period look. It is not copied from any image. The drawing is written as
+rows of `#` and `.` in `tools/history-graphics/btx-logo.mjs` and sent as custom characters
+(12 x 10 dots, 1 bit), not as a picture file.

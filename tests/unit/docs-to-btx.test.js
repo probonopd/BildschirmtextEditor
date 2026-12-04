@@ -139,8 +139,13 @@ test('history site: Leitseite, map, timeline, photos and credits are all there a
     assert.ok(project.pages[target], `Leitseite links to ${target}`);
   }
   assert.equal(Object.keys(home.meta.links).length, 9, 'keys 0-7 and #');
-  // The title graphic uses mosaic cells.
-  assert.ok(home.cells.some((row) => row.some((c) => c.glyph.set === 'mosaic2')));
+  // The Btx logo is drawn in custom characters (12 x 10 dots, 1 bit), well within the 94 code positions.
+  const logoSet = home.drcs['1/40'];
+  assert.deepEqual([logoSet.width, logoSet.height, logoSet.bits], [12, 10, 1]);
+  assert.ok(Object.keys(logoSet.glyphs).length > 10 && Object.keys(logoSet.glyphs).length <= 94);
+  assert.ok(home.cells.some((row) => row.some((c) => c.glyph.set === 'drcs')));
+  assert.ok(!home.cells.some((row) => row.some((c) => c.glyph.set === 'mosaic2')), 'no mosaic title graphic any more');
+  assert.equal(rowsOf(home)[3].slice(2, 21), 'Deutsche Bundespost');
   // Map and photos were converted from the committed pictures, nothing was missing.
   assert.deepEqual(report.warnings, []);
   // Only photos that stay recognizable at Btx resolution are kept (docs/images/history/README.md).
@@ -160,6 +165,21 @@ test('history site: Leitseite, map, timeline, photos and credits are all there a
     assert.ok(existsSync(join(ROOT, `docs/images/history/photo-${img.id}.png`)), `photo-${img.id}.png is committed`);
   }
   assert.ok(existsSync(join(ROOT, 'docs/images/history/map.png')));
+});
+
+test('btx logo: cut into 12 x 10 cells, identical cells share a character', async () => {
+  const { LOGO_LARGE, LOGO_SMALL, cutLogo, placeBtxLogo } = await import('../../tools/history-graphics/btx-logo.mjs');
+  assert.deepEqual([cutLogo(LOGO_LARGE).cols, cutLogo(LOGO_LARGE).rows], [10, 5]);
+  assert.deepEqual([cutLogo(LOGO_SMALL).cols, cutLogo(LOGO_SMALL).rows], [2, 2]);
+  const { createDocument } = await import('../../core/document.js');
+  const { validate } = await import('../../core/encoder.js');
+  const doc = createDocument();
+  placeBtxLogo(doc, { size: 'large', row: 7, col: 16 });
+  const before = Object.keys(doc.drcs['1/40'].glyphs).length;
+  assert.ok(before < 50, 'duplicates are shared');
+  placeBtxLogo(doc, { size: 'large', row: 7, col: 16 });
+  assert.equal(Object.keys(doc.drcs['1/40'].glyphs).length, before, 'placing it again defines nothing new');
+  assert.deepEqual(validate(doc), []);
 });
 
 test('history site: place labels of the map never collide and every place has a chapter', async () => {

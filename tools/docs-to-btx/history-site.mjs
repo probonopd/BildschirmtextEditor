@@ -6,10 +6,10 @@
 
 /**
  * @file The pages of "Die Geschichte von Bildschirmtext" that are not Markdown chapters:
- * the Leitseite with its title graphic, the chapter menu, the map with its legend, the
+ * the Leitseite in the style of the Bundespost start page, the chapter menu, the map with its legend, the
  * timeline graphic, the photos with their credits. The pictures themselves come from
- * docs/images/history/ (made by tools/history-graphics/), the title and the timeline are
- * drawn here directly in mosaic cells.
+ * docs/images/history/ (made by tools/history-graphics/), the logo is drawn in custom characters
+ * (tools/history-graphics/btx-logo.mjs), the timeline here directly in mosaic cells.
  */
 
 import { readFileSync } from 'node:fs';
@@ -17,6 +17,8 @@ import { join } from 'node:path';
 import { applyOp } from '../../core/edit.js';
 import { textToGlyphs } from '../../core/text.js';
 import { MosaicCanvas } from '../history-graphics/cells.mjs';
+import { placeBtxLogo } from '../history-graphics/btx-logo.mjs';
+import { createDocument } from '../../core/document.js';
 import { MAP, cellOf } from '../history-graphics/projection.mjs';
 import { toWords, wrapWords } from './wrap.mjs';
 import { COLORS, WIDTH, BODY_FIRST, BODY_LAST, shorten } from './style.mjs';
@@ -33,52 +35,28 @@ const YELLOW = 3;
 const MAGENTA = 5;
 const CYAN = 6;
 const WHITE = 7;
+const OPERATOR_ROW = 4;
+const MENU_FIRST_ROW = 15;
+const HINT_ROW = LAYOUT.hintRow;
 
 /**
- * @param {import('../../core/templates.js').Sheet} sheet
+ * @param {(row: number, col: number, glyphs: import('../../core/types').Glyph[], attr: Partial<import('../../core/types').Attributes>) => void} put
  * @param {number} row 1-based
  * @param {string} key
  * @param {string} label
  * @param {number} labelColor
  */
-function menuLine(sheet, row, key, label, labelColor = COLORS.text) {
+function menuLine(put, row, key, label, labelColor = COLORS.text) {
   const k = textToGlyphs(key);
   const l = textToGlyphs(label);
   const dots = WIDTH - l.length - k.length;
-  sheet.put(row, LEFT, l, { fg: labelColor });
-  sheet.put(row, LEFT + l.length, Array.from({ length: dots }, () => ({ set: /** @type {const} */ ('primary'), code: 0x2e })), { fg: COLORS.text });
-  sheet.put(row, RIGHT - k.length + 1, k, { fg: COLORS.heading });
+  put(row, LEFT, l, { fg: labelColor });
+  put(row, LEFT + l.length, Array.from({ length: dots }, () => ({ set: /** @type {const} */ ('primary'), code: 0x2e })), { fg: COLORS.text });
+  put(row, RIGHT - k.length + 1, k, { fg: COLORS.heading });
 }
 
 /** The number a user types to reach a page: the id without its trailing letter. */
 const numberOf = (/** @type {string} */ id) => id.slice(0, -1);
-
-/**
- * The title graphic: a little television set with a test pattern next to the lettering
- * "Btx", in five rows of mosaic cells.
- *
- * @returns {import('../history-graphics/cells.mjs').CellChange[]} cells with row 0 = first row of the graphic
- */
-function titleGraphic() {
-  const c = new MosaicCanvas(36, 5);
-  // Television: a white case, a blue screen with a test pattern of colored bars.
-  c.rect(0, 1, 26, 14, WHITE);
-  c.rect(2, 3, 18, 10, BLUE);
-  [RED, YELLOW, GREEN, CYAN, MAGENTA, WHITE].forEach((color, i) => c.rect(3 + i * 3, 4, 3, 5, color));
-  c.rect(3, 10, 16, 1, WHITE);
-  // Knobs and an antenna.
-  c.rect(22, 4, 2, 2, RED);
-  c.rect(22, 8, 2, 2, YELLOW);
-  c.set(10, 0, WHITE);
-  c.set(14, 0, WHITE);
-  // Lettering in one color (a shadow would need a third color in the cells); the cells are 2 x 3 pixels, so the font is stretched 2 x 2.
-  const x0 = 29;
-  let x = x0;
-  for (const ch of /** @type {const} */ (['B', 't', 'x'])) {
-    x += c.letter(ch, x, 1, 2, 2, YELLOW) + 3;
-  }
-  return c.cells(0, 0);
-}
 
 /**
  * The timeline bar of 1970-2001: one colored segment per phase and ticks at milestones.
@@ -354,10 +332,33 @@ export function historySite(root) {
 
   /** @param {SiteApi} api */
   function homePage(api) {
-    const { texts, toc } = api;
-    const sheet = api.frame(texts, api.config.title, api.config.subtitle ?? '', '', { left: texts.choose, right: texts.back });
-    sheet.changes.push(...titleGraphic().map((c) => ({ ...c, row: c.row + BODY_FIRST - 1, col: c.col + LEFT - 1 })));
-    sheet.line(BODY_FIRST + 5, LEFT, 'Die Geschichte von Bildschirmtext', { fg: COLORS.text }, WIDTH);
+    const { toc, texts } = api;
+    // The layout of the Bundespost start page: logo and name, the operator bar, the date.
+    const doc = createDocument();
+    /** @type {import('../../core/types').EditOp[]} */
+    const ops = [];
+    for (let r = 2; r <= 23; r++) {
+      ops.push({ type: 'rowBg', row: r - 1, color: 12 });
+    }
+    for (const r of [OPERATOR_ROW, HINT_ROW]) {
+      ops.push({ type: 'rowBg', row: r - 1, color: BLUE });
+    }
+    applyOp(doc, { type: 'batch', ops });
+    /** @type {Extract<import('../../core/types').EditOp, {type: 'cells'}>['changes']} */
+    const changes = [];
+    /** @type {(row: number, col: number, glyphs: import('../../core/types').Glyph[], attr: Partial<import('../../core/types').Attributes>) => void} */
+    const putGlyphs = (row, col, glyphs, attr) => {
+      glyphs.forEach((glyph, i) => changes.push({ row: row - 1, col: col - 1 + i, glyph, attr: { bg: 8, ...attr } }));
+    };
+    const put = (/** @type {number} */ row, /** @type {number} */ col, /** @type {string} */ text, /** @type {Partial<import('../../core/types').Attributes>} */ attr) => putGlyphs(row, col, textToGlyphs(text), attr);
+    placeBtxLogo(doc, { size: 'small', row: 2, col: 2 });
+    put(2, 5, 'Bildschirmtext', { fg: WHITE, size: 'dh' });
+    put(OPERATOR_ROW, LEFT, 'Deutsche Bundespost', { fg: WHITE });
+    put(5, LEFT, '01.09.1983 10:00', { fg: YELLOW });
+    const logo = placeBtxLogo(doc, { size: 'large', row: 7, col: 16 });
+    put(7 + logo.rows, 14, 'Bildschirmtext', { fg: WHITE });
+    put(14, LEFT, 'Die Geschichte von Bildschirmtext', { fg: CYAN });
+    put(HINT_ROW, LEFT, 'Weiter mit #  oder  *Seitennummer#', { fg: YELLOW });
     const byFile = (/** @type {string} */ f) => toc.find((c) => c.file === f);
     const items = [
       ['1', 'Die Kapitel', ids.chapters],
@@ -372,10 +373,11 @@ export function historySite(root) {
     /** @type {Record<string, string>} */
     const links = { '#': ids.chapters };
     items.forEach(([key, label, target], i) => {
-      menuLine(sheet, BODY_FIRST + 7 + i, key, label);
+      menuLine(putGlyphs, MENU_FIRST_ROW + i, key, label);
       links[key] = target;
     });
-    return sheet.finish(links);
+    applyOp(doc, { type: 'batch', ops: [{ type: 'cells', changes }, { type: 'meta', patch: { links } }] });
+    return doc;
   }
 
   return { appendix: ['personen.md', 'orte.md', 'zeitleiste.md'], transform: transformHistory, extend, homePage };
