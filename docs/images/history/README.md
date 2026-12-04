@@ -62,8 +62,7 @@ are used.
 
 The Leitseite shows the logo as custom characters (12 x 10 dots, 1 bit, white on the blue of the
 original). `logo.mjs` renders the SVG with ImageMagick at 4 times its size, crops it, reduces it
-with a box filter to the dot grid (13 x 7 cells for the Leitseite, 4 x 2 for the title row; a dot
-is 1.5 times as high as wide) and thresholds it at 50 % (45 % for the small one):
+with a box filter to the dot grid (13 x 7 cells; a dot is 1.5 times as high as wide) and thresholds it at 50 %:
 
     magick -density 384 -background "#124884" Bildschirmtext_Logo.svg -alpha remove -alpha off \
       -crop 2880x1960+160+80 +repage -colorspace Gray -filter Box -resize 156x70! \

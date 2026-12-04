@@ -20,10 +20,5 @@
     "cols": 13,
     "rows": 7,
     "threshold": 50
-  },
-  "small": {
-    "cols": 4,
-    "rows": 2,
-    "threshold": 45
   }
 }
