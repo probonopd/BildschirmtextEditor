@@ -9,6 +9,7 @@
  * were selected or dropped together.
  */
 
+import { t } from './i18n.js';
 import { assembleServerPage, parseMeta } from '../core/io/serverpage.js';
 
 /**
@@ -44,7 +45,7 @@ function extension(name) {
  */
 export async function loadFiles(files) {
   if (files.length === 0) {
-    throw new Error('No file selected');
+    throw new Error(t('app.error.noFile'));
   }
   const metas = files.filter((f) => extension(f.name) === 'meta');
   if (metas.length === 0) {
@@ -58,7 +59,7 @@ export async function loadFiles(files) {
   const metaFile = metas.find((m) => byName.has(`${stem(m)}.cept`)) ?? metas[0];
   const ceptFile = byName.get(`${stem(metaFile)}.cept`);
   if (!ceptFile) {
-    throw new Error(`${metaFile.name} needs ${stem(metaFile)}.cept to be selected as well`);
+    throw new Error(t('app.error.needCept', { meta: metaFile.name, cept: `${stem(metaFile)}.cept` }));
   }
   const meta = parseMeta(await metaFile.text());
   const globFile = files.find((f) => extension(f.name) === 'glob');
@@ -67,11 +68,11 @@ export async function loadFiles(files) {
 
   const palFile = effective.palette ? byName.get(`${effective.palette}.pal`) : undefined;
   if (effective.palette && !palFile) {
-    throw new Error(`The page uses the palette ${effective.palette}.pal; select it as well`);
+    throw new Error(t('app.error.needPal', { name: `${effective.palette}.pal` }));
   }
   const incFile = effective.include ? (byName.get(`${effective.include}.inc`) ?? byName.get(`${effective.include}.cept`)) : undefined;
   if (effective.include && !incFile) {
-    throw new Error(`The page includes ${effective.include}.inc; select it as well`);
+    throw new Error(t('app.error.needInc', { name: `${effective.include}.inc` }));
   }
   const bytes = assembleServerPage({
     meta,
@@ -83,7 +84,7 @@ export async function loadFiles(files) {
   return {
     name: stem(ceptFile),
     bytes,
-    note: `assembled from ${[metaFile, globFile, palFile, incFile, ceptFile].filter(Boolean).map((f) => f?.name).join(', ')}`,
+    note: t('app.note.assembled', { files: [metaFile, globFile, palFile, incFile, ceptFile].filter(Boolean).map((f) => f?.name).join(', ') }),
   };
 }
 

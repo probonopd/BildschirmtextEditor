@@ -12,7 +12,9 @@
 import { menuPage, textPages, projectIndex } from '../../core/templates.js';
 import { createDocument } from '../../core/document.js';
 import { nextSubPage } from '../../core/project.js';
+import { t } from '../i18n.js';
 import { formDialog } from './banner.js';
+import { errorText } from './core-text.js';
 import { suggestPageId } from './project.js';
 
 /** @typedef {import('./project.js').ProjectController} ProjectController */
@@ -24,6 +26,20 @@ const PALETTES = /** @type {Record<string, string[] | undefined>} */ ({
   red: ['#5a0f1a', '#b02a3c'],
 });
 
+/** @returns {[string, string][]} */
+const paletteOptions = () => [['standard', t('project.tpl.palette.standard')], ['blue', t('project.tpl.palette.blue')], ['green', t('project.tpl.palette.green')], ['red', t('project.tpl.palette.red')]];
+
+/**
+ * Template ids to dictionary keys. core/templates.js only knows the generators, not their
+ * names, so an id this table lacks is shown by its id rather than hidden.
+ * @param {string} id
+ * @returns {string}
+ */
+export function templateName(id) {
+  const key = `project.tpl.kind.${id}`;
+  return ['blank', 'menu', 'text', 'index'].includes(id) ? t(key) : id;
+}
+
 /**
  * @param {ProjectController} projects
  * @param {string | null} currentId page after which the new page is suggested
@@ -34,29 +50,29 @@ export async function newFromTemplate(projects, currentId) {
   if (!project) {
     return null;
   }
-  const values = await formDialog('New page from template', [
-    { name: 'kind', label: 'Template', type: 'select', value: 'menu', options: [['menu', 'Menu (numbered choices)'], ['text', 'Text page(s)'], ['index', 'Index of all pages']] },
-    { name: 'id', label: 'Page id', value: suggestPageId(project, currentId ?? undefined), hint: `Digits starting with ${project.base}, then a letter.` },
-    { name: 'title', label: 'Title', value: '' },
-    { name: 'body', label: 'Menu: one choice per line, "label" or "label | page id" (keys 1, 2, ...). Text: the text.', type: 'textarea', rows: 6 },
-    { name: 'leaders', label: 'Menu: dots and keys at the right', type: 'checkbox', value: false },
-    { name: 'children', label: 'Menu: also create the pages the choices lead to', type: 'checkbox', value: true },
-    { name: 'palette', label: 'Colors', type: 'select', value: 'standard', options: [['standard', 'Standard colors'], ['blue', 'Own palette: blue'], ['green', 'Own palette: green'], ['red', 'Own palette: red']] },
-  ], 'Create', (v) => {
+  const values = await formDialog(t('project.tpl.title'), [
+    { name: 'kind', label: t('project.tpl.kind'), type: 'select', value: 'menu', options: [['menu', templateName('menu')], ['text', t('project.tpl.kind.text.pages')], ['index', templateName('index')]] },
+    { name: 'id', label: t('project.page.id'), value: suggestPageId(project, currentId ?? undefined), hint: t('project.page.id.hint', { base: project.base }) },
+    { name: 'title', label: t('project.page.title'), value: '' },
+    { name: 'body', label: t('project.tpl.body.project'), type: 'textarea', rows: 6 },
+    { name: 'leaders', label: t('project.tpl.leaders'), type: 'checkbox', value: false },
+    { name: 'children', label: t('project.tpl.children'), type: 'checkbox', value: true },
+    { name: 'palette', label: t('project.tpl.palette'), type: 'select', value: 'standard', options: paletteOptions() },
+  ], t('project.new.create'), (v) => {
     const id = String(v.id).trim();
     if (!/^[0-9]+[a-z]$/.test(id) || !id.startsWith(project.base)) {
-      return `The page id must be digits starting with ${project.base} and one letter, e.g. ${project.base}a.`;
+      return t('project.tpl.error.id', { base: project.base });
     }
     if (project.pages[id]) {
-      return `Page ${id} exists already.`;
+      return t('project.page.exists', { id });
     }
     if (v.kind !== 'index' && String(v.title).trim() === '') {
-      return 'Please give the page a title.';
+      return t('project.tpl.error.title');
     }
     try {
       build(projects, v, true);
     } catch (e) {
-      return e instanceof Error ? e.message : String(e);
+      return errorText(e);
     }
     return null;
   });
@@ -103,7 +119,7 @@ function build(projects, v, dryRun) {
     for (let i = 1; i < count; i++) {
       const next = nextSubPage(ids[i - 1]);
       if (!next) {
-        throw new RangeError('The text needs more than 26 pages.');
+        throw new RangeError(t('project.tpl.error.tooLong'));
       }
       ids.push(next);
     }
@@ -115,7 +131,7 @@ function build(projects, v, dryRun) {
     for (let i = 1; i < count; i++) {
       ids.push(/** @type {string} */ (nextSubPage(ids[i - 1])));
     }
-    projectIndex(project, { ...style, title: title || 'Inhaltsverzeichnis', exclude: ids, ids }).forEach((doc, i) => pages.push({ id: ids[i], title: title || 'Inhaltsverzeichnis', doc }));
+    projectIndex(project, { ...style, title: title || t('project.tpl.indexTitle'), exclude: ids, ids }).forEach((doc, i) => pages.push({ id: ids[i], title: title || t('project.tpl.indexTitle'), doc }));
   }
 
   if (!dryRun) {
@@ -136,9 +152,9 @@ function build(projects, v, dryRun) {
  */
 export async function newPageDialog(project) {
   /** @type {[string, string][]} */
-  const kinds = [['blank', 'Blank page'], ['menu', 'Menu (numbered choices)'], ['text', 'Text page']];
+  const kinds = [['blank', templateName('blank')], ['menu', templateName('menu')], ['text', templateName('text')]];
   if (project) {
-    kinds.push(['index', 'Index of all pages of the project']);
+    kinds.push(['index', t('project.tpl.kind.index.project')]);
   }
   /** @param {Record<string, string | boolean>} v @returns {import('../../core/types').PageDocument} */
   const make = (v) => {
@@ -148,7 +164,7 @@ export async function newPageDialog(project) {
       return createDocument();
     }
     if (title === '' && v.kind !== 'index') {
-      throw new RangeError('Please give the page a title.');
+      throw new RangeError(t('project.tpl.error.title'));
     }
     if (v.kind === 'menu') {
       const items = String(v.body).split('\n').map((l) => l.trim()).filter(Boolean).map((line, i) => {
@@ -160,26 +176,26 @@ export async function newPageDialog(project) {
     if (v.kind === 'text') {
       const pages = textPages({ ...style, title, text: String(v.body) });
       if (pages.length > 1) {
-        throw new RangeError('This text is longer than one page. Create a project to split it into linked pages.');
+        throw new RangeError(t('project.tpl.error.onePage'));
       }
       return pages[0];
     }
-    return projectIndex(/** @type {import('../../core/types').Project} */ (project), { ...style, title: title || 'Inhaltsverzeichnis' })[0];
+    return projectIndex(/** @type {import('../../core/types').Project} */ (project), { ...style, title: title || t('project.tpl.indexTitle') })[0];
   };
   /** @type {import('../../core/types').PageDocument | null} */
   let made = null;
-  const values = await formDialog('New page', [
-    { name: 'kind', label: 'Start from', type: 'select', value: 'blank', options: kinds },
-    { name: 'title', label: 'Title (menu, text, index)', value: '' },
-    { name: 'body', label: 'Menu: one choice per line ("label" or "label | page id"). Text: the text.', type: 'textarea', rows: 5 },
-    { name: 'leaders', label: 'Menu: dots and keys at the right', type: 'checkbox', value: false },
-    { name: 'palette', label: 'Colors', type: 'select', value: 'standard', options: [['standard', 'Standard colors'], ['blue', 'Own palette: blue'], ['green', 'Own palette: green'], ['red', 'Own palette: red']] },
-  ], 'Create', (v) => {
+  const values = await formDialog(t('project.newPage.title'), [
+    { name: 'kind', label: t('project.newPage.kind'), type: 'select', value: 'blank', options: kinds },
+    { name: 'title', label: t('project.newPage.titleField'), value: '' },
+    { name: 'body', label: t('project.tpl.body.single'), type: 'textarea', rows: 5 },
+    { name: 'leaders', label: t('project.tpl.leaders'), type: 'checkbox', value: false },
+    { name: 'palette', label: t('project.tpl.palette'), type: 'select', value: 'standard', options: paletteOptions() },
+  ], t('project.new.create'), (v) => {
     try {
       made = make(v);
       return null;
     } catch (e) {
-      return e instanceof Error ? e.message : String(e);
+      return errorText(e);
     }
   });
   return values ? made : null;

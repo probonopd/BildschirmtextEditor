@@ -12,6 +12,7 @@
 
 import { el, clear } from '../dom.js';
 import { rgbCss } from '../format.js';
+import { t } from '../i18n.js';
 import { linePixels } from './pixels.js';
 import {
   DRCS_SIZES, DRCS_DEPTHS, DRCS_CODE_COUNT, drcsStep, blankDrcsGlyph, codeBudget, nextFreeCode, transformGlyph, cloneGlyph,
@@ -29,23 +30,23 @@ const DEFAULT_KEYS = ['1/40', '1/41', '2/40', '2/41'];
  */
 export function createDrcsEditor(session) {
   const ed = session.ed;
-  const dialog = /** @type {HTMLDialogElement} */ (el('dialog', { class: 'drcs-dialog', 'aria-label': 'Custom character editor' }));
+  const dialog = /** @type {HTMLDialogElement} */ (el('dialog', { class: 'drcs-dialog', 'aria-label': t('editor.drcs.dialogAria') }));
   document.body.append(dialog);
 
   let code = 0x21;
   let color = 1;
 
-  const keySelect = /** @type {HTMLSelectElement} */ (el('select', { 'aria-label': 'Character set', title: 'The custom character set (a downloaded repertory and its final byte)' }));
-  const sizeSelect = /** @type {HTMLSelectElement} */ (el('select', { 'aria-label': 'Dot matrix' }));
+  const keySelect = /** @type {HTMLSelectElement} */ (el('select', { 'aria-label': t('editor.drcs.setAria'), title: t('editor.drcs.setTitle') }));
+  const sizeSelect = /** @type {HTMLSelectElement} */ (el('select', { 'aria-label': t('editor.drcs.dotsAria') }));
   for (const s of DRCS_SIZES) {
-    sizeSelect.append(el('option', { value: `${s.width}x${s.height}`, text: s.label }));
+    sizeSelect.append(el('option', { value: `${s.width}x${s.height}`, text: t(`editor.drcs.size.${s.size}`, { w: s.width, h: s.height }) }));
   }
-  const depthSelect = /** @type {HTMLSelectElement} */ (el('select', { 'aria-label': 'Colors' }));
+  const depthSelect = /** @type {HTMLSelectElement} */ (el('select', { 'aria-label': t('editor.drcs.colorsAria') }));
   for (const d of DRCS_DEPTHS) {
-    depthSelect.append(el('option', { value: String(d.bits), text: `${d.colors} colors` }));
+    depthSelect.append(el('option', { value: String(d.bits), text: t('editor.drcs.colorCount', { colors: d.colors }) }));
   }
   const codes = el('div', { class: 'drcs-codes' });
-  const grid = /** @type {HTMLCanvasElement} */ (el('canvas', { class: 'drcs-grid', title: 'Left button paints, right button or Alt erases' }));
+  const grid = /** @type {HTMLCanvasElement} */ (el('canvas', { class: 'drcs-grid', title: t('editor.drcs.gridTitle') }));
   const colors = el('div', { class: 'drcs-colors' });
   const budget = el('p', { class: 'hint' });
   const explain = el('p', { class: 'hint' });
@@ -97,7 +98,7 @@ export function createDrcsEditor(session) {
     const set = setOf(key);
     const free = nextFreeCode(set, drcsStep(f.width, f.height, f.bits));
     if (free === null) {
-      session.say('No free code position left in this set.');
+      session.say(t('editor.drcs.noFree'));
       return;
     }
     code = free;
@@ -167,30 +168,30 @@ export function createDrcsEditor(session) {
 
   // ---- layout -----------------------------------------------------------------------
   const tools = el('div', { class: 'drcs-tools' },
-    ...[['Clear', 'clear'], ['Invert', 'invert'], ['Mirror H', 'mirror-h'], ['Mirror V', 'mirror-v'], ['←', 'left'], ['→', 'right'], ['↑', 'up'], ['↓', 'down']].map(([label, how]) => {
-      const b = el('button', { class: 'btn small', type: 'button', text: label, title: how === 'invert' ? 'Swap painted and empty dots (all colors reversed)' : `${label} (shifting wraps around)` });
+    ...['clear', 'invert', 'mirror-h', 'mirror-v', 'left', 'right', 'up', 'down'].map((how) => {
+      const b = el('button', { class: 'btn small', type: 'button', text: t(`editor.drcs.t.${how}`), title: t(`editor.drcs.t.${how}.tip`) });
       b.addEventListener('click', () => transform(/** @type {any} */ (how)));
       return b;
     }));
-  const remove = el('button', { class: 'btn small', type: 'button', text: 'Delete character', onclick: () => {
+  const remove = el('button', { class: 'btn small', type: 'button', text: t('editor.drcs.delete'), onclick: () => {
     session.apply({ type: 'drcsGlyph', key: ed.get().drcsKey, code, glyph: null });
   } });
-  const useIt = el('button', { class: 'btn', type: 'button', text: 'Use with stamp tool', title: 'Chooses this character for the stamp tool and closes the editor', onclick: () => {
+  const useIt = el('button', { class: 'btn', type: 'button', text: t('editor.drcs.use'), title: t('editor.drcs.useTitle'), onclick: () => {
     ed.set({ glyph: { set: 'drcs', code, drcs: ed.get().drcsKey }, tool: 'stamp' });
     dialog.close();
   } });
 
   const body = el('div', { class: 'drcs-body' },
     el('div', { class: 'drcs-left' },
-      el('div', { class: 'row-gap' }, el('label', {}, 'Set ', keySelect)),
-      el('div', { class: 'row-gap' }, el('label', {}, 'Dots ', sizeSelect), el('label', {}, 'Colors ', depthSelect)),
-      el('p', { class: 'hint', text: 'New characters use this format; existing characters keep the one they were drawn with.' }),
+      el('div', { class: 'row-gap' }, el('label', {}, `${t('editor.drcs.setLabel')} `, keySelect)),
+      el('div', { class: 'row-gap' }, el('label', {}, `${t('editor.drcs.dotsLabel')} `, sizeSelect), el('label', {}, `${t('editor.drcs.colorsLabel')} `, depthSelect)),
+      el('p', { class: 'hint', text: t('editor.drcs.formatHint') }),
       codes,
-      el('div', { class: 'row-gap' }, el('button', { class: 'btn small', type: 'button', text: 'New character', onclick: newCharacter }), remove),
+      el('div', { class: 'row-gap' }, el('button', { class: 'btn small', type: 'button', text: t('editor.drcs.new'), onclick: newCharacter }), remove),
       budget, explain),
     el('div', { class: 'drcs-right' }, grid, colors, tools, el('div', { class: 'row-gap' }, useIt)));
   dialog.append(
-    el('div', { class: 'dialog-head' }, el('h3', { text: 'Custom characters' }), el('button', { class: 'btn small', type: 'button', text: 'Close', onclick: () => dialog.close() })),
+    el('div', { class: 'dialog-head' }, el('h3', { text: t('editor.drcs.title') }), el('button', { class: 'btn small', type: 'button', text: t('editor.drcs.close'), onclick: () => dialog.close() })),
     body);
 
   keySelect.addEventListener('change', () => {
@@ -219,7 +220,7 @@ export function createDrcsEditor(session) {
     const keys = [...new Set([...DEFAULT_KEYS, ...Object.keys(session.doc.drcs)])].sort();
     clear(keySelect);
     for (const k of keys) {
-      keySelect.append(el('option', { value: k, text: `${k}${session.doc.drcs[k] ? '' : ' (empty)'}` }));
+      keySelect.append(el('option', { value: k, text: session.doc.drcs[k] ? k : t('editor.drcs.setEmpty', { key: k }) }));
     }
     keySelect.value = key;
 
@@ -237,17 +238,17 @@ export function createDrcsEditor(session) {
       }
     }
     if (!set || Object.keys(set.glyphs).length === 0) {
-      codes.append(el('span', { class: 'hint', text: 'No characters yet: press "New character".' }));
+      codes.append(el('span', { class: 'hint', text: t('editor.drcs.noneYet') }));
     }
 
     // Budget and the reason for double codes.
     const used = set ? codeBudget(set).count : 0;
-    budget.textContent = `${used} of ${DRCS_CODE_COUNT} code positions (21 to 7E) used in set ${key}.`;
+    budget.textContent = t('editor.drcs.budget', { used, total: DRCS_CODE_COUNT, key });
     if (glyph) {
       const step = drcsStep(glyph.width, glyph.height, glyph.bits);
       explain.textContent = step === 2
-        ? `This character has ${glyph.width} x ${glyph.bits} = 24 bits per row and is ${glyph.height} dots tall: real decoders store such a character in two code positions (${code.toString(16).toUpperCase()} and ${(code + 1).toString(16).toUpperCase()}), so ${(code + 1).toString(16).toUpperCase()} cannot hold another character.`
-        : `This character takes one code position (${glyph.width} x ${glyph.bits} = ${glyph.width * glyph.bits} bits per row).`;
+        ? t('editor.drcs.explainTwo', { width: glyph.width, bits: glyph.bits, height: glyph.height, code: code.toString(16).toUpperCase(), next: (code + 1).toString(16).toUpperCase() })
+        : t('editor.drcs.explainOne', { width: glyph.width, bits: glyph.bits, total: glyph.width * glyph.bits });
     } else {
       explain.textContent = '';
     }
@@ -288,8 +289,8 @@ export function createDrcsEditor(session) {
       for (let v = 0; v < n; v++) {
         const index = glyph.bits === 1 ? null : glyph.bits === 2 ? session.doc.dclut4[v] : session.doc.dclut16[v];
         const sw = el('button', { class: 'pal-sw', type: 'button', 'aria-pressed': String(v === color),
-          title: glyph.bits === 1 ? (v ? 'Dot on: shown in the foreground color of the cell' : 'Dot off: shows the background of the cell')
-            : `Dot value ${v} shows color map entry ${index} (${glyph.bits === 2 ? 'lookup table dclut4' : 'colors 16-31 via dclut16'})` });
+          title: glyph.bits === 1 ? t(v ? 'editor.drcs.dotOn' : 'editor.drcs.dotOff')
+            : t(glyph.bits === 2 ? 'editor.drcs.dotValue2' : 'editor.drcs.dotValue4', { v, index: index ?? '' }) });
         sw.style.background = colorOfValue(glyph.bits, v);
         sw.addEventListener('click', () => {
           color = v;

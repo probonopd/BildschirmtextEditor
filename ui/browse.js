@@ -12,6 +12,7 @@
  */
 
 import { el, clear } from './dom.js';
+import { t } from './i18n.js';
 import { createBrowser, pressKey, browseFrame } from './browse-model.js';
 
 /** @typedef {ReturnType<typeof import('./state.js').createStore<import('./model.js').AppState>>} AppStore */
@@ -28,13 +29,13 @@ export function createBrowse(root, app, restoreEditor) {
   const keypad = el('div', { class: 'keypad' });
   const links = el('div', { class: 'browse-links' });
   root.append(
-    el('p', { class: 'hint', text: 'Type like on a terminal: a number for a menu choice, *page number# for any page, # for the next page, *# to go back. The header and input line are drawn by the system, as the server did.' }),
+    el('p', { class: 'hint', text: t('project.browse.hint') }),
     screen, keypad, links);
 
   for (const key of ['1', '2', '3', '4', '5', '6', '7', '8', '9', '*', '0', '#']) {
-    keypad.append(el('button', { class: 'btn', type: 'button', text: key, onclick: () => press(key), 'aria-label': `Key ${key}` }));
+    keypad.append(el('button', { class: 'btn', type: 'button', text: key, onclick: () => press(key), 'aria-label': t('project.browse.key', { key }) }));
   }
-  keypad.append(el('button', { class: 'btn wide', type: 'button', text: '*#  back', title: 'Back to the previous page', onclick: () => {
+  keypad.append(el('button', { class: 'btn wide', type: 'button', text: t('project.browse.back'), title: t('project.browse.back.title'), onclick: () => {
     press('*');
     press('#');
   } }));
@@ -45,15 +46,22 @@ export function createBrowse(root, app, restoreEditor) {
     }
     const doc = browseFrame(browser);
     app.set({ page: doc, pageRev: app.get().pageRev + 1 });
-    screen.textContent = `Page ${browser.id}${browser.input ? `   input: ${browser.input}` : ''}${browser.message ? `   ${browser.message}` : ''}`;
+    const parts = [t('project.browse.page', { id: browser.id })];
+    if (browser.input) {
+      parts.push(t('project.browse.input', { input: browser.input }));
+    }
+    if (browser.message) {
+      parts.push(browser.message);
+    }
+    screen.textContent = parts.join('   ');
     clear(links);
     const page = browser.project.pages[browser.id];
     const entries = Object.entries(page.doc.meta.links);
     if (entries.length === 0) {
-      links.append(el('p', { class: 'hint', text: 'This page has no links. Type *page number# to go elsewhere.' }));
+      links.append(el('p', { class: 'hint', text: t('project.browse.noLinks') }));
     }
     for (const [key, target] of entries) {
-      links.append(el('button', { class: 'btn small', type: 'button', text: `${key} → ${target}`, title: `Same as typing ${key === '#' ? '#' : key}`, onclick: () => {
+      links.append(el('button', { class: 'btn small', type: 'button', text: `${key} → ${target}`, title: t('project.browse.link.title', { key }), onclick: () => {
         for (const ch of key) {
           press(ch);
         }
@@ -76,8 +84,8 @@ export function createBrowse(root, app, restoreEditor) {
     if (app.get().mode !== 'browse' || e.ctrlKey || e.metaKey || e.altKey) {
       return;
     }
-    const t = /** @type {HTMLElement} */ (e.target);
-    if (t.closest('input, textarea, select')) {
+    const target = /** @type {HTMLElement} */ (e.target);
+    if (target.closest('input, textarea, select')) {
       return;
     }
     if (/^[0-9*#a-z]$/.test(e.key) || e.key === 'Backspace' || e.key === 'Escape') {

@@ -44,3 +44,7 @@ The bytes are the page here. Edit the hex text (spaces between bytes, `;` starts
 Several linked pages form a project, the Btx equivalent of a website: the **Pages** panel lists the pages, adds, renames and deletes them, creates menu, text and index pages from templates, edits the links of the current page (key to target page, with badges), shows the link map and the project problems, saves the project (`.btxproject.json`), exports the files for the bildschirmtext server as a ZIP and imports such a ZIP. **Browse** mode then works like a terminal: type a menu number, `*page number#`, `#` for the next page, `*#` to go back; the header and input line are drawn by the system like the server did. All of it is explained in [projects](projects.md).
 
 **Import image** turns a picture (file, drag and drop, or paste) into mosaics or custom characters, with before and after pictures, the cost in bytes and seconds, and one undo step for the whole import. The target is the current selection, or the whole page. The formats, the 94-code limit and the dithering methods are explained in [images](images.md).
+
+## Language / Sprache
+
+Tool names, tooltips, panel texts, problem messages and the byte explanations follow the language chosen in the toolbar (German if the browser is set to German, otherwise English). See [Using the viewer](using-the-viewer.md#language--sprache). New texts go into `ui/i18n/en/` and `ui/i18n/de/` under the same key; `npm test` fails if a key is missing in one language or if a user-visible text bypasses `t()`.

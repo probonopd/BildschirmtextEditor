@@ -66,3 +66,7 @@ The page area takes focus; arrow keys move the selected cell there. Everywhere e
 ## For developers
 
 The panels live in `ui/`, one module each, and share a tiny observable store (`ui/state.js`). A panel reads the state, subscribes, and updates itself; editing tools can be added as further modules that write to the store without touching the viewer. `?corpus=<url>` points the sample loader at another copy of the corpus, for example the local `.cache/corpus` fetched by `tools/fetch-corpus.sh`.
+
+## Language / Sprache
+
+The whole interface, including the explanations of the bytes in the right-hand pane, exists in English and German. The editor picks German if the first matching language of the browser (`navigator.languages`) is German, otherwise English. The **Language** selector in the toolbar overrides this and is remembered in the browser. Switching reloads the editor; the open page or project, the mode and a loaded byte stream are carried over. Texts that come from the code catalog (`data/codes.json`) are shown in the same language. A German short guide is in [de/README.md](de/README.md).

@@ -12,6 +12,7 @@
  * straight from the project that collected them.
  */
 
+import { t } from './i18n.js';
 import { assembleServerPage, parseMeta } from '../core/io/serverpage.js';
 
 // Keep in step with the bildschirmtext pin in tools/fetch-corpus.sh, so what the viewer
@@ -32,26 +33,32 @@ function corpusBase() {
   return DEFAULT_BASE;
 }
 
-/** @type {{path: string, title: string, teaches: string}[]} */
+/** @type {{path: string, id: string}[]} */
 export const SAMPLES = [
-  { path: '0/a', title: 'Start page (Gesamtuebersicht)', teaches: 'serial attributes, include with DRCS, clear screen' },
-  { path: 'hist/12/25800/a', title: 'Deutsche Bahn ICE', teaches: 'include, parallel attributes' },
-  { path: '1049/0531a', title: 'Cars (DRCS graphics)', teaches: 'downloaded characters' },
-  { path: '123/a', title: 'Lion (DRCS picture)', teaches: 'a picture built from custom characters' },
-  { path: '1909/10a', title: 'Test card: character sets', teaches: 'G0-G3, mosaics, diacritics' },
-  { path: '1909/111a', title: 'Test card: DRCS', teaches: 'custom characters in several sizes' },
-  { path: '65533/145b', title: 'Chaos Computer Club', teaches: 'a typical text page with flashing' },
-  { path: '65533/11a', title: 'Datenschleuder', teaches: 'colors and framing with attributes' },
-  { path: 'hist/10/57575/a', title: 'Lotto', teaches: 'a palette (CLUT) and an include' },
-  { path: '19/01a', title: 'Menu page', teaches: 'links and full-row attributes' },
-  { path: '400/17a', title: 'BILD newspaper', teaches: 'double height and double size' },
-  { path: 'hist/10/201474/75a', title: 'Stardust (Amiga game)', teaches: 'a full-screen color graphic' },
+  { path: '0/a', id: 's0' },
+  { path: 'hist/12/25800/a', id: 's1' },
+  { path: '1049/0531a', id: 's2' },
+  { path: '123/a', id: 's3' },
+  { path: '1909/10a', id: 's4' },
+  { path: '1909/111a', id: 's5' },
+  { path: '65533/145b', id: 's6' },
+  { path: '65533/11a', id: 's7' },
+  { path: 'hist/10/57575/a', id: 's8' },
+  { path: '19/01a', id: 's9' },
+  { path: '400/17a', id: 's10' },
+  { path: 'hist/10/201474/75a', id: 's11' },
 ];
 
 /**
  * @param {string} path
  * @returns {boolean} true for paths that stay inside the corpus
  */
+/** @param {{id: string}} sample */
+export function sampleLabel(sample) {
+  return `${t(`app.sample.${sample.id}.title`)} - ${t(`app.sample.${sample.id}.teaches`)}`;
+}
+
+/** @param {string} path */
 export function isValidSamplePath(path) {
   return /^[A-Za-z0-9_\-/]+$/.test(path) && !path.includes('..') && !path.startsWith('/');
 }
@@ -66,13 +73,13 @@ async function get(url, optional) {
   try {
     response = await fetch(url);
   } catch (e) {
-    throw new Error(`Cannot reach ${url} (offline?)`);
+    throw new Error(t('app.error.offline', { url }));
   }
   if (response.status === 404 && optional) {
     return null;
   }
   if (!response.ok) {
-    throw new Error(`${url}: HTTP ${response.status}`);
+    throw new Error(`${url}: HTTP ${response.status}`); // i18n-ok
   }
   return response.arrayBuffer();
 }
@@ -88,7 +95,7 @@ const text = (b) => new TextDecoder().decode(b);
  */
 export async function fetchSample(path) {
   if (!isValidSamplePath(path)) {
-    throw new Error(`Not a sample path: ${path}`);
+    throw new Error(t('app.error.samplePath', { path }));
   }
   const base = corpusBase();
   const dir = path.includes('/') ? path.slice(0, path.lastIndexOf('/') + 1) : '';

@@ -9,6 +9,7 @@
  */
 
 import { el } from './dom.js';
+import { t } from './i18n.js';
 
 /** @typedef {import('./model.js').AppState} AppState */
 /** @typedef {ReturnType<typeof import('./state.js').createStore<AppState>>} Store */
@@ -20,13 +21,13 @@ import { el } from './dom.js';
 export function createStepper(root, store) {
   const slider = /** @type {HTMLInputElement} */ (el('input', {
     type: 'range', min: 0, max: 0, value: 0, step: 1, class: 'step-slider', id: 'step-slider',
-    'aria-label': 'Tokens executed',
+    'aria-label': t('viewer.stepper.executed'),
   }));
   const label = el('output', { class: 'step-label', for: 'step-slider', 'aria-live': 'off' });
-  const speed = /** @type {HTMLSelectElement} */ (el('select', { 'aria-label': 'Playback speed', class: 'speed' },
-    el('option', { value: '250', text: 'Slow' }),
-    el('option', { value: '60', text: 'Normal', selected: true }),
-    el('option', { value: '12', text: 'Fast' })));
+  const speed = /** @type {HTMLSelectElement} */ (el('select', { 'aria-label': t('viewer.stepper.speed'), class: 'speed' },
+    el('option', { value: '250', text: t('viewer.stepper.slow') }),
+    el('option', { value: '60', text: t('viewer.stepper.normal'), selected: true }),
+    el('option', { value: '12', text: t('viewer.stepper.fast') })));
 
   /** @param {string} text @param {string} title @param {() => void} fn */
   const button = (text, title, fn) => el('button', { class: 'btn', text, title, 'aria-label': title, onclick: fn, type: 'button' });
@@ -35,7 +36,7 @@ export function createStepper(root, store) {
   const go = (k) => store.set({ step: Math.max(0, Math.min(total(), k)) });
 
   const play = el('button', {
-    class: 'btn play', type: 'button', text: 'Play', title: 'Play or pause (Space)', 'aria-label': 'Play',
+    class: 'btn play', type: 'button', text: t('viewer.stepper.play'), title: t('viewer.stepper.playPause'), 'aria-label': t('viewer.stepper.play'),
     onclick: () => togglePlay(),
   });
 
@@ -67,11 +68,11 @@ export function createStepper(root, store) {
   speed.addEventListener('change', () => store.set({ playDelay: Number(speed.value) }));
 
   root.append(
-    button('|<', 'First (Home)', () => go(0)),
-    button('<', 'Previous token (Left arrow)', () => go(store.get().step - 1)),
+    button('|<', t('viewer.stepper.first'), () => go(0)),
+    button('<', t('viewer.stepper.previous'), () => go(store.get().step - 1)),
     play,
-    button('>', 'Next token (Right arrow)', () => go(store.get().step + 1)),
-    button('>|', 'Last (End)', () => go(total())),
+    button('>', t('viewer.stepper.next'), () => go(store.get().step + 1)),
+    button('>|', t('viewer.stepper.last'), () => go(total())),
     slider, label, speed);
 
   store.subscribe((app, prev) => {
@@ -79,11 +80,11 @@ export function createStepper(root, store) {
     slider.max = String(n);
     slider.value = String(app.step);
     slider.disabled = !app.doc;
-    const t = app.step > 0 ? app.doc?.tokens[app.step - 1] : undefined;
+    const tok = app.step > 0 ? app.doc?.tokens[app.step - 1] : undefined;
     label.textContent = app.doc ? `${app.step} / ${n}` : '';
-    label.title = t ? `${app.step} tokens executed, ${t.offset + t.length} bytes consumed` : '';
-    play.textContent = app.playing ? 'Pause' : 'Play';
-    play.setAttribute('aria-label', app.playing ? 'Pause' : 'Play');
+    label.title = tok ? t('viewer.stepper.progress', { tokens: t('viewer.tokens', { count: app.step }), bytes: t('viewer.bytes', { count: tok.offset + tok.length }) }) : '';
+    play.textContent = t(app.playing ? 'viewer.stepper.pause' : 'viewer.stepper.play');
+    play.setAttribute('aria-label', t(app.playing ? 'viewer.stepper.pause' : 'viewer.stepper.play'));
     if (app.playing !== prev.playing || app.playDelay !== prev.playDelay) {
       stop();
       if (app.playing) {

@@ -10,7 +10,8 @@
  */
 
 import { el, clear } from './dom.js';
-import { hexBytes, detail, hex2 } from './format.js';
+import { t, pick, getLang } from './i18n.js';
+import { hexBytes, detail, hex2, noteText, positionText } from './format.js';
 import { viewState } from './model.js';
 import { computeHighlight } from './highlight.js';
 import { intentText, intentFinder } from './intent.js';
@@ -26,7 +27,7 @@ const MAX_HEX = 10;
  * @param {Store} store
  */
 export function createByteView(root, store) {
-  const list = el('div', { class: 'byte-list', role: 'list', 'aria-label': 'Decoded tokens' });
+  const list = el('div', { class: 'byte-list', role: 'list', 'aria-label': t('viewer.byteview.aria') });
   root.append(list);
 
   /** @type {Map<number, HTMLElement>} element showing each token (a text-run character or a row) */
@@ -40,8 +41,6 @@ export function createByteView(root, store) {
   let renderedStep = -1;
   /** @type {import('./model.js').Doc | null} */
   let renderedDoc = null;
-  /** @type {string} */
-  let renderedLang = '';
 
   /** @param {AppState} app */
   function build(app) {
@@ -53,16 +52,15 @@ export function createByteView(root, store) {
     renderedStep = -1;
     const doc = app.doc;
     if (!doc) {
-      list.append(el('p', { class: 'hint pad', text: 'Nothing loaded yet. Pick a sample, open a .cept file or start a new page: every byte of the page will be listed here with its meaning.' }));
+      list.append(el('p', { class: 'hint pad', text: t('viewer.byteview.empty') }));
       return;
     }
-    const lang = app.lang;
     const frag = document.createDocumentFragment();
     const why = intentFinder(doc.intents);
     let i = 0;
     while (i < doc.tokens.length) {
-      const t = doc.tokens[i];
-      if (isTextChar(t)) {
+      const tok = doc.tokens[i];
+      if (isTextChar(tok)) {
         let j = i;
         while (j < doc.tokens.length && isTextChar(doc.tokens[j])) {
           j++;
@@ -72,18 +70,18 @@ export function createByteView(root, store) {
         continue;
       }
       const entry = doc.entries[i];
-      const raw = doc.bytes.subarray(t.offset, t.offset + t.length);
+      const raw = doc.bytes.subarray(tok.offset, tok.offset + tok.length);
       const row = el('div', { class: `tok cat-${entry.category}`, role: 'listitem', 'data-t': i, tabIndex: -1 },
-        el('span', { class: 'off', text: String(t.offset) }),
+        el('span', { class: 'off', text: String(tok.offset) }),
         el('span', { class: 'hex', text: hexBytes(raw, MAX_HEX) }),
-        el('span', { class: 'mn', text: entry.mnemonic || (t.kind === 'char' ? 'CHR' : '?') }),
+        el('span', { class: 'mn', text: entry.mnemonic || (tok.kind === 'char' ? 'CHR' : '?') }),
         el('span', { class: 'desc' },
-          el('span', { class: 'name', text: entry.name[lang] }),
-          detail(t) || glyphNote(doc, i) ? el('span', { class: 'param', text: detail(t) || glyphNote(doc, i) }) : null,
-          el('span', { class: 'short', text: entry.short[lang] })),
-        intentLine(why(t.offset)),
+          el('span', { class: 'name', text: pick(entry.name) }),
+          detail(tok) || glyphNote(doc, i) ? el('span', { class: 'param', text: detail(tok) || glyphNote(doc, i) }) : null,
+          el('span', { class: 'short', text: pick(entry.short) })),
+        intentLine(why(tok.offset)),
         doc.traces[i]?.notes.length
-          ? el('span', { class: 'notes' }, ...doc.traces[i].notes.map((n) => el('span', { class: 'note', text: n, title: `Decoder note: ${n}` })))
+          ? el('span', { class: 'notes' }, ...doc.traces[i].notes.map((n) => el('span', { class: 'note', text: noteText(n), title: t('viewer.byteview.noteTitle', { note: noteText(n) }) })))
           : null);
       tokenEls.set(i, row);
       rowEls.set(i, row);
@@ -92,12 +90,11 @@ export function createByteView(root, store) {
     }
     list.append(frag);
     renderedDoc = doc;
-    renderedLang = lang;
   }
 
   /** @param {import('../core/types').Intent | null} intent */
   function intentLine(intent) {
-    return intent ? el('span', { class: 'why', text: `Why: ${intentText(intent)}` }) : null;
+    return intent ? el('span', { class: 'why', text: t('viewer.byteview.why', { text: intentText(intent) }) }) : null;
   }
 
   /**
@@ -112,18 +109,18 @@ export function createByteView(root, store) {
     const raw = doc.bytes.subarray(first.offset, last.offset + last.length);
     const text = el('span', { class: 'run' });
     for (let k = from; k < to; k++) {
-      const t = /** @type {import('../core/types').CharToken} */ (doc.tokens[k]);
+      const tok = /** @type {import('../core/types').CharToken} */ (doc.tokens[k]);
       const note = glyphNote(doc, k);
       // A character that landed in another set (mosaic, DRCS, G2) is not the letter it looks like.
-      const span = el('span', { class: `ch${note && !note.startsWith('primary') ? ' ch-other' : ''}`, 'data-t': k, text: String.fromCharCode(t.byte), title: [note, charWhy(why(t.offset))].filter(Boolean).join(' - ') || null });
+      const span = el('span', { class: `ch${note && !note.startsWith('primary') ? ' ch-other' : ''}`, 'data-t': k, text: String.fromCharCode(tok.byte), title: [note, charWhy(why(tok.offset))].filter(Boolean).join(' - ') || null });
       tokenEls.set(k, span);
       text.append(span);
     }
     const row = el('div', { class: 'tok cat-text run-row', role: 'listitem', 'data-t': from, tabIndex: -1 },
       el('span', { class: 'off', text: String(first.offset) }),
       el('span', { class: 'hex', text: hexBytes(raw, MAX_HEX) }),
-      el('span', { class: 'mn', text: 'TEXT' }),
-      el('span', { class: 'desc' }, el('span', { class: 'name', text: `${to - from} char${to - from === 1 ? '' : 's'}` }), text, intentLine(why(first.offset))));
+      el('span', { class: 'mn', text: 'TEXT' }), // i18n-ok mnemonic
+      el('span', { class: 'desc' }, el('span', { class: 'name', text: t('viewer.characters', { count: to - from }) }), text, intentLine(why(first.offset))));
     for (let k = from; k < to; k++) {
       rowEls.set(k, row);
     }
@@ -132,7 +129,7 @@ export function createByteView(root, store) {
 
   /** @param {import('../core/types').Intent | null} intent */
   function charWhy(intent) {
-    return intent && intent.row !== undefined && intent.col !== undefined ? `row ${intent.row + 1}, column ${intent.col + 1}` : '';
+    return intent && intent.row !== undefined && intent.col !== undefined ? positionText(intent.row, intent.col) : '';
   }
 
   /**
@@ -152,9 +149,9 @@ export function createByteView(root, store) {
     return `${glyph.glyph.set} 0x${hex2(glyph.glyph.code)}`;
   }
 
-  /** @param {import('../core/types').Token} t */
-  function isTextChar(t) {
-    return t.kind === 'char' && t.byte >= 0x20 && t.byte < 0x7f;
+  /** @param {import('../core/types').Token} tok */
+  function isTextChar(tok) {
+    return tok.kind === 'char' && tok.byte >= 0x20 && tok.byte < 0x7f;
   }
 
   /** @param {AppState} app */
@@ -227,14 +224,14 @@ export function createByteView(root, store) {
   list.addEventListener('pointerover', (e) => store.set({ hoverToken: tokenAt(e) }));
   list.addEventListener('pointerleave', () => store.set({ hoverToken: null }));
   list.addEventListener('click', (e) => {
-    const t = tokenAt(e);
-    if (t !== null) {
-      store.set({ selToken: t, selCell: null });
+    const token = tokenAt(e);
+    if (token !== null) {
+      store.set({ selToken: token, selCell: null });
     }
   });
 
   store.subscribe((app, prev) => {
-    if (app.doc !== prev.doc || app.lang !== prev.lang) {
+    if (app.doc !== prev.doc) {
       build(app);
     }
     if (app.doc !== prev.doc || app.step !== prev.step) {
@@ -250,9 +247,9 @@ export function createByteView(root, store) {
     // Hovering a cell brings the bytes that made it into view; that is the point of the link.
     if (app.hoverCell !== prev.hoverCell && app.hoverCell && app.doc && !app.dragging) {
       const s = viewState(app);
-      const t = s ? s.cells[app.hoverCell[0]][app.hoverCell[1]].glyphToken : -1;
-      if (t >= 0) {
-        rowEls.get(t)?.scrollIntoView({ block: 'nearest' });
+      const token = s ? s.cells[app.hoverCell[0]][app.hoverCell[1]].glyphToken : -1;
+      if (token >= 0) {
+        rowEls.get(token)?.scrollIntoView({ block: 'nearest' });
       }
     }
     if (app.selToken !== prev.selToken && app.selToken !== null && app.hoverToken === null) {
@@ -262,5 +259,5 @@ export function createByteView(root, store) {
 
   build(store.get());
 
-  return { get doc() { return renderedDoc; }, get lang() { return renderedLang; } };
+  return { get doc() { return renderedDoc; }, get lang() { return getLang(); } };
 }

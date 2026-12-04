@@ -12,6 +12,7 @@
 
 import { createSelectTool } from './tools-select.js';
 import { createDrawTools } from './tools-draw.js';
+import { t } from '../i18n.js';
 
 /** @typedef {import('./session.js').Session} Session */
 /** @typedef {import('./session.js').ToolId} ToolId */
@@ -19,15 +20,22 @@ import { createDrawTools } from './tools-draw.js';
 /** @typedef {import('./tool-types').Tool} Tool */
 /** @typedef {ReturnType<typeof import('../state.js').createStore<import('../model.js').AppState>>} AppStore */
 
-/** Tool descriptions for the toolbar; the order is the order of the buttons. */
+/**
+ * Tool descriptions for the toolbar; the order is the order of the buttons. Label and tip
+ * are getters so they are translated when read, not when the module loads.
+ */
 export const TOOL_INFO = /** @type {{id: ToolId, label: string, key: string, tip: string}[]} */ ([
-  { id: 'select', label: 'Text', key: 'V', tip: 'Select and type. Click a cell and type; drag to select a rectangle. Typed characters take the current colors and attributes.' },
-  { id: 'pencil', label: 'Mosaic', key: 'P', tip: 'Mosaic pencil: draws in 2 x 3 block pixels (80 x 72 on the page). Left button sets, right button or Alt clears. A cell can show only one foreground color, so drawing in a new color recolors the whole cell.' },
-  { id: 'stamp', label: 'Stamp', key: 'S', tip: 'Stamp the glyph chosen in the character picker, with the current attributes. Drag to paint.' },
-  { id: 'rect', label: 'Rectangle', key: 'R', tip: 'Fill a rectangle of cells with blanks in the background color, or with the chosen glyph.' },
-  { id: 'brush', label: 'Brush', key: 'B', tip: 'Attribute brush: applies only the ticked attributes to the cells you drag over and leaves the characters alone.' },
-  { id: 'pick', label: 'Pick', key: 'I', tip: 'Eyedropper: takes the glyph and all attributes of a cell, then switches to the stamp.' },
-]);
+  ['select', 'V'], ['pencil', 'P'], ['stamp', 'S'], ['rect', 'R'], ['brush', 'B'], ['pick', 'I'],
+].map(([id, key]) => ({
+  id,
+  key,
+  get label() {
+    return t(`editor.tool.${id}.label`);
+  },
+  get tip() {
+    return t(`editor.tool.${id}.tip`);
+  },
+})));
 
 /**
  * @param {Session} session

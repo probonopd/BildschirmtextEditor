@@ -10,7 +10,8 @@
  */
 
 import { el, clear } from './dom.js';
-import { hex2, byteRoles, detail, CATEGORY_NAMES } from './format.js';
+import { t, pick } from './i18n.js';
+import { hex2, byteRoles, detail, noteText, modeName, CATEGORY_NAMES } from './format.js';
 
 /** @typedef {import('./model.js').AppState} AppState */
 /** @typedef {ReturnType<typeof import('./state.js').createStore<AppState>>} Store */
@@ -26,14 +27,13 @@ export function createExplain(root, store) {
     const index = app.hoverToken ?? app.selToken;
     const doc = app.doc;
     if (!doc || index === null || !doc.tokens[index]) {
-      root.append(el('p', { class: 'hint', text: 'Select a token in the byte list or a cell on the page to see what it does.' }));
+      root.append(el('p', { class: 'hint', text: t('viewer.explain.empty') }));
       return;
     }
-    const t = doc.tokens[index];
+    const tok = doc.tokens[index];
     const entry = doc.entries[index];
-    const lang = app.lang;
-    const raw = doc.bytes.subarray(t.offset, t.offset + t.length);
-    const roles = byteRoles(t);
+    const raw = doc.bytes.subarray(tok.offset, tok.offset + tok.length);
+    const roles = byteRoles(tok);
 
     const bytes = el('div', { class: 'bytes' });
     raw.forEach((b, i) => {
@@ -47,25 +47,25 @@ export function createExplain(root, store) {
         el('span', { class: 'br', text: roles[i] ?? '' })));
     });
     if (raw.length > 24) {
-      bytes.append(el('div', { class: 'byte more', text: `... ${raw.length - 24} more bytes` }));
+      bytes.append(el('div', { class: 'byte more', text: t('viewer.explain.moreBytes', { count: raw.length - 24 }) }));
     }
 
     const trace = doc.traces[index];
     root.append(el('div', { class: 'explain-body' },
       el('div', { class: `explain-head cat-${entry.category}` },
         el('span', { class: 'mn', text: entry.mnemonic || '-' }),
-        el('h3', { text: entry.name[lang] }),
+        el('h3', { text: pick(entry.name) }),
         el('span', { class: 'chip', text: CATEGORY_NAMES[entry.category] ?? entry.category }),
-        el('span', { class: 'chip', text: `token ${index}, offset ${t.offset}, ${t.length} byte${t.length === 1 ? '' : 's'}` }),
-        detail(t) ? el('span', { class: 'chip', text: detail(t) }) : null,
-        el('span', { class: 'chip', text: `${doc.modes[index]} attributes` })),
-      el('p', { class: 'short', text: entry.short[lang] }),
-      el('p', { class: 'long', text: entry.long[lang] }),
+        el('span', { class: 'chip', text: t('viewer.explain.tokenInfo', { index, offset: tok.offset, bytes: t('viewer.bytes', { count: tok.length }) }) }),
+        detail(tok) ? el('span', { class: 'chip', text: detail(tok) }) : null,
+        el('span', { class: 'chip', text: t('viewer.explain.modeAttributes', { mode: modeName(doc.modes[index]) }) })),
+      el('p', { class: 'short', text: pick(entry.short) }),
+      el('p', { class: 'long', text: pick(entry.long) }),
       entry.spec.length
-        ? el('p', { class: 'spec' }, 'Reference: ', ...entry.spec.map((s) => el('span', { class: 'chip', text: s })))
+        ? el('p', { class: 'spec' }, `${t('viewer.explain.reference')} `, ...entry.spec.map((s) => el('span', { class: 'chip', text: s })))
         : null,
       trace?.notes.length
-        ? el('p', { class: 'spec' }, 'Decoder notes: ', ...trace.notes.map((n) => el('span', { class: 'note', text: n })))
+        ? el('p', { class: 'spec' }, `${t('viewer.explain.notes')} `, ...trace.notes.map((n) => el('span', { class: 'note', text: noteText(n) })))
         : null,
       trace
         ? el('p', { class: 'effect', text: effectText(trace.cells) })
@@ -76,22 +76,22 @@ export function createExplain(root, store) {
   /** @param {[number, number][]} cells */
   function effectText(cells) {
     if (cells.length === 0) {
-      return 'Writes no cell: this token only changes decoder state or has no effect.';
+      return t('viewer.effect.none');
     }
     const rows = cells.filter(([, c]) => c < 0).length;
     const single = cells.length - rows;
     const parts = [];
     if (single) {
-      parts.push(`${single} cell${single === 1 ? '' : 's'}`);
+      parts.push(t('viewer.cells', { count: single }));
     }
     if (rows) {
-      parts.push(`${rows} whole row${rows === 1 ? '' : 's'}`);
+      parts.push(t('viewer.wholeRows', { count: rows }));
     }
-    return `Changes ${parts.join(' and ')} on the page.`;
+    return t('viewer.effect.changes', { what: parts.join(` ${t('viewer.effect.and')} `) });
   }
 
   store.subscribe((app, prev) => {
-    if (app.doc !== prev.doc || app.hoverToken !== prev.hoverToken || app.selToken !== prev.selToken || app.lang !== prev.lang) {
+    if (app.doc !== prev.doc || app.hoverToken !== prev.hoverToken || app.selToken !== prev.selToken) {
       refresh();
     }
   });

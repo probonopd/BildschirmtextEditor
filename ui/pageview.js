@@ -11,6 +11,7 @@
 
 import { render, WIDTH, HEIGHT } from '../core/render.js';
 import { el } from './dom.js';
+import { t } from './i18n.js';
 import { viewState, displayState } from './model.js';
 import { computeHighlight, cellKey } from './highlight.js';
 
@@ -53,7 +54,7 @@ export function createPageView(root, store) {
     class: 'page-stage',
     tabIndex: 0,
     role: 'application',
-    'aria-label': 'Page. Arrow keys move the cell selection.',
+    'aria-label': t('viewer.page.aria'),
   }, canvas, overlay);
   root.append(stage);
   const ctx2d = /** @type {CanvasRenderingContext2D} */ (canvas.getContext('2d'));

@@ -5,6 +5,23 @@
  */
 
 /**
+ * Errors with a stable code and parameters, so a user interface can show them in its own
+ * language while the English message stays the fallback for tools and logs.
+ */
+export class ServerPageError extends Error {
+  /**
+   * @param {string} code
+   * @param {Record<string, string>} params
+   * @param {string} message English text
+   */
+  constructor(code, params, message) {
+    super(message);
+    this.code = code;
+    this.params = params;
+  }
+}
+
+/**
  * @file The byte stream a bildschirmtext server sends for one stored page.
  *
  * A page set stores .cept (page content), .meta (links, flags), .pal (palette), .inc (DRCS
@@ -60,7 +77,8 @@ export function parseMeta(text, opts = {}) {
     try {
       return JSON.parse(text.replace(/,(\s*[}\]])/g, '$1'));
     } catch {
-      throw new SyntaxError(`Invalid server metadata: ${message}`);
+      // SyntaxError callers (tools) rely on stays the type; the code allows translation.
+      throw Object.assign(new SyntaxError(`Invalid server metadata: ${message}`), { code: 'serverpage.metadata', params: { message } });
     }
   }
 }
@@ -86,7 +104,7 @@ export function definePalette(palette, startColor = 16) {
       g = parseInt(hex[2], 16) << 4;
       b = parseInt(hex[3], 16) << 4;
     } else {
-      throw new Error(`incorrect palette color "${hex}"`);
+      throw new ServerPageError('serverpage.paletteColor', { color: hex }, `incorrect palette color "${hex}"`);
     }
     /** @param {number} v @param {number} n */
     const bit = (v, n) => (v >> n) & 1;
@@ -134,7 +152,7 @@ export function assembleServerPage(parts) {
   if (meta.palette) {
     const pal = /** @type {PaletteFile | undefined} */ (asObject(parts.pal));
     if (!pal) {
-      throw new Error(`The page names the palette "${meta.palette}" but no .pal file was supplied`);
+      throw new ServerPageError('serverpage.missingPalette', { name: String(meta.palette) }, `The page names the palette "${meta.palette}" but no .pal file was supplied`);
     }
     out.push(...definePalette(pal.palette, pal.start_color ?? 16));
   }
@@ -144,7 +162,7 @@ export function assembleServerPage(parts) {
   }
   if (meta.include) {
     if (!parts.include) {
-      throw new Error(`The page includes "${meta.include}" but no .inc file was supplied`);
+      throw new ServerPageError('serverpage.missingInclude', { name: String(meta.include) }, `The page includes "${meta.include}" but no .inc file was supplied`);
     }
     // the palette definition has to be terminated by a 0x1f
     if (parts.include[0] !== 0x1f) {

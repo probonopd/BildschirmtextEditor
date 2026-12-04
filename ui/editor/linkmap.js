@@ -9,6 +9,8 @@
  * keystrokes it takes to reach them from the start page.
  */
 
+import { t } from '../i18n.js';
+
 /** @typedef {import('../../core/types').LinkGraph} LinkGraph */
 
 export const NODE_W = 60;
@@ -76,7 +78,7 @@ function svg(tag, attrs = {}) {
 export function drawLinkMap(graph, start, current, onSelect) {
   const layout = layoutGraph(graph, start);
   const pad = 6;
-  const root = svg('svg', { class: 'linkmap', viewBox: `${-pad} ${-pad} ${layout.width + 2 * pad} ${layout.height + 2 * pad + 8}`, role: 'img', 'aria-label': 'Link map of the project' });
+  const root = svg('svg', { class: 'linkmap', viewBox: `${-pad} ${-pad} ${layout.width + 2 * pad} ${layout.height + 2 * pad + 8}`, role: 'img', 'aria-label': t('project.linkmap.label') });
   const defs = svg('defs');
   for (const [id, cls] of [['arrow', 'edge'], ['arrow-bad', 'edge broken']]) {
     const m = svg('marker', { id, viewBox: '0 0 8 8', refX: 7, refY: 4, markerWidth: 6, markerHeight: 6, orient: 'auto-start-reverse' });
@@ -92,7 +94,8 @@ export function drawLinkMap(graph, start, current, onSelect) {
       continue;
     }
     const title = svg('title');
-    title.textContent = `${e.from} --${e.key}--> ${e.to}${e.broken ? ' (page missing)' : e.implicit ? ' (implicit: next sub-page)' : ''}`;
+    const note = e.broken ? t('project.linkmap.edge.missing') : e.implicit ? t('project.linkmap.edge.implicit') : '';
+    title.textContent = [`${e.from} --${e.key}--> ${e.to}`, note ? `(${note})` : ''].filter(Boolean).join(' ');
     if (!b) {
       // A link to a page that does not exist: a short stub, so the break is visible.
       const g = svg('g', { class: 'edge broken' });
@@ -117,7 +120,8 @@ export function drawLinkMap(graph, start, current, onSelect) {
     const label = svg('text', { x: NODE_W / 2, y: NODE_H / 2 + 3.5, 'text-anchor': 'middle' });
     label.textContent = n.id;
     const title = svg('title');
-    title.textContent = `${n.id}: ${n.title}${n.start ? ' (start page)' : ''}${n.external ? ' (outside this project)' : !n.reachable ? ' (not reachable by links)' : ''}`;
+    const notes = [n.start ? t('project.linkmap.node.start') : '', n.external ? t('project.linkmap.node.external') : !n.reachable ? t('project.linkmap.node.unreachable') : ''].filter(Boolean);
+    title.textContent = [`${n.id}: ${n.title}`, ...notes.map((x) => `(${x})`)].join(' ');
     g.append(label, title);
     if (!n.external) {
       g.addEventListener('click', () => onSelect(n.id));

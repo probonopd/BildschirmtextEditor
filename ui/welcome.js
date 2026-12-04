@@ -10,6 +10,7 @@
  * a Btx page looks like (title bar, numbered choices, a mosaic graphic, hint bar).
  */
 
+import { t } from './i18n.js';
 import { menuPage } from '../core/templates.js';
 import { applyOp } from '../core/edit.js';
 
@@ -21,16 +22,16 @@ const SKYLINE_BLOCKS = [0x70, 0x7c, 0x5f];
 /** @returns {import('../core/types').PageDocument} */
 export function welcomeDocument() {
   const doc = menuPage({
-    title: 'Bildschirmtext Editor',
-    subtitle: 'Seiten bauen, Bytes verstehen',
+    title: 'Bildschirmtext Editor', // i18n-ok
+    subtitle: t('app.welcome.subtitle'),
     items: [
-      { key: '1', label: 'Beispielseiten', target: '1a' },
-      { key: '2', label: 'Neue Seite', target: '2a' },
-      { key: '3', label: 'Bild importieren', target: '3a' },
-      { key: '4', label: 'Lehrgang', target: '4a' },
+      { key: '1', label: t('app.welcome.samples'), target: '1a' },
+      { key: '2', label: t('app.welcome.new'), target: '2a' },
+      { key: '3', label: t('app.welcome.import'), target: '3a' },
+      { key: '4', label: t('app.welcome.tutorial'), target: '4a' },
     ],
     leaders: true,
-    hint: 'Ihre Wahl',
+    hint: t('app.welcome.hint'),
   });
   // A skyline made of block mosaics: one foreground color per cell is all the format allows,
   // which is why the bars are colored cell by cell.

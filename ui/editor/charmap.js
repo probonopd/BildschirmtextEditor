@@ -13,6 +13,8 @@
  * own. A character that has none of these forms cannot be typed into a page.
  */
 
+import { t } from '../i18n.js';
+
 /** @typedef {import('../../core/types').Glyph} Glyph */
 
 /** G2 graphic characters, by code (reference 4.2). Codes 0x41-0x4F are diacritics, not listed. */
@@ -48,16 +50,32 @@ const ISOLATED_MARK = /** @type {Record<number, string>} */ ({
 /** @type {Map<string, number>} */
 const G2_CODE_OF_CHAR = new Map(Object.entries(G2_CHARS).map(([code, ch]) => [ch, Number(code)]));
 
-/** Names of the diacritics, for tooltips and the character picker. */
-export const DIACRITIC_NAMES = /** @type {Record<number, string>} */ ({
-  0x41: 'grave', 0x42: 'acute', 0x43: 'circumflex', 0x44: 'tilde', 0x45: 'macron', 0x46: 'breve',
-  0x47: 'dot above', 0x48: 'diaeresis (umlaut)', 0x4a: 'ring', 0x4b: 'cedilla', 0x4d: 'double acute',
-  0x4e: 'ogonek', 0x4f: 'caron',
-});
+/** G2 codes of the non-spacing marks; their names are in the dictionaries. */
+const DIACRITIC_CODES = new Set([0x41, 0x42, 0x43, 0x44, 0x45, 0x46, 0x47, 0x48, 0x4a, 0x4b, 0x4d, 0x4e, 0x4f]);
+
+/** Character sets that have a translated name; any other id is shown as it is. */
+const CHARSET_IDS = new Set(['primary', 'mosaic2', 'supplementary', 'mosaic3', 'drcs', 'greek', 'unknown']);
 
 /** @param {number} code */
 export function isDiacriticCode(code) {
-  return code in DIACRITIC_NAMES;
+  return DIACRITIC_CODES.has(code);
+}
+
+/**
+ * Name of a diacritic for tooltips and the character picker.
+ * @param {number} code a code accepted by isDiacriticCode
+ * @returns {string}
+ */
+export function diacriticName(code) {
+  return t(`editor.diacritic.${code.toString(16)}`);
+}
+
+/**
+ * @param {string} set character set id of a glyph
+ * @returns {string}
+ */
+export function charsetName(set) {
+  return CHARSET_IDS.has(set) ? t(`editor.charset.${set}`) : set;
 }
 
 /**

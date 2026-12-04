@@ -12,7 +12,8 @@
 
 import { el, clear } from './dom.js';
 import { viewState } from './model.js';
-import { rgbCss, rgbHex, CHARSET_NAMES } from './format.js';
+import { t } from './i18n.js';
+import { rgbCss, rgbHex, CHARSET_NAMES, colorName, flashName, sizeName, modeName, onOff } from './format.js';
 import { TRANSPARENT } from '../core/terminal.js';
 
 /** @typedef {import('./model.js').AppState} AppState */
@@ -44,18 +45,18 @@ export function createStatePanel(root, store) {
     clear(root);
     const s = viewState(app);
     if (!s) {
-      root.append(el('p', { class: 'hint', text: 'No page loaded.' }));
+      root.append(el('p', { class: 'hint', text: t('viewer.state.empty') }));
       return;
     }
-    const colorLabel = (/** @type {number} */ i) => (i === TRANSPARENT ? `${i} (transparent)` : String(i));
+    const colorLabel = (/** @type {number} */ i) => (i === TRANSPARENT ? `${i} (${t('viewer.color.transparent')})` : String(i));
     const p = s.parallel;
 
     const g = s.g.map((set, i) => `G${i} = ${CHARSET_NAMES[set] ?? set}${set === 'drcs' && s.gDrcs[i] ? ` ${s.gDrcs[i]}` : ''}`);
 
     // Color map: 32 entries; 0-7 are the default colors, 8 is transparent, 16-31 usually come from a palette.
-    const map = el('div', { class: 'cmap', role: 'img', 'aria-label': 'Color map, 32 entries' });
+    const map = el('div', { class: 'cmap', role: 'img', 'aria-label': t('viewer.state.colorMapAria') });
     s.colorMap.forEach((rgb, i) => {
-      const cellEl = el('span', { class: `cm${i === TRANSPARENT ? ' transparent' : ''}`, title: `${i}: ${i === TRANSPARENT ? 'transparent' : rgbHex(rgb)}`, text: String(i) });
+      const cellEl = el('span', { class: `cm${i === TRANSPARENT ? ' transparent' : ''}`, title: `${i}: ${i === TRANSPARENT ? t('viewer.color.transparent') : rgbHex(rgb)}`, text: String(i) });
       if (i !== TRANSPARENT) {
         cellEl.style.background = rgbCss(rgb);
         const lum = 0.3 * rgb[0] + 0.59 * rgb[1] + 0.11 * rgb[2];
@@ -65,11 +66,11 @@ export function createStatePanel(root, store) {
     });
 
     const cluts = el('div', { class: 'cluts' });
-    s.cluts.forEach((table, t) => {
-      const line = el('div', { class: `clut${t === s.clut ? ' active' : ''}` }, el('span', { class: 'k', text: `CLUT ${t}${t === s.clut ? ' (invoked)' : ''}` }));
+    s.cluts.forEach((table, n) => {
+      const line = el('div', { class: `clut${n === s.clut ? ' active' : ''}` }, el('span', { class: 'k', text: `CLUT ${n}${n === s.clut ? ` (${t('viewer.state.invoked')})` : ''}` })); // i18n-ok table name
       for (const index of table) {
         const rgb = s.colorMap[index];
-        const box = swatch(rgb, `entry ${index}`);
+        const box = swatch(rgb, t('viewer.state.entry', { index }));
         if (index === TRANSPARENT) {
           box.classList.add('transparent');
           box.style.background = '';
@@ -82,29 +83,29 @@ export function createStatePanel(root, store) {
     const drcsKeys = Object.keys(s.drcs);
     const drcs = el('div', { class: 'drcs' });
     if (drcsKeys.length === 0) {
-      drcs.append(el('p', { class: 'hint', text: 'No downloaded characters yet.' }));
+      drcs.append(el('p', { class: 'hint', text: t('viewer.state.noDrcs') }));
     }
     for (const key of drcsKeys) {
       drcs.append(drcsThumb(s, key));
     }
 
     root.append(
-      row('Cursor', `row ${s.cursor.row + 1}, col ${s.cursor.col + 1}`, s.cursor.visible ? '' : ' (hidden)'),
-      row('Attributes', s.mode, s.mode === 'serial' ? ' (attributes take a cell and last to the row end)' : ' (attributes are stored in every cell)'),
-      row('Serial mosaic (L set)', s.lset ? 'on' : 'off', s.hold ? ', hold mosaic' : ''),
-      row('Invoked', `GL = G${s.gl}, GR = G${s.gr}`, s.singleShift ? `, single shift G${s.singleShift}` : ''),
-      el('div', { class: 'kv' }, el('span', { class: 'k', text: 'Sets' }), el('span', { class: 'v' }, ...g.map((t) => el('div', { text: t })))),
-      row('Color table', `CLUT ${s.clut}`),
-      row('Screen background', swatchWithText(s, s.screenBg)),
-      el('h4', { text: 'Parallel attribute record' }),
+      row(t('viewer.state.cursor'), t('viewer.position.cell', { row: s.cursor.row + 1, col: s.cursor.col + 1 }), s.cursor.visible ? '' : ` (${t('viewer.state.hidden')})`),
+      row(t('viewer.state.attributes'), modeName(s.mode), ` (${t(s.mode === 'serial' ? 'viewer.state.serialNote' : 'viewer.state.parallelNote')})`),
+      row(t('viewer.state.lset'), onOff(s.lset), s.hold ? `, ${t('viewer.state.hold')}` : ''),
+      row(t('viewer.state.invokedSets'), `GL = G${s.gl}, GR = G${s.gr}`, s.singleShift ? `, ${t('viewer.state.singleShift', { register: s.singleShift })}` : ''),
+      el('div', { class: 'kv' }, el('span', { class: 'k', text: t('viewer.state.sets') }), el('span', { class: 'v' }, ...g.map((line) => el('div', { text: line })))),
+      row(t('viewer.state.colorTable'), `CLUT ${s.clut}`),
+      row(t('viewer.state.screenBg'), swatchWithText(s, s.screenBg)),
+      el('h4', { text: t('viewer.state.parallelRecord') }),
       el('div', { class: 'kv' }, el('span', { class: 'v' },
-        `fg ${colorLabel(p.fg)}, bg ${colorLabel(p.bg)}, size ${p.size}, flash ${p.flash}`,
-        p.conceal ? ', conceal' : '', p.lined ? ', lined' : '', p.invert ? ', invert' : '', p.box ? ', box' : '')),
-      el('h4', { text: 'Color map (32 entries)' }),
+        t('viewer.state.recordMain', { fg: colorLabel(p.fg), bg: colorLabel(p.bg), size: sizeName(p.size), flash: flashName(p.flash) }),
+        p.conceal ? `, ${t('viewer.attr.conceal')}` : '', p.lined ? `, ${t('viewer.attr.lined')}` : '', p.invert ? `, ${t('viewer.attr.invert')}` : '', p.box ? `, ${t('viewer.attr.box')}` : '')),
+      el('h4', { text: t('viewer.state.colorMap') }),
       map,
-      el('h4', { text: 'Color tables' }),
+      el('h4', { text: t('viewer.state.colorTables') }),
       cluts,
-      el('h4', { text: 'DRCS sets' }),
+      el('h4', { text: t('viewer.state.drcsSets') }),
       drcs);
   }
 
@@ -119,7 +120,7 @@ export function createStatePanel(root, store) {
       box.classList.add('transparent');
       box.style.background = '';
     }
-    return el('span', { class: 'swatch-wrap' }, box, el('span', { text: index === TRANSPARENT ? `${index} transparent` : `${index} ${rgbHex(rgb)}` }));
+    return el('span', { class: 'swatch-wrap' }, box, el('span', { text: index === TRANSPARENT ? `${index} ${t('viewer.color.transparent')}` : `${index} ${[colorName(index), rgbHex(rgb)].filter(Boolean).join(' ')}` }));
   }
 
   /**
@@ -155,7 +156,7 @@ export function createStatePanel(root, store) {
       }
     });
     return el('div', { class: 'drcs-set' },
-      el('div', { class: 'k', text: `Set ${key}: ${codes.length} characters, ${set.width} x ${set.height}, ${set.bits} bit` }),
+      el('div', { class: 'k', text: t('viewer.state.drcsSet', { key, characters: t('viewer.characters', { count: codes.length }), width: set.width, height: set.height, bits: set.bits }) }),
       canvas);
   }
 

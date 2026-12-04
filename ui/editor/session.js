@@ -15,6 +15,7 @@ import { createDocument } from '../../core/document.js';
 import { createStore } from '../state.js';
 import { viewState } from '../model.js';
 import { attributesFrom } from './ops.js';
+import { t } from '../i18n.js';
 
 /** @typedef {import('../../core/types').PageDocument} PageDocument */
 /** @typedef {import('../../core/types').EditOp} EditOp */
@@ -87,7 +88,7 @@ function initialEditorState() {
 export function createSession(app) {
   let doc = createDocument();
   let history = new History(doc);
-  let name = 'untitled';
+  let name = t('editor.untitled');
   let dirty = false;
   /** @type {EditOp[] | null} */
   let stroke = null;

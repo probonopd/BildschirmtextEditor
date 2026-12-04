@@ -11,6 +11,8 @@
  */
 
 import { el } from '../dom.js';
+import { t } from '../i18n.js';
+import { importText, errorText } from './core-text.js';
 import { render, WIDTH, HEIGHT } from '../../core/render.js';
 import { importImage, previewImport, estimateBytes } from '../../core/imageimport.js';
 
@@ -19,13 +21,8 @@ import { importImage, previewImport, estimateBytes } from '../../core/imageimpor
 const MAX_SOURCE = 640;
 const CALC_DELAY_MS = 200;
 
-/** @type {[string, string][]} */
-const MODES = [
-  ['mosaic', 'Mosaic (2 x 3 blocks per cell, no limit)'],
-  ['12x10x1', 'Custom characters 12 x 10, 2 colors'],
-  ['12x10x4', 'Custom characters 12 x 10, 4 colors'],
-  ['6x10x16', 'Custom characters 6 x 10, 16 colors'],
-];
+/** Mode ids as core/imageimport.js knows them; the labels come from the dictionary. */
+const MODES = ['mosaic', '12x10x1', '12x10x4', '6x10x16'];
 
 /** @param {Blob} file @returns {Promise<{width: number, height: number, data: Uint8ClampedArray}>} */
 async function decodeImage(file) {
@@ -45,43 +42,43 @@ async function decodeImage(file) {
  * @returns {{open: (file?: Blob) => void}}
  */
 export function createImageImport(session) {
-  const dialog = /** @type {HTMLDialogElement} */ (el('dialog', { class: 'import-dialog', 'aria-label': 'Import image' }));
+  const dialog = /** @type {HTMLDialogElement} */ (el('dialog', { class: 'import-dialog', 'aria-label': t('project.image.title') }));
   document.body.append(dialog);
 
-  const mode = /** @type {HTMLSelectElement} */ (el('select', { 'aria-label': 'Mode' }, ...MODES.map(([v, l]) => el('option', { value: v, text: l }))));
-  const dither = /** @type {HTMLSelectElement} */ (el('select', { 'aria-label': 'Dithering' },
-    el('option', { value: 'atkinson', text: 'Atkinson (clean, high contrast)' }),
-    el('option', { value: 'fs', text: 'Floyd-Steinberg (smooth)' }),
-    el('option', { value: 'ordered', text: 'Ordered (pattern)' }),
-    el('option', { value: 'none', text: 'None' })));
-  const fit = /** @type {HTMLSelectElement} */ (el('select', { 'aria-label': 'Fit' },
-    el('option', { value: 'stretch', text: 'Stretch to the area' }),
-    el('option', { value: 'contain', text: 'Fit inside, keep proportions' }),
-    el('option', { value: 'cover', text: 'Fill, crop the rest' })));
+  const mode = /** @type {HTMLSelectElement} */ (el('select', { 'aria-label': t('project.image.mode') }, ...MODES.map((v) => el('option', { value: v, text: t(`project.image.mode.${v}`) }))));
+  const dither = /** @type {HTMLSelectElement} */ (el('select', { 'aria-label': t('project.image.dither') },
+    el('option', { value: 'atkinson', text: t('project.image.dither.atkinson') }),
+    el('option', { value: 'fs', text: t('project.image.dither.fs') }),
+    el('option', { value: 'ordered', text: t('project.image.dither.ordered') }),
+    el('option', { value: 'none', text: t('project.image.dither.none') })));
+  const fit = /** @type {HTMLSelectElement} */ (el('select', { 'aria-label': t('project.image.fit') },
+    el('option', { value: 'stretch', text: t('project.image.fit.stretch') }),
+    el('option', { value: 'contain', text: t('project.image.fit.contain') }),
+    el('option', { value: 'cover', text: t('project.image.fit.cover') })));
   const adaptive = /** @type {HTMLInputElement} */ (el('input', { type: 'checkbox' }));
-  const overflow = /** @type {HTMLSelectElement} */ (el('select', { 'aria-label': 'Too many characters' },
-    el('option', { value: 'report', text: 'report it and stop' }),
-    el('option', { value: 'merge', text: 'merge similar characters' })));
+  const overflow = /** @type {HTMLSelectElement} */ (el('select', { 'aria-label': t('project.image.overflow') },
+    el('option', { value: 'report', text: t('project.image.overflow.report') }),
+    el('option', { value: 'merge', text: t('project.image.overflow.merge') })));
   const area = el('span', { class: 'hint' });
   const before = /** @type {HTMLCanvasElement} */ (el('canvas', { class: 'import-canvas', width: WIDTH, height: HEIGHT }));
   const after = /** @type {HTMLCanvasElement} */ (el('canvas', { class: 'import-canvas', width: WIDTH, height: HEIGHT }));
   const stats = el('div', { class: 'import-stats', role: 'status' });
-  const apply = /** @type {HTMLButtonElement} */ (el('button', { class: 'btn', type: 'button', text: 'Apply' }));
-  const picker = /** @type {HTMLInputElement} */ (el('input', { type: 'file', accept: 'image/*', 'aria-label': 'Choose picture' }));
-  const drop = el('div', { class: 'import-drop', text: 'Drop a picture here, paste one (Ctrl+V), or choose a file:' }, picker);
+  const apply = /** @type {HTMLButtonElement} */ (el('button', { class: 'btn', type: 'button', text: t('project.image.apply') }));
+  const picker = /** @type {HTMLInputElement} */ (el('input', { type: 'file', accept: 'image/*', 'aria-label': t('project.image.choose') }));
+  const drop = el('div', { class: 'import-drop', text: t('project.image.drop') }, picker);
 
   dialog.append(
-    el('div', { class: 'dialog-head' }, el('h3', { text: 'Import image' }), el('button', { class: 'btn small', type: 'button', text: 'Close', onclick: () => dialog.close() })),
+    el('div', { class: 'dialog-head' }, el('h3', { text: t('project.image.title') }), el('button', { class: 'btn small', type: 'button', text: t('project.image.close'), onclick: () => dialog.close() })),
     drop,
     el('div', { class: 'import-options' },
-      el('label', {}, 'Mode ', mode), el('label', {}, 'Dithering ', dither), el('label', {}, 'Fit ', fit),
-      el('label', { class: 'check', title: 'Mosaic and 2-color characters: define colors 16-31 from the picture and use them' }, adaptive, 'adaptive colors'),
-      el('label', {}, 'If too many characters ', overflow), area),
+      el('label', {}, `${t('project.image.mode')} `, mode), el('label', {}, `${t('project.image.dither')} `, dither), el('label', {}, `${t('project.image.fit')} `, fit),
+      el('label', { class: 'check', title: t('project.image.adaptive.title') }, adaptive, t('project.image.adaptive')),
+      el('label', {}, `${t('project.image.overflow.label')} `, overflow), area),
     el('div', { class: 'import-previews' },
-      el('figure', {}, el('figcaption', { text: 'Before' }), before),
-      el('figure', {}, el('figcaption', { text: 'After' }), after)),
+      el('figure', {}, el('figcaption', { text: t('project.image.before') }), before),
+      el('figure', {}, el('figcaption', { text: t('project.image.after') }), after)),
     stats,
-    el('div', { class: 'row-gap' }, apply, el('button', { class: 'btn', type: 'button', text: 'Cancel', onclick: () => dialog.close() })));
+    el('div', { class: 'row-gap' }, apply, el('button', { class: 'btn', type: 'button', text: t('project.image.cancel'), onclick: () => dialog.close() })));
 
   /** @type {Awaited<ReturnType<typeof decodeImage>> | null} */
   let image = null;
@@ -100,9 +97,9 @@ export function createImageImport(session) {
   function cost(doc) {
     try {
       const e = estimateBytes(doc);
-      return `${e.bytes} bytes, ${e.seconds.toFixed(1)} s at 1200 bit/s`;
+      return t('project.image.cost', { bytes: e.bytes, seconds: e.seconds.toFixed(1) });
     } catch {
-      return 'cannot be encoded';
+      return t('project.image.cost.none');
     }
   }
 
@@ -114,7 +111,7 @@ export function createImageImport(session) {
     const doc = session.doc;
     const sel = session.ed.get().selection;
     const target = sel ? { row: sel.r0, col: sel.c0, rows: sel.r1 - sel.r0 + 1, cols: sel.c1 - sel.c0 + 1 } : {};
-    area.textContent = sel ? `Area: selection, ${target.rows} x ${target.cols} cells` : 'Area: the whole page';
+    area.textContent = sel ? t('project.image.area.selection', { rows: sel.r1 - sel.r0 + 1, cols: sel.c1 - sel.c0 + 1 }) : t('project.image.area.page');
     try {
       result = importImage(doc, image, {
         mode: /** @type {any} */ (mode.value),
@@ -126,7 +123,7 @@ export function createImageImport(session) {
       });
     } catch (e) {
       result = null;
-      stats.textContent = e instanceof Error ? e.message : String(e);
+      stats.textContent = errorText(e);
       apply.disabled = true;
       return;
     }
@@ -135,9 +132,9 @@ export function createImageImport(session) {
     draw(after, preview);
     const s = result.stats;
     stats.replaceChildren(
-      el('p', { text: result.message }),
-      el('p', { class: 'hint', text: `Before: ${cost(doc)}. After: ${cost(preview)}.` }),
-      el('p', { class: 'hint', text: s.mode === 'mosaic' ? `${s.colors} colors on the area, error ${s.error.toFixed(1)}` : `${s.characters} characters (${s.charactersNeeded} needed, ${s.charactersAvailable} fit), ${s.codesUsed} of ${s.codesAvailable} code positions, ${s.colors} colors, error ${s.error.toFixed(1)}${s.merged ? `, ${s.merged} merged` : ''}` }));
+      el('p', { text: importText(result.message) }),
+      el('p', { class: 'hint', text: t('project.image.cost.line', { before: cost(doc), after: cost(preview) }) }),
+      el('p', { class: 'hint', text: s.mode === 'mosaic' ? t('project.image.stats.mosaic', { colors: s.colors, error: s.error.toFixed(1) }) : `${t('project.image.stats.drcs', { characters: s.characters, needed: s.charactersNeeded, available: s.charactersAvailable, used: s.codesUsed, codes: s.codesAvailable, colors: s.colors, error: s.error.toFixed(1) })}${s.merged ? t('project.image.stats.merged', { merged: s.merged }) : ''}` }));
     apply.disabled = !result.ok;
   }
 
@@ -145,7 +142,7 @@ export function createImageImport(session) {
     if (timer) {
       clearTimeout(timer);
     }
-    stats.textContent = 'Calculating...';
+    stats.textContent = t('project.image.calculating');
     timer = setTimeout(calculate, CALC_DELAY_MS);
   }
 
@@ -155,7 +152,7 @@ export function createImageImport(session) {
       image = await decodeImage(file);
       schedule();
     } catch {
-      stats.textContent = 'This file is not a picture the browser can read.';
+      stats.textContent = t('project.image.unreadable');
     }
   }
 
@@ -187,7 +184,7 @@ export function createImageImport(session) {
     if (result?.ok) {
       // One undo step for the whole picture, including color and lookup table definitions.
       session.apply({ type: 'batch', ops: result.ops });
-      session.say(`Imported picture: ${result.message}`);
+      session.say(t('project.image.imported', { message: importText(result.message) }));
       dialog.close();
     }
   });
@@ -202,7 +199,7 @@ export function createImageImport(session) {
     } else if (image) {
       schedule();
     } else {
-      stats.textContent = 'Choose a picture to start.';
+      stats.textContent = t('project.image.start');
       apply.disabled = true;
     }
   }

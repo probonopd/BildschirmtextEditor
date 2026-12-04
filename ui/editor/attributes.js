@@ -11,39 +11,31 @@
  */
 
 import { el } from '../dom.js';
+import { t } from '../i18n.js';
 
 /** @typedef {import('./session.js').Session} Session */
 
-/** @type {{value: string, label: string, tip: string}[]} */
-const SIZES = [
-  { value: 'normal', label: 'Normal', tip: 'Normal size: 8C (NSZ). One cell.' },
-  { value: 'dh', label: 'Double height', tip: 'Double height: 8D (DBH). Covers the cell below, so keep the row below free: whatever is there is hidden. Parallel mode draws it upward from the cursor, the editor stores the upper cell as origin.' },
-  { value: 'dw', label: 'Double width', tip: 'Double width: 8E (DBW). Covers the next cell to the right; the cursor advances two columns.' },
-  { value: 'ds', label: 'Double size', tip: 'Double size: 8F (DBS). Covers a block of 2 x 2 cells.' },
-];
+/** @type {{value: string, labelKey: string, tipKey: string}[]} */
+const SIZES = ['normal', 'dh', 'dw', 'ds'].map((value) => ({ value, labelKey: `editor.attr.size.${value}`, tipKey: `editor.attr.size.${value}.tip` }));
 
-/** @type {{value: string, label: string, tip: string}[]} */
+/**
+ * The control codes are not translated; the description is optional.
+ * @type {{value: string, code: string, described: boolean}[]}
+ */
 const FLASHES = [
-  { value: 'steady', label: 'Steady', tip: 'STD: 89' },
-  { value: 'normal', label: 'Flash', tip: 'FSH: 88 - 1 Hz, 50% on' },
-  { value: 'inverted', label: 'Inverted flash', tip: 'IVF: 9B 30 41 - the opposite phase of normal flash' },
-  { value: 'reduced', label: 'Reduced intensity flash', tip: 'RIF: 9B 31 41 - alternates with the paired color of the other table' },
-  { value: 'fast1', label: 'Fast flash, phase 1', tip: 'FF1: 9B 32 41 - 2 Hz, on for the first third' },
-  { value: 'fast2', label: 'Fast flash, phase 2', tip: 'FF2: 9B 33 41' },
-  { value: 'fast3', label: 'Fast flash, phase 3', tip: 'FF3: 9B 34 41' },
+  { value: 'steady', code: 'STD: 89', described: false },
+  { value: 'normal', code: 'FSH: 88', described: true },
+  { value: 'inverted', code: 'IVF: 9B 30 41', described: true },
+  { value: 'reduced', code: 'RIF: 9B 31 41', described: true },
+  { value: 'fast1', code: 'FF1: 9B 32 41', described: true },
+  { value: 'fast2', code: 'FF2: 9B 33 41', described: false },
+  { value: 'fast3', code: 'FF3: 9B 34 41', described: false },
 ];
 
-/** @type {{key: 'lined' | 'invert' | 'conceal' | 'box', label: string, tip: string}[]} */
-const TOGGLES = [
-  { key: 'lined', label: 'Lined', tip: 'Underline for text: 9A (STL) on, 99 (SPL) off. Mosaics use the separated form instead: blocks with a gap on the left and bottom.' },
-  { key: 'invert', label: 'Invert', tip: 'Swap foreground and background: 9D (IPO) on, 9C (NPO) off. Parallel mode only.' },
-  { key: 'conceal', label: 'Conceal', tip: 'Hide the character until the user reveals it: 98 (CDY) on, 9F (STC) off.' },
-  { key: 'box', label: 'Box', tip: 'Window: the cell shows video instead of the screen background. 8B (SBX) start, 8A (EBX) end.' },
-];
+/** @type {{key: 'lined' | 'invert' | 'conceal' | 'box', labelKey: string, tipKey: string}[]} */
+const TOGGLES = /** @type {const} */ (['lined', 'invert', 'conceal', 'box']).map((key) => ({ key, labelKey: `editor.attr.toggle.${key}`, tipKey: `editor.attr.toggle.${key}.tip` }));
 
-const BRUSH_LABELS = /** @type {Record<string, string>} */ ({
-  fg: 'Foreground', bg: 'Background', size: 'Size', flash: 'Flash', lined: 'Lined', invert: 'Invert', conceal: 'Conceal', box: 'Box',
-});
+const BRUSH_KEYS = ['fg', 'bg', 'size', 'flash', 'lined', 'invert', 'conceal', 'box'];
 
 /**
  * @param {HTMLElement} root
@@ -54,56 +46,57 @@ export function createAttributes(root, session) {
 
   /** @type {HTMLButtonElement[]} */
   const sizeButtons = SIZES.map((s) => {
-    const b = /** @type {HTMLButtonElement} */ (el('button', { class: 'btn small seg', type: 'button', text: s.label, title: s.tip, 'aria-pressed': 'false' }));
+    const b = /** @type {HTMLButtonElement} */ (el('button', { class: 'btn small seg', type: 'button', text: t(s.labelKey), title: t(s.tipKey), 'aria-pressed': 'false' }));
     b.addEventListener('click', () => ed.set({ size: /** @type {any} */ (s.value) }));
     return b;
   });
 
-  const flash = /** @type {HTMLSelectElement} */ (el('select', { 'aria-label': 'Flash', title: 'Flash mode' }));
+  const flash = /** @type {HTMLSelectElement} */ (el('select', { 'aria-label': t('editor.attr.flashAria'), title: t('editor.attr.flashTitle') }));
   for (const f of FLASHES) {
-    flash.append(el('option', { value: f.value, text: `${f.label} (${f.tip.split(' - ')[0]})`, title: f.tip }));
+    const label = t(`editor.attr.flash.${f.value}`);
+    flash.append(el('option', { value: f.value, text: `${label} (${f.code})`, title: f.described ? `${f.code} - ${t(`editor.attr.flash.${f.value}.tip`)}` : f.code }));
   }
   flash.addEventListener('change', () => ed.set({ flash: /** @type {any} */ (flash.value) }));
 
   /** @type {Map<string, HTMLInputElement>} */
   const toggles = new Map();
   const toggleRow = el('div', { class: 'toggle-row' });
-  for (const t of TOGGLES) {
+  for (const toggle of TOGGLES) {
     const box = /** @type {HTMLInputElement} */ (el('input', { type: 'checkbox' }));
-    box.addEventListener('change', () => ed.set({ [t.key]: box.checked }));
-    toggles.set(t.key, box);
-    toggleRow.append(el('label', { class: 'check', title: t.tip }, box, el('span', { text: t.label })));
+    box.addEventListener('change', () => ed.set({ [toggle.key]: box.checked }));
+    toggles.set(toggle.key, box);
+    toggleRow.append(el('label', { class: 'check', title: t(toggle.tipKey) }, box, el('span', { text: t(toggle.labelKey) })));
   }
 
-  const rectFill = /** @type {HTMLSelectElement} */ (el('select', { 'aria-label': 'Rectangle fill', title: 'What the rectangle tool fills with' },
-    el('option', { value: 'blank', text: 'blanks in the background color' }),
-    el('option', { value: 'glyph', text: 'the chosen glyph' })));
+  const rectFill = /** @type {HTMLSelectElement} */ (el('select', { 'aria-label': t('editor.attr.rectFillAria'), title: t('editor.attr.rectFillTitle') },
+    el('option', { value: 'blank', text: t('editor.attr.rectBlank') }),
+    el('option', { value: 'glyph', text: t('editor.attr.rectGlyph') })));
   rectFill.addEventListener('change', () => ed.set({ rectFill: /** @type {any} */ (rectFill.value) }));
 
   /** @type {Map<string, HTMLInputElement>} */
   const brushBoxes = new Map();
   const brushRow = el('div', { class: 'toggle-row' });
-  for (const key of Object.keys(BRUSH_LABELS)) {
+  for (const key of BRUSH_KEYS) {
     const box = /** @type {HTMLInputElement} */ (el('input', { type: 'checkbox' }));
     box.addEventListener('change', () => ed.set({ brush: { ...ed.get().brush, [key]: box.checked } }));
     brushBoxes.set(key, box);
-    brushRow.append(el('label', { class: 'check' }, box, el('span', { text: BRUSH_LABELS[key] })));
+    brushRow.append(el('label', { class: 'check' }, box, el('span', { text: t(`editor.attr.brush.${key}`) })));
   }
 
   root.append(
-    el('h4', { text: 'Size' }), el('div', { class: 'seg-row' }, ...sizeButtons),
-    el('h4', { text: 'Flash' }), flash,
-    el('h4', { text: 'Other attributes' }), toggleRow,
-    el('h4', { text: 'Rectangle tool fills with' }), rectFill,
-    el('h4', { text: 'Brush tool applies' }), brushRow,
-    el('p', { class: 'hint', text: 'Attributes are sent in parallel mode: one control per change, and the control takes no cell. Hover an option to see its code.' }));
+    el('h4', { text: t('editor.attr.hSize') }), el('div', { class: 'seg-row' }, ...sizeButtons),
+    el('h4', { text: t('editor.attr.hFlash') }), flash,
+    el('h4', { text: t('editor.attr.hOther') }), toggleRow,
+    el('h4', { text: t('editor.attr.hRect') }), rectFill,
+    el('h4', { text: t('editor.attr.hBrush') }), brushRow,
+    el('p', { class: 'hint', text: t('editor.attr.hint') }));
 
   function refresh() {
     const e = ed.get();
     SIZES.forEach((s, i) => sizeButtons[i].setAttribute('aria-pressed', String(e.size === s.value)));
     flash.value = e.flash;
-    for (const t of TOGGLES) {
-      /** @type {HTMLInputElement} */ (toggles.get(t.key)).checked = e[t.key];
+    for (const toggle of TOGGLES) {
+      /** @type {HTMLInputElement} */ (toggles.get(toggle.key)).checked = e[toggle.key];
     }
     rectFill.value = e.rectFill;
     for (const [k, box] of brushBoxes) {

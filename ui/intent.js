@@ -9,11 +9,24 @@
  * view: "why is this byte here".
  */
 
+import { t } from './i18n.js';
+import { positionText } from './format.js';
+
 /** @typedef {import('../core/types').Intent} Intent */
 
-/** @param {Intent} i */
+/** Every `why` code core/encoder.js emits; the viewer needs a text for each. */
+export const INTENT_CODES = [
+  'reset', 'parallel-mode', 'color-header', 'colors', 'dclut-header', 'dclut', 'drcs-header', 'drcs-patterns',
+  'screen-background', 'row-background', 'position', 'character', 'diacritic', 'repeat', 'designate', 'shift',
+  'color-table', 'foreground', 'background', 'size', 'flash', 'conceal', 'lined', 'invert', 'box', 'marked', 'protected',
+];
+
+/**
+ * @param {Intent} i
+ * @returns {string} " (row 3, column 4)" or ""
+ */
 function where(i) {
-  return i.row === undefined ? '' : i.col === undefined ? ` (row ${i.row + 1})` : ` (row ${i.row + 1}, column ${i.col + 1})`;
+  return i.row === undefined ? '' : ` (${positionText(i.row, i.col)})`;
 }
 
 /**
@@ -21,34 +34,13 @@ function where(i) {
  * @returns {string}
  */
 export function intentText(i) {
-  switch (i.why) {
-    case 'reset': return 'Start of the page: a general reset clears the screen and selects parallel attributes, so the page does not depend on what was shown before.';
-    case 'parallel-mode': return 'Selects parallel attributes again, so this part also works on its own after a server preamble.';
-    case 'color-header': return 'Announces the color definitions that follow.';
-    case 'colors': return `Redefines the color map entries ${i.row} to ${i.col}, because the page uses colors that differ from the standard ones.`;
-    case 'dclut-header': case 'dclut': return 'Sets the lookup table that maps the colors of custom characters to the color map.';
-    case 'drcs-header': return 'Announces custom characters (DRCS): size, number of colors and which character set they go to.';
-    case 'drcs-patterns': return `The dots of the custom character(s) from code ${(i.row ?? 0).toString(16).toUpperCase()}.`;
-    case 'screen-background': return 'Sets the background of the whole screen.';
-    case 'row-background': return `Sets the background of a whole row${where(i)}.`;
-    case 'position': return `Moves the cursor${where(i)}: the encoder only writes cells that differ from what the screen shows, so it jumps over the rest.`;
-    case 'character': return `Writes the character of this cell${where(i)}.`;
-    case 'diacritic': return `Writes the accent mark that combines with the letter after it${where(i)}.`;
-    case 'repeat': return `Repeats the last character instead of sending it again${where(i)}.`;
-    case 'designate': return `Loads a character set into a register so the next character can come from it${where(i)}.`;
-    case 'shift': return `Shifts the register with the needed character set into use${where(i)}.`;
-    case 'color-table': return `Switches the color table, because the next color is not in the current one${where(i)}.`;
-    case 'foreground': return `Sets the foreground color${where(i)}.`;
-    case 'background': return `Sets the background color${where(i)}.`;
-    case 'size': return `Sets the character size${where(i)}.`;
-    case 'flash': return `Sets the flash mode${where(i)}.`;
-    case 'conceal': return `Conceals or reveals characters${where(i)}.`;
-    case 'lined': return `Switches lining on or off${where(i)} (on mosaics: separated blocks).`;
-    case 'invert': return `Switches inverted polarity on or off${where(i)}.`;
-    case 'box': return `Starts or ends a box${where(i)}.`;
-    case 'marked': case 'protected': return `Sets the ${i.why} attribute${where(i)}.`;
-    default: return `${i.why}${where(i)}`;
-  }
+  // The 'colors' and 'drcs-patterns' texts carry numbers that the encoder stores in row and col.
+  return t(`viewer.intent.${i.why}`, {
+    where: where(i),
+    first: i.row ?? 0,
+    last: i.col ?? 0,
+    code: (i.row ?? 0).toString(16).toUpperCase(),
+  });
 }
 
 /**

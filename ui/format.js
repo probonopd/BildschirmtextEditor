@@ -6,6 +6,8 @@
 
 /** @file Text helpers shared by the panels. */
 
+import { t, getLang } from './i18n.js';
+
 /** @typedef {import('../core/types').Token} Token */
 /** @typedef {import('../core/types').Glyph} Glyph */
 /** @typedef {import('../core/types').Rgb} Rgb */
@@ -37,121 +39,184 @@ export function rgbHex(rgb) {
   return '#' + rgb.map((v) => hex2(v)).join('').toLowerCase();
 }
 
-/** @type {Record<string, string>} */
-export const CHARSET_NAMES = {
-  primary: 'Primary set (G0)',
-  mosaic2: 'Mosaic set 2 (block mosaics)',
-  supplementary: 'Supplementary set (G2)',
-  mosaic3: 'Mosaic set 3 (G3)',
-  drcs: 'DRCS (downloaded)',
-  greek: 'Greek',
-  unknown: 'Unknown set',
-};
+/** Character set ids as the decoder reports them. */
+export const CHARSET_IDS = ['primary', 'mosaic2', 'supplementary', 'mosaic3', 'drcs', 'greek', 'unknown'];
 
-/** @type {Record<string, string>} */
-export const CATEGORY_NAMES = {
-  cursor: 'Cursor',
-  charset: 'Character sets',
-  attribute: 'Attributes',
-  color: 'Color',
-  format: 'Format',
-  reset: 'Reset',
-  drcs: 'DRCS',
-  definition: 'Definition',
-  device: 'Device',
-  protocol: 'Protocol',
-  text: 'Text',
-  other: 'Other',
-};
+/** Catalog categories (core/catalog.js). */
+export const CATEGORY_IDS = ['cursor', 'charset', 'attribute', 'color', 'format', 'reset', 'drcs', 'definition', 'device', 'protocol', 'text', 'other'];
+
+/** Every note code core/terminal.js can put into a trace; the viewer needs a text for each. */
+export const NOTE_CODES = [
+  'service-break-ended', 'repeat-without-character', 'unknown-set', 'diacritic-dropped', 'double-height-top-row',
+  'double-width-last-column', 'protected', 'not-a-full-attribute', 'bad-scroll-area', 'csi-no-effect',
+  'no-service-break', 'unknown-reset', 'format-unsupported', 'unit-not-displayed', 'drcs-runlength-unsupported',
+  'drcs-extended-header-unsupported', 'drcs-bad-byte', 'color-entry-fixed',
+];
+
+export const SIZE_IDS = ['normal', 'dh', 'dw', 'ds'];
+export const FLASH_IDS = ['steady', 'normal', 'inverted', 'reduced', 'fast1', 'fast2', 'fast3'];
+
+/**
+ * The tables are built when the module loads: switching the language reloads the page, so
+ * they never go stale.
+ * @param {string[]} ids
+ * @param {string} prefix
+ * @returns {Record<string, string>}
+ */
+function names(ids, prefix) {
+  return Object.fromEntries(ids.map((id) => [id, t(`${prefix}.${id}`)]));
+}
+
+export const CHARSET_NAMES = names(CHARSET_IDS, 'viewer.charset');
+// "other" is stored as "rest": the key suffix .other is reserved for plural variants (ui/i18n.js).
+export const CATEGORY_NAMES = Object.fromEntries(CATEGORY_IDS.map((id) => [id, t(`viewer.category.${id === 'other' ? 'rest' : id}`)]));
+
+/** @param {string} text decoder note code (NOTE_CODES) */
+export function noteText(text) {
+  return t(`viewer.note.${text}`);
+}
+
+/** @param {string} size Size from core/types.d.ts */
+export function sizeName(size) {
+  return t(`viewer.size.${size}`);
+}
+
+/** @param {string} flash Flash from core/types.d.ts */
+export function flashName(flash) {
+  return t(`viewer.flash.${flash}`);
+}
+
+/** @param {string} mode 'serial' or 'parallel' */
+export function modeName(mode) {
+  return t(`viewer.mode.${mode}`);
+}
+
+/** @param {boolean} on */
+export function onOff(on) {
+  return t(on ? 'viewer.on' : 'viewer.off');
+}
+
+/**
+ * Name of one of the eight default colors; later map entries are free definitions and have none.
+ * @param {number} index color map index
+ * @returns {string}
+ */
+export function colorName(index) {
+  return index >= 0 && index < 8 ? t(`viewer.color.${index}`) : '';
+}
+
+/**
+ * @param {number} value
+ * @param {number} digits fraction digits
+ * @returns {string} with the decimal separator of the language
+ */
+export function formatNumber(value, digits) {
+  return value.toLocaleString(getLang(), { minimumFractionDigits: digits, maximumFractionDigits: digits });
+}
+
+/**
+ * "N bytes, M tokens, s at 1200 bit/s" for the header of the byte view.
+ * @param {number} bytes
+ * @param {number} tokens
+ */
+export function byteSummary(bytes, tokens) {
+  // 10 bits per byte: start, 8 data, stop bit on the 1200 baud downlink.
+  return t('viewer.summary', { bytes: t('viewer.bytes', { count: bytes }), tokens: t('viewer.tokens', { count: tokens }), seconds: formatNumber((bytes * 10) / 1200, 1) });
+}
+
+/** @param {number} row 0-based @param {number} [col] 0-based */
+export function positionText(row, col) {
+  return col === undefined ? t('viewer.position.row', { row: row + 1 }) : t('viewer.position.cell', { row: row + 1, col: col + 1 });
+}
 
 /**
  * @param {Glyph} g
  * @returns {string}
  */
 export function describeGlyph(g) {
-  let text = `${CHARSET_NAMES[g.set] ?? g.set}, code 0x${hex2(g.code)}`;
+  let text = t('viewer.glyph.code', { set: CHARSET_NAMES[g.set] ?? g.set, code: hex2(g.code) });
   if (g.set === 'primary' && g.code >= 0x20 && g.code < 0x7f) {
     text += ` "${String.fromCharCode(g.code)}"`;
   }
   if (g.diacritic) {
-    text += ` + diacritic 0x${hex2(g.diacritic)}`;
+    text += t('viewer.glyph.diacritic', { code: hex2(g.diacritic) });
   }
   if (g.drcs) {
-    text += ` (set ${g.drcs})`;
+    text += t('viewer.glyph.drcsSet', { set: g.drcs });
   }
   return text;
 }
 
 /**
  * Parameters worth showing next to a token's name.
- * @param {Token} t
+ * @param {Token} tok
  * @returns {string}
  */
-export function detail(t) {
-  switch (t.kind) {
-    case 'apa': return `row ${t.row}, col ${t.col}`;
-    case 'repeat': return `x ${t.count}`;
-    case 'csi': return t.params.map((p) => (p === null ? '' : String(p))).join(';');
-    case 'designate': return `G${t.register} = ${t.set}`;
-    case 'shift': return `G${t.register} into ${t.area}`;
-    case 'c1select': return t.mode;
-    case 'fullattr': return t.scope;
-    case 'reset': return t.row ? `row ${t.row}` : '';
-    case 'unit': return `${t.payload.length} byte${t.payload.length === 1 ? '' : 's'}`;
-    case 'format': return t.columns ? `${t.columns} x ${t.rows}` : '';
+export function detail(tok) {
+  switch (tok.kind) {
+    case 'apa': return t('viewer.detail.apa', { row: tok.row, col: tok.col });
+    case 'repeat': return t('viewer.detail.repeat', { count: tok.count });
+    case 'csi': return tok.params.map((p) => (p === null ? '' : String(p))).join(';');
+    case 'designate': return `G${tok.register} = ${tok.set}`;
+    case 'shift': return t('viewer.detail.shift', { register: tok.register, area: tok.area });
+    case 'c1select': return modeName(tok.mode);
+    case 'fullattr': return t(`viewer.scope.${tok.scope}`);
+    case 'reset': return tok.row ? t('viewer.detail.resetRow', { row: tok.row }) : '';
+    case 'unit': return t('viewer.bytes', { count: tok.payload.length });
+    case 'format': return tok.columns ? `${tok.columns} x ${tok.rows}` : '';
     default: return '';
   }
 }
 
 /**
  * Names the role of each byte of a token, for the explain panel.
- * @param {Token} t
+ * @param {Token} tok
  * @returns {string[]} one label per byte
  */
-export function byteRoles(t) {
+export function byteRoles(tok) {
   /** @type {string[]} */
   const roles = [];
-  const n = t.length;
-  switch (t.kind) {
+  const n = tok.length;
+  switch (tok.kind) {
     case 'char':
-      roles.push(t.byte >= 0xa0 ? 'graphic byte (GR)' : 'graphic byte (GL)');
+      roles.push(t(tok.byte >= 0xa0 ? 'viewer.role.graphicGr' : 'viewer.role.graphicGl'));
       break;
     case 'c0':
-      roles.push('C0 control');
+      roles.push(t('viewer.role.c0'));
       break;
     case 'repeat':
-      roles.push('RPT', `count ${t.count} (byte - 0x40)`);
+      roles.push('RPT', t('viewer.role.repeatCount', { count: tok.count }));
       break;
     case 'c1':
-      roles.push(...(t.sevenBit ? ['ESC (7-bit form)', 'C1 code (0x40-0x5F = 0x80-0x9F)'] : ['C1 control (8-bit form)']));
+      roles.push(...(tok.sevenBit ? [t('viewer.role.escSevenBit'), t('viewer.role.c1Code')] : [t('viewer.role.c1EightBit')]));
       break;
     case 'csi':
-      roles.push(...(t.sevenBit ? ['ESC', 'CSI ('] : ['CSI (8-bit form)']));
-      for (const p of t.paramBytes) {
-        roles.push(p === 0x3b ? 'parameter separator' : 'parameter digit');
+      roles.push(...(tok.sevenBit ? ['ESC', 'CSI ('] : [t('viewer.role.csiEightBit')]));
+      for (const p of tok.paramBytes) {
+        roles.push(t(p === 0x3b ? 'viewer.role.paramSeparator' : 'viewer.role.paramDigit'));
       }
-      for (let i = 0; i < t.intermediates.length; i++) {
-        roles.push('intermediate');
+      for (let i = 0; i < tok.intermediates.length; i++) {
+        roles.push(t('viewer.role.intermediate'));
       }
-      roles.push('final byte: the function');
+      roles.push(t('viewer.role.finalFunction'));
       break;
     case 'apa':
-      roles.push('US', `row ${t.row} (byte - 0x40)`, `column ${t.col} (byte - 0x40)`);
+      roles.push('US', t('viewer.role.apaRow', { row: tok.row }), t('viewer.role.apaCol', { col: tok.col }));
       break;
     case 'unit':
-      roles.push('US', 'unit type (VPCE)');
+      roles.push('US', t('viewer.role.unitType'));
       break;
     case 'reset':
-      roles.push('US', '0x2F: reset', 'operation');
-      if (t.row !== undefined) {
-        roles.push(`row ${t.row}`);
+      roles.push('US', t('viewer.role.resetMarker'), t('viewer.role.operation'));
+      if (tok.row !== undefined) {
+        roles.push(t('viewer.detail.resetRow', { row: tok.row }));
       }
       break;
     case 'format':
-      roles.push('US', '0x2D: define FORMAT');
+      roles.push('US', t('viewer.role.formatMarker'));
       break;
     case 'designate':
-      roles.push('ESC', 'register / set selector');
+      roles.push('ESC', t('viewer.role.designateSelector'));
       break;
     case 'shift':
     case 'c1select':
@@ -164,7 +229,7 @@ export function byteRoles(t) {
       break;
   }
   while (roles.length < n) {
-    roles.push(t.kind === 'unit' ? 'unit data' : 'parameter / final');
+    roles.push(t(tok.kind === 'unit' ? 'viewer.role.unitData' : 'viewer.role.paramFinal'));
   }
   return roles.slice(0, n);
 }

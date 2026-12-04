@@ -9,86 +9,83 @@
 </head>
 <body data-mode="view">
   <header class="topbar">
-    <div class="modes" role="group" aria-label="Mode">
-      <button class="btn mode" id="mode-view" type="button" aria-pressed="true" title="View: the page exactly as the byte stream makes it, with every byte explained">View</button>
-      <button class="btn mode" id="mode-edit" type="button" aria-pressed="false" title="Edit: change the page visually; the bytes are generated for you">Edit</button>
-      <button class="btn mode" id="mode-browse" type="button" aria-pressed="false" title="Browse: click through a project like on a terminal in 1985 (needs a project)">Browse</button>
-      <button class="btn mode" id="mode-bytes" type="button" aria-pressed="false" title="Bytes: change the byte stream itself and watch the page follow">Bytes</button>
+    <div class="modes" role="group" data-i18n-aria-label="app.mode.label" aria-label="Mode">
+      <button class="btn mode" id="mode-view" type="button" aria-pressed="true" data-i18n-title="app.mode.view.title" data-i18n="app.mode.view">View</button>
+      <button class="btn mode" id="mode-edit" type="button" aria-pressed="false" data-i18n-title="app.mode.edit.title" data-i18n="app.mode.edit">Edit</button>
+      <button class="btn mode" id="mode-browse" type="button" aria-pressed="false" data-i18n-title="app.mode.browse.title" data-i18n="app.mode.browse">Browse</button>
+      <button class="btn mode" id="mode-bytes" type="button" aria-pressed="false" data-i18n-title="app.mode.bytes.title" data-i18n="app.mode.bytes">Bytes</button>
     </div>
-    <button class="btn" id="new-page" type="button" title="Start with an empty 40 x 24 page">New page</button>
-    <label class="field">Sample
-      <select id="sample"><option value="">Load sample...</option></select>
+    <button class="btn" id="new-page" type="button" data-i18n-title="app.newPage.title" data-i18n="app.newPage">New page</button>
+    <label class="field"><span data-i18n="app.sample.label">Sample</span>
+      <select id="sample"><option value="" data-i18n="app.sample.placeholder">Load sample...</option></select>
     </label>
-    <label class="btn file-btn">Open files...
+    <label class="btn file-btn"><span data-i18n="app.openFiles">Open files...</span>
       <input type="file" id="file" multiple accept=".cept,.meta,.pal,.inc,.glob,.bin,.json,.zip">
     </label>
-    <button class="btn" id="save-json" type="button" title="Save the page as a .btxpage.json file that the editor can open again">Save page</button>
-    <button class="btn" id="import-image" type="button" title="Turn a picture into mosaics or custom characters (opens the Edit mode)">Import image</button>
-    <button class="btn" id="export-png" type="button" title="Save the page as 960 x 720 PNG">PNG</button>
-    <button class="btn" id="export-cept" type="button" title="Save the byte stream">.cept</button>
-    <label class="field">Text
-      <select id="lang"><option value="en">English</option><option value="de">Deutsch</option></select>
+    <button class="btn" id="save-json" type="button" data-i18n-title="app.savePage.title" data-i18n="app.savePage">Save page</button>
+    <button class="btn" id="import-image" type="button" data-i18n-title="app.importImage.title" data-i18n="app.importImage">Import image</button>
+    <button class="btn" id="export-png" type="button" data-i18n-title="app.exportPng.title" data-i18n="app.exportPng">PNG</button>
+    <button class="btn" id="export-cept" type="button" data-i18n-title="app.exportCept.title" data-i18n="app.exportCept">.cept</button>
+    <label class="field"><span data-i18n="app.language">Language</span>
+      <select id="lang"></select>
     </label>
     <span id="status" role="status" aria-live="polite"></span>
   </header>
   <div id="banners" class="banners"></div>
-  <div id="toolbar" class="toolbar edit-only" role="group" aria-label="Edit tools"></div>
+  <div id="toolbar" class="toolbar edit-only" role="group" data-i18n-aria-label="app.editTools" aria-label="Edit tools"></div>
   <main>
-    <aside class="col-edit edit-only" aria-label="Editing panels">
+    <aside class="col-edit edit-only" data-i18n-aria-label="app.editPanels" aria-label="Editing panels">
       <details class="panel" id="pages-panel" open>
-        <summary class="panel-head"><h2>Pages</h2></summary>
+        <summary class="panel-head"><h2 data-i18n="app.panel.pages">Pages</h2></summary>
         <div id="pages-body" class="panel-body"></div>
       </details>
       <details class="panel" open>
-        <summary class="panel-head"><h2>Colors</h2></summary>
+        <summary class="panel-head"><h2 data-i18n="app.panel.colors">Colors</h2></summary>
         <div id="palette-body" class="panel-body"></div>
       </details>
       <details class="panel" open>
-        <summary class="panel-head"><h2>Attributes</h2></summary>
+        <summary class="panel-head"><h2 data-i18n="app.panel.attributes">Attributes</h2></summary>
         <div id="attributes-body" class="panel-body"></div>
       </details>
       <details class="panel" open>
-        <summary class="panel-head"><h2>Characters</h2></summary>
+        <summary class="panel-head"><h2 data-i18n="app.panel.characters">Characters</h2></summary>
         <div id="chars-body" class="panel-body"></div>
       </details>
       <details class="panel" open>
-        <summary class="panel-head"><h2>Problems</h2><span class="hint" id="problems-count"></span></summary>
+        <summary class="panel-head"><h2 data-i18n="app.panel.problems">Problems</h2><span class="hint" id="problems-count"></span></summary>
         <div id="problems-body" class="panel-body"></div>
       </details>
     </aside>
-    <section class="col-left" aria-label="Page and decoder">
+    <section class="col-left" data-i18n-aria-label="app.pageAndDecoder" aria-label="Page and decoder">
       <div class="panel">
         <div class="panel-head">
-          <h2>Page</h2>
+          <h2 data-i18n="app.panel.page">Page</h2>
           <div class="toggles" id="toggles"></div>
         </div>
         <div id="page" class="panel-body page-body"></div>
-        <div id="stepper" class="stepper viewer-only" role="group" aria-label="Stepper"></div>
+        <div id="stepper" class="stepper viewer-only" role="group" data-i18n-aria-label="app.stepper" aria-label="Stepper"></div>
       </div>
       <div class="panel browse-only">
-        <div class="panel-head"><h2>Browse</h2></div>
+        <div class="panel-head"><h2 data-i18n="app.panel.browse">Browse</h2></div>
         <div id="browse-body" class="panel-body"></div>
       </div>
       <div class="panel viewer-only">
-        <div class="panel-head"><h2>Cell</h2></div>
+        <div class="panel-head"><h2 data-i18n="app.panel.cell">Cell</h2></div>
         <div id="inspector" class="panel-body"></div>
       </div>
       <details class="panel viewer-only" open>
-        <summary class="panel-head"><h2>Decoder state</h2></summary>
+        <summary class="panel-head"><h2 data-i18n="app.panel.decoder">Decoder state</h2></summary>
         <div id="state" class="panel-body"></div>
       </details>
     </section>
-    <section class="col-right viewer-only" aria-label="Bytes and explanation">
-      <div class="panel bytes-only">
-        <div class="panel-head"><h2>Edit bytes</h2></div>
-        <div id="stream-body" class="panel-body"></div>
-      </div>
+    <section class="col-right viewer-only" data-i18n-aria-label="app.bytesAndExplanation" aria-label="Bytes and explanation">
       <div class="panel bytes-panel">
-        <div class="panel-head"><h2>Bytes</h2><span class="hint" id="byte-count"></span></div>
+        <div class="panel-head"><h2 data-i18n="app.panel.bytes">Bytes</h2><span class="hint" id="byte-count"></span></div>
+        <div id="stream-body" class="stream-edit bytes-only"></div>
         <div id="bytes" class="panel-body scroll"></div>
       </div>
       <div class="panel explain-panel">
-        <div class="panel-head"><h2>Explain</h2></div>
+        <div class="panel-head"><h2 data-i18n="app.panel.explain">Explain</h2></div>
         <div id="explain" class="panel-body scroll"></div>
       </div>
     </section>
@@ -99,6 +96,40 @@
     (function () {
       // TODO: set to the GitHub Pages address once the site is published.
       var HOSTED_URL = 'https://probonopd.github.io/BildschirmtextEditor/';
+      // This notice appears when no module ran, so it cannot use ui/i18n.js; it repeats the
+      // language choice (saved setting, then browser languages) with its own two texts.
+      var lang = 'en';
+      var langs = [];
+      try { langs.push(localStorage.getItem('btx-editor:lang')); } catch (e) { /* storage blocked */ }
+      langs = langs.concat(navigator.languages && navigator.languages.length ? Array.prototype.slice.call(navigator.languages) : [navigator.language]);
+      for (var i = 0; i < langs.length; i++) {
+        var primary = String(langs[i] || '').toLowerCase().split('-')[0];
+        if (primary === 'de' || primary === 'en') { lang = primary; break; }
+      }
+      document.documentElement.lang = lang;
+      var TEXT = {
+        en: {
+          titleLocal: 'This page needs a web server', titleError: 'The editor could not start',
+          local: 'You opened <code>index.html</code> straight from a folder. Browsers refuse to run JavaScript modules and to load data files from local files, so the editor cannot start here. Use the single-file version <code>bildschirmtext-editor.html</code> (see the README), or one of the options below.',
+          error: 'A script failed to load or to run.',
+          stale: 'This often happens when the browser keeps old files after an update. Reload without the cache: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> (<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> on a Mac).',
+          opt1: '<strong>Option 1:</strong> use the hosted version: ',
+          opt2: '<strong>Option 2:</strong> serve this folder locally. In a terminal in this folder run',
+          opt2b: 'and open <a href="http://localhost:8000">http://localhost:8000</a>. It tells the browser not to cache, so updates always show. <code>python3 -m http.server</code> works too, but may need a reload without the cache after updates.',
+          loadFail: function (src) { return 'Could not load ' + src + '.'; }, aScript: 'a script', unknown: 'Unknown error'
+        },
+        de: {
+          titleLocal: 'Diese Seite braucht einen Webserver', titleError: 'Der Editor konnte nicht starten',
+          local: 'Sie haben <code>index.html</code> direkt aus einem Ordner geöffnet. Browser weigern sich, JavaScript-Module auszuführen und Datendateien aus lokalen Dateien zu laden, deshalb kann der Editor hier nicht starten. Nutzen Sie die Einzeldatei-Version <code>bildschirmtext-editor.html</code> (siehe README) oder eine der folgenden Möglichkeiten.',
+          error: 'Ein Skript konnte nicht geladen oder ausgeführt werden.',
+          stale: 'Das passiert oft, wenn der Browser nach einer Aktualisierung alte Dateien behält. Laden Sie ohne Cache neu: <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>R</kbd> (<kbd>Cmd</kbd>+<kbd>Umschalt</kbd>+<kbd>R</kbd> auf einem Mac).',
+          opt1: '<strong>Möglichkeit 1:</strong> die gehostete Version nutzen: ',
+          opt2: '<strong>Möglichkeit 2:</strong> diesen Ordner lokal ausliefern. In einem Terminal in diesem Ordner ausführen:',
+          opt2b: 'und <a href="http://localhost:8000">http://localhost:8000</a> öffnen. Der Server weist den Browser an, nicht zu cachen, daher erscheinen Aktualisierungen sofort. <code>python3 -m http.server</code> funktioniert ebenfalls, braucht nach Aktualisierungen aber evtl. ein Neuladen ohne Cache.',
+          loadFail: function (src) { return src + ' konnte nicht geladen werden.'; }, aScript: 'ein Skript', unknown: 'Unbekannter Fehler'
+        }
+      };
+      var T = TEXT[lang];
       var box = document.getElementById('boot-notice');
       /** @param {'local' | 'error'} kind @param {string} [detail] */
       function show(kind, detail) {
@@ -109,16 +140,14 @@
         // cached old files with new ones after an update.
         var stale = !!detail && /export|module|import/i.test(detail);
         box.innerHTML =
-          '<div class="boot-card"><h2>' + (local ? 'This page needs a web server' : 'The editor could not start') + '</h2>' +
-          '<p>' + (local
-            ? 'You opened <code>index.html</code> straight from a folder. Browsers refuse to run JavaScript modules and to load data files from local files, so the editor cannot start here. Use the single-file version <code>bildschirmtext-editor.html</code> (see the README), or one of the options below.'
-            : 'A script failed to load or to run.') + '</p>' +
+          '<div class="boot-card"><h2>' + (local ? T.titleLocal : T.titleError) + '</h2>' +
+          '<p>' + (local ? T.local : T.error) + '</p>' +
           (detail ? '<pre class="boot-error"></pre>' : '') +
-          (stale ? '<p>This often happens when the browser keeps old files after an update. Reload without the cache: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> (<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> on a Mac).</p>' : '') +
-          '<p><strong>Option 1:</strong> use the hosted version: <a href="' + HOSTED_URL + '">' + HOSTED_URL + '</a></p>' +
-          '<p><strong>Option 2:</strong> serve this folder locally. In a terminal in this folder run</p>' +
+          (stale ? '<p>' + T.stale + '</p>' : '') +
+          '<p>' + T.opt1 + '<a href="' + HOSTED_URL + '">' + HOSTED_URL + '</a></p>' +
+          '<p>' + T.opt2 + '</p>' +
           '<pre>node tools/serve.mjs</pre>' +
-          '<p>and open <a href="http://localhost:8000">http://localhost:8000</a>. It tells the browser not to cache, so updates always show. <code>python3 -m http.server</code> works too, but may need a reload without the cache after updates.</p></div>';
+          '<p>' + T.opt2b + '</p></div>';
         var pre = box.querySelector('.boot-error');
         if (pre) { pre.textContent = detail; }
       }
@@ -134,9 +163,9 @@
         if (window.__btxStarted) { return; }
         var t = e.target;
         if (t && t.tagName === 'SCRIPT') {
-          show('error', 'Could not load ' + (t.src || 'a script') + '.');
+          show('error', T.loadFail(t.src || T.aScript));
         } else {
-          show('error', String(e.message || e.error || 'Unknown error'));
+          show('error', String(e.message || e.error || T.unknown));
         }
       }, true);
       window.addEventListener('unhandledrejection', function (e) {

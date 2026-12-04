@@ -54,7 +54,7 @@ export function clear(node) {
 export function $(selector, root = document) {
   const node = root.querySelector(selector);
   if (!node) {
-    throw new Error(`Missing element ${selector}`);
+    throw new Error(`Missing element ${selector}`); // i18n-ok programmer error
   }
   return /** @type {HTMLElement} */ (node);
 }

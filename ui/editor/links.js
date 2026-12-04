@@ -10,6 +10,7 @@
  */
 
 import { el, clear } from '../dom.js';
+import { t } from '../i18n.js';
 import { resolveTarget } from '../../core/project.js';
 
 /** @typedef {import('../../core/types').Project} Project */
@@ -26,19 +27,19 @@ const KEY_PATTERN = /^(#|[0-9]{1,2})$/;
  */
 export function checkLink(project, key, target) {
   if (!KEY_PATTERN.test(key)) {
-    return { level: 'error', text: 'key must be 0-99 or #' };
+    return { level: 'error', text: t('project.link.badKey') };
   }
   const to = resolveTarget(target);
   if (!/^[0-9]+[a-z]$/.test(to)) {
-    return { level: 'error', text: 'not a page id' };
+    return { level: 'error', text: t('project.link.notPageId') };
   }
   const page = project.pages[to];
   if (page) {
     return { level: 'ok', text: page.title };
   }
   return to.startsWith(project.base)
-    ? { level: 'error', text: 'page does not exist' }
-    : { level: 'info', text: 'outside this project' };
+    ? { level: 'error', text: t('project.link.missing') }
+    : { level: 'info', text: t('project.link.outside') };
 }
 
 /**
@@ -74,8 +75,8 @@ export function renderLinkEditor(root, project, pageId, setLinks) {
 
   for (const [key, target] of entries) {
     const badge = checkLink(project, key, target);
-    const keyInput = /** @type {HTMLInputElement} */ (el('input', { class: 'link-key', type: 'text', value: key, size: 3, 'aria-label': 'Key', title: 'What the user types: 0-99 or #' }));
-    const targetInput = /** @type {HTMLInputElement} */ (el('input', { class: 'link-target', type: 'text', value: target, list: 'link-targets', 'aria-label': 'Target page', title: 'Page id; a missing letter means a' }));
+    const keyInput = /** @type {HTMLInputElement} */ (el('input', { class: 'link-key', type: 'text', value: key, size: 3, 'aria-label': t('project.link.key'), title: t('project.link.key.title') }));
+    const targetInput = /** @type {HTMLInputElement} */ (el('input', { class: 'link-target', type: 'text', value: target, list: 'link-targets', 'aria-label': t('project.link.target'), title: t('project.link.target.title') }));
     const apply = () => {
       if (!commit(key, keyInput.value.trim(), targetInput.value.trim())) {
         keyInput.classList.add('bad');
@@ -85,24 +86,24 @@ export function renderLinkEditor(root, project, pageId, setLinks) {
     targetInput.addEventListener('change', apply);
     table.append(el('div', { class: 'link-row' }, keyInput, el('span', { text: '→' }), targetInput,
       el('span', { class: `badge ${badge.level}`, text: badge.text, title: badge.text }),
-      el('button', { class: 'btn small', type: 'button', text: '×', title: 'Remove this link', 'aria-label': 'Remove link', onclick: () => commit(key, '', '') })));
+      el('button', { class: 'btn small', type: 'button', text: '×', title: t('project.link.remove.title'), 'aria-label': t('project.link.remove'), onclick: () => commit(key, '', '') })));
   }
 
-  const newKey = /** @type {HTMLInputElement} */ (el('input', { class: 'link-key', type: 'text', size: 3, placeholder: 'key', 'aria-label': 'New key' }));
-  const newTarget = /** @type {HTMLInputElement} */ (el('input', { class: 'link-target', type: 'text', list: 'link-targets', placeholder: 'page id', 'aria-label': 'New target' }));
+  const newKey = /** @type {HTMLInputElement} */ (el('input', { class: 'link-key', type: 'text', size: 5, placeholder: t('project.link.new.keyPlaceholder'), 'aria-label': t('project.link.new.key') }));
+  const newTarget = /** @type {HTMLInputElement} */ (el('input', { class: 'link-target', type: 'text', list: 'link-targets', placeholder: t('project.link.new.targetPlaceholder'), 'aria-label': t('project.link.new.target') }));
   const add = () => {
     const k = newKey.value.trim();
-    const t = newTarget.value.trim();
-    if (k && t) {
-      if (!commit('', k, t)) {
+    const target = newTarget.value.trim();
+    if (k && target) {
+      if (!commit('', k, target)) {
         newKey.classList.add('bad');
       }
     }
   };
   table.append(el('div', { class: 'link-row' }, newKey, el('span', { text: '→' }), newTarget,
-    el('button', { class: 'btn small', type: 'button', text: 'Add', onclick: add })));
+    el('button', { class: 'btn small', type: 'button', text: t('project.link.add'), onclick: add })));
   root.append(datalist, table);
   if (entries.length === 0) {
-    root.append(el('p', { class: 'hint', text: 'No links yet. A menu choice or "#" (next page) is a key with a target page.' }));
+    root.append(el('p', { class: 'hint', text: t('project.link.none') }));
   }
 }

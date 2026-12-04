@@ -26,6 +26,7 @@ guided tour; the other documents are references and companions.
 | [Fonts](fonts.md) | How glyphs are stored and where the XCept font comes from |
 | [Pictures](images.md) | How images got onto Bildschirmtext: mosaics, custom characters and the color map |
 | [Using the editor](using-the-editor.md) | The editing tools and what each one teaches about the format |
+| [Kurzanleitung (deutsch)](de/README.md) | Die Oberfläche auf Deutsch |
 | [Projects](projects.md) | A provider's offering of linked pages, modeled as a project |
 | [The documentation as Btx pages](btx-docs.md) | How these chapters are converted into a 1983-style Btx site, and how to regenerate it |
 

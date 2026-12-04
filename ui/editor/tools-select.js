@@ -12,6 +12,7 @@
 import { glyphForChar, charForGlyph } from './charmap.js';
 import { rectOf, paintable, advanceFor, clearChanges, copyRegion, pasteChanges } from './ops.js';
 import { spaceGlyph } from '../../core/terminal.js';
+import { t } from '../i18n.js';
 
 /** @typedef {import('./session.js').Session} Session */
 /** @typedef {import('../pageview.js').PageView} PageView */
@@ -94,7 +95,7 @@ export function createSelectTool(session, view) {
       endGroupSoon();
     }
     session.setCursor([row, Math.min(col, doc.cols - 1)], false);
-    session.say(refused.length > 0 ? `No Bildschirmtext form for ${refused.map((c) => `"${c}"`).join(' ')}; skipped.` : '');
+    session.say(refused.length > 0 ? t('editor.select.refused', { chars: refused.map((c) => `"${c}"`).join(' ') }) : '');
   }
 
   /** @param {Rect} rect */
@@ -108,7 +109,7 @@ export function createSelectTool(session, view) {
       return false;
     }
     ed.set({ clipboard: copyRegion(session.doc, rect) });
-    session.say(`Copied ${rect.r1 - rect.r0 + 1} x ${rect.c1 - rect.c0 + 1} cells.`);
+    session.say(t('editor.select.copied', { rows: rect.r1 - rect.r0 + 1, cols: rect.c1 - rect.c0 + 1 }));
     return true;
   }
 
@@ -122,10 +123,10 @@ export function createSelectTool(session, view) {
     const text = lines.join('\n');
     try {
       navigator.clipboard.writeText(text).then(
-        () => session.say('Copied as text.'),
-        () => session.say('The browser refused access to the clipboard.'));
+        () => session.say(t('editor.select.copiedText')),
+        () => session.say(t('editor.select.clipboardRefused')));
     } catch {
-      session.say('The browser refused access to the clipboard.');
+      session.say(t('editor.select.clipboardRefused'));
     }
   }
 
@@ -140,7 +141,7 @@ export function createSelectTool(session, view) {
     const clip = ed.get().clipboard;
     const rect = region();
     if (!clip || !rect) {
-      session.say(clip ? 'Click a cell first.' : 'Nothing copied yet.');
+      session.say(t(clip ? 'editor.select.clickFirst' : 'editor.select.nothingCopied'));
       return;
     }
     session.apply({ type: 'cells', changes: pasteChanges(session.doc, clip, rect.r0, rect.c0) });

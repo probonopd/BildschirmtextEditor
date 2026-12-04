@@ -91,6 +91,7 @@ h4 { margin: 12px 0 6px; font-size: 12px; color: var(--muted); }
 }
 
 .field { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; }
+#sample { max-width: 240px; }
 
 select, .btn {
   font: inherit;
@@ -484,3 +485,7 @@ details > summary { cursor: pointer; font-size: 13px; margin: 8px 0 4px; }
 .boot-card h2 { font-size: 18px; text-transform: none; letter-spacing: 0; color: var(--text); margin-bottom: 8px; }
 .boot-card pre { background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; font: 14px var(--mono); }
 .boot-card a { color: var(--link); }
+
+/* Bytes mode edits in the Bytes panel itself: the hex text sits above the annotated list. */
+.stream-edit { flex: none; max-height: 60%; overflow: auto; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.stream-edit .hex-area { min-height: 110px; }

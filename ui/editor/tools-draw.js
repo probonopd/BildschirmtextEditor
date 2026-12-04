@@ -11,7 +11,9 @@
  */
 
 import { linePixels, pixelChanges } from './pixels.js';
+import { t } from '../i18n.js';
 import { rectOf, paintable, fillChanges, brushChanges, PAINTABLE } from './ops.js';
+import { charsetName } from './charmap.js';
 
 /** @typedef {import('./session.js').Session} Session */
 /** @typedef {import('./tool-types').Tool} Tool */
@@ -164,7 +166,7 @@ export function createDrawTools(session, selectTool) {
         patch[k] = cell.attr[k];
       }
       ed.set(/** @type {Partial<import('./session.js').EditorState>} */ (patch));
-      session.say(`Picked ${cell.glyph.set} 0x${cell.glyph.code.toString(16).toUpperCase()} with its attributes.`);
+      session.say(t('editor.draw.picked', { set: charsetName(cell.glyph.set), code: cell.glyph.code.toString(16).toUpperCase() }));
       selectTool('stamp');
     },
   };

@@ -11,6 +11,7 @@
 
 import { el } from '../dom.js';
 import { rgbCss, rgbHex } from '../format.js';
+import { t } from '../i18n.js';
 
 /** @typedef {import('./session.js').Session} Session */
 
@@ -18,10 +19,10 @@ const TRANSPARENT = 8;
 
 /** Rows of the palette with their meaning (reference 5.2). */
 const GROUPS = [
-  { from: 0, label: 'Table 1: the 8 basic colors (0-7)' },
-  { from: 8, label: 'Table 2: half intensity (9-15); 8 is transparent: the screen or video shows through' },
-  { from: 16, label: 'Table 3: redefinable (16-23); double-click to edit' },
-  { from: 24, label: 'Table 4: redefinable (24-31); double-click to edit' },
+  { from: 0, labelKey: 'editor.palette.group1' },
+  { from: 8, labelKey: 'editor.palette.group2' },
+  { from: 16, labelKey: 'editor.palette.group3' },
+  { from: 24, labelKey: 'editor.palette.group4' },
 ];
 
 /**
@@ -39,10 +40,10 @@ export function createPalette(root, session) {
 
   const grid = el('div', { class: 'palette' });
   for (const group of GROUPS) {
-    grid.append(el('div', { class: 'palette-label', text: group.label }));
+    grid.append(el('div', { class: 'palette-label', text: t(group.labelKey) }));
     const row = el('div', { class: 'palette-row' });
     for (let i = group.from; i < group.from + 8; i++) {
-      const sw = el('button', { class: 'pal-sw', type: 'button', 'data-i': i, 'aria-label': `Color ${i}` });
+      const sw = el('button', { class: 'pal-sw', type: 'button', 'data-i': i, 'aria-label': t('editor.palette.colorAria', { i }) });
       sw.addEventListener('click', () => ed.set({ fg: i }));
       sw.addEventListener('contextmenu', (e) => {
         e.preventDefault();
@@ -52,7 +53,7 @@ export function createPalette(root, session) {
         if (i >= 16) {
           openEditor(i);
         } else {
-          session.say(`Color ${i} is fixed: Btx pages can only redefine entries 16-31.`);
+          session.say(t('editor.palette.fixed', { i }));
         }
       });
       swatches[i] = sw;
@@ -77,11 +78,11 @@ export function createPalette(root, session) {
     const preview = el('span', { class: 'swatch big' });
     const refresh = () => {
       const c = session.doc.colorMap[index];
-      readout.textContent = `${rgbHex(c)}  (4-bit: ${c.map((v) => Math.round(v / 17)).join(', ')})`;
+      readout.textContent = t('editor.palette.readout', { hex: rgbHex(c), bits: c.map((v) => Math.round(v / 17)).join(', ') });
       preview.style.background = rgbCss(c);
     };
     ['R', 'G', 'B'].forEach((name, k) => {
-      const slider = /** @type {HTMLInputElement} */ (el('input', { type: 'range', min: '0', max: '15', step: '1', value: String(Math.round(rgb[k] / 17)), 'aria-label': `${name} (0-15)` }));
+      const slider = /** @type {HTMLInputElement} */ (el('input', { type: 'range', min: '0', max: '15', step: '1', value: String(Math.round(rgb[k] / 17)), 'aria-label': t('editor.palette.channelAria', { name }) }));
       slider.addEventListener('input', () => {
         const next = sliders.map((s) => Number(s.value) * 17);
         session.live({ type: 'color', index, rgb: /** @type {import('../../core/types').Rgb} */ (next) });
@@ -91,9 +92,9 @@ export function createPalette(root, session) {
       sliders.push(slider);
       box.append(el('label', { class: 'slider-row' }, el('span', { text: name }), slider, el('span', { class: 'slider-val', text: '' })));
     });
-    box.prepend(el('div', { class: 'rgb-head' }, preview, el('strong', { text: `Color ${index}` }),
-      el('button', { class: 'btn small', type: 'button', text: 'Close', onclick: () => { editing = -1; editor.hidden = true; } })));
-    box.append(readout, el('p', { class: 'hint', text: 'Btx color definitions have 4 bits per channel (0-15), so there are 4096 colors; a page can redefine only these 16 entries.' }));
+    box.prepend(el('div', { class: 'rgb-head' }, preview, el('strong', { text: t('editor.palette.colorHeading', { i: index }) }),
+      el('button', { class: 'btn small', type: 'button', text: t('editor.palette.close'), onclick: () => { editing = -1; editor.hidden = true; } })));
+    box.append(readout, el('p', { class: 'hint', text: t('editor.palette.depthHint') }));
     refresh();
     ed.set({ fg: index });
     box.addEventListener('input', () => {
@@ -107,23 +108,23 @@ export function createPalette(root, session) {
     });
   }
 
-  const editBtn = el('button', { class: 'btn small', type: 'button', text: 'Edit color...', onclick: () => {
+  const editBtn = el('button', { class: 'btn small', type: 'button', text: t('editor.palette.editColor'), onclick: () => {
     const fg = ed.get().fg;
     if (fg >= 16) {
       openEditor(fg);
     }
   } });
 
-  const setScreen = el('button', { class: 'btn small', type: 'button', text: 'Screen = background color', title: 'Sets the background of the whole screen to the chosen background color (full-screen attribute: ESC 23 20 + color)', onclick: () => {
+  const setScreen = el('button', { class: 'btn small', type: 'button', text: t('editor.palette.setScreen'), title: t('editor.palette.setScreenTitle'), onclick: () => {
     session.apply({ type: 'screenBg', color: ed.get().bg });
   } });
-  const setRow = el('button', { class: 'btn small', type: 'button', text: 'Row = background color', title: 'Sets the background of the whole row of the text cursor (full-row attribute: ESC 23 21 + color)', onclick: () => {
+  const setRow = el('button', { class: 'btn small', type: 'button', text: t('editor.palette.setRow'), title: t('editor.palette.setRowTitle'), onclick: () => {
     const cur = ed.get().cursor;
     if (cur) {
       session.apply({ type: 'rowBg', row: cur[0], color: ed.get().bg });
     }
   } });
-  const clearRow = el('button', { class: 'btn small', type: 'button', text: 'Clear row', title: 'Removes the row background so the screen background shows again', onclick: () => {
+  const clearRow = el('button', { class: 'btn small', type: 'button', text: t('editor.palette.clearRow'), title: t('editor.palette.clearRowTitle'), onclick: () => {
     const cur = ed.get().cursor;
     if (cur) {
       session.apply({ type: 'rowBg', row: cur[0], color: null });
@@ -133,12 +134,12 @@ export function createPalette(root, session) {
   const chips = el('div', { class: 'fgbg' });
   const fgChip = el('span', { class: 'swatch big' });
   const bgChip = el('span', { class: 'swatch big' });
-  chips.append(el('span', { text: 'Foreground' }), fgChip, el('span', { text: 'Background' }), bgChip, editBtn);
+  chips.append(el('span', { text: t('editor.palette.foreground') }), fgChip, el('span', { text: t('editor.palette.background') }), bgChip, editBtn);
 
   root.append(chips, grid, editor,
-    el('h4', { text: 'Backgrounds of the whole screen and of rows' }),
-    el('div', { class: 'row-gap' }, el('span', { text: 'Screen' }), screenSwatch, setScreen),
-    el('div', { class: 'row-gap' }, el('span', { class: 'row-label', text: 'Row' }), rowSwatch, setRow, clearRow),
+    el('h4', { text: t('editor.palette.backgrounds') }),
+    el('div', { class: 'row-gap' }, el('span', { text: t('editor.palette.screen') }), screenSwatch, setScreen),
+    el('div', { class: 'row-gap' }, el('span', { class: 'row-label', text: t('editor.palette.row') }), rowSwatch, setRow, clearRow),
     info);
 
   /** @param {HTMLElement} node @param {number} index */
@@ -155,7 +156,7 @@ export function createPalette(root, session) {
       sw.classList.toggle('is-fg', e.fg === i);
       sw.classList.toggle('is-bg', e.bg === i);
       const c = doc.colorMap[i];
-      sw.title = `${i}: ${i === TRANSPARENT ? 'transparent' : rgbHex(c)}${i >= 16 ? ' (redefinable)' : ''}\nLeft click: foreground. Right click: background.${i >= 16 ? ' Double-click: edit.' : ''}`;
+      sw.title = t(i >= 16 ? 'editor.palette.swTitle.redefinable' : 'editor.palette.swTitle.fixed', { i, value: i === TRANSPARENT ? t('editor.palette.transparent') : rgbHex(c) });
     });
     paint(fgChip, e.fg);
     paint(bgChip, e.bg);
@@ -163,7 +164,7 @@ export function createPalette(root, session) {
     const row = e.cursor?.[0];
     const rowColor = row === undefined ? null : doc.rowBg[row] ?? null;
     paint(rowSwatch, rowColor ?? doc.screenBg);
-    root.querySelector('.row-label')?.replaceChildren(row === undefined ? 'Row (click a cell)' : `Row ${row + 1}${rowColor === null ? ' (uses screen)' : ''}`);
+    root.querySelector('.row-label')?.replaceChildren(row === undefined ? t('editor.palette.rowNone') : t(rowColor === null ? 'editor.palette.rowNScreen' : 'editor.palette.rowN', { n: row + 1 }));
     setRow.toggleAttribute('disabled', row === undefined);
     clearRow.toggleAttribute('disabled', row === undefined || rowColor === null);
     editBtn.toggleAttribute('disabled', e.fg < 16);

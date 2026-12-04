@@ -12,6 +12,7 @@
 
 import { createDocument, documentFromState, documentToJson } from '../../core/document.js';
 import { $ } from '../dom.js';
+import { t, getLang } from '../i18n.js';
 import { createSession } from './session.js';
 import { createTools, TOOL_INFO } from './tools.js';
 import { createToolbar } from './toolbar.js';
@@ -53,7 +54,7 @@ export function createEditor({ app, catalog, pageView, say }) {
   const browse = createBrowse($('#browse-body'), app, () => session.refresh());
   createPalette($('#palette-body'), session);
   createAttributes($('#attributes-body'), session);
-  createCharPicker($('#chars-body'), session, () => ({ catalog, lang: app.get().lang }));
+  createCharPicker($('#chars-body'), session, () => ({ catalog }));
   createProblems($('#problems-body'), app, session, () => pageView.stage.focus({ preventScroll: true }));
 
   /** Whether the document came from a byte stream whose re-encoding has not been explained yet. */
@@ -97,7 +98,7 @@ export function createEditor({ app, catalog, pageView, say }) {
     // Single letters pick tools unless they would be typed text.
     const typing = target === pageView.stage && session.ed.get().tool === 'select';
     if (!mod && !e.altKey && !inField && !typing && e.key.length === 1) {
-      const tool = TOOL_INFO.find((t) => t.key.toLowerCase() === e.key.toLowerCase());
+      const tool = TOOL_INFO.find((info) => info.key.toLowerCase() === e.key.toLowerCase());
       if (tool) {
         e.preventDefault();
         tools.selectTool(tool.id);
@@ -150,7 +151,7 @@ export function createEditor({ app, catalog, pageView, say }) {
   async function newPage() {
     const doc = await newPageDialog(projects.project);
     if (doc) {
-      setDocument(doc, 'untitled', false);
+      setDocument(doc, t('editor.untitled'), false);
     }
   }
 
@@ -179,7 +180,7 @@ export function createEditor({ app, catalog, pageView, say }) {
     sync.flush();
     if (adoptedNote) {
       adoptedNote = false;
-      showBanner('Visual editing re-encodes this page. The editor reads the screen the bytes produce and writes its own bytes for it, so the stream may differ from the file you opened while the picture stays the same.');
+      showBanner(t('editor.adopted.note'));
     }
   }
 
@@ -188,8 +189,7 @@ export function createEditor({ app, catalog, pageView, say }) {
     if (!doc) {
       return;
     }
-    const ok = await confirmDialog('Adopt the stream as a document?',
-      'The page is read as it appears on screen and edited visually. The encoder then writes its own bytes for it: your byte-level choices (order, attribute style, set switching) are normalized. Undo history starts fresh.', 'Adopt');
+    const ok = await confirmDialog(t('editor.adopt.title'), t('editor.adopt.message'), t('editor.adopt.ok'));
     if (ok) {
       placeDocument(documentFromState(doc.finalState), doc.name, true);
       adoptedNote = false;
@@ -207,7 +207,7 @@ export function createEditor({ app, catalog, pageView, say }) {
       return;
     }
     if (mode === 'browse' && !projects.project) {
-      showBanner('Browse walks through a project: pages that link to each other. Create one in Edit mode (Pages panel), or open a project file.');
+      showBanner(t('editor.browse.needsProject'));
       return;
     }
     if (from === 'browse' && mode !== 'browse') {
@@ -228,12 +228,12 @@ export function createEditor({ app, catalog, pageView, say }) {
   function offerRestore() {
     const savedProject = projects.loadAutosave();
     if (savedProject) {
-      showBanner(`A project "${savedProject.project.name}" from your last session was saved in this browser (${new Date(savedProject.savedAt).toLocaleString()}).`, [
-        { label: 'Restore', run: () => {
+      showBanner(t('editor.restore.project', { name: savedProject.project.name, date: new Date(savedProject.savedAt).toLocaleString(getLang()) }), [
+        { label: t('editor.restore.restore'), run: () => {
           projects.open(savedProject.project);
           setMode('edit');
         } },
-        { label: 'Discard', run: () => projects.close() },
+        { label: t('editor.restore.discard'), run: () => projects.close() },
       ]);
       return;
     }
@@ -241,9 +241,9 @@ export function createEditor({ app, catalog, pageView, say }) {
     if (!saved) {
       return;
     }
-    showBanner(`A page "${saved.name}" from your last session was saved in this browser (${new Date(saved.savedAt).toLocaleString()}).`, [
-      { label: 'Restore', run: () => setDocument(saved.doc, saved.name, true) },
-      { label: 'Discard', run: () => clearAutosave() },
+    showBanner(t('editor.restore.page', { name: saved.name, date: new Date(saved.savedAt).toLocaleString(getLang()) }), [
+      { label: t('editor.restore.restore'), run: () => setDocument(saved.doc, saved.name, true) },
+      { label: t('editor.restore.discard'), run: () => clearAutosave() },
     ]);
   }
 

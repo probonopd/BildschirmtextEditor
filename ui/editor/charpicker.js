@@ -12,8 +12,9 @@
 import { el } from '../dom.js';
 import { glyphBitmap } from '../../core/render.js';
 import { lookup } from '../../core/catalog.js';
-import { CHARSET_NAMES, hex2 } from '../format.js';
-import { DIACRITIC_NAMES, isDiacriticCode, charForGlyph } from './charmap.js';
+import { hex2 } from '../format.js';
+import { t, pick } from '../i18n.js';
+import { diacriticName, charsetName, isDiacriticCode, charForGlyph } from './charmap.js';
 
 /** @typedef {import('./session.js').Session} Session */
 /** @typedef {import('../../core/types').Glyph} Glyph */
@@ -28,19 +29,12 @@ const COLUMNS = 8;
 const TILE_BG = [27, 31, 42];
 const TILE_FG = [242, 242, 242];
 
-/** @type {{id: string, label: string, tip: string}[]} */
-const TABS = [
-  { id: 'primary', label: 'G0', tip: 'Primary set: letters, digits, punctuation. Typed text uses it automatically.' },
-  { id: 'supplementary', label: 'G2', tip: 'Supplementary set: accents (non-spacing marks 41-4F), currency signs, fractions, ligatures.' },
-  { id: 'mosaic2', label: 'G1 mosaics', tip: 'Block mosaics (2 x 3 sextants), smoothed mosaics (40-5E), and line bars.' },
-  { id: 'mosaic3', label: 'G3 smooth', tip: 'Third mosaic set: smooth mosaics and line drawing characters.' },
-  { id: 'drcs', label: 'Custom', tip: 'Characters defined by this page (DRCS).' },
-];
+const TAB_IDS = ['primary', 'supplementary', 'mosaic2', 'mosaic3', 'drcs'];
 
 /**
  * @param {HTMLElement} root
  * @param {Session} session
- * @param {() => {catalog: import('../../core/catalog-types').Catalog, lang: 'en' | 'de'}} context
+ * @param {() => {catalog: import('../../core/catalog-types').Catalog}} context
  */
 export function createCharPicker(root, session, context) {
   const ed = session.ed;
@@ -48,19 +42,19 @@ export function createCharPicker(root, session, context) {
 
   /** @type {{glyph: Glyph, label: string}[]} */
   let items = [];
-  const canvas = /** @type {HTMLCanvasElement} */ (el('canvas', { class: 'picker-canvas', tabIndex: 0, role: 'listbox', 'aria-label': 'Character picker' }));
+  const canvas = /** @type {HTMLCanvasElement} */ (el('canvas', { class: 'picker-canvas', tabIndex: 0, role: 'listbox', 'aria-label': t('editor.picker.aria') }));
   const g2d = /** @type {CanvasRenderingContext2D} */ (canvas.getContext('2d'));
   const current = el('div', { class: 'picker-current' });
   const tabsEl = el('div', { class: 'seg-row' });
   /** @type {Record<string, HTMLButtonElement>} */
   const tabButtons = {};
-  for (const t of TABS) {
-    const b = /** @type {HTMLButtonElement} */ (el('button', { class: 'btn small seg', type: 'button', text: t.label, title: t.tip, 'aria-pressed': 'false' }));
+  for (const id of TAB_IDS) {
+    const b = /** @type {HTMLButtonElement} */ (el('button', { class: 'btn small seg', type: 'button', text: t(`editor.picker.tab.${id}`), title: t(`editor.picker.tab.${id}.tip`), 'aria-pressed': 'false' }));
     b.addEventListener('click', () => {
-      tab = t.id;
+      tab = id;
       refresh();
     });
-    tabButtons[t.id] = b;
+    tabButtons[id] = b;
     tabsEl.append(b);
   }
   root.append(tabsEl, el('div', { class: 'picker-scroll' }, canvas), current);
@@ -138,13 +132,15 @@ export function createCharPicker(root, session, context) {
 
   /** @param {Glyph} g */
   function describe(g) {
-    const { catalog, lang } = context();
-    const name = g.set === 'drcs' ? `Custom character ${g.drcs} code ${hex2(g.code)}` : `${CHARSET_NAMES[g.set] ?? g.set}, code ${hex2(g.code)} (${(g.code >> 4)}/${(g.code & 15)})`;
+    const { catalog } = context();
+    const name = g.set === 'drcs'
+      ? t('editor.picker.drcsName', { set: g.drcs ?? '', code: hex2(g.code) })
+      : t('editor.picker.setName', { charset: charsetName(g.set), code: hex2(g.code), hi: g.code >> 4, lo: g.code & 15 });
     const ch = charForGlyph(g);
-    const dia = g.set === 'supplementary' && isDiacriticCode(g.code) ? ` Non-spacing ${DIACRITIC_NAMES[g.code]} mark: combines with the letter after it.` : '';
-    const text = ch.trim() && g.set !== 'drcs' ? ` Text: "${ch}".` : '';
+    const dia = g.set === 'supplementary' && isDiacriticCode(g.code) ? ` ${t('editor.picker.nonSpacing', { name: diacriticName(g.code) })}` : '';
+    const text = ch.trim() && g.set !== 'drcs' ? ` ${t('editor.picker.text', { ch })}` : '';
     const entry = lookup(catalog, { kind: 'char', byte: g.code, offset: 0, length: 1 }, 'serial');
-    return `${name}.${text}${dia} ${entry.short[lang]}`;
+    return `${name}.${text}${dia} ${pick(entry.short)}`;
   }
 
   /** @param {MouseEvent} e */
@@ -176,12 +172,12 @@ export function createCharPicker(root, session, context) {
   });
 
   function refresh() {
-    for (const t of TABS) {
-      tabButtons[t.id].setAttribute('aria-pressed', String(t.id === tab));
+    for (const id of TAB_IDS) {
+      tabButtons[id].setAttribute('aria-pressed', String(id === tab));
     }
     draw();
     const g = ed.get().glyph;
-    current.textContent = `Chosen: ${g.diacritic ? `isolated ${DIACRITIC_NAMES[g.diacritic]} mark` : describe(g)}`;
+    current.textContent = t('editor.picker.chosen', { text: g.diacritic ? t('editor.picker.isolated', { name: diacriticName(g.diacritic) }) : describe(g) });
   }
 
   /** @type {{glyph: Glyph | null, rev: number}} */

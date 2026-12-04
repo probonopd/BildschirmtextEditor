@@ -14,6 +14,7 @@
 import { el, clear } from '../dom.js';
 import { createDoc } from '../model.js';
 import { hex2 } from '../format.js';
+import { t } from '../i18n.js';
 
 /** @typedef {ReturnType<typeof import('../state.js').createStore<import('../model.js').AppState>>} AppStore */
 
@@ -91,24 +92,24 @@ export function formatTokens(doc) {
  */
 export function createStreamEdit(root, app, catalog, hooks) {
   const area = /** @type {HTMLTextAreaElement} */ (el('textarea', {
-    class: 'hex-area', spellcheck: false, 'aria-label': 'Byte stream as hex',
-    placeholder: '1F 2F 42   ; reset\n1F 41 41   ; position row 1, column 1\n48 45 4C 4C 4F',
+    class: 'hex-area', spellcheck: false, 'aria-label': t('editor.stream.aria'),
+    placeholder: t('editor.stream.placeholder'),
   }));
   const status = el('div', { class: 'stream-status', role: 'status' });
   const flags = el('div', { class: 'stream-flags' });
-  const format = el('button', { class: 'btn small', type: 'button', text: 'One token per line', title: 'Rewrite the text with one token per line', onclick: () => {
+  const format = el('button', { class: 'btn small', type: 'button', text: t('editor.stream.format'), title: t('editor.stream.formatTitle'), onclick: () => {
     const doc = app.get().doc;
     if (doc) {
       area.value = formatTokens(doc);
       decodeNow(false);
     }
   } });
-  const adopt = el('button', { class: 'btn', type: 'button', text: 'Adopt as document...', title: 'Switch to visual editing with the page this stream shows', onclick: hooks.adopt });
+  const adopt = el('button', { class: 'btn', type: 'button', text: t('editor.stream.adopt'), title: t('editor.stream.adoptTitle'), onclick: hooks.adopt });
   root.append(
-    el('p', { class: 'hint', text: 'The bytes are the page here: edit them and the page is decoded again after every change. Bytes the decoder skips are flagged below. Hex pairs are separated by spaces; ";" starts a comment.' }),
+    el('p', { class: 'hint', text: t('editor.stream.hint') }),
     area, status, flags,
     el('div', { class: 'row-gap' }, format, adopt),
-    el('p', { class: 'hint', text: 'Adopting reads the page as it appears on screen. The encoder then writes its own, normalized bytes: many byte streams show the same screen, and only the screen is kept.' }));
+    el('p', { class: 'hint', text: t('editor.stream.adoptHint') }));
 
   /** @type {number[]} */
   let starts = [];
@@ -124,7 +125,7 @@ export function createStreamEdit(root, app, catalog, hooks) {
     starts = parsed.starts;
     clear(flags);
     if (parsed.error) {
-      status.textContent = `Line ${parsed.error.line}: "${parsed.error.text}" is not hex. The page shows the last text that was valid.`;
+      status.textContent = t('editor.stream.notHex', { line: parsed.error.line, text: parsed.error.text });
       status.classList.add('error');
       return;
     }
@@ -136,14 +137,15 @@ export function createStreamEdit(root, app, catalog, hooks) {
     }
     const ignored = doc.tokens.map((t, i) => ({ t, i })).filter(({ t }) => t.kind === 'ignored');
     const noted = doc.traces.filter((tr) => tr.notes.length > 0).length;
-    status.textContent = `${parsed.bytes.length} bytes, ${doc.tokens.length} tokens.${ignored.length ? ` ${ignored.length} ignored.` : ''}${noted ? ` ${noted} with decoder notes.` : ''}`;
-    for (const { t, i } of ignored) {
-      const kind = /** @type {import('../../core/types').IgnoredToken} */ (t);
-      flags.append(el('button', { class: 'chip flag', type: 'button', text: `offset ${t.offset}: ignored (${kind.reason})`,
-        title: 'The decoder skips these bytes. Click to select them.', onclick: () => {
+    const counts = t('editor.stream.summary', { bytes: t('editor.stream.bytes', { count: parsed.bytes.length }), tokens: t('editor.stream.tokens', { count: doc.tokens.length }) });
+    status.textContent = [counts, ignored.length ? t('editor.stream.ignoredCount', { count: ignored.length }) : '', noted ? t('editor.stream.notesCount', { count: noted }) : ''].filter(Boolean).join(' ');
+    for (const { t: tok, i } of ignored) {
+      const kind = /** @type {import('../../core/types').IgnoredToken} */ (tok);
+      flags.append(el('button', { class: 'chip flag', type: 'button', text: t('editor.stream.flag', { offset: tok.offset, reason: kind.reason }),
+        title: t('editor.stream.flagTitle'), onclick: () => {
           app.set({ selToken: i, selCell: null });
-          const from = starts[t.offset];
-          const to = (starts[t.offset + t.length - 1] ?? from) + 2;
+          const from = starts[tok.offset];
+          const to = (starts[tok.offset + tok.length - 1] ?? from) + 2;
           area.focus();
           area.setSelectionRange(from, to);
         } }));

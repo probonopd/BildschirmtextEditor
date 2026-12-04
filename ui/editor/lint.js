@@ -10,6 +10,7 @@
  */
 
 import { isBlank } from '../../core/screen.js';
+import { t } from '../i18n.js';
 
 /** @typedef {import('../../core/types').PageDocument} PageDocument */
 /** @typedef {import('../../core/types').Problem} Problem */
@@ -27,10 +28,10 @@ export function lint(doc) {
       const tall = size === 'dh' || size === 'ds';
       const wide = size === 'dw' || size === 'ds';
       if (tall && r === doc.rows - 1) {
-        out.push({ severity: 'warning', code: 'dh-last-row', message: 'Double height has no effect on the last row (there is no row below to cover).', row: r, col: c });
+        out.push({ severity: 'warning', code: 'dh-last-row', message: t('editor.lint.dhLastRow'), row: r, col: c });
       }
       if (wide && c === doc.cols - 1) {
-        out.push({ severity: 'warning', code: 'dw-last-col', message: 'Double width has no effect in the last column (there is no cell to the right to cover).', row: r, col: c });
+        out.push({ severity: 'warning', code: 'dw-last-col', message: t('editor.lint.dwLastCol'), row: r, col: c });
       }
       /** @type {[number, number][]} */
       const covered = [];
@@ -49,7 +50,7 @@ export function lint(doc) {
           out.push({
             severity: 'warning',
             code: 'hidden-under-enlarged',
-            message: `The character at row ${rr + 1}, column ${cc + 1} is hidden under the enlarged character at row ${r + 1}, column ${c + 1}.`,
+            message: t('editor.lint.hidden', { row: rr + 1, col: cc + 1, byRow: r + 1, byCol: c + 1 }),
             row: rr,
             col: cc,
           });

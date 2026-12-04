@@ -14,6 +14,7 @@
 import {
   createProject, addPage, removePage, renamePage, projectToJson, projectFromJson, nextSubPage,
 } from '../../core/project.js';
+import { t } from '../i18n.js';
 import { zipStore } from '../../core/io/zip.js';
 import { exportProject } from '../../core/io/serverexport.js';
 import { importServerZip } from '../../core/io/serverimport.js';
@@ -102,7 +103,7 @@ export function createProjectController(app, session) {
   function select(id) {
     const page = project?.pages[id];
     if (!project || !page) {
-      throw new Error(`No page ${id}.`);
+      throw new Error(t('project.error.noPage', { id }));
     }
     session.open(page.doc, id);
     app.set({ currentPage: id });
@@ -142,7 +143,7 @@ export function createProjectController(app, session) {
      */
     add(id, title, doc) {
       if (!project) {
-        throw new Error('No project is open.');
+        throw new Error(t('project.error.noProject'));
       }
       addPage(project, id, { title, doc });
       touchNow();
@@ -213,7 +214,7 @@ export function createProjectController(app, session) {
     /** @returns {Uint8Array} the ZIP of the bildschirmtext server data directory */
     exportZip() {
       if (!project) {
-        throw new Error('No project is open.');
+        throw new Error(t('project.error.noProject'));
       }
       return zipStore(exportProject(project));
     },

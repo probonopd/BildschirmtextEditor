@@ -11,6 +11,8 @@
  */
 
 import { el, clear } from '../dom.js';
+import { t } from '../i18n.js';
+import { issueText, errorText } from './core-text.js';
 import { validateProject, linkGraph } from '../../core/project.js';
 import { exportFile } from '../export.js';
 import { formDialog, confirmDialog, showBanner } from './banner.js';
@@ -24,6 +26,9 @@ import { newFromTemplate } from './templates-dialog.js';
 /** @typedef {ReturnType<typeof import('../state.js').createStore<import('../model.js').AppState>>} AppStore */
 
 const COLOR_NAMES = ['black', 'red', 'green', 'yellow', 'blue', 'magenta', 'cyan', 'white'];
+
+/** @param {string} name */
+const colorLabel = (name) => t(`project.color.${name}`);
 
 /**
  * @param {HTMLElement} root
@@ -42,7 +47,7 @@ export function createPagesPanel(root, app, session, projects, say) {
       try {
         await fn(...args);
       } catch (e) {
-        say(e instanceof Error ? e.message : String(e), true);
+        say(errorText(e), true);
       }
     };
   }
@@ -61,12 +66,12 @@ export function createPagesPanel(root, app, session, projects, say) {
   }
 
   const newProject = guarded(async (fromCurrent = false) => {
-    const v = await formDialog(fromCurrent ? 'Make a project from this page' : 'New project', [
-      { name: 'name', label: 'Project name', value: 'Mein Angebot' },
-      { name: 'base', label: 'Provider page number', value: '7777', hint: 'Digits only. Every page id of the project starts with it; users call it with *number#.' },
-      { name: 'publisher', label: 'Publisher name in the header line', value: 'Mein Angebot', hint: 'At most 30 characters.' },
-      { name: 'color', label: 'Publisher color', type: 'select', value: '7', options: COLOR_NAMES.map((n, i) => [String(i), n]) },
-    ], 'Create', (v) => (/^[0-9]+$/.test(String(v.base)) ? (String(v.name).trim() ? null : 'Please name the project.') : 'The provider number must consist of digits only.'));
+    const v = await formDialog(fromCurrent ? t('project.new.fromPage.title') : t('project.new.title'), [
+      { name: 'name', label: t('project.new.name'), value: t('project.new.defaultName') },
+      { name: 'base', label: t('project.new.base'), value: '7777', hint: t('project.new.base.hint') },
+      { name: 'publisher', label: t('project.new.publisher'), value: t('project.new.defaultName'), hint: t('project.new.publisher.hint') },
+      { name: 'color', label: t('project.new.color'), type: 'select', value: '7', options: COLOR_NAMES.map((n, i) => [String(i), colorLabel(n)]) },
+    ], t('project.new.create'), (v) => (/^[0-9]+$/.test(String(v.base)) ? (String(v.name).trim() ? null : t('project.new.error.name')) : t('project.new.error.base')));
     if (v) {
       projects.create({ name: String(v.name), base: String(v.base), publisherName: String(v.publisher), publisherColor: Number(v.color) }, fromCurrent === true);
     }
@@ -77,19 +82,19 @@ export function createPagesPanel(root, app, session, projects, say) {
     clear(root);
     if (!project) {
       root.append(
-        el('p', { class: 'hint', text: 'You are editing a single page. A project is a Btx offering: many pages under one provider number that link to each other.' }),
+        el('p', { class: 'hint', text: t('project.empty.hint') }),
         el('div', { class: 'row-gap' },
-          el('button', { class: 'btn small', type: 'button', text: 'New project...', onclick: () => newProject(false) }),
-          el('button', { class: 'btn small', type: 'button', text: 'Project from this page...', title: 'Use the page being edited as the start page of a new project', onclick: () => newProject(true) }),
-          el('button', { class: 'btn small', type: 'button', text: 'Open project...', onclick: () => pickFile('.json', async (f) => {
+          el('button', { class: 'btn small', type: 'button', text: t('project.btn.new'), onclick: () => newProject(false) }),
+          el('button', { class: 'btn small', type: 'button', text: t('project.btn.fromPage'), title: t('project.btn.fromPage.title'), onclick: () => newProject(true) }),
+          el('button', { class: 'btn small', type: 'button', text: t('project.btn.open'), onclick: () => pickFile('.json', async (f) => {
             projects.openJson(await f.text());
-            say(`Opened ${f.name}`);
+            say(t('project.opened', { name: f.name }));
           }) }),
-          el('button', { class: 'btn small', type: 'button', text: 'Import server ZIP...', title: 'Read a bildschirmtext server data directory as a project', onclick: () => pickFile('.zip', async (f) => {
+          el('button', { class: 'btn small', type: 'button', text: t('project.btn.importZip'), title: t('project.btn.importZip.title'), onclick: () => pickFile('.zip', async (f) => {
             const warnings = projects.importZip(new Uint8Array(await f.arrayBuffer()));
-            say(`Imported ${f.name}`);
+            say(t('project.imported', { name: f.name }));
             if (warnings.length > 0) {
-              showBanner(`Import warnings: ${warnings.join(' ')}`);
+              showBanner(t('project.importWarnings', { warnings: warnings.join(' ') }));
             }
           }) })));
       return;
@@ -100,26 +105,26 @@ export function createPagesPanel(root, app, session, projects, say) {
       el('strong', { text: project.name }),
       el('span', { class: 'hint', text: ` *${project.base}#  -  ${project.publisher.name}` })));
 
-    const list = el('ul', { class: 'page-list', role: 'listbox', 'aria-label': 'Pages' });
+    const list = el('ul', { class: 'page-list', role: 'listbox', 'aria-label': t('project.pages') });
     const issues = validateProject(project);
     for (const [id, page] of Object.entries(project.pages)) {
       const bad = issues.some((i) => i.page === id && i.severity === 'error');
       const item = el('li', {}, el('button', { class: `page-item${id === current ? ' current' : ''}`, type: 'button', role: 'option', 'aria-selected': String(id === current), onclick: () => projects.select(id) },
         el('code', { text: id }), el('span', { class: 'page-title', text: page.title }),
-        id === project.start ? el('span', { class: 'chip', text: 'start', title: 'The start page (Leitseite): shown first' }) : null,
-        bad ? el('span', { class: 'chip bad', text: '!', title: 'This page has errors, see below' }) : null));
+        id === project.start ? el('span', { class: 'chip', text: t('project.chip.start'), title: t('project.chip.start.title') }) : null,
+        bad ? el('span', { class: 'chip bad', text: '!', title: t('project.chip.bad.title') }) : null));
       list.append(item);
     }
     root.append(list);
 
     root.append(el('div', { class: 'row-gap' },
-      el('button', { class: 'btn small', type: 'button', text: 'Add page...', onclick: guarded(async () => {
-        const v = await formDialog('Add page', [
-          { name: 'id', label: 'Page id', value: suggestPageId(project, current ?? undefined), hint: `Digits starting with ${project.base}, then a letter` },
-          { name: 'title', label: 'Title', value: '' },
-        ], 'Add', (x) => {
+      el('button', { class: 'btn small', type: 'button', text: t('project.btn.add'), onclick: guarded(async () => {
+        const v = await formDialog(t('project.add.title'), [
+          { name: 'id', label: t('project.page.id'), value: suggestPageId(project, current ?? undefined), hint: t('project.page.id.hint', { base: project.base }) },
+          { name: 'title', label: t('project.page.title'), value: '' },
+        ], t('project.add.ok'), (x) => {
           const id = String(x.id).trim();
-          return /^[0-9]+[a-z]$/.test(id) && id.startsWith(project.base) ? (project.pages[id] ? `Page ${id} exists already.` : null) : `Use digits starting with ${project.base} and one letter.`;
+          return /^[0-9]+[a-z]$/.test(id) && id.startsWith(project.base) ? (project.pages[id] ? t('project.page.exists', { id }) : null) : t('project.page.badId', { base: project.base });
         });
         if (v) {
           const id = String(v.id).trim();
@@ -127,61 +132,61 @@ export function createPagesPanel(root, app, session, projects, say) {
           projects.select(id);
         }
       }) }),
-      el('button', { class: 'btn small', type: 'button', text: 'From template...', onclick: guarded(async () => {
+      el('button', { class: 'btn small', type: 'button', text: t('project.btn.template'), onclick: guarded(async () => {
         await newFromTemplate(projects, current);
       }) }),
-      el('button', { class: 'btn small', type: 'button', text: 'Rename...', disabled: !current, onclick: guarded(async () => {
+      el('button', { class: 'btn small', type: 'button', text: t('project.btn.rename'), disabled: !current, onclick: guarded(async () => {
         if (!current) {
           return;
         }
-        const v = await formDialog(`Rename ${current}`, [
-          { name: 'id', label: 'Page id', value: current, hint: 'Links to this page and the start page are updated.' },
-          { name: 'title', label: 'Title', value: project.pages[current].title },
-        ], 'Rename', (x) => {
+        const v = await formDialog(t('project.rename.title', { id: current }), [
+          { name: 'id', label: t('project.page.id'), value: current, hint: t('project.rename.hint') },
+          { name: 'title', label: t('project.page.title'), value: project.pages[current].title },
+        ], t('project.rename.ok'), (x) => {
           const id = String(x.id).trim();
-          return /^[0-9]+[a-z]$/.test(id) && id.startsWith(project.base) ? (id !== current && project.pages[id] ? `Page ${id} exists already.` : null) : `Use digits starting with ${project.base} and one letter.`;
+          return /^[0-9]+[a-z]$/.test(id) && id.startsWith(project.base) ? (id !== current && project.pages[id] ? t('project.page.exists', { id }) : null) : t('project.page.badId', { base: project.base });
         });
         if (v) {
           projects.setTitle(current, String(v.title));
           const n = projects.rename(current, String(v.id).trim());
-          say(n > 0 ? `Renamed; ${n} link${n === 1 ? '' : 's'} updated.` : 'Renamed.');
+          say(n > 0 ? t('project.rename.done', { count: n }) : t('project.rename.plain'));
         }
       }) }),
-      el('button', { class: 'btn small', type: 'button', text: 'Delete', disabled: !current || current === project.start, title: current === project.start ? 'The start page cannot be deleted; choose another start page first' : 'Delete this page', onclick: guarded(async () => {
-        if (current && await confirmDialog(`Delete page ${current}?`, 'The page and every link that points to it are removed. This cannot be undone with Undo.', 'Delete')) {
+      el('button', { class: 'btn small', type: 'button', text: t('project.btn.delete'), disabled: !current || current === project.start, title: current === project.start ? t('project.delete.title.start') : t('project.delete.title'), onclick: guarded(async () => {
+        if (current && await confirmDialog(t('project.delete.confirm.title', { id: current }), t('project.delete.confirm.text'), t('project.btn.delete'))) {
           const n = projects.remove(current);
-          say(`Deleted; ${n} link${n === 1 ? '' : 's'} removed.`);
+          say(t('project.delete.done', { count: n }));
         }
       }) }),
-      el('button', { class: 'btn small', type: 'button', text: 'Make start page', disabled: !current || current === project.start, onclick: () => current && projects.setStart(current) })));
+      el('button', { class: 'btn small', type: 'button', text: t('project.btn.makeStart'), disabled: !current || current === project.start, onclick: () => current && projects.setStart(current) })));
 
     if (current && project.pages[current]) {
       const linksBox = el('div');
       renderLinkEditor(linksBox, project, current, (links) => session.apply({ type: 'meta', patch: { links } }));
-      root.append(el('details', { open: true }, el('summary', {}, `Links of ${current}`), linksBox));
+      root.append(el('details', { open: true }, el('summary', {}, t('project.links.summary', { id: current })), linksBox));
       const graph = linkGraph(project);
-      root.append(el('details', { open: true }, el('summary', {}, 'Link map'),
+      root.append(el('details', { open: true }, el('summary', {}, t('project.linkmap.summary')),
         drawLinkMap(graph, project.start, current, (id) => projects.select(id)),
-        el('p', { class: 'hint', text: 'Columns count the keystrokes from the start page. Dashed gray: the # follow-up the server adds. Red: link to a missing page. Gray boxes: not reachable by links (still callable with *number#).' })));
+        el('p', { class: 'hint', text: t('project.linkmap.hint') })));
     }
 
     const probs = el('ul', { class: 'problems' });
     for (const i of issues) {
       probs.append(el('li', { class: `problem ${i.severity === 'info' ? 'warning' : i.severity}` },
-        el('span', { class: 'sev', text: i.severity === 'error' ? 'Error' : i.severity === 'warning' ? 'Warning' : 'Note' }),
-        el('span', { text: i.message }),
+        el('span', { class: 'sev', text: t(`project.sev.${i.severity}`) }),
+        el('span', { text: issueText(i) }),
         i.page && project.pages[i.page] ? el('button', { class: 'link', type: 'button', text: i.page, onclick: () => projects.select(/** @type {string} */ (i.page)) }) : null));
     }
     const errors = issues.filter((i) => i.severity === 'error').length;
-    root.append(el('details', { open: issues.length > 0 }, el('summary', {}, `Project problems (${issues.length === 0 ? 'none' : `${errors} errors, ${issues.length - errors} others`})`),
-      issues.length === 0 ? el('p', { class: 'hint', text: 'No problems found.' }) : probs));
+    root.append(el('details', { open: issues.length > 0 }, el('summary', {}, issues.length === 0 ? t('project.problems.summary.none') : t('project.problems.summary', { errors, others: issues.length - errors })),
+      issues.length === 0 ? el('p', { class: 'hint', text: t('project.problems.none') }) : probs));
 
     root.append(el('div', { class: 'row-gap' },
-      el('button', { class: 'btn small', type: 'button', text: 'Save project', title: 'Download the project as .btxproject.json', onclick: () => exportFile(projects.json(), `${project.base}.btxproject.json`, 'application/json') }),
-      el('button', { class: 'btn small', type: 'button', text: 'Export server ZIP', title: 'The data directory for the bildschirmtext server, as one ZIP', onclick: guarded(() => {
+      el('button', { class: 'btn small', type: 'button', text: t('project.btn.save'), title: t('project.btn.save.title'), onclick: () => exportFile(projects.json(), `${project.base}.btxproject.json`, 'application/json') }),
+      el('button', { class: 'btn small', type: 'button', text: t('project.btn.exportZip'), title: t('project.btn.exportZip.title'), onclick: guarded(() => {
         exportFile(projects.exportZip(), `${project.base}-server-data.zip`, 'application/zip');
       }) }),
-      el('button', { class: 'btn small', type: 'button', text: 'Close project', title: 'Keep editing the current page as a single page', onclick: () => projects.close() })));
+      el('button', { class: 'btn small', type: 'button', text: t('project.btn.close'), title: t('project.btn.close.title'), onclick: () => projects.close() })));
   }
 
   app.subscribe((now, prev) => {

@@ -9,6 +9,7 @@
  */
 
 import { el } from '../dom.js';
+import { t } from '../i18n.js';
 
 /**
  * @param {string} text
@@ -28,7 +29,7 @@ export function showBanner(text, actions = []) {
       dismiss();
     } }));
   }
-  node.append(el('button', { class: 'btn small', type: 'button', text: 'Dismiss', onclick: dismiss }));
+  node.append(el('button', { class: 'btn small', type: 'button', text: t('editor.banner.dismiss'), onclick: dismiss }));
   host.append(node);
   return dismiss;
 }
@@ -51,7 +52,7 @@ export function confirmDialog(title, message, okLabel) {
           answer = true;
           dialog.close();
         } }),
-        el('button', { class: 'btn', type: 'button', text: 'Cancel', onclick: () => dialog.close() })));
+        el('button', { class: 'btn', type: 'button', text: t('editor.banner.cancel'), onclick: () => dialog.close() })));
     dialog.addEventListener('close', () => {
       dialog.remove();
       resolve(answer);
@@ -106,7 +107,7 @@ export function formDialog(title, fields, okLabel, check) {
     }
     const error = el('p', { class: 'form-error', role: 'alert' });
     const ok = el('button', { class: 'btn', type: 'submit', text: okLabel });
-    form.append(error, el('div', { class: 'row-gap' }, ok, el('button', { class: 'btn', type: 'button', text: 'Cancel', onclick: () => dialog.close() })));
+    form.append(error, el('div', { class: 'row-gap' }, ok, el('button', { class: 'btn', type: 'button', text: t('editor.banner.cancel'), onclick: () => dialog.close() })));
     /** @type {Record<string, string | boolean> | null} */
     let answer = null;
     form.addEventListener('submit', (e) => {

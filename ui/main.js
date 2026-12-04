@@ -10,9 +10,11 @@
  */
 
 import { loadCatalog } from '../core/catalog.js';
+import { byteSummary } from './format.js';
 import { createStore } from './state.js';
 import { INITIAL_STATE, createDoc } from './model.js';
 import { $, el } from './dom.js';
+import { t, hasKey, getLang, setLang, initI18n, LANGUAGES } from './i18n.js';
 import { createPageView } from './pageview.js';
 import { createByteView } from './byteview.js';
 import { createInspector } from './inspector.js';
@@ -20,7 +22,7 @@ import { createExplain } from './explain.js';
 import { createStepper } from './stepper.js';
 import { createStatePanel } from './statepanel.js';
 import { loadFiles, wireFileInputs } from './files.js';
-import { SAMPLES, fetchSample, isValidSamplePath } from './samples.js';
+import { SAMPLES, fetchSample, isValidSamplePath, sampleLabel } from './samples.js';
 import { exportPng, exportCept, exportPageJson } from './export.js';
 import { createEditor } from './editor/index.js';
 import { demoStream, DEMO_NAME } from './demo.js';
@@ -30,11 +32,27 @@ import { encode } from '../core/encoder.js';
 const HASH_KEY = 'sample';
 const DEMO_OPTION = '__demo__';
 
+/**
+ * Errors from core carry a code where they can reach the user; show those translated and
+ * fall back to the English message for anything else.
+ *
+ * @param {unknown} e
+ * @returns {string}
+ */
+function errorText(e) {
+  const err = /** @type {{code?: string, params?: Record<string, string>, message?: string}} */ (e);
+  if (err && typeof err.code === 'string' && hasKey(`error.${err.code}`)) {
+    return t(`error.${err.code}`, err.params ?? {});
+  }
+  return e instanceof Error ? e.message : String(e);
+}
+
 async function main() {
   // The notice for browsers that blocked this module watches for this flag (index.html).
   /** @type {any} */ (window).__btxStarted = true;
+  initI18n();
   const catalog = await loadCatalog();
-  const store = createStore({ ...INITIAL_STATE });
+  const store = createStore({ ...INITIAL_STATE, lang: getLang() });
   const status = $('#status');
 
   /**
@@ -63,8 +81,8 @@ async function main() {
   store.subscribe((app, prev) => {
     if (app.doc !== prev.doc && app.doc) {
       const n = app.doc.bytes.length;
-      $('#byte-count').textContent = `${n} bytes, ${app.doc.tokens.length} tokens, ${((n * 10) / 1200).toFixed(1)} s at 1200 bit/s`;
-      document.title = `${app.doc.name} - Bildschirmtext Editor`;
+      $('#byte-count').textContent = byteSummary(n, app.doc.tokens.length);
+      document.title = `${app.doc.name} - Bildschirmtext Editor`; // i18n-ok product name
     }
   });
 
@@ -80,10 +98,10 @@ async function main() {
   const toggles = $('#toggles');
   /** @type {[keyof import('./model.js').AppState, string, string][]} */
   const defs = [
-    ['grid', 'Grid', 'Show the 40 x 24 cell grid'],
-    ['reveal', 'Reveal', 'Show concealed text'],
-    ['cursor', 'Cursor', 'Show the cursor if the page switched it on'],
-    ['flash', 'Flash', 'Animate flashing text'],
+    ['grid', t('app.toggle.grid'), t('app.toggle.grid.title')],
+    ['reveal', t('app.toggle.reveal'), t('app.toggle.reveal.title')],
+    ['cursor', t('app.toggle.cursor'), t('app.toggle.cursor.title')],
+    ['flash', t('app.toggle.flash'), t('app.toggle.flash.title')],
   ];
   for (const [key, label, title] of defs) {
     const b = el('button', { class: 'btn toggle', type: 'button', text: label, title, 'aria-pressed': String(store.get()[key]) });
@@ -94,19 +112,19 @@ async function main() {
 
   // Samples
   const select = /** @type {HTMLSelectElement} */ ($('#sample'));
-  select.append(el('option', { value: DEMO_OPTION, text: 'Demo page (offline) - every byte is traceable' }));
+  select.append(el('option', { value: DEMO_OPTION, text: t('app.demoOption') }));
   for (const s of SAMPLES) {
-    select.append(el('option', { value: s.path, text: `${s.title} - ${s.teaches}` }));
+    select.append(el('option', { value: s.path, text: sampleLabel(s) }));
   }
   /** @param {string} path */
   async function loadSample(path) {
-    say(`Loading ${path} ...`);
+    say(t('app.status.loading', { path }));
     try {
       const bytes = await fetchSample(path);
       show(bytes, path);
       say('');
     } catch (e) {
-      say(e instanceof Error ? e.message : String(e), true);
+      say(errorText(e), true);
     }
   }
   select.addEventListener('change', () => {
@@ -139,7 +157,7 @@ async function main() {
         const f = /** @type {File} */ (json ?? zip);
         if (zip && !json) {
           const warnings = editor.importZip(new Uint8Array(await f.arrayBuffer()));
-          say(warnings.length > 0 ? `Imported ${f.name} with warnings: ${warnings.join(' ')}` : `Imported ${f.name}`);
+          say(warnings.length > 0 ? t('app.status.importedWarnings', { name: f.name, warnings: warnings.join(' ') }) : t('app.status.imported', { name: f.name }));
         } else {
           const text = await f.text();
           if (JSON.parse(text)?.format === 'btx-project') {
@@ -147,7 +165,7 @@ async function main() {
           } else {
             editor.openJson(text, f.name);
           }
-          say(`Opened ${f.name}`);
+          say(t('app.status.opened', { name: f.name }));
         }
         select.value = '';
         history.replaceState(null, '', location.pathname + location.search);
@@ -159,14 +177,55 @@ async function main() {
       history.replaceState(null, '', location.pathname + location.search);
       say(loaded.note ?? '');
     } catch (e) {
-      say(e instanceof Error ? e.message : String(e), true);
+      say(errorText(e), true);
     }
   }
   wireFileInputs(/** @type {HTMLInputElement} */ ($('#file')), document.body, openFiles);
 
   // Language and export
+  // One setting drives interface and catalog texts. Panels build their texts once, so a
+  // switch reloads the page; the open document is handed over through sessionStorage first.
   const lang = /** @type {HTMLSelectElement} */ ($('#lang'));
-  lang.addEventListener('change', () => store.set({ lang: lang.value === 'de' ? 'de' : 'en' }));
+  for (const language of LANGUAGES) {
+    lang.append(el('option', { value: language.code, text: language.name }));
+  }
+  lang.value = getLang();
+  lang.addEventListener('change', () => {
+    saveHandoff();
+    setLang(lang.value === 'de' ? 'de' : 'en', { persist: true });
+    location.reload();
+  });
+  const HANDOFF_KEY = 'btx-editor:lang-handoff';
+  function saveHandoff() {
+    const app = store.get();
+    /** @type {Record<string, any>} */
+    const data = { mode: app.mode };
+    // A sample is reloaded from the hash; any other loaded stream travels as bytes.
+    if (app.doc && !new URLSearchParams(location.hash.slice(1)).get(HASH_KEY) && app.doc.bytes.length < 500000) {
+      data.name = app.doc.name;
+      data.bytes = btoa(Array.from(app.doc.bytes, (b) => String.fromCharCode(b)).join(''));
+    }
+    if (editor.projects.project) {
+      data.project = editor.projects.json();
+    } else if (editor.session.dirty) {
+      data.page = editor.json();
+      data.pageName = editor.session.name;
+    }
+    try {
+      sessionStorage.setItem(HANDOFF_KEY, JSON.stringify(data));
+    } catch {
+      // Storage refused (quota, private window): the language still switches, the open work is lost.
+    }
+  }
+  function takeHandoff() {
+    try {
+      const raw = sessionStorage.getItem(HANDOFF_KEY);
+      sessionStorage.removeItem(HANDOFF_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch {
+      return null;
+    }
+  }
   $('#export-png').addEventListener('click', () => {
     const app = store.get();
     if (app.doc) {
@@ -178,7 +237,7 @@ async function main() {
     // In edit mode the file must hold the current document, not the last debounced encoding.
     const bytes = app.mode === 'edit' ? editor.bytes() : app.doc?.bytes;
     if (!bytes) {
-      say('The page cannot be encoded yet; see the Problems panel.', true);
+      say(t('app.status.cannotEncode'), true);
       return;
     }
     exportCept(bytes, app.mode === 'edit' ? editor.session.name : app.doc?.name ?? 'page');
@@ -223,7 +282,22 @@ async function main() {
     e.preventDefault();
   });
 
-  if (!fromHash()) {
+  const handoff = takeHandoff();
+  if (handoff) {
+    if (!fromHash()) {
+      if (handoff.bytes) {
+        show(Uint8Array.from(atob(handoff.bytes), (c) => c.charCodeAt(0)), handoff.name);
+      } else {
+        show(encode(welcomeDocument()).bytes, 'welcome.cept');
+      }
+    }
+    if (handoff.project) {
+      editor.openProject(handoff.project);
+    } else if (handoff.page) {
+      editor.openJson(handoff.page, handoff.pageName);
+    }
+    await editor.setMode(handoff.mode);
+  } else if (!fromHash()) {
     show(encode(welcomeDocument()).bytes, 'welcome.cept');
     editor.offerRestore();
   }
@@ -233,7 +307,7 @@ main().catch((e) => {
   console.error(e);
   const status = document.getElementById('status');
   if (status) {
-    status.textContent = `Startup failed: ${e instanceof Error ? e.message : e}`;
+    status.textContent = t('app.status.startupFailed', { message: e instanceof Error ? e.message : String(e) });
     status.classList.add('error');
   }
 });

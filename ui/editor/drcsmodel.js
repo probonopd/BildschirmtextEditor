@@ -12,14 +12,15 @@
 /** @typedef {import('../../core/types').DrcsGlyph} DrcsGlyph */
 /** @typedef {import('../../core/types').DrcsSet} DrcsSet */
 
-/** The dot matrices Btx decoders know, with their headers in the stream (reference 3.9.6). */
+/** The dot matrices Btx decoders know, with their headers in the stream (reference 3.9.6);
+ * `size` names the dictionary variant that describes the matrix to the user. */
 export const DRCS_SIZES = [
-  { width: 12, height: 10, label: '12 x 10 (full cell)' },
-  { width: 12, height: 12, label: '12 x 12' },
-  { width: 6, height: 10, label: '6 x 10 (half width)' },
-  { width: 6, height: 12, label: '6 x 12' },
-  { width: 6, height: 5, label: '6 x 5 (quarter cell)' },
-  { width: 6, height: 6, label: '6 x 6' },
+  { width: 12, height: 10, size: 'full' },
+  { width: 12, height: 12, size: 'plain' },
+  { width: 6, height: 10, size: 'half' },
+  { width: 6, height: 12, size: 'plain' },
+  { width: 6, height: 5, size: 'quarter' },
+  { width: 6, height: 6, size: 'plain' },
 ];
 
 /** Color depths: bit planes -> number of colors. */
