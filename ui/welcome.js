@@ -10,7 +10,7 @@
  * a Btx page looks like (title bar, numbered choices, a mosaic graphic, hint bar).
  */
 
-import { t } from './i18n.js';
+import { pageText } from './i18n.js';
 import { menuPage } from '../core/templates.js';
 import { applyOp } from '../core/edit.js';
 
@@ -23,16 +23,16 @@ const SKYLINE_BLOCKS = [0x70, 0x7c, 0x5f];
 export function welcomeDocument() {
   const doc = menuPage({
     title: 'Bildschirmtext Editor', // i18n-ok
-    subtitle: t('app.welcome.subtitle'),
+    subtitle: pageText('app.welcome.subtitle'),
     items: [
-      { key: '1', label: t('app.welcome.samples'), target: '1a' },
-      { key: '2', label: t('app.welcome.new'), target: '2a' },
-      { key: '3', label: t('app.welcome.import'), target: '3a' },
-      { key: '4', label: t('app.welcome.tutorial'), target: '4a' },
-      { key: '5', label: t('app.welcome.history'), target: '5a' },
+      { key: '1', label: pageText('app.welcome.samples'), target: '1a' },
+      { key: '2', label: pageText('app.welcome.new'), target: '2a' },
+      { key: '3', label: pageText('app.welcome.import'), target: '3a' },
+      { key: '4', label: pageText('app.welcome.tutorial'), target: '4a' },
+      { key: '5', label: pageText('app.welcome.history'), target: '5a' },
     ],
     leaders: true,
-    hint: t('app.welcome.hint'),
+    hint: pageText('app.welcome.hint'),
   });
   // A skyline made of block mosaics: one foreground color per cell is all the format allows,
   // which is why the bars are colored cell by cell.

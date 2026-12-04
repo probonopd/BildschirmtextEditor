@@ -127,6 +127,23 @@ export function t(key, params) {
 }
 
 /**
+ * Text that goes onto a Btx page. Bildschirmtext was a German service, so its pages are
+ * German whatever language the editor's interface uses.
+ *
+ * @param {string} key
+ * @param {Record<string, string | number>} [params]
+ * @returns {string}
+ */
+export function pageText(key, params) {
+  const text = DICTIONARIES.de[key];
+  if (text === undefined) {
+    console.error(`i18n: missing key "${key}" for "de"`);
+    return key;
+  }
+  return interpolate(text, params);
+}
+
+/**
  * Whether a key exists, for texts whose key is computed from data (error codes from core).
  *
  * @param {string} key
