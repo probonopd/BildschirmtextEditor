@@ -29,9 +29,6 @@ down, converted to Btx graphics (a modification, under the same license).
 |---|---|---|---|---|
 | `photo-modem-dbt03.png` | Modem DBT-03 | Nightflyer | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Modem_DBT-03.jpg |
 | `photo-prestel-terminal.png` | Prestel-Terminal (Tandata TD1400) | Wiffy (English Wikipedia) | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Prestel-Terminal.jpg |
-| `photo-viewdata-seite.png` | Viewdata-Seite 1978 | Bernard Marti | CC BY-SA 2.5 | https://commons.wikimedia.org/wiki/File:Viewdata_Graphics_1.jpg |
-| `photo-mupid.png` | MUPID-Decoder C2D | KlausNahr (Flickr) | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Btx-Museum_1_mupid_Btx-Decoder_C2D_mit_Tastatur_C2D-Keyboard_15.jpg |
-| `photo-adastral-park.png` | Adastral Park, Martlesham Heath | Helen Steed (Geograph) | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Adastral_Park,_Martlesham_Heath_-_geograph.org.uk_-_6497502.jpg |
 
 License texts: https://creativecommons.org/licenses/by-sa/2.0/, `/2.5/`, `/3.0/`. The two
 files of `docs/history/bilder.md` with unclear licenses are not used.
@@ -47,3 +44,8 @@ in `tools/docs-to-btx/history-site.mjs` (helper: `tools/history-graphics/cells.m
 npm run history:graphics      # map and photos (network, ImageMagick); "-- --pin" pins new downloads
 npm run docs:btx              # the Btx pages
 ```
+
+Three further photos (Viewdata page 1978, MUPID decoder, Adastral Park at Martlesham Heath)
+were converted once and then dropped: at Btx resolution they were no longer recognizable,
+and a picture nobody can make out teaches nothing. Only pictures that survive the conversion
+are used.

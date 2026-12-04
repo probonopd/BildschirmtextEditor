@@ -139,7 +139,8 @@ test('history site: Leitseite, map, timeline, photos and credits are all there a
   assert.ok(home.cells.some((row) => row.some((c) => c.glyph.set === 'mosaic2')));
   // Map and photos were converted from the committed pictures, nothing was missing.
   assert.deepEqual(report.warnings, []);
-  assert.equal(report.graphics.length, 6, 'the map and five photos');
+  // Only photos that stay recognizable at Btx resolution are kept (docs/images/history/README.md).
+  assert.equal(report.graphics.length, 3, 'the map and two photos');
   const mapId = home.meta.links['2'];
   const map = project.pages[mapId].doc;
   assert.deepEqual(Object.keys(map.meta.links).sort(), ['#', '0', '1', '10', '11', '12', '2', '3', '4', '5', '6', '7', '8', '9']);
