@@ -17,6 +17,7 @@ import { assembleServerPage, parseMeta } from '../core/io/serverpage.js';
  * @property {string} name
  * @property {Uint8Array} bytes
  * @property {string} [note] what was assembled, for the status line
+ * @property {Record<string, string>} [links] the links of the page, when its .meta was among the files
  */
 
 /**
@@ -84,6 +85,7 @@ export async function loadFiles(files) {
   return {
     name: stem(ceptFile),
     bytes,
+    links: effective.links,
     note: t('app.note.assembled', { files: [metaFile, globFile, palFile, incFile, ceptFile].filter(Boolean).map((f) => f?.name).join(', ') }),
   };
 }

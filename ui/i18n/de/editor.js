@@ -223,7 +223,7 @@ export default {
   'editor.adopt.title': 'Datenstrom als Dokument übernehmen?',
   'editor.adopt.message': 'Die Seite wird so gelesen, wie sie auf dem Bildschirm erscheint, und visuell bearbeitet. Der Codierer schreibt dafür eigene Bytes: Ihre Entscheidungen auf Byte-Ebene (Reihenfolge, Attributstil, Zeichensatzumschaltung) werden vereinheitlicht. Der Rückgängig-Verlauf beginnt neu.',
   'editor.adopt.ok': 'Übernehmen',
-  'editor.browse.needsProject': 'Blättern durchläuft ein Projekt: Seiten, die aufeinander verweisen. Legen Sie im Modus Bearbeiten (Bereich Seiten) eines an oder öffnen Sie eine Projektdatei.',
+  'editor.browse.needsProject': 'Blättern durchläuft Seiten, die aufeinander verweisen: ein Projekt oder eine Seite aus dem Beispielmenü. Legen Sie im Modus Bearbeiten (Bereich Seiten) ein Projekt an, öffnen Sie eine Projektdatei oder laden Sie ein Beispiel.',
   'editor.restore.project': 'Ein Projekt "{name}" aus Ihrer letzten Sitzung wurde in diesem Browser gespeichert ({date}).',
   'editor.restore.page': 'Eine Seite "{name}" aus Ihrer letzten Sitzung wurde in diesem Browser gespeichert ({date}).',
   'editor.restore.restore': 'Wiederherstellen',

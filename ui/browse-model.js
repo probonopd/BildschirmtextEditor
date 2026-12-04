@@ -165,7 +165,8 @@ export function browseFrame(b) {
       }
     });
   };
-  put(0, 1, b.project.publisher.name.slice(0, 30), b.project.publisher.color);
+  // A page that names its publisher (pages of the corpus do) overrides the project's.
+  put(0, 1, (page.doc.meta.publisherName ?? b.project.publisher.name).slice(0, 30), page.doc.meta.publisherColor ?? b.project.publisher.color);
   put(0, doc.cols - 9, 'DM  0,00', 7);
   put(last, 1, b.message || (b.input === '' ? '' : b.input), b.message ? 1 : 7);
   put(last, doc.cols - b.id.length - 1, b.id, 6);

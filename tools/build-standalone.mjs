@@ -29,11 +29,10 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname, relative, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { OFFERINGS } from '../ui/offerings.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const FAKE_BASE = 'https://btx.invalid/';
-/** Keep in step with OFFERINGS in ui/offerings.js. */
-const OFFERING_NAMES = ['btx-docs', 'btx-history'];
 
 /** Specifiers in static imports/exports, side-effect imports and dynamic imports. */
 const IMPORT_PATTERNS = [
@@ -93,21 +92,27 @@ function collectData() {
 }
 
 /**
- * Gzipped offerings that the editor fetches at run time (ui/offerings.js). They are embedded
- * as base64 because a script element can only hold text.
+ * Gzipped offerings, in every language that exists, that the editor fetches at run time
+ * (ui/offerings.js). They are embedded as base64 because a script element can only hold text.
  *
  * @returns {Record<string, string>} page-relative path -> base64
  */
 export function collectBinaryData() {
   /** @type {Record<string, string>} */
   const binary = {};
-  for (const name of OFFERING_NAMES) {
-    const path = `samples/${name}/${name}.project.json.gz`;
-    if (!existsSync(join(root, path))) {
-      // Fail hard: a build without an offering would offer a menu entry that cannot work.
-      throw new Error(`Offering file missing: ${path}`);
+  for (const offering of OFFERINGS) {
+    for (const [lang, path] of Object.entries(offering.files)) {
+      if (!existsSync(join(root, path))) {
+        // The German files are the originals: a build without one would offer a menu entry
+        // that cannot work. A translation that does not exist yet is skipped; the viewer
+        // then falls back to the German file (ui/offerings.js).
+        if (lang === 'de') {
+          throw new Error(`Offering file missing: ${path}`);
+        }
+        continue;
+      }
+      binary[path] = readFileSync(join(root, path)).toString('base64');
     }
-    binary[path] = readFileSync(join(root, path)).toString('base64');
   }
   return binary;
 }

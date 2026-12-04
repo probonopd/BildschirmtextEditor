@@ -223,7 +223,7 @@ export default {
   'editor.adopt.title': 'Adopt the stream as a document?',
   'editor.adopt.message': 'The page is read as it appears on screen and edited visually. The encoder then writes its own bytes for it: your byte-level choices (order, attribute style, set switching) are normalized. Undo history starts fresh.',
   'editor.adopt.ok': 'Adopt',
-  'editor.browse.needsProject': 'Browse walks through a project: pages that link to each other. Create one in Edit mode (Pages panel), or open a project file.',
+  'editor.browse.needsProject': 'Browse walks through pages that link to each other: a project, or a page from the sample menu. Create a project in Edit mode (Pages panel), open a project file, or load a sample.',
   'editor.restore.project': 'A project "{name}" from your last session was saved in this browser ({date}).',
   'editor.restore.page': 'A page "{name}" from your last session was saved in this browser ({date}).',
   'editor.restore.restore': 'Restore',

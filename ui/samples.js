@@ -14,6 +14,7 @@
 
 import { t } from './i18n.js';
 import { assembleServerPage, parseMeta } from '../core/io/serverpage.js';
+import { indexFromTree, resolvePageId } from './corpus-nav.js';
 
 // Keep in step with the bildschirmtext pin in tools/fetch-corpus.sh, so what the viewer
 // shows is what the oracle tests compared against.
@@ -88,12 +89,18 @@ async function get(url, optional) {
 const text = (b) => new TextDecoder().decode(b);
 
 /**
+ * @typedef {object} SamplePage
+ * @property {Uint8Array} bytes the stream the server would send
+ * @property {import('../core/io/serverpage.js').ServerMeta} meta the page's own meta merged with a.glob
+ */
+
+/**
  * Fetches the files of one page and assembles the stream the server would send.
  *
  * @param {string} path e.g. "hist/12/25800/a"
- * @returns {Promise<Uint8Array>}
+ * @returns {Promise<SamplePage>}
  */
-export async function fetchSample(path) {
+export async function fetchSamplePage(path) {
   if (!isValidSamplePath(path)) {
     throw new Error(t('app.error.samplePath', { path }));
   }
@@ -111,11 +118,63 @@ export async function fetchSample(path) {
     incBuffer ??= await get(`${base}${dir}${effective.include}.cept`, false);
   }
   const cept = /** @type {ArrayBuffer} */ (await get(`${base}${path}.cept`, false));
-  return assembleServerPage({
+  const bytes = assembleServerPage({
     meta,
     glob,
     pal: palBuffer ? text(palBuffer) : undefined,
     include: incBuffer ? new Uint8Array(incBuffer) : undefined,
     cept: new Uint8Array(cept),
   });
+  return { bytes, meta: effective };
+}
+
+const INDEX_KEY = `btx-editor:corpus-index:${CORPUS_COMMIT}`;
+/** @type {Promise<import('./corpus-nav.js').CorpusIndex> | null} */
+let indexPromise = null;
+
+/**
+ * Which directories and files the corpus has, from one request to the GitHub tree API for
+ * the pinned commit (the pages are only fetched on demand, so their names have to come from
+ * somewhere). Kept in memory and in the session storage; the listing of a commit never changes.
+ *
+ * @returns {Promise<import('./corpus-nav.js').CorpusIndex>}
+ */
+export function loadCorpusIndex() {
+  indexPromise ??= (async () => {
+    try {
+      const cached = JSON.parse(sessionStorage.getItem(INDEX_KEY) ?? 'null');
+      if (cached) {
+        return { dirs: new Set(cached.dirs), files: new Set(cached.files) };
+      }
+    } catch {
+      // No storage or a damaged entry: ask again.
+    }
+    const url = `https://api.github.com/repos/bildschirmtext/bildschirmtext/git/trees/${CORPUS_COMMIT}?recursive=1`;
+    const listing = JSON.parse(text(/** @type {ArrayBuffer} */ (await get(url, false))));
+    if (listing.truncated) {
+      // A partial listing would make existing pages look absent.
+      throw new Error(t('app.error.corpusListing'));
+    }
+    const index = indexFromTree(listing.tree);
+    try {
+      sessionStorage.setItem(INDEX_KEY, JSON.stringify({ dirs: [...index.dirs], files: [...index.files] }));
+    } catch {
+      // Quota or private window: the listing is only fetched once more per visit.
+    }
+    return index;
+  })();
+  // A failed request must not stay in the cache, so that the next click tries again.
+  indexPromise.catch(() => {
+    indexPromise = null;
+  });
+  return indexPromise;
+}
+
+/**
+ * @param {string} pageId page id as typed after "*"
+ * @param {string} [contextRoot] see resolvePageId
+ * @returns {Promise<string | null>} path of the page in the corpus, or null if there is none
+ */
+export async function findCorpusPage(pageId, contextRoot) {
+  return resolvePageId(await loadCorpusIndex(), pageId, contextRoot);
 }

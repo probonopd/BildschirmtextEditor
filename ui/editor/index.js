@@ -39,8 +39,9 @@ import { createBrowse } from '../browse.js';
  * @param {import('../../core/catalog-types').Catalog} deps.catalog
  * @param {import('../screen-canvas.js').PageView} deps.pageView
  * @param {(message: string, isError?: boolean) => void} deps.say
+ * @param {import('../corpus-source.js').CorpusSource} deps.corpus the corpus page shown, which Browse can walk
  */
-export function createEditor({ app, catalog, pageView, say }) {
+export function createEditor({ app, catalog, pageView, say, corpus }) {
   const session = createSession(app);
   const tools = createTools(session, pageView, app);
   const sync = createEncodeSync(app, session, catalog);
@@ -51,7 +52,7 @@ export function createEditor({ app, catalog, pageView, say }) {
   const importer = createImageImport(session);
   createToolbar($('#toolbar'), session, tools, () => drcs.open());
   createPagesPanel($('#pages-body'), app, session, projects, say);
-  const browse = createBrowse($('#browse-body'), app, () => session.refresh());
+  const browse = createBrowse($('#browse-body'), app, () => session.refresh(), corpus);
   createPalette($('#palette-body'), session);
   createAttributes($('#attributes-body'), session);
   createCharPicker($('#chars-body'), session, () => ({ catalog }));
@@ -262,7 +263,7 @@ export function createEditor({ app, catalog, pageView, say }) {
       await adoptStream();
       return;
     }
-    if (mode === 'browse' && !projects.project) {
+    if (mode === 'browse' && !projects.project && !corpus.canBrowse()) {
       showBanner(t('editor.browse.needsProject'));
       return;
     }

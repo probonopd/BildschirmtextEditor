@@ -26,8 +26,13 @@ test('the single-file build embeds both Btx offerings as base64 gzip', async () 
   const { OFFERINGS } = await import('../../ui/offerings.js');
   const binary = collectBinaryData();
   for (const offering of OFFERINGS) {
-    assert.ok(offering.file in binary, `${offering.file} is not embedded`);
-    // gzip magic bytes 1f 8b, base64 "H4sI"
-    assert.ok(binary[offering.file].startsWith('H4sI'), `${offering.file} is not gzip`);
+    assert.ok(offering.files.de in binary, `${offering.files.de} is not embedded`);
+    // Translations are embedded as far as they exist.
+    for (const file of Object.values(offering.files)) {
+      if (file in binary) {
+        // gzip magic bytes 1f 8b, base64 "H4sI"
+        assert.ok(binary[file].startsWith('H4sI'), `${file} is not gzip`);
+      }
+    }
   }
 });

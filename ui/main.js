@@ -22,12 +22,15 @@ import { createExplain } from './explain.js';
 import { createStepper } from './stepper.js';
 import { createStatePanel } from './decoder-view.js';
 import { loadFiles, wireFileInputs } from './files.js';
-import { SAMPLES, fetchSample, isValidSamplePath, sampleLabel } from './samples.js';
+import { SAMPLES, fetchSamplePage, isValidSamplePath, sampleLabel } from './samples.js';
+import { createCorpusSource, corpusPage } from './corpus-source.js';
+import { interpretKeys } from './corpus-nav.js';
 import { exportPng, exportCept, exportPageJson } from './export.js';
 import { createEditor } from './editor/index.js';
 import { demoStream, DEMO_NAME } from './demo.js';
 import { welcomeDocument } from './welcome.js';
 import { findHotspots } from './page-links.js';
+import { documentFromState } from '../core/document.js';
 import { OFFERINGS, isOffering, offeringLabel, fetchOffering } from './offerings.js';
 import { encode } from '../core/encoder.js';
 
@@ -70,15 +73,26 @@ async function main() {
     status.classList.toggle('error', isError);
   }
 
+  // Which corpus page is shown, so that clicks on it can be followed (ui/corpus-source.js).
+  const corpus = createCorpusSource();
+
   /**
    * @param {Uint8Array} bytes
    * @param {string} name
+   * @param {object} [opts]
+   * @param {Record<string, string>} [opts.links] the page's links, if they are known
+   * @param {import('./corpus-source.js').CorpusPage} [opts.source] set when the page is a page of the corpus
    */
-  function show(bytes, name) {
+  function show(bytes, name, { links = {}, source } = {}) {
     const doc = createDoc(bytes, name, catalog);
-    // Only the welcome page has clickable choices among single pages; project pages get theirs
+    if (source) {
+      corpus.setCurrent(source);
+    } else {
+      corpus.clear();
+    }
+    // The clickable spots come from the screen the stream draws. Project pages get theirs
     // from ui/editor/project.js and Browse mode from ui/browse.js.
-    const hotspots = name === WELCOME_NAME ? findHotspots(welcomeDocument(), WELCOME_LINKS) : [];
+    const hotspots = findHotspots(documentFromState(doc.finalState), name === WELCOME_NAME ? WELCOME_LINKS : links);
     store.set({ doc, step: doc.tokens.length, selCell: null, selToken: null, hoverCell: null, hoverToken: null, playing: false, hotspots });
     // Every loaded page is also adopted as the editable document; the viewer keeps showing
     // the original bytes until the user enters Edit mode.
@@ -96,7 +110,7 @@ async function main() {
   });
 
   const page = createPageView($('#page'), store);
-  const editor = createEditor({ app: store, catalog, pageView: page, say });
+  const editor = createEditor({ app: store, catalog, pageView: page, say, corpus });
   createByteView($('#bytes'), store, editor.byteEdit);
   createInspector($('#inspector'), store);
   createExplain($('#explain'), store);
@@ -140,6 +154,7 @@ async function main() {
       return;
     }
     say(t('app.status.loadingOffering', { name: offeringLabel(offering) }));
+    corpus.clear();
     try {
       const project = await fetchOffering(id);
       await editor.openOffering(project);
@@ -152,8 +167,8 @@ async function main() {
   async function loadSample(path) {
     say(t('app.status.loading', { path }));
     try {
-      const bytes = await fetchSample(path);
-      show(bytes, path);
+      const page = await fetchSamplePage(path);
+      show(page.bytes, path, { links: page.meta.links ?? {}, source: corpusPage(path, page) });
       say('');
     } catch (e) {
       say(errorText(e), true);
@@ -164,8 +179,10 @@ async function main() {
       history.replaceState(null, '', location.pathname + location.search);
       show(demoStream(), DEMO_NAME);
     } else if (select.value.startsWith(OFFERING_PREFIX)) {
+      corpus.clear();
       location.hash = `${OFFERING_KEY}=${select.value.slice(OFFERING_PREFIX.length)}`;
     } else if (select.value) {
+      corpus.clear();
       location.hash = `${HASH_KEY}=${select.value}`;
     }
   });
@@ -199,6 +216,7 @@ async function main() {
       const json = files.find((f) => f.name.toLowerCase().endsWith('.json'));
       const zip = files.find((f) => f.name.toLowerCase().endsWith('.zip'));
       if (json || zip) {
+        corpus.clear();
         const f = /** @type {File} */ (json ?? zip);
         if (zip && !json) {
           const warnings = editor.importZip(new Uint8Array(await f.arrayBuffer()));
@@ -217,7 +235,7 @@ async function main() {
         return;
       }
       const loaded = await loadFiles(files);
-      show(loaded.bytes, loaded.name);
+      show(loaded.bytes, loaded.name, { links: loaded.links });
       select.value = '';
       history.replaceState(null, '', location.pathname + location.search);
       say(loaded.note ?? '');
@@ -362,13 +380,57 @@ async function main() {
     }
   });
 
-  // A click on a choice of the welcome page does what its key does (ui/page-links.js finds
-  // the choices on the page; ui/screen-canvas.js reports the click).
+  /**
+   * Follow the keys of a click on a page of the corpus, as the server would have for the
+   * same keys typed on a decoder.
+   *
+   * @param {string[]} keys
+   */
+  async function followInView(keys) {
+    const here = corpus.current;
+    if (!here) {
+      // A page of a local file has no server behind it that could send the next one.
+      say(t('app.nav.unavailable'), true);
+      return;
+    }
+    const action = interpretKeys(keys, here.meta.links ?? {}, here.id);
+    try {
+      if (action.type === 'back') {
+        const back = corpus.popHistory();
+        if (back) {
+          location.hash = `${HASH_KEY}=${back}`;
+        } else {
+          say(t('app.nav.noPrevious'), true);
+        }
+      } else if (action.type === 'goto') {
+        const path = await corpus.find(action.target);
+        if (path) {
+          corpus.pushHistory(here.path);
+          location.hash = `${HASH_KEY}=${path}`;
+        } else {
+          say(t('app.nav.notFound', { id: action.target }), true);
+        }
+      } else if (action.reason === 'noNext') {
+        say(t('app.nav.noNext'), true);
+      }
+    } catch (e) {
+      say(errorText(e), true);
+    }
+  }
+
+  // A click on a page number, menu entry or "weiter mit #" does what its keys do (ui/page-links.js
+  // finds the spots on the page; ui/screen-canvas.js reports the click). On the welcome page
+  // they are the editor's own choices; in a project, ui/editor/project.js follows them.
   document.addEventListener('btx-hotspot', (e) => {
     const { keys, mode } = /** @type {CustomEvent<{keys: string[], mode: string}>} */ (e).detail;
     const app = store.get();
-    if (mode === 'view' && app.doc?.name === WELCOME_NAME && !app.project) {
+    if (mode !== 'view' || app.project || !app.doc) {
+      return;
+    }
+    if (app.doc.name === WELCOME_NAME) {
       welcomeChoice(keys[0]);
+    } else {
+      followInView(keys);
     }
   });
 

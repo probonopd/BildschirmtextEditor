@@ -12,10 +12,11 @@
  */
 
 import {
-  createProject, addPage, removePage, renamePage, projectToJson, projectFromJson, nextSubPage, resolveTarget,
+  createProject, addPage, removePage, renamePage, projectToJson, projectFromJson, nextSubPage,
 } from '../../core/project.js';
 import { t } from '../i18n.js';
 import { findHotspots } from '../page-links.js';
+import { interpretKeys } from '../corpus-nav.js';
 import { zipStore } from '../../core/io/zip.js';
 import { exportProject } from '../../core/io/serverexport.js';
 import { importServerZip } from '../../core/io/serverimport.js';
@@ -122,28 +123,15 @@ export function createProjectController(app, session) {
     if (mode !== 'view' || !project || !current) {
       return;
     }
-    const links = project.pages[current]?.doc.meta.links ?? {};
-    const typed = keys.join('');
-    /** @type {string | null} */
-    let target = null;
-    if (typed === '*#') {
-      target = viewHistory.pop() ?? null;
-      if (target && project.pages[target]) {
-        select(target);
+    const action = interpretKeys(keys, project.pages[current]?.doc.meta.links ?? {}, current);
+    if (action.type === 'back') {
+      const back = viewHistory.pop();
+      if (back && project.pages[back]) {
+        select(back);
       }
-      return;
-    }
-    if (typed.startsWith('*') && typed.endsWith('#')) {
-      target = resolveTarget(typed.slice(1, -1));
-    } else if (typed === '#') {
-      target = links['#'] ? resolveTarget(links['#']) : nextSubPage(current);
-    } else {
-      const key = typed.replace(/#$/, '');
-      target = links[key] ? resolveTarget(links[key]) : null;
-    }
-    if (target && project.pages[target]) {
+    } else if (action.type === 'goto' && project.pages[action.target]) {
       viewHistory.push(current);
-      select(target);
+      select(action.target);
     }
   });
 

@@ -53,8 +53,10 @@ function saveSpeedChoice(on) {
  * @param {HTMLElement} root
  * @param {AppStore} app
  * @param {() => void} restoreEditor draws the edited document on the canvas again
+ * @param {import('./corpus-source.js').CorpusSource} corpus lets Browse walk the corpus page
+ *   that is shown in View mode when no project is open
  */
-export function createBrowse(root, app, restoreEditor) {
+export function createBrowse(root, app, restoreEditor, corpus) {
   /** @type {import('./browse-model.js').Browser | null} */
   let browser = null;
   const screen = el('div', { class: 'browse-info' });
@@ -108,6 +110,11 @@ export function createBrowse(root, app, restoreEditor) {
       app.set({ page: doc, pageRev: app.get().pageRev + 1 });
     }
     shownPageId = browser.id;
+    const corpusPath = corpus.owns(browser.project) ? corpus.pathOf(browser.id) : undefined;
+    if (corpusPath) {
+      // Keep the address shareable; replaceState adds no history entry and fires no hashchange.
+      history.replaceState(null, '', `#sample=${corpusPath}`);
+    }
     const parts = [t('project.browse.page', { id: browser.id })];
     if (browser.input) {
       parts.push(t('project.browse.input', { input: browser.input }));
@@ -178,12 +185,52 @@ export function createBrowse(root, app, restoreEditor) {
     }
   }
 
+  /**
+   * Which page typing a key would lead to, found by trying the key on a copy of the browser
+   * in which every page id exists. The key logic stays in browse-model.js; this only learns
+   * what has to be fetched first.
+   *
+   * @param {import('./browse-model.js').Browser} b
+   * @param {string} key
+   * @returns {string | null} id of the page, if it is not loaded yet
+   */
+  function pageToFetch(b, key) {
+    const pages = b.project.pages;
+    const stub = { title: '', doc: { meta: { links: {} } } };
+    const probe = {
+      ...b,
+      history: [...b.history],
+      project: { ...b.project, pages: new Proxy(pages, {
+        get: (target, id) => target[/** @type {string} */ (id)] ?? (typeof id === 'string' && /^[0-9]+[a-z]$/.test(id) ? stub : undefined),
+      }) },
+    };
+    pressKey(/** @type {import('./browse-model.js').Browser} */ (probe), key);
+    return probe.id !== b.id && !pages[probe.id] ? probe.id : null;
+  }
+
+  /** Keys are handled one after the other, because fetching a page of the corpus takes time. */
+  let queue = Promise.resolve();
+
   /** @param {string} key */
   function press(key) {
-    if (browser) {
-      pressKey(browser, key);
+    queue = queue.then(async () => {
+      if (!browser) {
+        return;
+      }
+      try {
+        if (corpus.owns(browser.project)) {
+          const id = pageToFetch(browser, key);
+          if (id) {
+            await corpus.loadInto(browser.project, id);
+          }
+        }
+        pressKey(browser, key);
+      } catch (e) {
+        browser.input = '';
+        browser.message = e instanceof Error ? e.message : String(e);
+      }
       show();
-    }
+    });
   }
 
   document.addEventListener('btx-hotspot', (e) => {
@@ -212,7 +259,7 @@ export function createBrowse(root, app, restoreEditor) {
   return {
     /** Start browsing at the current page of the project. */
     enter() {
-      const project = app.get().project;
+      const project = app.get().project ?? (corpus.canBrowse() ? corpus.browseProject() : null);
       if (!project) {
         return false;
       }
@@ -228,6 +275,9 @@ export function createBrowse(root, app, restoreEditor) {
       }
       browser = null;
       shownPageId = '';
+      if (corpus.current) {
+        history.replaceState(null, '', `#sample=${corpus.current.path}`);
+      }
       app.set({ hotspots: [] });
       restoreEditor();
     },
