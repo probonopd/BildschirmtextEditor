@@ -58,6 +58,10 @@ The bildschirmtext server stores a page in several files:
 | `.inc` | CEPT include with DRCS character sets and screen colors |
 | `a.glob` | JSON provider-wide metadata, overrides `.meta` |
 
+## Viewer
+
+Serve the repository with any static web server (`python3 -m http.server`) and open `index.html`. See [using the viewer](docs/learn/using-the-viewer.md).
+
 ## Status
 
 Research phase. Nothing usable yet.

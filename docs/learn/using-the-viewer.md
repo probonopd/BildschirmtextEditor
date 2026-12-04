@@ -1,0 +1,68 @@
+# Using the viewer
+
+The viewer shows a BTX page the way a decoder of the time drew it, and lets you look inside: which bytes made which cell, and what the decoder was thinking at every step. Open `index.html` through any static web server (for example `python3 -m http.server` in the repository root); there is no build step.
+
+## Loading a page
+
+- **Sample menu**: fetches a page of the [bildschirmtext](https://github.com/bildschirmtext/bildschirmtext) corpus from GitHub, at the commit pinned in `tools/fetch-corpus.sh`. The pages are fetched, not bundled, because the rights to their content are unclear. The sample is kept in the URL (`#sample=hist/12/25800/a`), so a link opens the same page. Any corpus path works there, not only the menu entries.
+- **Open files / drag and drop**: a single `.cept` is read as a raw byte stream. Select the files of a server page set together (`.cept`, `.meta`, `.pal`, `.inc`, `a.glob`) and they are assembled the way the server sends them: hide cursor, clear screen, palette, include, second clear screen, parallel mode, page content.
+- Without a hash or file the viewer shows a small demo page that was written for this project and works offline.
+- **PNG** saves the picture at 960 x 720 (4:3, the dots of a real display were not square), **.cept** saves the byte stream, including the parts that were assembled from palette and include.
+
+## The panels
+
+### Page
+
+The 40 x 24 screen, drawn by the same renderer the tests compare against a reference decoder. Toggles above it:
+
+- **Grid** shows the cell boundaries. Characters sit on a 12 x 10 dot cell; double-height and double-size characters cover neighbor cells.
+- **Reveal** shows concealed text. Concealed characters were how pages hid answers or prices until the user pressed a key.
+- **Cursor** shows the cursor if the page switched it on (pages usually hide it).
+- **Flash** animates flashing text. Normal flash is 1 Hz, fast flash cycles through three phases twice a second.
+
+What it teaches: the screen is a grid of cells, not an image. A glance at the grid shows why borders and boxes are built from mosaic characters and why a line of text wastes the cell of its attribute.
+
+### Bytes
+
+Every token of the stream on its own line: byte offset, hex bytes, mnemonic (colored by category: cursor, character sets, attributes, color, DRCS, reset ...), name, parameters and a one-line explanation. Consecutive printable characters are grouped into a text run. Small orange badges are decoder notes: unusual situations such as a character that was ignored or a feature the decoder does not support. A character shown in italic green went to a set other than the primary set (a mosaic, a downloaded character or a G2 character), so it is not the letter it looks like. The language switch in the header changes the explanations between English and German.
+
+What it teaches: a page is a program. The same byte can be text, a mosaic, or a custom character depending on which sets were loaded before it.
+
+### Two-way linking
+
+- Hover a cell on the page: the tokens that wrote its glyph (strong highlight) and set its attributes (weak highlight) light up in the byte list, which scrolls to them.
+- Hover or click a token: the cells it wrote light up on the page. Tokens that act on a whole row, such as a full-row attribute, highlight the row.
+- Click a cell or a token to keep it selected (cyan); hovering shows a temporary highlight (amber) on top.
+
+What it teaches: where an attribute really comes from. In serial mode an attribute set far to the left, even on an earlier row of a stream, may be the reason a cell is red.
+
+### Explain
+
+The long explanation of the selected token from the catalog (`data/codes.json`), the clauses of the standards that define it, the number of cells it changed, and its bytes taken apart: hex, binary, character, and the role of each byte (for example the row and column bytes of a cursor address are the number plus 0x40).
+
+### Cell
+
+The hovered or selected cell: enlarged glyph, character set and code, all attributes with color swatches (color map index and RGB, transparent is marked with a checkerboard), and for each attribute the token that set it. "Changes here" marks cells where a serial attribute starts.
+
+### Stepper and decoder state
+
+The slider and the buttons execute the stream token by token: first, previous, play or pause, next, last. Dimmed rows in the byte list have not run yet; the highlighted row is the token that ran last. Keys when no field has focus: Left and Right step by one token (Shift: ten), Home and End jump, Space plays.
+
+The decoder state panel shows what the decoder remembers at this step:
+
+- cursor position and whether the cursor is visible,
+- **serial or parallel attributes**, the most confusing switch of the format: serial attributes occupy a cell and last to the end of the row, parallel attributes are stored in every cell,
+- the sets G0 to G3 and which of them are invoked into the left (GL) and right (GR) half of the code table, plus the serial mosaic mode,
+- the invoked color table, the parallel attribute record, and the 32-entry color map with the transparent entry marked,
+- the four color tables of eight entries each,
+- downloaded character sets (DRCS) as thumbnails.
+
+What it teaches: stepping a page that starts with a palette and DRCS download shows the colors appearing in the color map, the character sets filling up, and only then the text that uses them.
+
+## Keyboard
+
+The page area takes focus; arrow keys move the selected cell there. Everywhere else the arrow keys step the decoder, except in fields that use them themselves (sliders, selects). All controls have text labels and a visible focus outline.
+
+## For developers
+
+The panels live in `ui/`, one module each, and share a tiny observable store (`ui/state.js`). A panel reads the state, subscribes, and updates itself; editing tools can be added as further modules that write to the store without touching the viewer. `?corpus=<url>` points the sample loader at another copy of the corpus, for example the local `.cache/corpus` fetched by `tools/fetch-corpus.sh`.

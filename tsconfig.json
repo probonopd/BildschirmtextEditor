@@ -10,5 +10,5 @@
     "lib": ["es2022", "dom"],
     "types": ["node"]
   },
-  "include": ["core", "tests", "tools"]
+  "include": ["core", "tests", "tools", "ui"]
 }

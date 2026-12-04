@@ -1,0 +1,21 @@
+# Type check and test on every push. The corpus and the reference decoder are fetched and
+# built so that the regression gates in tests/corpus/ run too.
+name: test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx tsc -p .
+      - run: tools/fetch-corpus.sh
+      - run: tools/oracle/build.sh
+      - run: npm test

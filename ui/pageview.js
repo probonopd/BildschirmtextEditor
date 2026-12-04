@@ -1,0 +1,258 @@
+/*
+ * Copyright (c) 2026 Simon Peter
+ *
+ * SPDX-License-Identifier: BSD-2-Clause
+ */
+
+/**
+ * @file The page canvas: renders the terminal state, animates flashing, draws the grid and
+ * the highlights, and turns mouse and keyboard input into cell hover and selection.
+ */
+
+import { render, WIDTH, HEIGHT } from '../core/render.js';
+import { el } from './dom.js';
+import { viewState } from './model.js';
+import { computeHighlight, cellKey } from './highlight.js';
+
+/** @typedef {import('./model.js').AppState} AppState */
+/** @typedef {ReturnType<typeof import('./state.js').createStore<AppState>>} Store */
+
+const MAX_WIDTH = 960;
+// The flash clock ticks in sixths of a second: the fast flash has three phases per 0.5 s.
+const FLASH_TICKS_PER_SECOND = 6;
+
+/**
+ * @param {HTMLElement} root panel body the page view fills
+ * @param {Store} store
+ * @returns {{getRgba: () => Uint8ClampedArray | null, canvas: HTMLCanvasElement}}
+ */
+export function createPageView(root, store) {
+  const canvas = /** @type {HTMLCanvasElement} */ (el('canvas', { width: WIDTH, height: HEIGHT, class: 'page-canvas' }));
+  const overlay = /** @type {HTMLCanvasElement} */ (el('canvas', { class: 'page-overlay' }));
+  const stage = el('div', {
+    class: 'page-stage',
+    tabIndex: 0,
+    role: 'application',
+    'aria-label': 'Page. Arrow keys move the cell selection.',
+  }, canvas, overlay);
+  root.append(stage);
+  const ctx2d = /** @type {CanvasRenderingContext2D} */ (canvas.getContext('2d'));
+  const octx = /** @type {CanvasRenderingContext2D} */ (overlay.getContext('2d'));
+
+  /** @type {Uint8ClampedArray | null} */
+  let rgba = null;
+  let dirty = true;
+  let lastTick = -1;
+  let hasFlash = false;
+  let cssWidth = 0;
+
+  function layout() {
+    const pad = parseFloat(getComputedStyle(root).paddingLeft) + parseFloat(getComputedStyle(root).paddingRight);
+    const available = Math.max(240, Math.min(MAX_WIDTH, Math.floor(root.clientWidth - pad)));
+    cssWidth = available;
+    const cssHeight = Math.round((available * 3) / 4);
+    stage.style.width = `${available}px`;
+    stage.style.height = `${cssHeight}px`;
+    const dpr = window.devicePixelRatio || 1;
+    overlay.width = Math.round(available * dpr);
+    overlay.height = Math.round(cssHeight * dpr);
+    drawOverlay();
+  }
+
+  /**
+   * Cell rectangle in CSS pixels; enlarged characters cover their neighbors.
+   * @param {import('../core/types').TerminalState} s
+   * @param {number} r
+   * @param {number} c
+   */
+  function cellRect(s, r, c) {
+    const w = cssWidth / s.cols;
+    const h = ((cssWidth * 3) / 4) / s.rows;
+    const size = s.cells[r][c].attr.size;
+    const sx = (size === 'dw' || size === 'ds') && c < s.cols - 1 ? 2 : 1;
+    const sy = (size === 'dh' || size === 'ds') && r < s.rows - 1 ? 2 : 1;
+    return { x: c * w, y: r * h, w: w * sx, h: h * sy };
+  }
+
+  function drawOverlay() {
+    const app = store.get();
+    const s = viewState(app);
+    octx.setTransform(1, 0, 0, 1, 0, 0);
+    octx.clearRect(0, 0, overlay.width, overlay.height);
+    if (!s || !app.doc) {
+      return;
+    }
+    const dpr = overlay.width / cssWidth;
+    octx.scale(dpr, dpr);
+    const cw = cssWidth / s.cols;
+    const ch = ((cssWidth * 3) / 4) / s.rows;
+
+    if (app.grid) {
+      octx.strokeStyle = 'rgba(128,128,128,0.55)';
+      octx.lineWidth = 1;
+      octx.beginPath();
+      for (let c = 0; c <= s.cols; c++) {
+        octx.moveTo(Math.round(c * cw) + 0.5, 0);
+        octx.lineTo(Math.round(c * cw) + 0.5, ch * s.rows);
+      }
+      for (let r = 0; r <= s.rows; r++) {
+        octx.moveTo(0, Math.round(r * ch) + 0.5);
+        octx.lineTo(cssWidth, Math.round(r * ch) + 0.5);
+      }
+      octx.stroke();
+    }
+
+    /**
+     * @param {import('./highlight.js').Highlight} h
+     * @param {string} fill
+     * @param {string} stroke
+     */
+    const paint = (h, fill, stroke) => {
+      octx.fillStyle = fill;
+      octx.strokeStyle = stroke;
+      octx.lineWidth = 2;
+      for (let r = 0; r < s.rows; r++) {
+        for (let c = 0; c < s.cols; c++) {
+          if (h.cells.has(cellKey(r, c))) {
+            const q = cellRect(s, r, c);
+            octx.fillRect(q.x, q.y, q.w, q.h);
+            octx.strokeRect(q.x + 1, q.y + 1, q.w - 2, q.h - 2);
+          }
+        }
+      }
+    };
+    paint(computeHighlight(app.doc, s, app.selCell, app.selToken), 'rgba(80,200,255,0.25)', '#50c8ff');
+    paint(computeHighlight(app.doc, s, app.hoverCell, app.hoverToken), 'rgba(255,200,50,0.3)', '#ffc832');
+  }
+
+  /** @param {number} timeSeconds */
+  function draw(timeSeconds) {
+    const app = store.get();
+    const s = viewState(app);
+    if (!s) {
+      ctx2d.clearRect(0, 0, WIDTH, HEIGHT);
+      rgba = null;
+      return;
+    }
+    rgba = render(s, { time: timeSeconds, reveal: app.reveal, cursor: app.cursor });
+    ctx2d.putImageData(new ImageData(rgba, WIDTH, HEIGHT), 0, 0);
+  }
+
+  function refreshFlashFlag() {
+    const s = viewState(store.get());
+    hasFlash = !!s && s.cells.some((row) => row.some((cell) => cell.attr.flash !== 'steady'));
+  }
+
+  /** @param {number} now */
+  function frame(now) {
+    const app = store.get();
+    const tick = app.flash && hasFlash ? Math.floor((now / 1000) * FLASH_TICKS_PER_SECOND) : 0;
+    if (dirty || tick !== lastTick) {
+      dirty = false;
+      lastTick = tick;
+      draw(app.flash && hasFlash ? (tick + 0.5) / FLASH_TICKS_PER_SECOND : 0);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /** @param {MouseEvent} e */
+  function cellAt(e) {
+    const s = viewState(store.get());
+    if (!s) {
+      return null;
+    }
+    const box = stage.getBoundingClientRect();
+    const x = ((e.clientX - box.left) / box.width) * s.cols;
+    const y = ((e.clientY - box.top) / box.height) * s.rows;
+    if (x < 0 || y < 0 || x >= s.cols || y >= s.rows) {
+      return null;
+    }
+    return /** @type {[number, number]} */ ([Math.floor(y), Math.floor(x)]);
+  }
+
+  /**
+   * An enlarged character covers its neighbors; clicking one of them means the origin.
+   * @param {[number, number]} cell
+   * @returns {[number, number]}
+   */
+  function toOrigin(cell) {
+    const s = viewState(store.get());
+    if (!s) {
+      return cell;
+    }
+    let [r, c] = cell;
+    for (const [dr, dc] of [[0, 0], [0, -1], [-1, 0], [-1, -1]]) {
+      const rr = r + dr;
+      const cc = c + dc;
+      if (rr < 0 || cc < 0) {
+        continue;
+      }
+      const size = s.cells[rr][cc].attr.size;
+      const wide = size === 'dw' || size === 'ds';
+      const tall = size === 'dh' || size === 'ds';
+      if ((dc === 0 || wide) && (dr === 0 || tall)) {
+        r = rr;
+        c = cc;
+        break;
+      }
+    }
+    return [r, c];
+  }
+
+  stage.addEventListener('pointermove', (e) => {
+    const cell = cellAt(e);
+    store.set({ hoverCell: cell ? toOrigin(cell) : null });
+  });
+  stage.addEventListener('pointerleave', () => store.set({ hoverCell: null }));
+  stage.addEventListener('click', (e) => {
+    const cell = cellAt(e);
+    if (!cell) {
+      return;
+    }
+    selectCell(toOrigin(cell));
+  });
+
+  /** @param {[number, number]} cell */
+  function selectCell(cell) {
+    const s = viewState(store.get());
+    const token = s ? s.cells[cell[0]][cell[1]].glyphToken : -1;
+    store.set({ selCell: cell, selToken: token >= 0 ? token : null });
+  }
+
+  stage.addEventListener('keydown', (e) => {
+    const s = viewState(store.get());
+    if (!s) {
+      return;
+    }
+    const moves = /** @type {Record<string, [number, number]>} */ ({
+      ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1],
+    });
+    const move = moves[e.key];
+    if (!move) {
+      return;
+    }
+    e.preventDefault();
+    const [r, c] = store.get().selCell ?? [0, 0];
+    selectCell([
+      Math.max(0, Math.min(s.rows - 1, r + move[0])),
+      Math.max(0, Math.min(s.cols - 1, c + move[1])),
+    ]);
+  });
+
+  store.subscribe((app, prev) => {
+    const stateChanged = app.doc !== prev.doc || app.step !== prev.step;
+    if (stateChanged) {
+      refreshFlashFlag();
+    }
+    if (stateChanged || app.reveal !== prev.reveal || app.cursor !== prev.cursor || app.flash !== prev.flash) {
+      dirty = true;
+    }
+    drawOverlay();
+  });
+
+  new ResizeObserver(layout).observe(root);
+  layout();
+  requestAnimationFrame(frame);
+
+  return { getRgba: () => rgba, canvas };
+}

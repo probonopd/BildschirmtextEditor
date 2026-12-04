@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bildschirmtext Viewer</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="ui/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <label class="field">Sample
+      <select id="sample"><option value="">Load sample...</option></select>
+    </label>
+    <label class="btn file-btn">Open files...
+      <input type="file" id="file" multiple accept=".cept,.meta,.pal,.inc,.glob,.bin">
+    </label>
+    <button class="btn" id="export-png" type="button" title="Save the page as 960 x 720 PNG">PNG</button>
+    <button class="btn" id="export-cept" type="button" title="Save the byte stream">.cept</button>
+    <label class="field">Text
+      <select id="lang"><option value="en">English</option><option value="de">Deutsch</option></select>
+    </label>
+    <span id="status" role="status" aria-live="polite"></span>
+  </header>
+  <main>
+    <section class="col-left" aria-label="Page and decoder">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Page</h2>
+          <div class="toggles" id="toggles"></div>
+        </div>
+        <div id="page" class="panel-body page-body"></div>
+        <div id="stepper" class="stepper" role="group" aria-label="Stepper"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>Cell</h2></div>
+        <div id="inspector" class="panel-body"></div>
+      </div>
+      <details class="panel" open>
+        <summary class="panel-head"><h2>Decoder state</h2></summary>
+        <div id="state" class="panel-body"></div>
+      </details>
+    </section>
+    <section class="col-right" aria-label="Bytes and explanation">
+      <div class="panel bytes-panel">
+        <div class="panel-head"><h2>Bytes</h2><span class="hint" id="byte-count"></span></div>
+        <div id="bytes" class="panel-body scroll"></div>
+      </div>
+      <div class="panel explain-panel">
+        <div class="panel-head"><h2>Explain</h2></div>
+        <div id="explain" class="panel-body scroll"></div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="ui/main.js"></script>
+</body>
+</html>
