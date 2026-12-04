@@ -1,3 +1,9 @@
 # Copyrighted ETSI/ITU documents, books and their OCR output; fetch with tools/fetch-specs.sh
 docs/specs/
 node_modules/
+.cache/
+
+# The global gitignore of some developers excludes core* (core dumps); our sources are not dumps.
+!/core/
+!/core/**
+!/docs/design/core.md

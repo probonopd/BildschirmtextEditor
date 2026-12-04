@@ -1,0 +1,4398 @@
+[
+  {
+    "key": "c0:00",
+    "mnemonic": "NUL",
+    "name": {
+      "en": "Null",
+      "de": "Null"
+    },
+    "category": "other",
+    "short": {
+      "en": "No operation, ignored by the decoder.",
+      "de": "Keine Operation, vom Decoder ignoriert."
+    },
+    "long": {
+      "en": "NUL is the only C0 position besides the cursor and shift codes that Annex C explicitly defines as a no-op. It does not move the cursor and writes nothing. Real streams use it as padding, for example to give a slow terminal time between commands.",
+      "de": "NUL ist neben den Cursor- und Umschaltcodes das einzige C0-Zeichen, das Annex C ausdrücklich als Nulloperation definiert. Es bewegt den Cursor nicht und schreibt nichts. In echten Datenströmen dient es als Füllzeichen, etwa um einem langsamen Terminal Zeit zwischen Befehlen zu geben."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.2",
+      "T.101 Annex C P1 3.2"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c0:08",
+    "mnemonic": "APB",
+    "name": {
+      "en": "Active position back",
+      "de": "Cursor links"
+    },
+    "category": "cursor",
+    "short": {
+      "en": "Moves the cursor one column to the left.",
+      "de": "Bewegt den Cursor eine Spalte nach links."
+    },
+    "long": {
+      "en": "At column 1 the cursor wraps to the last column of the previous row, and at row 1 column 1 it wraps to the last position of the last row. Inside a scrolling area, APB on the first position of the area scrolls the area down. Pitfall: the cursor never stops at the border, so \"going left\" from the corner lands at the opposite corner.",
+      "de": "In Spalte 1 springt der Cursor in die letzte Spalte der vorigen Zeile, in Zeile 1 Spalte 1 auf die letzte Position der letzten Zeile. In einem Scrollbereich scrollt APB auf der ersten Position des Bereichs den Bereich nach unten. Falle: Der Cursor bleibt nie am Rand stehen, \"nach links\" aus der Ecke landet in der gegenüberliegenden Ecke."
+    },
+    "spec": [
+      "ETS 300 072 P1 2.2",
+      "T.101 Annex C P1 2.2"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c0:09",
+    "mnemonic": "APF",
+    "name": {
+      "en": "Active position forward",
+      "de": "Cursor rechts"
+    },
+    "category": "cursor",
+    "short": {
+      "en": "Moves the cursor one column to the right.",
+      "de": "Bewegt den Cursor eine Spalte nach rechts."
+    },
+    "long": {
+      "en": "At the last column the cursor continues in column 1 of the next row, and at the last position of the screen it wraps to row 1 column 1. In a scrolling area APF at its very last position scrolls the area up. Writing a character or a space advances the cursor exactly like APF.",
+      "de": "In der letzten Spalte geht der Cursor in Spalte 1 der nächsten Zeile weiter, auf der letzten Bildschirmposition springt er nach Zeile 1 Spalte 1. In einem Scrollbereich scrollt APF auf dessen letzter Position den Bereich nach oben. Ein geschriebenes Zeichen oder Leerzeichen rückt den Cursor genauso vor wie APF."
+    },
+    "spec": [
+      "ETS 300 072 P1 2.2",
+      "T.101 Annex C P1 2.2"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c0:0A",
+    "mnemonic": "APD",
+    "name": {
+      "en": "Active position down",
+      "de": "Cursor hinunter"
+    },
+    "category": "cursor",
+    "short": {
+      "en": "Moves the cursor one row down, same column.",
+      "de": "Bewegt den Cursor eine Zeile nach unten, gleiche Spalte."
+    },
+    "long": {
+      "en": "On the last row the cursor wraps to the first row. On the lowest row of a scrolling area it scrolls the area up instead. Note that APD does not return to column 1, unlike a typewriter or Unix line feed; use APR for that.",
+      "de": "In der letzten Zeile springt der Cursor in die erste Zeile. In der untersten Zeile eines Scrollbereichs scrollt der Bereich stattdessen nach oben. APD setzt nicht auf Spalte 1 zurück, anders als ein Zeilenvorschub; dafür gibt es APR."
+    },
+    "spec": [
+      "ETS 300 072 P1 2.2",
+      "T.101 Annex C P1 2.2"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c0:0B",
+    "mnemonic": "APU",
+    "name": {
+      "en": "Active position up",
+      "de": "Cursor hinauf"
+    },
+    "category": "cursor",
+    "short": {
+      "en": "Moves the cursor one row up, same column.",
+      "de": "Bewegt den Cursor eine Zeile nach oben, gleiche Spalte."
+    },
+    "long": {
+      "en": "On the first row the cursor wraps to the last row. On the uppermost row of a scrolling area it scrolls the area down.",
+      "de": "In der ersten Zeile springt der Cursor in die letzte Zeile. In der obersten Zeile eines Scrollbereichs scrollt der Bereich nach unten."
+    },
+    "spec": [
+      "ETS 300 072 P1 2.2",
+      "T.101 Annex C P1 2.2"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c0:0C",
+    "mnemonic": "CS",
+    "name": {
+      "en": "Clear screen",
+      "de": "Bildschirm löschen"
+    },
+    "category": "reset",
+    "short": {
+      "en": "Clears the screen and homes the cursor.",
+      "de": "Löscht den Bildschirm und setzt den Cursor nach links oben."
+    },
+    "long": {
+      "en": "All positions are filled with SPACE and the cursor goes to row 1 column 1. CS also restores the parallel attributes, markers, color table 1 and removes the scrolling area. It does NOT reset the full-screen background or the device controls, which a General Display Reset does. Most pages start with CS, which is why an editor can treat it as the page origin.",
+      "de": "Alle Positionen werden mit SPACE gefüllt und der Cursor geht nach Zeile 1 Spalte 1. CS stellt außerdem die Parallelattribute, Marker, Farbtafel 1 wieder her und entfernt den Scrollbereich. Der Vollbildhintergrund und die Gerätesteuerungen werden NICHT zurückgesetzt; das tut erst ein General Display Reset. Die meisten Seiten beginnen mit CS, deshalb kann ein Editor es als Seitenursprung behandeln."
+    },
+    "spec": [
+      "ETS 300 072 P1 2.2",
+      "T.101 Annex C P1 2.2"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c0:0D",
+    "mnemonic": "APR",
+    "name": {
+      "en": "Active position return",
+      "de": "Cursor zum Zeilenanfang"
+    },
+    "category": "cursor",
+    "short": {
+      "en": "Moves the cursor to column 1 of the same row.",
+      "de": "Setzt den Cursor auf Spalte 1 der gleichen Zeile."
+    },
+    "long": {
+      "en": "APR is the carriage return of videotex; it stays on the row. The \"new line\" of a text page is therefore APR followed by APD (0D 0A). Starting a new row also ends the L set (serial mosaic color) as a side effect.",
+      "de": "APR entspricht dem Wagenrücklauf und bleibt in der Zeile. Ein \"Zeilenumbruch\" einer Textseite ist daher APR gefolgt von APD (0D 0A). Eine neue Zeile beendet außerdem den L-Satz (serielle Mosaikfarbe)."
+    },
+    "spec": [
+      "ETS 300 072 P1 2.2",
+      "T.101 Annex C P1 2.2"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c0:0E",
+    "mnemonic": "SO",
+    "name": {
+      "en": "Shift out (LS1)",
+      "de": "Umschaltung auf G1 (SO)"
+    },
+    "category": "charset",
+    "short": {
+      "en": "Invokes the G1 set into the left area (GL).",
+      "de": "Ruft den G1-Satz in den linken Zeichenbereich (GL) auf."
+    },
+    "long": {
+      "en": "SO is the locking shift LS1: from now on bytes 0x20-0x7F show G1, by default the mosaic set. Typical mosaic art starts with SO and ends with SI. A frequent mistake is forgetting SI before the next text, which then appears as mosaics.",
+      "de": "SO ist die Dauerumschaltung LS1: ab jetzt zeigen Bytes 0x20-0x7F den G1-Satz, standardmäßig den Mosaiksatz. Typische Mosaikbilder beginnen mit SO und enden mit SI. Häufiger Fehler: SI vor dem nächsten Text vergessen, der dann als Mosaik erscheint."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.1.2",
+      "T.101 Annex C P1 3.1.2"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c0:0F",
+    "mnemonic": "SI",
+    "name": {
+      "en": "Shift in (LS0)",
+      "de": "Umschaltung auf G0 (SI)"
+    },
+    "category": "charset",
+    "short": {
+      "en": "Invokes the G0 set into the left area (GL).",
+      "de": "Ruft den G0-Satz in den linken Zeichenbereich (GL) auf."
+    },
+    "long": {
+      "en": "SI is the locking shift LS0 and returns to the primary (text) set, the default state. It is the counterpart of SO.",
+      "de": "SI ist die Dauerumschaltung LS0 und kehrt zum Primärsatz (Text) zurück, dem Grundzustand. Es ist das Gegenstück zu SO."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.1.2",
+      "T.101 Annex C P1 3.1.2"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c0:11",
+    "mnemonic": "CON",
+    "name": {
+      "en": "Cursor on",
+      "de": "Cursor sichtbar"
+    },
+    "category": "device",
+    "short": {
+      "en": "Makes the cursor visible.",
+      "de": "Macht den Cursor sichtbar."
+    },
+    "long": {
+      "en": "Device control; the default after a reset is cursor off. Pages that expect input, for example forms, send CON so the user sees where typing happens. It has no effect on the stored page.",
+      "de": "Gerätesteuerung; nach einem Reset ist der Cursor aus. Seiten mit Eingabe, etwa Formulare, senden CON, damit der Benutzer sieht, wo getippt wird. Auf den gespeicherten Seiteninhalt hat es keine Wirkung."
+    },
+    "spec": [
+      "ETS 300 072 P1 2.4",
+      "T.101 Annex C P1 2.4"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c0:14",
+    "mnemonic": "COF",
+    "name": {
+      "en": "Cursor off",
+      "de": "Cursor unsichtbar"
+    },
+    "category": "device",
+    "short": {
+      "en": "Hides the cursor.",
+      "de": "Blendet den Cursor aus."
+    },
+    "long": {
+      "en": "Device control, the default state. Many pages end with COF so no blinking block disturbs the picture.",
+      "de": "Gerätesteuerung, der Grundzustand. Viele Seiten enden mit COF, damit kein blinkender Block das Bild stört."
+    },
+    "spec": [
+      "ETS 300 072 P1 2.4",
+      "T.101 Annex C P1 2.4"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c0:18",
+    "mnemonic": "CAN",
+    "name": {
+      "en": "Cancel",
+      "de": "Zeile ab Cursor löschen"
+    },
+    "category": "format",
+    "short": {
+      "en": "Blanks the row from the cursor to its end.",
+      "de": "Löscht die Zeile von der Cursorposition bis zum Zeilenende."
+    },
+    "long": {
+      "en": "Fills from the active position to the end of the row, inclusive, with SPACE; the cursor stays where it was. Serial markers to the right of the cursor are deleted too, which makes CAN the cheap way to clear a row including its attributes. The community document calls it \"delete character\", but the standard defines it as erase to end of row.",
+      "de": "Füllt von der aktiven Position bis zum Zeilenende einschließlich mit SPACE; der Cursor bleibt stehen. Serielle Marker rechts vom Cursor werden ebenfalls gelöscht, CAN ist daher der günstige Weg, eine Zeile samt Attributen zu leeren. Das Community-Dokument nennt es \"Zeichen löschen\", der Standard definiert aber Löschen bis Zeilenende."
+    },
+    "spec": [
+      "ETS 300 072 P1 2.2",
+      "T.101 Annex C P1 2.2"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c0:19",
+    "mnemonic": "SS2",
+    "name": {
+      "en": "Single shift 2",
+      "de": "Einzelumschaltung G2"
+    },
+    "category": "charset",
+    "short": {
+      "en": "Takes the next character from the G2 set.",
+      "de": "Nimmt das nächste Zeichen aus dem G2-Satz."
+    },
+    "long": {
+      "en": "Only the one following graphic byte is looked up in G2, the supplementary set with umlauts and accents. German texts use it for letters such as ä, ö, ü and ß, and for diacritic composition (accent byte, then base letter). After the character the previous set is active again.",
+      "de": "Nur das eine folgende Grafikbyte wird im G2-Satz nachgeschlagen, dem Ergänzungssatz mit Umlauten und Akzenten. Deutsche Texte nutzen ihn für ä, ö, ü, ß und für zusammengesetzte Akzentzeichen (Akzentbyte, dann Grundbuchstabe). Danach gilt wieder der vorherige Satz."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.1.3",
+      "T.101 Annex C P1 3.1.3"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c0:1D",
+    "mnemonic": "SS3",
+    "name": {
+      "en": "Single shift 3",
+      "de": "Einzelumschaltung G3"
+    },
+    "category": "charset",
+    "short": {
+      "en": "Takes the next character from the G3 set.",
+      "de": "Nimmt das nächste Zeichen aus dem G3-Satz."
+    },
+    "long": {
+      "en": "Only the one following byte is looked up in G3, the third mosaic set with smoothed mosaics and line-drawing characters. For longer runs invoke G3 with a locking shift instead.",
+      "de": "Nur das eine folgende Byte wird im G3-Satz nachgeschlagen, dem dritten Mosaiksatz mit geglätteten Mosaiken und Linienzeichen. Für längere Folgen ist eine Dauerumschaltung auf G3 sinnvoller."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.1.3",
+      "T.101 Annex C P1 3.1.3"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c0:1B",
+    "mnemonic": "ESC",
+    "name": {
+      "en": "Escape",
+      "de": "Escape"
+    },
+    "category": "other",
+    "short": {
+      "en": "Starts an escape sequence.",
+      "de": "Leitet eine Escape-Sequenz ein."
+    },
+    "long": {
+      "en": "ESC begins 7-bit forms of C1 controls (ESC 0x40-0x5F), character set designations, locking shifts, device controls and full-screen or full-row attributes. A lone ESC with no valid continuation is reported as an unknown or truncated sequence.",
+      "de": "ESC leitet die 7-Bit-Form der C1-Steuerzeichen (ESC 0x40-0x5F), Zeichensatzzuweisungen, Dauerumschaltungen, Gerätesteuerungen und Vollbild- oder Vollzeilenattribute ein. Ein einzelnes ESC ohne gültige Fortsetzung wird als unbekannte oder abgeschnittene Sequenz gemeldet."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.2",
+      "T.101 Annex C P1 3.2"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c0:1E",
+    "mnemonic": "APH",
+    "name": {
+      "en": "Active position home",
+      "de": "Cursor links oben"
+    },
+    "category": "cursor",
+    "short": {
+      "en": "Moves the cursor to row 1, column 1.",
+      "de": "Setzt den Cursor auf Zeile 1, Spalte 1."
+    },
+    "long": {
+      "en": "APH homes the cursor without clearing the screen and also resets the parallel attributes to their defaults. It is shorter than APA for the top-left corner.",
+      "de": "APH setzt den Cursor nach oben links, ohne den Bildschirm zu löschen, und setzt dabei die Parallelattribute zurück. Es ist kürzer als APA für die linke obere Ecke."
+    },
+    "spec": [
+      "ETS 300 072 P1 2.2",
+      "T.101 Annex C P1 2.2"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c0:1F",
+    "mnemonic": "US",
+    "name": {
+      "en": "Unit separator / APA",
+      "de": "US (Einheitentrenner)"
+    },
+    "category": "other",
+    "short": {
+      "en": "Introduces cursor addressing or a unit; see APA and the unit entries.",
+      "de": "Leitet Cursoradressierung oder eine Einheit ein; siehe APA und die Unit-Einträge."
+    },
+    "long": {
+      "en": "US followed by two bytes of 0x40-0x7E is Active Position Addressing. US followed by a byte of 0x20-0x3F introduces a unit such as DRCS, color definition, FORMAT, timing, or RESET. A unit ends at the next US.",
+      "de": "US gefolgt von zwei Bytes 0x40-0x7E ist die Cursoradressierung (APA). US gefolgt von einem Byte 0x20-0x3F leitet eine Einheit ein, etwa DRCS, Farbdefinition, FORMAT, Timing oder RESET. Eine Einheit endet beim nächsten US."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.2",
+      "T.101 Annex C P1 3.2"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c0:13",
+    "mnemonic": "INI",
+    "name": {
+      "en": "Initiator (*)",
+      "de": "Initiator (*)"
+    },
+    "category": "protocol",
+    "short": {
+      "en": "Btx key \"*\", starts a page request.",
+      "de": "Btx-Taste \"*\", leitet einen Seitenaufruf ein."
+    },
+    "long": {
+      "en": "Annex C leaves 0x13 reserved. In Btx practice it is the code of the star key that begins a page number or command, so it travels from terminal to host rather than being part of a page. A decoder shows nothing for it.",
+      "de": "Annex C lässt 0x13 reserviert. In der Btx-Praxis ist es der Code der Sterntaste, die eine Seitennummer oder einen Befehl einleitet; er geht also vom Terminal zur Zentrale und gehört nicht zu einer Seite. Ein Decoder zeigt dafür nichts an."
+    },
+    "spec": [
+      "CEPT-Codes für BTX 5"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c0:1C",
+    "mnemonic": "TER",
+    "name": {
+      "en": "Terminator (#)",
+      "de": "Terminator (#)"
+    },
+    "category": "protocol",
+    "short": {
+      "en": "Btx key \"#\", ends a page request.",
+      "de": "Btx-Taste \"#\", beendet einen Seitenaufruf."
+    },
+    "long": {
+      "en": "Annex C leaves 0x1C reserved. In Btx practice it is the code of the hash key that terminates input. It is a key and protocol code, not a display code.",
+      "de": "Annex C lässt 0x1C reserviert. In der Btx-Praxis ist es der Code der Rautetaste, die eine Eingabe abschließt. Es ist ein Tasten- und Protokollcode, kein Anzeigecode."
+    },
+    "spec": [
+      "CEPT-Codes für BTX 5"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c0:1A",
+    "mnemonic": "DCT",
+    "name": {
+      "en": "Protocol character 1A (DCT)",
+      "de": "Protokollzeichen 1A (DCT)"
+    },
+    "category": "protocol",
+    "short": {
+      "en": "Reserved protocol position 0x1A; the name DCT is not confirmed by the reference.",
+      "de": "Reservierte Protokollposition 0x1A; der Name DCT ist durch die Referenz nicht belegt."
+    },
+    "long": {
+      "en": "Annex C reserves this position and defines no function. The community document lists it as a protocol character between the central computer and the terminal. A decoder ignores it for display. The mnemonic DCT is a working name only and uncertain.",
+      "de": "Annex C reserviert diese Position ohne Funktion. Das Community-Dokument nennt es ein Protokollzeichen zwischen Zentrale und Endgerät. Ein Decoder ignoriert es bei der Anzeige. Das Kürzel DCT ist nur ein Arbeitsname und unsicher."
+    },
+    "spec": [
+      "CEPT-Codes für BTX 5"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c0:01",
+    "mnemonic": "PRT",
+    "name": {
+      "en": "Protocol character 01",
+      "de": "Protokollzeichen 01"
+    },
+    "category": "protocol",
+    "short": {
+      "en": "Reserved protocol position, ignored for display.",
+      "de": "Reservierte Protokollposition, bei der Anzeige ignoriert."
+    },
+    "long": {
+      "en": "Annex C reserves this position and defines no function. The community document lists it as a protocol character between the central computer and the terminal. A decoder ignores it for display.",
+      "de": "Annex C reserviert diese Position ohne Funktion. Das Community-Dokument nennt es ein Protokollzeichen zwischen Zentrale und Endgerät. Ein Decoder ignoriert es bei der Anzeige."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.2 Table 5",
+      "CEPT-Codes für BTX 5"
+    ],
+    "btx": false
+  },
+  {
+    "key": "c0:02",
+    "mnemonic": "PRT",
+    "name": {
+      "en": "Protocol character 02",
+      "de": "Protokollzeichen 02"
+    },
+    "category": "protocol",
+    "short": {
+      "en": "Reserved protocol position, ignored for display.",
+      "de": "Reservierte Protokollposition, bei der Anzeige ignoriert."
+    },
+    "long": {
+      "en": "Annex C reserves this position and defines no function. The community document lists it as a protocol character between the central computer and the terminal. A decoder ignores it for display.",
+      "de": "Annex C reserviert diese Position ohne Funktion. Das Community-Dokument nennt es ein Protokollzeichen zwischen Zentrale und Endgerät. Ein Decoder ignoriert es bei der Anzeige."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.2 Table 5",
+      "CEPT-Codes für BTX 5"
+    ],
+    "btx": false
+  },
+  {
+    "key": "c0:03",
+    "mnemonic": "PRT",
+    "name": {
+      "en": "Protocol character 03",
+      "de": "Protokollzeichen 03"
+    },
+    "category": "protocol",
+    "short": {
+      "en": "Reserved protocol position, ignored for display.",
+      "de": "Reservierte Protokollposition, bei der Anzeige ignoriert."
+    },
+    "long": {
+      "en": "Annex C reserves this position and defines no function. The community document lists it as a protocol character between the central computer and the terminal. A decoder ignores it for display.",
+      "de": "Annex C reserviert diese Position ohne Funktion. Das Community-Dokument nennt es ein Protokollzeichen zwischen Zentrale und Endgerät. Ein Decoder ignoriert es bei der Anzeige."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.2 Table 5",
+      "CEPT-Codes für BTX 5"
+    ],
+    "btx": false
+  },
+  {
+    "key": "c0:04",
+    "mnemonic": "PRT",
+    "name": {
+      "en": "Protocol character 04",
+      "de": "Protokollzeichen 04"
+    },
+    "category": "protocol",
+    "short": {
+      "en": "Reserved protocol position, ignored for display.",
+      "de": "Reservierte Protokollposition, bei der Anzeige ignoriert."
+    },
+    "long": {
+      "en": "Annex C reserves this position and defines no function. The community document lists it as a protocol character between the central computer and the terminal. A decoder ignores it for display.",
+      "de": "Annex C reserviert diese Position ohne Funktion. Das Community-Dokument nennt es ein Protokollzeichen zwischen Zentrale und Endgerät. Ein Decoder ignoriert es bei der Anzeige."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.2 Table 5",
+      "CEPT-Codes für BTX 5"
+    ],
+    "btx": false
+  },
+  {
+    "key": "c0:05",
+    "mnemonic": "PRT",
+    "name": {
+      "en": "Protocol character 05",
+      "de": "Protokollzeichen 05"
+    },
+    "category": "protocol",
+    "short": {
+      "en": "Reserved protocol position, ignored for display.",
+      "de": "Reservierte Protokollposition, bei der Anzeige ignoriert."
+    },
+    "long": {
+      "en": "Annex C reserves this position and defines no function. The community document lists it as a protocol character between the central computer and the terminal. A decoder ignores it for display.",
+      "de": "Annex C reserviert diese Position ohne Funktion. Das Community-Dokument nennt es ein Protokollzeichen zwischen Zentrale und Endgerät. Ein Decoder ignoriert es bei der Anzeige."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.2 Table 5",
+      "CEPT-Codes für BTX 5"
+    ],
+    "btx": false
+  },
+  {
+    "key": "c0:06",
+    "mnemonic": "PRT",
+    "name": {
+      "en": "Protocol character 06",
+      "de": "Protokollzeichen 06"
+    },
+    "category": "protocol",
+    "short": {
+      "en": "Reserved protocol position, ignored for display.",
+      "de": "Reservierte Protokollposition, bei der Anzeige ignoriert."
+    },
+    "long": {
+      "en": "Annex C reserves this position and defines no function. The community document lists it as a protocol character between the central computer and the terminal. A decoder ignores it for display.",
+      "de": "Annex C reserviert diese Position ohne Funktion. Das Community-Dokument nennt es ein Protokollzeichen zwischen Zentrale und Endgerät. Ein Decoder ignoriert es bei der Anzeige."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.2 Table 5",
+      "CEPT-Codes für BTX 5"
+    ],
+    "btx": false
+  },
+  {
+    "key": "c0:07",
+    "mnemonic": "PRT",
+    "name": {
+      "en": "Protocol character 07",
+      "de": "Protokollzeichen 07"
+    },
+    "category": "protocol",
+    "short": {
+      "en": "Reserved protocol position, ignored for display.",
+      "de": "Reservierte Protokollposition, bei der Anzeige ignoriert."
+    },
+    "long": {
+      "en": "Annex C reserves this position and defines no function. The community document lists it as a protocol character between the central computer and the terminal. A decoder ignores it for display.",
+      "de": "Annex C reserviert diese Position ohne Funktion. Das Community-Dokument nennt es ein Protokollzeichen zwischen Zentrale und Endgerät. Ein Decoder ignoriert es bei der Anzeige."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.2 Table 5",
+      "CEPT-Codes für BTX 5"
+    ],
+    "btx": false
+  },
+  {
+    "key": "c0:10",
+    "mnemonic": "PRT",
+    "name": {
+      "en": "Protocol character 10",
+      "de": "Protokollzeichen 10"
+    },
+    "category": "protocol",
+    "short": {
+      "en": "Reserved protocol position, ignored for display.",
+      "de": "Reservierte Protokollposition, bei der Anzeige ignoriert."
+    },
+    "long": {
+      "en": "Annex C reserves this position and defines no function. The community document lists it as a protocol character between the central computer and the terminal. A decoder ignores it for display.",
+      "de": "Annex C reserviert diese Position ohne Funktion. Das Community-Dokument nennt es ein Protokollzeichen zwischen Zentrale und Endgerät. Ein Decoder ignoriert es bei der Anzeige."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.2 Table 5",
+      "CEPT-Codes für BTX 5"
+    ],
+    "btx": false
+  },
+  {
+    "key": "c0:15",
+    "mnemonic": "PRT",
+    "name": {
+      "en": "Protocol character 15",
+      "de": "Protokollzeichen 15"
+    },
+    "category": "protocol",
+    "short": {
+      "en": "Reserved protocol position, ignored for display.",
+      "de": "Reservierte Protokollposition, bei der Anzeige ignoriert."
+    },
+    "long": {
+      "en": "Annex C reserves this position and defines no function. The community document lists it as a protocol character between the central computer and the terminal. A decoder ignores it for display.",
+      "de": "Annex C reserviert diese Position ohne Funktion. Das Community-Dokument nennt es ein Protokollzeichen zwischen Zentrale und Endgerät. Ein Decoder ignoriert es bei der Anzeige."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.2 Table 5",
+      "CEPT-Codes für BTX 5"
+    ],
+    "btx": false
+  },
+  {
+    "key": "c0:16",
+    "mnemonic": "PRT",
+    "name": {
+      "en": "Protocol character 16",
+      "de": "Protokollzeichen 16"
+    },
+    "category": "protocol",
+    "short": {
+      "en": "Reserved protocol position, ignored for display.",
+      "de": "Reservierte Protokollposition, bei der Anzeige ignoriert."
+    },
+    "long": {
+      "en": "Annex C reserves this position and defines no function. The community document lists it as a protocol character between the central computer and the terminal. A decoder ignores it for display.",
+      "de": "Annex C reserviert diese Position ohne Funktion. Das Community-Dokument nennt es ein Protokollzeichen zwischen Zentrale und Endgerät. Ein Decoder ignoriert es bei der Anzeige."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.2 Table 5",
+      "CEPT-Codes für BTX 5"
+    ],
+    "btx": false
+  },
+  {
+    "key": "c0:17",
+    "mnemonic": "PRT",
+    "name": {
+      "en": "Protocol character 17",
+      "de": "Protokollzeichen 17"
+    },
+    "category": "protocol",
+    "short": {
+      "en": "Reserved protocol position, ignored for display.",
+      "de": "Reservierte Protokollposition, bei der Anzeige ignoriert."
+    },
+    "long": {
+      "en": "Annex C reserves this position and defines no function. The community document lists it as a protocol character between the central computer and the terminal. A decoder ignores it for display.",
+      "de": "Annex C reserviert diese Position ohne Funktion. Das Community-Dokument nennt es ein Protokollzeichen zwischen Zentrale und Endgerät. Ein Decoder ignoriert es bei der Anzeige."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.2 Table 5",
+      "CEPT-Codes für BTX 5"
+    ],
+    "btx": false
+  },
+  {
+    "key": "repeat",
+    "mnemonic": "RPT",
+    "name": {
+      "en": "Repeat",
+      "de": "Zeichen wiederholen"
+    },
+    "category": "format",
+    "short": {
+      "en": "Repeats the previous character 0-63 times.",
+      "de": "Wiederholt das vorige Zeichen 0 bis 63 mal."
+    },
+    "long": {
+      "en": "RPT (0x12) takes one parameter byte 0x40-0x7F; its low 6 bits give the number of extra copies, so 0x41 is one more copy and 0x7F is 63. The repeated unit is the complete preceding graphic character including SPACE and DEL, not a control. It saves bytes for lines and filled areas, for example a row of horizontal bars.",
+      "de": "RPT (0x12) hat ein Parameterbyte 0x40-0x7F; die unteren 6 Bit geben die Zahl der zusätzlichen Kopien an, 0x41 bedeutet also eine weitere Kopie, 0x7F sind 63. Wiederholt wird das vollständige vorige Grafikzeichen einschließlich SPACE und DEL, kein Steuerzeichen. Es spart Bytes bei Linien und Flächen, etwa einer Reihe horizontaler Balken."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.2.1",
+      "T.101 Annex C P1 3.2.1"
+    ],
+    "btx": true
+  },
+  {
+    "key": "char",
+    "mnemonic": "",
+    "name": {
+      "en": "Graphic character",
+      "de": "Grafikzeichen"
+    },
+    "category": "text",
+    "short": {
+      "en": "A printable character from the invoked character set.",
+      "de": "Ein druckbares Zeichen aus dem aktuell aufgerufenen Zeichensatz."
+    },
+    "long": {
+      "en": "Which glyph appears depends on the sets designated to G0-G3 and on which of them is invoked into GL or GR. The same byte can be a letter, a mosaic block or a custom (DRCS) character. In serial mode a character does not change attributes, it only takes on those already set by markers.",
+      "de": "Welches Zeichen erscheint, hängt von den G0-G3 zugewiesenen Sätzen ab und davon, welcher in GL oder GR aufgerufen ist. Dasselbe Byte kann ein Buchstabe, ein Mosaikblock oder ein selbstdefiniertes (DRCS-)Zeichen sein. Im seriellen Modus ändert ein Zeichen keine Attribute, sondern übernimmt die durch Marker gesetzten."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.4",
+      "T.101 Annex C P1 3.4"
+    ],
+    "btx": true
+  },
+  {
+    "key": "char:20",
+    "mnemonic": "SP",
+    "name": {
+      "en": "Space",
+      "de": "Leerzeichen"
+    },
+    "category": "text",
+    "short": {
+      "en": "Writes a blank cell and advances.",
+      "de": "Schreibt eine leere Zelle und rückt vor."
+    },
+    "long": {
+      "en": "SPACE (0x20) is not part of the 94-character sets. It shows the background color, or the foreground color if invert is active, and advances like APF. It is a valid target for RPT.",
+      "de": "SPACE (0x20) gehört nicht zu den 94er-Sätzen. Es zeigt die Hintergrundfarbe, bei Invertierung die Vordergrundfarbe, und rückt wie APF vor. Es ist ein gültiges Ziel für RPT."
+    },
+    "spec": [
+      "ETS 300 072 P1 2.2",
+      "T.101 Annex C P1 2.2"
+    ],
+    "btx": true
+  },
+  {
+    "key": "char:7F",
+    "mnemonic": "DEL",
+    "name": {
+      "en": "Delete",
+      "de": "Löschzeichen (DEL)"
+    },
+    "category": "text",
+    "short": {
+      "en": "Writes a solid block in mosaic mode or the delete glyph in text mode.",
+      "de": "Schreibt einen vollen Block im Mosaikmodus oder das Löschzeichen im Textmodus."
+    },
+    "long": {
+      "en": "DEL (0x7F) advances one position. In mosaic mode the cell becomes a solid block in the foreground color; in alphanumeric mode it shows a small filled square (the standard names the glyph \"delete\"). It wraps like SPACE.",
+      "de": "DEL (0x7F) rückt eine Position vor. Im Mosaikmodus wird die Zelle ein voller Block in Vordergrundfarbe; im Alphanumerikmodus erscheint ein kleines gefülltes Quadrat (der Standard nennt das Zeichen \"delete\"). Es läuft wie SPACE um."
+    },
+    "spec": [
+      "ETS 300 072 P1 2.2",
+      "T.101 Annex C P1 2.2"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:serial:80",
+    "mnemonic": "ABK",
+    "name": {
+      "en": "Alpha black",
+      "de": "Alpha schwarz"
+    },
+    "category": "color",
+    "short": {
+      "en": "Text foreground black.",
+      "de": "Textvordergrund schwarz."
+    },
+    "long": {
+      "en": "Sets the foreground color to black (index 0 of the invoked color table) and returns to the text set if the L set was active. The mnemonic ANK is a synonym of ABK. In serial mode the control occupies one cell, shown as a space, and acts from that cell to the end of the row or until a contradictory marker.",
+      "de": "Setzt die Vordergrundfarbe auf schwarz (Index 0 der aktuellen Farbtafel) und verlässt den L-Satz, falls er aktiv war. Das Kürzel ANK ist ein Synonym für ABK. Im seriellen Modus belegt die Steuerung eine Zelle, die als Leerzeichen erscheint, und wirkt ab dieser Zelle bis zum Zeilenende oder bis zu einem gegenteiligen Marker."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 2.3.1"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:parallel:80",
+    "mnemonic": "BKF",
+    "name": {
+      "en": "Black foreground",
+      "de": "Vordergrund schwarz"
+    },
+    "category": "color",
+    "short": {
+      "en": "Foreground color black.",
+      "de": "Vordergrundfarbe schwarz."
+    },
+    "long": {
+      "en": "Sets the foreground color of subsequently written characters to black (index 0 of the invoked color table). In parallel mode it takes no cell and only changes the attribute of the characters written afterwards.",
+      "de": "Setzt die Vordergrundfarbe der folgenden Zeichen auf schwarz (Index 0 der aktuellen Farbtafel). Im parallelen Modus belegt sie keine Zelle und ändert nur das Attribut der danach geschriebenen Zeichen."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 2.3.1"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:serial:90",
+    "mnemonic": "MBK",
+    "name": {
+      "en": "Mosaic black",
+      "de": "Mosaik schwarz"
+    },
+    "category": "color",
+    "short": {
+      "en": "Mosaic foreground black.",
+      "de": "Mosaikvordergrund schwarz."
+    },
+    "long": {
+      "en": "Sets the foreground color to black and enters the L set (the first supplementary mosaic set) for the rest of the row. Any alpha color control, the parallel set or a new row leaves the L set again. Pitfall: the control cell itself is a gap in the picture unless HMS is active. In serial mode the control occupies one cell, shown as a space, and acts from that cell to the end of the row or until a contradictory marker.",
+      "de": "Setzt die Vordergrundfarbe auf schwarz und schaltet für den Rest der Zeile in den L-Satz (erster ergänzender Mosaiksatz). Jede Alpha-Farbsteuerung, der parallele Satz oder eine neue Zeile verlässt den L-Satz wieder. Falle: Die Steuerzelle selbst ist eine Lücke im Bild, solange HMS nicht aktiv ist. Im seriellen Modus belegt die Steuerung eine Zelle, die als Leerzeichen erscheint, und wirkt ab dieser Zelle bis zum Zeilenende oder bis zu einem gegenteiligen Marker."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 3.1.2"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:parallel:90",
+    "mnemonic": "BKB",
+    "name": {
+      "en": "Black background",
+      "de": "Hintergrund schwarz"
+    },
+    "category": "color",
+    "short": {
+      "en": "Background color black.",
+      "de": "Hintergrundfarbe schwarz."
+    },
+    "long": {
+      "en": "Sets the background color of subsequently written characters to black (index 0 of the invoked color table). In parallel mode it takes no cell and only changes the attribute of the characters written afterwards.",
+      "de": "Setzt die Hintergrundfarbe der folgenden Zeichen auf schwarz (Index 0 der aktuellen Farbtafel). Im parallelen Modus belegt sie keine Zelle und ändert nur das Attribut der danach geschriebenen Zeichen."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 2.3.2"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:serial:81",
+    "mnemonic": "ANR",
+    "name": {
+      "en": "Alpha red",
+      "de": "Alpha rot"
+    },
+    "category": "color",
+    "short": {
+      "en": "Text foreground red.",
+      "de": "Textvordergrund rot."
+    },
+    "long": {
+      "en": "Sets the foreground color to red (index 1 of the invoked color table) and returns to the text set if the L set was active. In serial mode the control occupies one cell, shown as a space, and acts from that cell to the end of the row or until a contradictory marker.",
+      "de": "Setzt die Vordergrundfarbe auf rot (Index 1 der aktuellen Farbtafel) und verlässt den L-Satz, falls er aktiv war. Im seriellen Modus belegt die Steuerung eine Zelle, die als Leerzeichen erscheint, und wirkt ab dieser Zelle bis zum Zeilenende oder bis zu einem gegenteiligen Marker."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 2.3.1"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:parallel:81",
+    "mnemonic": "RDF",
+    "name": {
+      "en": "Red foreground",
+      "de": "Vordergrund rot"
+    },
+    "category": "color",
+    "short": {
+      "en": "Foreground color red.",
+      "de": "Vordergrundfarbe rot."
+    },
+    "long": {
+      "en": "Sets the foreground color of subsequently written characters to red (index 1 of the invoked color table). In parallel mode it takes no cell and only changes the attribute of the characters written afterwards.",
+      "de": "Setzt die Vordergrundfarbe der folgenden Zeichen auf rot (Index 1 der aktuellen Farbtafel). Im parallelen Modus belegt sie keine Zelle und ändert nur das Attribut der danach geschriebenen Zeichen."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 2.3.1"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:serial:91",
+    "mnemonic": "MSR",
+    "name": {
+      "en": "Mosaic red",
+      "de": "Mosaik rot"
+    },
+    "category": "color",
+    "short": {
+      "en": "Mosaic foreground red.",
+      "de": "Mosaikvordergrund rot."
+    },
+    "long": {
+      "en": "Sets the foreground color to red and enters the L set (the first supplementary mosaic set) for the rest of the row. Any alpha color control, the parallel set or a new row leaves the L set again. Pitfall: the control cell itself is a gap in the picture unless HMS is active. In serial mode the control occupies one cell, shown as a space, and acts from that cell to the end of the row or until a contradictory marker.",
+      "de": "Setzt die Vordergrundfarbe auf rot und schaltet für den Rest der Zeile in den L-Satz (erster ergänzender Mosaiksatz). Jede Alpha-Farbsteuerung, der parallele Satz oder eine neue Zeile verlässt den L-Satz wieder. Falle: Die Steuerzelle selbst ist eine Lücke im Bild, solange HMS nicht aktiv ist. Im seriellen Modus belegt die Steuerung eine Zelle, die als Leerzeichen erscheint, und wirkt ab dieser Zelle bis zum Zeilenende oder bis zu einem gegenteiligen Marker."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 3.1.2"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:parallel:91",
+    "mnemonic": "RDB",
+    "name": {
+      "en": "Red background",
+      "de": "Hintergrund rot"
+    },
+    "category": "color",
+    "short": {
+      "en": "Background color red.",
+      "de": "Hintergrundfarbe rot."
+    },
+    "long": {
+      "en": "Sets the background color of subsequently written characters to red (index 1 of the invoked color table). In parallel mode it takes no cell and only changes the attribute of the characters written afterwards.",
+      "de": "Setzt die Hintergrundfarbe der folgenden Zeichen auf rot (Index 1 der aktuellen Farbtafel). Im parallelen Modus belegt sie keine Zelle und ändert nur das Attribut der danach geschriebenen Zeichen."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 2.3.2"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:serial:82",
+    "mnemonic": "ANG",
+    "name": {
+      "en": "Alpha green",
+      "de": "Alpha grün"
+    },
+    "category": "color",
+    "short": {
+      "en": "Text foreground green.",
+      "de": "Textvordergrund grün."
+    },
+    "long": {
+      "en": "Sets the foreground color to green (index 2 of the invoked color table) and returns to the text set if the L set was active. In serial mode the control occupies one cell, shown as a space, and acts from that cell to the end of the row or until a contradictory marker.",
+      "de": "Setzt die Vordergrundfarbe auf grün (Index 2 der aktuellen Farbtafel) und verlässt den L-Satz, falls er aktiv war. Im seriellen Modus belegt die Steuerung eine Zelle, die als Leerzeichen erscheint, und wirkt ab dieser Zelle bis zum Zeilenende oder bis zu einem gegenteiligen Marker."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 2.3.1"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:parallel:82",
+    "mnemonic": "GRF",
+    "name": {
+      "en": "Green foreground",
+      "de": "Vordergrund grün"
+    },
+    "category": "color",
+    "short": {
+      "en": "Foreground color green.",
+      "de": "Vordergrundfarbe grün."
+    },
+    "long": {
+      "en": "Sets the foreground color of subsequently written characters to green (index 2 of the invoked color table). In parallel mode it takes no cell and only changes the attribute of the characters written afterwards.",
+      "de": "Setzt die Vordergrundfarbe der folgenden Zeichen auf grün (Index 2 der aktuellen Farbtafel). Im parallelen Modus belegt sie keine Zelle und ändert nur das Attribut der danach geschriebenen Zeichen."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 2.3.1"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:serial:92",
+    "mnemonic": "MSG",
+    "name": {
+      "en": "Mosaic green",
+      "de": "Mosaik grün"
+    },
+    "category": "color",
+    "short": {
+      "en": "Mosaic foreground green.",
+      "de": "Mosaikvordergrund grün."
+    },
+    "long": {
+      "en": "Sets the foreground color to green and enters the L set (the first supplementary mosaic set) for the rest of the row. Any alpha color control, the parallel set or a new row leaves the L set again. Pitfall: the control cell itself is a gap in the picture unless HMS is active. In serial mode the control occupies one cell, shown as a space, and acts from that cell to the end of the row or until a contradictory marker.",
+      "de": "Setzt die Vordergrundfarbe auf grün und schaltet für den Rest der Zeile in den L-Satz (erster ergänzender Mosaiksatz). Jede Alpha-Farbsteuerung, der parallele Satz oder eine neue Zeile verlässt den L-Satz wieder. Falle: Die Steuerzelle selbst ist eine Lücke im Bild, solange HMS nicht aktiv ist. Im seriellen Modus belegt die Steuerung eine Zelle, die als Leerzeichen erscheint, und wirkt ab dieser Zelle bis zum Zeilenende oder bis zu einem gegenteiligen Marker."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 3.1.2"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:parallel:92",
+    "mnemonic": "GRB",
+    "name": {
+      "en": "Green background",
+      "de": "Hintergrund grün"
+    },
+    "category": "color",
+    "short": {
+      "en": "Background color green.",
+      "de": "Hintergrundfarbe grün."
+    },
+    "long": {
+      "en": "Sets the background color of subsequently written characters to green (index 2 of the invoked color table). In parallel mode it takes no cell and only changes the attribute of the characters written afterwards.",
+      "de": "Setzt die Hintergrundfarbe der folgenden Zeichen auf grün (Index 2 der aktuellen Farbtafel). Im parallelen Modus belegt sie keine Zelle und ändert nur das Attribut der danach geschriebenen Zeichen."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 2.3.2"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:serial:83",
+    "mnemonic": "ANY",
+    "name": {
+      "en": "Alpha yellow",
+      "de": "Alpha gelb"
+    },
+    "category": "color",
+    "short": {
+      "en": "Text foreground yellow.",
+      "de": "Textvordergrund gelb."
+    },
+    "long": {
+      "en": "Sets the foreground color to yellow (index 3 of the invoked color table) and returns to the text set if the L set was active. In serial mode the control occupies one cell, shown as a space, and acts from that cell to the end of the row or until a contradictory marker.",
+      "de": "Setzt die Vordergrundfarbe auf gelb (Index 3 der aktuellen Farbtafel) und verlässt den L-Satz, falls er aktiv war. Im seriellen Modus belegt die Steuerung eine Zelle, die als Leerzeichen erscheint, und wirkt ab dieser Zelle bis zum Zeilenende oder bis zu einem gegenteiligen Marker."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 2.3.1"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:parallel:83",
+    "mnemonic": "YLF",
+    "name": {
+      "en": "Yellow foreground",
+      "de": "Vordergrund gelb"
+    },
+    "category": "color",
+    "short": {
+      "en": "Foreground color yellow.",
+      "de": "Vordergrundfarbe gelb."
+    },
+    "long": {
+      "en": "Sets the foreground color of subsequently written characters to yellow (index 3 of the invoked color table). In parallel mode it takes no cell and only changes the attribute of the characters written afterwards.",
+      "de": "Setzt die Vordergrundfarbe der folgenden Zeichen auf gelb (Index 3 der aktuellen Farbtafel). Im parallelen Modus belegt sie keine Zelle und ändert nur das Attribut der danach geschriebenen Zeichen."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 2.3.1"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:serial:93",
+    "mnemonic": "MSY",
+    "name": {
+      "en": "Mosaic yellow",
+      "de": "Mosaik gelb"
+    },
+    "category": "color",
+    "short": {
+      "en": "Mosaic foreground yellow.",
+      "de": "Mosaikvordergrund gelb."
+    },
+    "long": {
+      "en": "Sets the foreground color to yellow and enters the L set (the first supplementary mosaic set) for the rest of the row. Any alpha color control, the parallel set or a new row leaves the L set again. Pitfall: the control cell itself is a gap in the picture unless HMS is active. In serial mode the control occupies one cell, shown as a space, and acts from that cell to the end of the row or until a contradictory marker.",
+      "de": "Setzt die Vordergrundfarbe auf gelb und schaltet für den Rest der Zeile in den L-Satz (erster ergänzender Mosaiksatz). Jede Alpha-Farbsteuerung, der parallele Satz oder eine neue Zeile verlässt den L-Satz wieder. Falle: Die Steuerzelle selbst ist eine Lücke im Bild, solange HMS nicht aktiv ist. Im seriellen Modus belegt die Steuerung eine Zelle, die als Leerzeichen erscheint, und wirkt ab dieser Zelle bis zum Zeilenende oder bis zu einem gegenteiligen Marker."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 3.1.2"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:parallel:93",
+    "mnemonic": "YLB",
+    "name": {
+      "en": "Yellow background",
+      "de": "Hintergrund gelb"
+    },
+    "category": "color",
+    "short": {
+      "en": "Background color yellow.",
+      "de": "Hintergrundfarbe gelb."
+    },
+    "long": {
+      "en": "Sets the background color of subsequently written characters to yellow (index 3 of the invoked color table). In parallel mode it takes no cell and only changes the attribute of the characters written afterwards.",
+      "de": "Setzt die Hintergrundfarbe der folgenden Zeichen auf gelb (Index 3 der aktuellen Farbtafel). Im parallelen Modus belegt sie keine Zelle und ändert nur das Attribut der danach geschriebenen Zeichen."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 2.3.2"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:serial:84",
+    "mnemonic": "ANB",
+    "name": {
+      "en": "Alpha blue",
+      "de": "Alpha blau"
+    },
+    "category": "color",
+    "short": {
+      "en": "Text foreground blue.",
+      "de": "Textvordergrund blau."
+    },
+    "long": {
+      "en": "Sets the foreground color to blue (index 4 of the invoked color table) and returns to the text set if the L set was active. In serial mode the control occupies one cell, shown as a space, and acts from that cell to the end of the row or until a contradictory marker.",
+      "de": "Setzt die Vordergrundfarbe auf blau (Index 4 der aktuellen Farbtafel) und verlässt den L-Satz, falls er aktiv war. Im seriellen Modus belegt die Steuerung eine Zelle, die als Leerzeichen erscheint, und wirkt ab dieser Zelle bis zum Zeilenende oder bis zu einem gegenteiligen Marker."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 2.3.1"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:parallel:84",
+    "mnemonic": "BLF",
+    "name": {
+      "en": "Blue foreground",
+      "de": "Vordergrund blau"
+    },
+    "category": "color",
+    "short": {
+      "en": "Foreground color blue.",
+      "de": "Vordergrundfarbe blau."
+    },
+    "long": {
+      "en": "Sets the foreground color of subsequently written characters to blue (index 4 of the invoked color table). In parallel mode it takes no cell and only changes the attribute of the characters written afterwards.",
+      "de": "Setzt die Vordergrundfarbe der folgenden Zeichen auf blau (Index 4 der aktuellen Farbtafel). Im parallelen Modus belegt sie keine Zelle und ändert nur das Attribut der danach geschriebenen Zeichen."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 2.3.1"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:serial:94",
+    "mnemonic": "MSB",
+    "name": {
+      "en": "Mosaic blue",
+      "de": "Mosaik blau"
+    },
+    "category": "color",
+    "short": {
+      "en": "Mosaic foreground blue.",
+      "de": "Mosaikvordergrund blau."
+    },
+    "long": {
+      "en": "Sets the foreground color to blue and enters the L set (the first supplementary mosaic set) for the rest of the row. Any alpha color control, the parallel set or a new row leaves the L set again. Pitfall: the control cell itself is a gap in the picture unless HMS is active. In serial mode the control occupies one cell, shown as a space, and acts from that cell to the end of the row or until a contradictory marker.",
+      "de": "Setzt die Vordergrundfarbe auf blau und schaltet für den Rest der Zeile in den L-Satz (erster ergänzender Mosaiksatz). Jede Alpha-Farbsteuerung, der parallele Satz oder eine neue Zeile verlässt den L-Satz wieder. Falle: Die Steuerzelle selbst ist eine Lücke im Bild, solange HMS nicht aktiv ist. Im seriellen Modus belegt die Steuerung eine Zelle, die als Leerzeichen erscheint, und wirkt ab dieser Zelle bis zum Zeilenende oder bis zu einem gegenteiligen Marker."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 3.1.2"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:parallel:94",
+    "mnemonic": "BLB",
+    "name": {
+      "en": "Blue background",
+      "de": "Hintergrund blau"
+    },
+    "category": "color",
+    "short": {
+      "en": "Background color blue.",
+      "de": "Hintergrundfarbe blau."
+    },
+    "long": {
+      "en": "Sets the background color of subsequently written characters to blue (index 4 of the invoked color table). In parallel mode it takes no cell and only changes the attribute of the characters written afterwards.",
+      "de": "Setzt die Hintergrundfarbe der folgenden Zeichen auf blau (Index 4 der aktuellen Farbtafel). Im parallelen Modus belegt sie keine Zelle und ändert nur das Attribut der danach geschriebenen Zeichen."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 2.3.2"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:serial:85",
+    "mnemonic": "ANM",
+    "name": {
+      "en": "Alpha magenta",
+      "de": "Alpha magenta"
+    },
+    "category": "color",
+    "short": {
+      "en": "Text foreground magenta.",
+      "de": "Textvordergrund magenta."
+    },
+    "long": {
+      "en": "Sets the foreground color to magenta (index 5 of the invoked color table) and returns to the text set if the L set was active. In serial mode the control occupies one cell, shown as a space, and acts from that cell to the end of the row or until a contradictory marker.",
+      "de": "Setzt die Vordergrundfarbe auf magenta (Index 5 der aktuellen Farbtafel) und verlässt den L-Satz, falls er aktiv war. Im seriellen Modus belegt die Steuerung eine Zelle, die als Leerzeichen erscheint, und wirkt ab dieser Zelle bis zum Zeilenende oder bis zu einem gegenteiligen Marker."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 2.3.1"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:parallel:85",
+    "mnemonic": "MGF",
+    "name": {
+      "en": "Magenta foreground",
+      "de": "Vordergrund magenta"
+    },
+    "category": "color",
+    "short": {
+      "en": "Foreground color magenta.",
+      "de": "Vordergrundfarbe magenta."
+    },
+    "long": {
+      "en": "Sets the foreground color of subsequently written characters to magenta (index 5 of the invoked color table). In parallel mode it takes no cell and only changes the attribute of the characters written afterwards.",
+      "de": "Setzt die Vordergrundfarbe der folgenden Zeichen auf magenta (Index 5 der aktuellen Farbtafel). Im parallelen Modus belegt sie keine Zelle und ändert nur das Attribut der danach geschriebenen Zeichen."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 2.3.1"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:serial:95",
+    "mnemonic": "MSM",
+    "name": {
+      "en": "Mosaic magenta",
+      "de": "Mosaik magenta"
+    },
+    "category": "color",
+    "short": {
+      "en": "Mosaic foreground magenta.",
+      "de": "Mosaikvordergrund magenta."
+    },
+    "long": {
+      "en": "Sets the foreground color to magenta and enters the L set (the first supplementary mosaic set) for the rest of the row. Any alpha color control, the parallel set or a new row leaves the L set again. Pitfall: the control cell itself is a gap in the picture unless HMS is active. In serial mode the control occupies one cell, shown as a space, and acts from that cell to the end of the row or until a contradictory marker.",
+      "de": "Setzt die Vordergrundfarbe auf magenta und schaltet für den Rest der Zeile in den L-Satz (erster ergänzender Mosaiksatz). Jede Alpha-Farbsteuerung, der parallele Satz oder eine neue Zeile verlässt den L-Satz wieder. Falle: Die Steuerzelle selbst ist eine Lücke im Bild, solange HMS nicht aktiv ist. Im seriellen Modus belegt die Steuerung eine Zelle, die als Leerzeichen erscheint, und wirkt ab dieser Zelle bis zum Zeilenende oder bis zu einem gegenteiligen Marker."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 3.1.2"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:parallel:95",
+    "mnemonic": "MGB",
+    "name": {
+      "en": "Magenta background",
+      "de": "Hintergrund magenta"
+    },
+    "category": "color",
+    "short": {
+      "en": "Background color magenta.",
+      "de": "Hintergrundfarbe magenta."
+    },
+    "long": {
+      "en": "Sets the background color of subsequently written characters to magenta (index 5 of the invoked color table). In parallel mode it takes no cell and only changes the attribute of the characters written afterwards.",
+      "de": "Setzt die Hintergrundfarbe der folgenden Zeichen auf magenta (Index 5 der aktuellen Farbtafel). Im parallelen Modus belegt sie keine Zelle und ändert nur das Attribut der danach geschriebenen Zeichen."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 2.3.2"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:serial:86",
+    "mnemonic": "ANC",
+    "name": {
+      "en": "Alpha cyan",
+      "de": "Alpha cyan"
+    },
+    "category": "color",
+    "short": {
+      "en": "Text foreground cyan.",
+      "de": "Textvordergrund cyan."
+    },
+    "long": {
+      "en": "Sets the foreground color to cyan (index 6 of the invoked color table) and returns to the text set if the L set was active. In serial mode the control occupies one cell, shown as a space, and acts from that cell to the end of the row or until a contradictory marker.",
+      "de": "Setzt die Vordergrundfarbe auf cyan (Index 6 der aktuellen Farbtafel) und verlässt den L-Satz, falls er aktiv war. Im seriellen Modus belegt die Steuerung eine Zelle, die als Leerzeichen erscheint, und wirkt ab dieser Zelle bis zum Zeilenende oder bis zu einem gegenteiligen Marker."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 2.3.1"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:parallel:86",
+    "mnemonic": "CNF",
+    "name": {
+      "en": "Cyan foreground",
+      "de": "Vordergrund cyan"
+    },
+    "category": "color",
+    "short": {
+      "en": "Foreground color cyan.",
+      "de": "Vordergrundfarbe cyan."
+    },
+    "long": {
+      "en": "Sets the foreground color of subsequently written characters to cyan (index 6 of the invoked color table). In parallel mode it takes no cell and only changes the attribute of the characters written afterwards.",
+      "de": "Setzt die Vordergrundfarbe der folgenden Zeichen auf cyan (Index 6 der aktuellen Farbtafel). Im parallelen Modus belegt sie keine Zelle und ändert nur das Attribut der danach geschriebenen Zeichen."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 2.3.1"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:serial:96",
+    "mnemonic": "MSC",
+    "name": {
+      "en": "Mosaic cyan",
+      "de": "Mosaik cyan"
+    },
+    "category": "color",
+    "short": {
+      "en": "Mosaic foreground cyan.",
+      "de": "Mosaikvordergrund cyan."
+    },
+    "long": {
+      "en": "Sets the foreground color to cyan and enters the L set (the first supplementary mosaic set) for the rest of the row. Any alpha color control, the parallel set or a new row leaves the L set again. Pitfall: the control cell itself is a gap in the picture unless HMS is active. In serial mode the control occupies one cell, shown as a space, and acts from that cell to the end of the row or until a contradictory marker.",
+      "de": "Setzt die Vordergrundfarbe auf cyan und schaltet für den Rest der Zeile in den L-Satz (erster ergänzender Mosaiksatz). Jede Alpha-Farbsteuerung, der parallele Satz oder eine neue Zeile verlässt den L-Satz wieder. Falle: Die Steuerzelle selbst ist eine Lücke im Bild, solange HMS nicht aktiv ist. Im seriellen Modus belegt die Steuerung eine Zelle, die als Leerzeichen erscheint, und wirkt ab dieser Zelle bis zum Zeilenende oder bis zu einem gegenteiligen Marker."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 3.1.2"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:parallel:96",
+    "mnemonic": "CNB",
+    "name": {
+      "en": "Cyan background",
+      "de": "Hintergrund cyan"
+    },
+    "category": "color",
+    "short": {
+      "en": "Background color cyan.",
+      "de": "Hintergrundfarbe cyan."
+    },
+    "long": {
+      "en": "Sets the background color of subsequently written characters to cyan (index 6 of the invoked color table). In parallel mode it takes no cell and only changes the attribute of the characters written afterwards.",
+      "de": "Setzt die Hintergrundfarbe der folgenden Zeichen auf cyan (Index 6 der aktuellen Farbtafel). Im parallelen Modus belegt sie keine Zelle und ändert nur das Attribut der danach geschriebenen Zeichen."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 2.3.2"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:serial:87",
+    "mnemonic": "ANW",
+    "name": {
+      "en": "Alpha white",
+      "de": "Alpha weiß"
+    },
+    "category": "color",
+    "short": {
+      "en": "Text foreground white.",
+      "de": "Textvordergrund weiß."
+    },
+    "long": {
+      "en": "Sets the foreground color to white (index 7 of the invoked color table) and returns to the text set if the L set was active. In serial mode the control occupies one cell, shown as a space, and acts from that cell to the end of the row or until a contradictory marker.",
+      "de": "Setzt die Vordergrundfarbe auf weiß (Index 7 der aktuellen Farbtafel) und verlässt den L-Satz, falls er aktiv war. Im seriellen Modus belegt die Steuerung eine Zelle, die als Leerzeichen erscheint, und wirkt ab dieser Zelle bis zum Zeilenende oder bis zu einem gegenteiligen Marker."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 2.3.1"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:parallel:87",
+    "mnemonic": "WHF",
+    "name": {
+      "en": "White foreground",
+      "de": "Vordergrund weiß"
+    },
+    "category": "color",
+    "short": {
+      "en": "Foreground color white.",
+      "de": "Vordergrundfarbe weiß."
+    },
+    "long": {
+      "en": "Sets the foreground color of subsequently written characters to white (index 7 of the invoked color table). In parallel mode it takes no cell and only changes the attribute of the characters written afterwards.",
+      "de": "Setzt die Vordergrundfarbe der folgenden Zeichen auf weiß (Index 7 der aktuellen Farbtafel). Im parallelen Modus belegt sie keine Zelle und ändert nur das Attribut der danach geschriebenen Zeichen."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 2.3.1"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:serial:97",
+    "mnemonic": "MSW",
+    "name": {
+      "en": "Mosaic white",
+      "de": "Mosaik weiß"
+    },
+    "category": "color",
+    "short": {
+      "en": "Mosaic foreground white.",
+      "de": "Mosaikvordergrund weiß."
+    },
+    "long": {
+      "en": "Sets the foreground color to white and enters the L set (the first supplementary mosaic set) for the rest of the row. Any alpha color control, the parallel set or a new row leaves the L set again. Pitfall: the control cell itself is a gap in the picture unless HMS is active. In serial mode the control occupies one cell, shown as a space, and acts from that cell to the end of the row or until a contradictory marker.",
+      "de": "Setzt die Vordergrundfarbe auf weiß und schaltet für den Rest der Zeile in den L-Satz (erster ergänzender Mosaiksatz). Jede Alpha-Farbsteuerung, der parallele Satz oder eine neue Zeile verlässt den L-Satz wieder. Falle: Die Steuerzelle selbst ist eine Lücke im Bild, solange HMS nicht aktiv ist. Im seriellen Modus belegt die Steuerung eine Zelle, die als Leerzeichen erscheint, und wirkt ab dieser Zelle bis zum Zeilenende oder bis zu einem gegenteiligen Marker."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 3.1.2"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:parallel:97",
+    "mnemonic": "WHB",
+    "name": {
+      "en": "White background",
+      "de": "Hintergrund weiß"
+    },
+    "category": "color",
+    "short": {
+      "en": "Background color white.",
+      "de": "Hintergrundfarbe weiß."
+    },
+    "long": {
+      "en": "Sets the background color of subsequently written characters to white (index 7 of the invoked color table). In parallel mode it takes no cell and only changes the attribute of the characters written afterwards.",
+      "de": "Setzt die Hintergrundfarbe der folgenden Zeichen auf weiß (Index 7 der aktuellen Farbtafel). Im parallelen Modus belegt sie keine Zelle und ändert nur das Attribut der danach geschriebenen Zeichen."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 2.3.2"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:serial:88",
+    "mnemonic": "FSH",
+    "name": {
+      "en": "Flash",
+      "de": "Blinken"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "Starts normal flashing.",
+      "de": "Schaltet normales Blinken ein."
+    },
+    "long": {
+      "en": "Alternates foreground and background color at about 1 Hz with a 50 percent duty cycle. Other flash modes are selected with CSI 3x 41. In serial mode the control occupies one cell, shown as a space, and acts from that cell to the end of the row or until a contradictory marker.",
+      "de": "Wechselt mit etwa 1 Hz und 50 Prozent Tastverhältnis zwischen Vorder- und Hintergrundfarbe. Weitere Blinkarten werden mit CSI 3x 41 gewählt. Im seriellen Modus belegt die Steuerung eine Zelle, die als Leerzeichen erscheint, und wirkt ab dieser Zelle bis zum Zeilenende oder bis zu einem gegenteiligen Marker."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 2.3.5"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:parallel:88",
+    "mnemonic": "FSH",
+    "name": {
+      "en": "Flash",
+      "de": "Blinken"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "Starts normal flashing.",
+      "de": "Schaltet normales Blinken ein."
+    },
+    "long": {
+      "en": "Alternates foreground and background color at about 1 Hz with a 50 percent duty cycle. Other flash modes are selected with CSI 3x 41. In parallel mode it takes no cell and only changes the attribute of the characters written afterwards.",
+      "de": "Wechselt mit etwa 1 Hz und 50 Prozent Tastverhältnis zwischen Vorder- und Hintergrundfarbe. Weitere Blinkarten werden mit CSI 3x 41 gewählt. Im parallelen Modus belegt sie keine Zelle und ändert nur das Attribut der danach geschriebenen Zeichen."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 2.3.5"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:serial:89",
+    "mnemonic": "STD",
+    "name": {
+      "en": "Steady",
+      "de": "Ruhig"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "Stops any flashing.",
+      "de": "Beendet jedes Blinken."
+    },
+    "long": {
+      "en": "Cancels FSH and all CSI flash modes for the affected characters. In serial mode the control occupies one cell, shown as a space, and acts from that cell to the end of the row or until a contradictory marker.",
+      "de": "Hebt FSH und alle CSI-Blinkarten für die betroffenen Zeichen auf. Im seriellen Modus belegt die Steuerung eine Zelle, die als Leerzeichen erscheint, und wirkt ab dieser Zelle bis zum Zeilenende oder bis zu einem gegenteiligen Marker."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 2.3.5"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:parallel:89",
+    "mnemonic": "STD",
+    "name": {
+      "en": "Steady",
+      "de": "Ruhig"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "Stops any flashing.",
+      "de": "Beendet jedes Blinken."
+    },
+    "long": {
+      "en": "Cancels FSH and all CSI flash modes for the affected characters. In parallel mode it takes no cell and only changes the attribute of the characters written afterwards.",
+      "de": "Hebt FSH und alle CSI-Blinkarten für die betroffenen Zeichen auf. Im parallelen Modus belegt sie keine Zelle und ändert nur das Attribut der danach geschriebenen Zeichen."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 2.3.5"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:serial:8A",
+    "mnemonic": "EBX",
+    "name": {
+      "en": "End box",
+      "de": "Fenster Ende"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "Ends a boxed (windowed) area.",
+      "de": "Beendet einen Fensterbereich."
+    },
+    "long": {
+      "en": "Counterpart of SBX. Boxing marks a window area for overlay on video; the effect on the page itself is small, and the standard leaves some interaction open. In serial mode the control occupies one cell, shown as a space, and acts from that cell to the end of the row or until a contradictory marker.",
+      "de": "Gegenstück zu SBX. Das Fenster kennzeichnet einen Bereich zur Überlagerung von Video; auf der Seite selbst ist die Wirkung gering, und einige Wechselwirkungen lässt der Standard offen. Im seriellen Modus belegt die Steuerung eine Zelle, die als Leerzeichen erscheint, und wirkt ab dieser Zelle bis zum Zeilenende oder bis zu einem gegenteiligen Marker."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 2.3.9"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:parallel:8A",
+    "mnemonic": "EBX",
+    "name": {
+      "en": "End box",
+      "de": "Fenster Ende"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "Ends a boxed (windowed) area.",
+      "de": "Beendet einen Fensterbereich."
+    },
+    "long": {
+      "en": "Counterpart of SBX. Boxing marks a window area for overlay on video; the effect on the page itself is small, and the standard leaves some interaction open. In parallel mode it takes no cell and only changes the attribute of the characters written afterwards.",
+      "de": "Gegenstück zu SBX. Das Fenster kennzeichnet einen Bereich zur Überlagerung von Video; auf der Seite selbst ist die Wirkung gering, und einige Wechselwirkungen lässt der Standard offen. Im parallelen Modus belegt sie keine Zelle und ändert nur das Attribut der danach geschriebenen Zeichen."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 2.3.9"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:serial:8B",
+    "mnemonic": "SBX",
+    "name": {
+      "en": "Start box",
+      "de": "Fenster Anfang"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "Starts a boxed (windowed) area.",
+      "de": "Beginnt einen Fensterbereich."
+    },
+    "long": {
+      "en": "Marks the start of a box, closed by EBX. Rarely used in Btx pages. In serial mode the control occupies one cell, shown as a space, and acts from that cell to the end of the row or until a contradictory marker.",
+      "de": "Markiert den Beginn eines Fensters, abgeschlossen durch EBX. In Btx-Seiten selten genutzt. Im seriellen Modus belegt die Steuerung eine Zelle, die als Leerzeichen erscheint, und wirkt ab dieser Zelle bis zum Zeilenende oder bis zu einem gegenteiligen Marker."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 2.3.9"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:parallel:8B",
+    "mnemonic": "SBX",
+    "name": {
+      "en": "Start box",
+      "de": "Fenster Anfang"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "Starts a boxed (windowed) area.",
+      "de": "Beginnt einen Fensterbereich."
+    },
+    "long": {
+      "en": "Marks the start of a box, closed by EBX. Rarely used in Btx pages. In parallel mode it takes no cell and only changes the attribute of the characters written afterwards.",
+      "de": "Markiert den Beginn eines Fensters, abgeschlossen durch EBX. In Btx-Seiten selten genutzt. Im parallelen Modus belegt sie keine Zelle und ändert nur das Attribut der danach geschriebenen Zeichen."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 2.3.9"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:serial:8C",
+    "mnemonic": "NSZ",
+    "name": {
+      "en": "Normal size",
+      "de": "Normale Größe"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "Returns to normal character size.",
+      "de": "Zurück zur normalen Zeichengröße."
+    },
+    "long": {
+      "en": "Cancels double height, width or size. It also serves as the only full-row and full-screen size control (ESC 23 2x 4C). In serial mode the control occupies one cell, shown as a space, and acts from that cell to the end of the row or until a contradictory marker.",
+      "de": "Hebt doppelte Höhe, Breite oder Größe auf. Es ist zugleich die einzige Größensteuerung für ganze Zeilen und den ganzen Bildschirm (ESC 23 2x 4C). Im seriellen Modus belegt die Steuerung eine Zelle, die als Leerzeichen erscheint, und wirkt ab dieser Zelle bis zum Zeilenende oder bis zu einem gegenteiligen Marker."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 1.4"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:parallel:8C",
+    "mnemonic": "NSZ",
+    "name": {
+      "en": "Normal size",
+      "de": "Normale Größe"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "Returns to normal character size.",
+      "de": "Zurück zur normalen Zeichengröße."
+    },
+    "long": {
+      "en": "Cancels double height, width or size. It also serves as the only full-row and full-screen size control (ESC 23 2x 4C). In parallel mode it takes no cell and only changes the attribute of the characters written afterwards.",
+      "de": "Hebt doppelte Höhe, Breite oder Größe auf. Es ist zugleich die einzige Größensteuerung für ganze Zeilen und den ganzen Bildschirm (ESC 23 2x 4C). Im parallelen Modus belegt sie keine Zelle und ändert nur das Attribut der danach geschriebenen Zeichen."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 1.4"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:serial:8D",
+    "mnemonic": "DBH",
+    "name": {
+      "en": "Double height",
+      "de": "Doppelte Höhe"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "Characters twice as tall.",
+      "de": "Zeichen doppelt so hoch."
+    },
+    "long": {
+      "en": "The character is drawn over its own cell and the cell below; the origin cell governs the attributes of the whole enlarged character. A double-height row must not be overwritten in the row beneath, and the row below shows no own content in that column. Pitfall: the last row cannot hold an enlarged character that grows downward. In serial mode the control occupies one cell, shown as a space, and acts from that cell to the end of the row or until a contradictory marker.",
+      "de": "Das Zeichen wird über die eigene und die darunterliegende Zelle gezeichnet; die Ursprungszelle bestimmt die Attribute des ganzen vergrößerten Zeichens. Die Zeile darunter zeigt in dieser Spalte keinen eigenen Inhalt. Falle: In der letzten Zeile kann kein nach unten wachsendes Zeichen stehen. Im seriellen Modus belegt die Steuerung eine Zelle, die als Leerzeichen erscheint, und wirkt ab dieser Zelle bis zum Zeilenende oder bis zu einem gegenteiligen Marker."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 1.3.4"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:parallel:8D",
+    "mnemonic": "DBH",
+    "name": {
+      "en": "Double height",
+      "de": "Doppelte Höhe"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "Characters twice as tall.",
+      "de": "Zeichen doppelt so hoch."
+    },
+    "long": {
+      "en": "The character is drawn over its own cell and the cell below; the origin cell governs the attributes of the whole enlarged character. A double-height row must not be overwritten in the row beneath, and the row below shows no own content in that column. Pitfall: the last row cannot hold an enlarged character that grows downward. In parallel mode it takes no cell and only changes the attribute of the characters written afterwards.",
+      "de": "Das Zeichen wird über die eigene und die darunterliegende Zelle gezeichnet; die Ursprungszelle bestimmt die Attribute des ganzen vergrößerten Zeichens. Die Zeile darunter zeigt in dieser Spalte keinen eigenen Inhalt. Falle: In der letzten Zeile kann kein nach unten wachsendes Zeichen stehen. Im parallelen Modus belegt sie keine Zelle und ändert nur das Attribut der danach geschriebenen Zeichen."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 1.3.4"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:serial:8E",
+    "mnemonic": "DBW",
+    "name": {
+      "en": "Double width",
+      "de": "Doppelte Breite"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "Characters twice as wide.",
+      "de": "Zeichen doppelt so breit."
+    },
+    "long": {
+      "en": "The character covers its own cell and the one to its right. The origin cell holds the attributes for both. Needs a free cell to its right in the same row. In serial mode the control occupies one cell, shown as a space, and acts from that cell to the end of the row or until a contradictory marker.",
+      "de": "Das Zeichen überdeckt die eigene und die rechte Zelle. Die Ursprungszelle trägt die Attribute für beide. Rechts muss in derselben Zeile eine freie Zelle liegen. Im seriellen Modus belegt die Steuerung eine Zelle, die als Leerzeichen erscheint, und wirkt ab dieser Zelle bis zum Zeilenende oder bis zu einem gegenteiligen Marker."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 1.3.4"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:parallel:8E",
+    "mnemonic": "DBW",
+    "name": {
+      "en": "Double width",
+      "de": "Doppelte Breite"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "Characters twice as wide.",
+      "de": "Zeichen doppelt so breit."
+    },
+    "long": {
+      "en": "The character covers its own cell and the one to its right. The origin cell holds the attributes for both. Needs a free cell to its right in the same row. In parallel mode it takes no cell and only changes the attribute of the characters written afterwards.",
+      "de": "Das Zeichen überdeckt die eigene und die rechte Zelle. Die Ursprungszelle trägt die Attribute für beide. Rechts muss in derselben Zeile eine freie Zelle liegen. Im parallelen Modus belegt sie keine Zelle und ändert nur das Attribut der danach geschriebenen Zeichen."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 1.3.4"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:serial:8F",
+    "mnemonic": "DBS",
+    "name": {
+      "en": "Double size",
+      "de": "Doppelte Größe"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "Characters twice as wide and tall.",
+      "de": "Zeichen doppelt so breit und hoch."
+    },
+    "long": {
+      "en": "Covers a 2 by 2 cell block. Combines the placement rules of double height and double width, so titles in double size consume two rows. In serial mode the control occupies one cell, shown as a space, and acts from that cell to the end of the row or until a contradictory marker.",
+      "de": "Belegt einen 2-mal-2-Zellenblock. Verbindet die Platzregeln von doppelter Höhe und Breite; Überschriften in doppelter Größe verbrauchen daher zwei Zeilen. Im seriellen Modus belegt die Steuerung eine Zelle, die als Leerzeichen erscheint, und wirkt ab dieser Zelle bis zum Zeilenende oder bis zu einem gegenteiligen Marker."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 1.3.4"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:parallel:8F",
+    "mnemonic": "DBS",
+    "name": {
+      "en": "Double size",
+      "de": "Doppelte Größe"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "Characters twice as wide and tall.",
+      "de": "Zeichen doppelt so breit und hoch."
+    },
+    "long": {
+      "en": "Covers a 2 by 2 cell block. Combines the placement rules of double height and double width, so titles in double size consume two rows. In parallel mode it takes no cell and only changes the attribute of the characters written afterwards.",
+      "de": "Belegt einen 2-mal-2-Zellenblock. Verbindet die Platzregeln von doppelter Höhe und Breite; Überschriften in doppelter Größe verbrauchen daher zwei Zeilen. Im parallelen Modus belegt sie keine Zelle und ändert nur das Attribut der danach geschriebenen Zeichen."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 1.3.4"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:serial:98",
+    "mnemonic": "CDY",
+    "name": {
+      "en": "Conceal display",
+      "de": "Verdecken"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "Hides characters until the user reveals them.",
+      "de": "Verbirgt Zeichen, bis der Benutzer sie aufdeckt."
+    },
+    "long": {
+      "en": "Concealed characters are displayed as spaces until a reveal function is used. Typical use: quiz answers. The stop-conceal control is STC (parallel 0x9F, serial CSI 42). In serial mode the control occupies one cell, shown as a space, and acts from that cell to the end of the row or until a contradictory marker.",
+      "de": "Verdeckte Zeichen erscheinen als Leerzeichen, bis eine Aufdeckfunktion benutzt wird. Typisch für Quizantworten. Das Gegenstück ist STC (parallel 0x9F, seriell CSI 42). Im seriellen Modus belegt die Steuerung eine Zelle, die als Leerzeichen erscheint, und wirkt ab dieser Zelle bis zum Zeilenende oder bis zu einem gegenteiligen Marker."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 2.3.6"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:parallel:98",
+    "mnemonic": "CDY",
+    "name": {
+      "en": "Conceal display",
+      "de": "Verdecken"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "Hides characters until the user reveals them.",
+      "de": "Verbirgt Zeichen, bis der Benutzer sie aufdeckt."
+    },
+    "long": {
+      "en": "Concealed characters are displayed as spaces until a reveal function is used. Typical use: quiz answers. The stop-conceal control is STC (parallel 0x9F, serial CSI 42). In parallel mode it takes no cell and only changes the attribute of the characters written afterwards.",
+      "de": "Verdeckte Zeichen erscheinen als Leerzeichen, bis eine Aufdeckfunktion benutzt wird. Typisch für Quizantworten. Das Gegenstück ist STC (parallel 0x9F, seriell CSI 42). Im parallelen Modus belegt sie keine Zelle und ändert nur das Attribut der danach geschriebenen Zeichen."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 2.3.6"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:serial:99",
+    "mnemonic": "SPL",
+    "name": {
+      "en": "Stop lining",
+      "de": "Unterstreichung Ende"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "Ends underlining.",
+      "de": "Beendet die Unterstreichung."
+    },
+    "long": {
+      "en": "Counterpart of STL. Lining of mosaic characters means the separated mosaic form. In serial mode the control occupies one cell, shown as a space, and acts from that cell to the end of the row or until a contradictory marker.",
+      "de": "Gegenstück zu STL. Bei Mosaikzeichen bedeutet Unterstreichung die getrennte Mosaikdarstellung. Im seriellen Modus belegt die Steuerung eine Zelle, die als Leerzeichen erscheint, und wirkt ab dieser Zelle bis zum Zeilenende oder bis zu einem gegenteiligen Marker."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 2.3.7"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:parallel:99",
+    "mnemonic": "SPL",
+    "name": {
+      "en": "Stop lining",
+      "de": "Unterstreichung Ende"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "Ends underlining.",
+      "de": "Beendet die Unterstreichung."
+    },
+    "long": {
+      "en": "Counterpart of STL. Lining of mosaic characters means the separated mosaic form. In parallel mode it takes no cell and only changes the attribute of the characters written afterwards.",
+      "de": "Gegenstück zu STL. Bei Mosaikzeichen bedeutet Unterstreichung die getrennte Mosaikdarstellung. Im parallelen Modus belegt sie keine Zelle und ändert nur das Attribut der danach geschriebenen Zeichen."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 2.3.7"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:serial:9A",
+    "mnemonic": "STL",
+    "name": {
+      "en": "Start lining",
+      "de": "Unterstreichung Anfang"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "Starts underlining.",
+      "de": "Beginnt die Unterstreichung."
+    },
+    "long": {
+      "en": "Text characters get an underline as part of the glyph; mosaic characters switch to the separated form (gaps between the blocks), which is a trick for grid effects. In serial mode the control occupies one cell, shown as a space, and acts from that cell to the end of the row or until a contradictory marker.",
+      "de": "Textzeichen erhalten eine Unterstreichung als Teil der Glyphe; Mosaikzeichen wechseln in die getrennte Form (Lücken zwischen den Blöcken), ein Trick für Rastereffekte. Im seriellen Modus belegt die Steuerung eine Zelle, die als Leerzeichen erscheint, und wirkt ab dieser Zelle bis zum Zeilenende oder bis zu einem gegenteiligen Marker."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 2.3.7"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:parallel:9A",
+    "mnemonic": "STL",
+    "name": {
+      "en": "Start lining",
+      "de": "Unterstreichung Anfang"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "Starts underlining.",
+      "de": "Beginnt die Unterstreichung."
+    },
+    "long": {
+      "en": "Text characters get an underline as part of the glyph; mosaic characters switch to the separated form (gaps between the blocks), which is a trick for grid effects. In parallel mode it takes no cell and only changes the attribute of the characters written afterwards.",
+      "de": "Textzeichen erhalten eine Unterstreichung als Teil der Glyphe; Mosaikzeichen wechseln in die getrennte Form (Lücken zwischen den Blöcken), ein Trick für Rastereffekte. Im parallelen Modus belegt sie keine Zelle und ändert nur das Attribut der danach geschriebenen Zeichen."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 2.3.7"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:serial:9B",
+    "mnemonic": "CSI",
+    "name": {
+      "en": "Control sequence introducer",
+      "de": "CSI (Sequenzeinleitung)"
+    },
+    "category": "other",
+    "short": {
+      "en": "Introduces a CSI sequence with parameters and a final byte.",
+      "de": "Leitet eine CSI-Sequenz mit Parametern und Endbyte ein."
+    },
+    "long": {
+      "en": "CSI is followed by parameter digits 0x30-0x3F (separated by 0x3B) and a final byte. It provides color tables, flash modes, protect and mark, scrolling, and a few Mupid extensions. The 7-bit form is ESC 5B. In serial mode the control occupies one cell, shown as a space, and acts from that cell to the end of the row or until a contradictory marker.",
+      "de": "CSI wird von Parameterziffern 0x30-0x3F (getrennt durch 0x3B) und einem Endbyte gefolgt. Damit werden Farbtafeln, Blinkarten, Schützen und Markieren, Scrollen und einige Mupid-Erweiterungen gesteuert. Die 7-Bit-Form ist ESC 5B. Im seriellen Modus belegt die Steuerung eine Zelle, die als Leerzeichen erscheint, und wirkt ab dieser Zelle bis zum Zeilenende oder bis zu einem gegenteiligen Marker."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 3.5"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:parallel:9B",
+    "mnemonic": "CSI",
+    "name": {
+      "en": "Control sequence introducer",
+      "de": "CSI (Sequenzeinleitung)"
+    },
+    "category": "other",
+    "short": {
+      "en": "Introduces a CSI sequence with parameters and a final byte.",
+      "de": "Leitet eine CSI-Sequenz mit Parametern und Endbyte ein."
+    },
+    "long": {
+      "en": "CSI is followed by parameter digits 0x30-0x3F (separated by 0x3B) and a final byte. It provides color tables, flash modes, protect and mark, scrolling, and a few Mupid extensions. The 7-bit form is ESC 5B. In parallel mode it takes no cell and only changes the attribute of the characters written afterwards.",
+      "de": "CSI wird von Parameterziffern 0x30-0x3F (getrennt durch 0x3B) und einem Endbyte gefolgt. Damit werden Farbtafeln, Blinkarten, Schützen und Markieren, Scrollen und einige Mupid-Erweiterungen gesteuert. Die 7-Bit-Form ist ESC 5B. Im parallelen Modus belegt sie keine Zelle und ändert nur das Attribut der danach geschriebenen Zeichen."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 3.5"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:serial:9C",
+    "mnemonic": "BBD",
+    "name": {
+      "en": "Black background",
+      "de": "Hintergrund schwarz"
+    },
+    "category": "color",
+    "short": {
+      "en": "Background becomes black.",
+      "de": "Hintergrund wird schwarz."
+    },
+    "long": {
+      "en": "Sets the background to color index 0 of the invoked color table (black, not transparent). The reference notes that OCR sometimes renders the mnemonic as BBO. In serial mode the control occupies one cell, shown as a space, and acts from that cell to the end of the row or until a contradictory marker.",
+      "de": "Setzt den Hintergrund auf Farbindex 0 der aktuellen Farbtafel (schwarz, nicht transparent). Laut Referenz erscheint das Kürzel in OCR-Texten teils als BBO. Im seriellen Modus belegt die Steuerung eine Zelle, die als Leerzeichen erscheint, und wirkt ab dieser Zelle bis zum Zeilenende oder bis zu einem gegenteiligen Marker."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 2.3.2"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:parallel:9C",
+    "mnemonic": "NPO",
+    "name": {
+      "en": "Normal polarity",
+      "de": "Normale Polarität"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "Normal foreground and background.",
+      "de": "Normale Darstellung von Vorder- und Hintergrund."
+    },
+    "long": {
+      "en": "Cancels inversion. Parallel only, the serial set has no invert. In parallel mode it takes no cell and only changes the attribute of the characters written afterwards.",
+      "de": "Hebt die Invertierung auf. Nur parallel; der serielle Satz kennt keine Invertierung. Im parallelen Modus belegt sie keine Zelle und ändert nur das Attribut der danach geschriebenen Zeichen."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 2.3.7"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:serial:9D",
+    "mnemonic": "NBD",
+    "name": {
+      "en": "New background",
+      "de": "Neuer Hintergrund"
+    },
+    "category": "color",
+    "short": {
+      "en": "Background takes the current foreground color.",
+      "de": "Hintergrund übernimmt die aktuelle Vordergrundfarbe."
+    },
+    "long": {
+      "en": "The classic videotex trick for colored bars: choose a color with ANx, then NBD turns the cell and the rest of the row into a solid background of that color. The foreground stays unchanged, so choose a new foreground afterwards for readable text. In serial mode the control occupies one cell, shown as a space, and acts from that cell to the end of the row or until a contradictory marker.",
+      "de": "Der klassische Videotex-Trick für Farbbalken: Farbe mit ANx wählen, dann macht NBD die Zelle und den Rest der Zeile zu einem einfarbigen Hintergrund. Die Vordergrundfarbe bleibt, danach also eine neue Vordergrundfarbe für lesbaren Text wählen. Im seriellen Modus belegt die Steuerung eine Zelle, die als Leerzeichen erscheint, und wirkt ab dieser Zelle bis zum Zeilenende oder bis zu einem gegenteiligen Marker."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 2.3.2"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:parallel:9D",
+    "mnemonic": "IPO",
+    "name": {
+      "en": "Inverted polarity",
+      "de": "Invertierte Polarität"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "Swaps foreground and background.",
+      "de": "Vertauscht Vorder- und Hintergrund."
+    },
+    "long": {
+      "en": "Also inverts the polarity of the flash clock. Parallel only. In parallel mode it takes no cell and only changes the attribute of the characters written afterwards.",
+      "de": "Invertiert auch die Phase des Blinktakts. Nur parallel. Im parallelen Modus belegt sie keine Zelle und ändert nur das Attribut der danach geschriebenen Zeichen."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 2.3.7"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:serial:9E",
+    "mnemonic": "HMS",
+    "name": {
+      "en": "Hold mosaic",
+      "de": "Mosaik halten"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "Control cells show the last mosaic character.",
+      "de": "Steuerzellen zeigen das letzte Mosaikzeichen."
+    },
+    "long": {
+      "en": "While held, the cell of a serial control shows the last received mosaic character instead of a gap, so colored mosaic pictures stay closed. The standard text is brief, and details such as colors and reset points are marked uncertain in the reference. In serial mode the control occupies one cell, shown as a space, and acts from that cell to the end of the row or until a contradictory marker.",
+      "de": "Solange aktiv, zeigt die Zelle einer seriellen Steuerung das zuletzt empfangene Mosaikzeichen statt einer Lücke, sodass farbige Mosaikbilder geschlossen bleiben. Der Standardtext ist knapp; Einzelheiten wie Farben und Rücksetzpunkte sind in der Referenz als unsicher markiert. Im seriellen Modus belegt die Steuerung eine Zelle, die als Leerzeichen erscheint, und wirkt ab dieser Zelle bis zum Zeilenende oder bis zu einem gegenteiligen Marker."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 2.2"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:parallel:9E",
+    "mnemonic": "TRB",
+    "name": {
+      "en": "Transparent background",
+      "de": "Transparenter Hintergrund"
+    },
+    "category": "color",
+    "short": {
+      "en": "Background shows through to video or the screen background.",
+      "de": "Hintergrund lässt Video bzw. den Bildschirmhintergrund durchscheinen."
+    },
+    "long": {
+      "en": "Makes the character background transparent. Via the full-row or full-screen form (ESC 23 2x 5E) the whole row or screen background becomes transparent. In parallel mode it takes no cell and only changes the attribute of the characters written afterwards.",
+      "de": "Macht den Zeichenhintergrund transparent. In der Vollzeilen- oder Vollbildform (ESC 23 2x 5E) wird der Hintergrund der ganzen Zeile bzw. des Bildes transparent. Im parallelen Modus belegt sie keine Zelle und ändert nur das Attribut der danach geschriebenen Zeichen."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 2.3.2"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:serial:9F",
+    "mnemonic": "RMS",
+    "name": {
+      "en": "Release mosaic",
+      "de": "Mosaik freigeben"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "Ends hold mosaic.",
+      "de": "Beendet Mosaik halten."
+    },
+    "long": {
+      "en": "Counterpart of HMS; control cells become plain gaps again. In serial mode the control occupies one cell, shown as a space, and acts from that cell to the end of the row or until a contradictory marker.",
+      "de": "Gegenstück zu HMS; Steuerzellen sind wieder normale Lücken. Im seriellen Modus belegt die Steuerung eine Zelle, die als Leerzeichen erscheint, und wirkt ab dieser Zelle bis zum Zeilenende oder bis zu einem gegenteiligen Marker."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 2.2"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1:parallel:9F",
+    "mnemonic": "STC",
+    "name": {
+      "en": "Stop conceal",
+      "de": "Aufdecken"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "Cancels conceal.",
+      "de": "Hebt das Verdecken auf."
+    },
+    "long": {
+      "en": "Counterpart of CDY. In the full-row and full-screen form STC means reveal and resets positions to non-concealed. The serial set has no such byte; it uses CSI 42. In parallel mode it takes no cell and only changes the attribute of the characters written afterwards.",
+      "de": "Gegenstück zu CDY. In der Vollzeilen- und Vollbildform bedeutet STC Aufdecken und setzt Positionen auf nicht verdeckt. Der serielle Satz hat dieses Byte nicht, er nutzt CSI 42. Im parallelen Modus belegt sie keine Zelle und ändert nur das Attribut der danach geschriebenen Zeichen."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3",
+      "ETS 300 072 P1 2.3.6"
+    ],
+    "btx": true
+  },
+  {
+    "key": "csi:40",
+    "mnemonic": "CT",
+    "name": {
+      "en": "Select color table",
+      "de": "Farbtafel wählen"
+    },
+    "category": "color",
+    "short": {
+      "en": "CSI n 40 selects color table n.",
+      "de": "CSI n 40 wählt die Farbtafel n."
+    },
+    "long": {
+      "en": "The parameter picks one of four color tables (CT1-CT4, parameter 0-3). The choice locks until another CT or CS, and does not recolor what is already on the screen; only color controls given afterwards use the new table. The community document counts tables from 0.",
+      "de": "Der Parameter wählt eine von vier Farbtafeln (CT1-CT4, Parameter 0-3). Die Wahl bleibt bis zum nächsten CT oder CS bestehen und färbt Vorhandenes nicht um; nur danach gesendete Farbsteuerungen nutzen die neue Tafel. Das Community-Dokument zählt die Tafeln ab 0."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.5.6",
+      "T.101 Annex C P1 3.5.6"
+    ],
+    "btx": true
+  },
+  {
+    "key": "csi:0:40",
+    "mnemonic": "CT1",
+    "name": {
+      "en": "Color table 1",
+      "de": "Farbtafel 1"
+    },
+    "category": "color",
+    "short": {
+      "en": "Selects color table 1 (CSI 0 40).",
+      "de": "Wählt Farbtafel 1 (CSI 0 40)."
+    },
+    "long": {
+      "en": "Full-tone colors (the standard 8 colors). Reset by CS.",
+      "de": "Volltonfarben (die 8 Standardfarben). Rücksetzung durch CS."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.5.6",
+      "T.101 Annex C P1 3.5.6"
+    ],
+    "btx": true
+  },
+  {
+    "key": "csi:1:40",
+    "mnemonic": "CT2",
+    "name": {
+      "en": "Color table 2",
+      "de": "Farbtafel 2"
+    },
+    "category": "color",
+    "short": {
+      "en": "Selects color table 2 (CSI 1 40).",
+      "de": "Wählt Farbtafel 2 (CSI 1 40)."
+    },
+    "long": {
+      "en": "Half-intensity version of the standard colors. Reset by CS.",
+      "de": "Halbtonversion der Standardfarben. Rücksetzung durch CS."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.5.6",
+      "T.101 Annex C P1 3.5.6"
+    ],
+    "btx": true
+  },
+  {
+    "key": "csi:2:40",
+    "mnemonic": "CT3",
+    "name": {
+      "en": "Color table 3",
+      "de": "Farbtafel 3"
+    },
+    "category": "color",
+    "short": {
+      "en": "Selects color table 3 (CSI 2 40).",
+      "de": "Wählt Farbtafel 3 (CSI 2 40)."
+    },
+    "long": {
+      "en": "Programmable table, initially the full-tone colors. Reset by CS.",
+      "de": "Frei definierbare Tafel, anfangs die Volltonfarben. Rücksetzung durch CS."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.5.6",
+      "T.101 Annex C P1 3.5.6"
+    ],
+    "btx": true
+  },
+  {
+    "key": "csi:3:40",
+    "mnemonic": "CT4",
+    "name": {
+      "en": "Color table 4",
+      "de": "Farbtafel 4"
+    },
+    "category": "color",
+    "short": {
+      "en": "Selects color table 4 (CSI 3 40).",
+      "de": "Wählt Farbtafel 4 (CSI 3 40)."
+    },
+    "long": {
+      "en": "Programmable table, initially the full-tone colors. Reset by CS.",
+      "de": "Frei definierbare Tafel, anfangs die Volltonfarben. Rücksetzung durch CS."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.5.6",
+      "T.101 Annex C P1 3.5.6"
+    ],
+    "btx": true
+  },
+  {
+    "key": "csi:41",
+    "mnemonic": "FLASH",
+    "name": {
+      "en": "Flash mode",
+      "de": "Blinkart"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "CSI n 41 selects an extended flash mode.",
+      "de": "CSI n 41 wählt eine erweiterte Blinkart."
+    },
+    "long": {
+      "en": "Extends FSH and STD with inverted, reduced intensity, fast and moving flash. Applying any mode uses the normal rate unless the mode says otherwise.",
+      "de": "Erweitert FSH und STD um invertiertes, abgeschwächtes, schnelles und wanderndes Blinken. Jede Art verwendet die normale Rate, sofern nicht anders angegeben."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.5.7",
+      "T.101 Annex C P1 3.5.7"
+    ],
+    "btx": true
+  },
+  {
+    "key": "csi:0:41",
+    "mnemonic": "IVF",
+    "name": {
+      "en": "Inverted flash",
+      "de": "Invertiertes Blinken"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "CSI 0 41: inverted flash.",
+      "de": "CSI 0 41: Invertiertes Blinken."
+    },
+    "long": {
+      "en": "Same as normal flash but on the opposite clock phase, so it alternates with FSH text. Cancel with STD.",
+      "de": "Wie normales Blinken, aber in der Gegenphase; es wechselt sich mit FSH-Text ab. Beenden mit STD."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.5.7",
+      "T.101 Annex C P1 3.5.7"
+    ],
+    "btx": true
+  },
+  {
+    "key": "csi:1:41",
+    "mnemonic": "RIF",
+    "name": {
+      "en": "Reduced intensity flash",
+      "de": "Abgeschwächtes Blinken"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "CSI 1 41: reduced intensity flash.",
+      "de": "CSI 1 41: Abgeschwächtes Blinken."
+    },
+    "long": {
+      "en": "Alternates the foreground with the paired color of the neighboring table (table 1 with 2, 3 with 4). Cancel with STD.",
+      "de": "Wechselt die Vordergrundfarbe mit der zugehörigen Farbe der Nachbartafel (Tafel 1 mit 2, 3 mit 4). Beenden mit STD."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.5.7",
+      "T.101 Annex C P1 3.5.7"
+    ],
+    "btx": true
+  },
+  {
+    "key": "csi:2:41",
+    "mnemonic": "FF1",
+    "name": {
+      "en": "Fast flash, phase 1",
+      "de": "Schnelles Blinken, Phase 1"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "CSI 2 41: fast flash, phase 1.",
+      "de": "CSI 2 41: Schnelles Blinken, Phase 1."
+    },
+    "long": {
+      "en": "Fast flash at about 2 Hz, on for one third of the period (first third). Cancel with STD.",
+      "de": "Schnelles Blinken mit etwa 2 Hz, ein Drittel der Periode an (erstes Drittel). Beenden mit STD."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.5.7",
+      "T.101 Annex C P1 3.5.7"
+    ],
+    "btx": false
+  },
+  {
+    "key": "csi:3:41",
+    "mnemonic": "FF2",
+    "name": {
+      "en": "Fast flash, phase 2",
+      "de": "Schnelles Blinken, Phase 2"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "CSI 3 41: fast flash, phase 2.",
+      "de": "CSI 3 41: Schnelles Blinken, Phase 2."
+    },
+    "long": {
+      "en": "Fast flash at about 2 Hz, on during the second third. Cancel with STD.",
+      "de": "Schnelles Blinken mit etwa 2 Hz, im zweiten Drittel an. Beenden mit STD."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.5.7",
+      "T.101 Annex C P1 3.5.7"
+    ],
+    "btx": false
+  },
+  {
+    "key": "csi:4:41",
+    "mnemonic": "FF3",
+    "name": {
+      "en": "Fast flash, phase 3",
+      "de": "Schnelles Blinken, Phase 3"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "CSI 4 41: fast flash, phase 3.",
+      "de": "CSI 4 41: Schnelles Blinken, Phase 3."
+    },
+    "long": {
+      "en": "Fast flash at about 2 Hz, on during the third third. Cancel with STD.",
+      "de": "Schnelles Blinken mit etwa 2 Hz, im dritten Drittel an. Beenden mit STD."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.5.7",
+      "T.101 Annex C P1 3.5.7"
+    ],
+    "btx": false
+  },
+  {
+    "key": "csi:5:41",
+    "mnemonic": "ICF",
+    "name": {
+      "en": "Increment flash",
+      "de": "Wanderblinken aufwärts"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "CSI 5 41: increment flash.",
+      "de": "CSI 5 41: Wanderblinken aufwärts."
+    },
+    "long": {
+      "en": "The phase increases with each successive character, giving an apparent motion to the right. Cancel with STD.",
+      "de": "Die Phase steigt mit jedem Zeichen, es entsteht eine scheinbare Bewegung nach rechts. Beenden mit STD."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.5.7",
+      "T.101 Annex C P1 3.5.7"
+    ],
+    "btx": false
+  },
+  {
+    "key": "csi:6:41",
+    "mnemonic": "DCF",
+    "name": {
+      "en": "Decrement flash",
+      "de": "Wanderblinken abwärts"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "CSI 6 41: decrement flash.",
+      "de": "CSI 6 41: Wanderblinken abwärts."
+    },
+    "long": {
+      "en": "The phase decreases per character, so the light runs to the left. The OCR of the standard omits it, but it is present in the original text. Cancel with STD.",
+      "de": "Die Phase sinkt mit jedem Zeichen, das Licht läuft nach links. In der OCR-Fassung des Standards fehlt es, im Originaltext steht es. Beenden mit STD."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.5.7",
+      "T.101 Annex C P1 3.5.7"
+    ],
+    "btx": false
+  },
+  {
+    "key": "csi:42",
+    "mnemonic": "STC",
+    "name": {
+      "en": "Stop conceal (serial)",
+      "de": "Aufdecken (seriell)"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "Serial stop conceal, no parameter.",
+      "de": "Serielles Aufdecken, ohne Parameter."
+    },
+    "long": {
+      "en": "The serial C1 set has no byte for stop conceal (the position 0x9F is RMS there), so CSI 42 does the job. Counterpart of CDY.",
+      "de": "Der serielle C1-Satz hat kein Byte für Aufdecken (0x9F ist dort RMS), daher übernimmt CSI 42 diese Aufgabe. Gegenstück zu CDY."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.5.1",
+      "T.101 Annex C P1 3.5.1"
+    ],
+    "btx": true
+  },
+  {
+    "key": "csi:50",
+    "mnemonic": "PMS",
+    "name": {
+      "en": "Protect start",
+      "de": "Schutz Anfang"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "Protect start for screen, row or position.",
+      "de": "Schutz Anfang für Bildschirm, Zeile oder Position."
+    },
+    "long": {
+      "en": "The parameter selects the scope: 0 = whole screen, 1 = current row, 2 = serial or parallel position. The scope 2 reading depends on the invoked C1 set. Protect and mark have no visible effect; they are meant for terminals that support input fields.",
+      "de": "Der Parameter wählt den Geltungsbereich: 0 = Bildschirm, 1 = aktuelle Zeile, 2 = serielle oder parallele Position. Die Deutung von 2 hängt vom aktuellen C1-Satz ab. Markiert den Bereich als geschützt (nicht überschreibbar). Geschützt und Markiert haben keine sichtbare Wirkung, sie sind für Terminals mit Eingabefeldern gedacht."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.5.3",
+      "T.101 Annex C P1 3.5.3"
+    ],
+    "btx": true
+  },
+  {
+    "key": "csi:0:50",
+    "mnemonic": "PMS",
+    "name": {
+      "en": "Protect start, screen",
+      "de": "Schutz Anfang, Bildschirm"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "Protect start for whole screen.",
+      "de": "Schutz Anfang für den ganzen Bildschirm."
+    },
+    "long": {
+      "en": "CSI 0 50: protect start for whole screen.",
+      "de": "Markiert den Bereich als geschützt (nicht überschreibbar). Bereich: den ganzen Bildschirm."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.5.3",
+      "T.101 Annex C P1 3.5.3"
+    ],
+    "btx": true
+  },
+  {
+    "key": "csi:1:50",
+    "mnemonic": "PMS",
+    "name": {
+      "en": "Protect start, row",
+      "de": "Schutz Anfang, Zeile"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "Protect start for one row (the current row).",
+      "de": "Schutz Anfang für eine Zeile (die aktuelle)."
+    },
+    "long": {
+      "en": "CSI 1 50: protect start for one row (the current row).",
+      "de": "Markiert den Bereich als geschützt (nicht überschreibbar). Bereich: eine Zeile (die aktuelle)."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.5.3",
+      "T.101 Annex C P1 3.5.3"
+    ],
+    "btx": true
+  },
+  {
+    "key": "csi:2:50",
+    "mnemonic": "PMS",
+    "name": {
+      "en": "Protect start, position",
+      "de": "Schutz Anfang, Position"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "Protect start for the position (serial or parallel, depending on the invoked C1 set).",
+      "de": "Schutz Anfang für die Position (seriell oder parallel, je nach aktuellem C1-Satz)."
+    },
+    "long": {
+      "en": "CSI 2 50: protect start for the position (serial or parallel, depending on the invoked C1 set).",
+      "de": "Markiert den Bereich als geschützt (nicht überschreibbar). Bereich: die Position (seriell oder parallel, je nach aktuellem C1-Satz)."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.5.3",
+      "T.101 Annex C P1 3.5.3"
+    ],
+    "btx": true
+  },
+  {
+    "key": "csi:51",
+    "mnemonic": "PMC",
+    "name": {
+      "en": "Protect cancel",
+      "de": "Schutz Ende"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "Protect cancel for screen, row or position.",
+      "de": "Schutz Ende für Bildschirm, Zeile oder Position."
+    },
+    "long": {
+      "en": "The parameter selects the scope: 0 = whole screen, 1 = current row, 2 = serial or parallel position. The scope 2 reading depends on the invoked C1 set. Protect and mark have no visible effect; they are meant for terminals that support input fields.",
+      "de": "Der Parameter wählt den Geltungsbereich: 0 = Bildschirm, 1 = aktuelle Zeile, 2 = serielle oder parallele Position. Die Deutung von 2 hängt vom aktuellen C1-Satz ab. Hebt den Schutz auf (Überschreiben erlaubt). Geschützt und Markiert haben keine sichtbare Wirkung, sie sind für Terminals mit Eingabefeldern gedacht."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.5.3",
+      "T.101 Annex C P1 3.5.3"
+    ],
+    "btx": true
+  },
+  {
+    "key": "csi:0:51",
+    "mnemonic": "PMC",
+    "name": {
+      "en": "Protect cancel, screen",
+      "de": "Schutz Ende, Bildschirm"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "Protect cancel for whole screen.",
+      "de": "Schutz Ende für den ganzen Bildschirm."
+    },
+    "long": {
+      "en": "CSI 0 51: protect cancel for whole screen.",
+      "de": "Hebt den Schutz auf (Überschreiben erlaubt). Bereich: den ganzen Bildschirm."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.5.3",
+      "T.101 Annex C P1 3.5.3"
+    ],
+    "btx": true
+  },
+  {
+    "key": "csi:1:51",
+    "mnemonic": "PMC",
+    "name": {
+      "en": "Protect cancel, row",
+      "de": "Schutz Ende, Zeile"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "Protect cancel for one row (the current row).",
+      "de": "Schutz Ende für eine Zeile (die aktuelle)."
+    },
+    "long": {
+      "en": "CSI 1 51: protect cancel for one row (the current row).",
+      "de": "Hebt den Schutz auf (Überschreiben erlaubt). Bereich: eine Zeile (die aktuelle)."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.5.3",
+      "T.101 Annex C P1 3.5.3"
+    ],
+    "btx": true
+  },
+  {
+    "key": "csi:2:51",
+    "mnemonic": "PMC",
+    "name": {
+      "en": "Protect cancel, position",
+      "de": "Schutz Ende, Position"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "Protect cancel for the position (serial or parallel, depending on the invoked C1 set).",
+      "de": "Schutz Ende für die Position (seriell oder parallel, je nach aktuellem C1-Satz)."
+    },
+    "long": {
+      "en": "CSI 2 51: protect cancel for the position (serial or parallel, depending on the invoked C1 set).",
+      "de": "Hebt den Schutz auf (Überschreiben erlaubt). Bereich: die Position (seriell oder parallel, je nach aktuellem C1-Satz)."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.5.3",
+      "T.101 Annex C P1 3.5.3"
+    ],
+    "btx": true
+  },
+  {
+    "key": "csi:53",
+    "mnemonic": "MMS",
+    "name": {
+      "en": "Marked start",
+      "de": "Markierung Anfang"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "Marked start for screen, row or position.",
+      "de": "Markierung Anfang für Bildschirm, Zeile oder Position."
+    },
+    "long": {
+      "en": "The parameter selects the scope: 0 = whole screen, 1 = current row, 2 = serial or parallel position. The scope 2 reading depends on the invoked C1 set. Protect and mark have no visible effect; they are meant for terminals that support input fields.",
+      "de": "Der Parameter wählt den Geltungsbereich: 0 = Bildschirm, 1 = aktuelle Zeile, 2 = serielle oder parallele Position. Die Deutung von 2 hängt vom aktuellen C1-Satz ab. Markiert den Bereich. Das Attribut ändert die Anzeige nicht; es sollte künftigen Anwendungen dienen. Geschützt und Markiert haben keine sichtbare Wirkung, sie sind für Terminals mit Eingabefeldern gedacht."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.5.3",
+      "T.101 Annex C P1 3.5.3"
+    ],
+    "btx": true
+  },
+  {
+    "key": "csi:0:53",
+    "mnemonic": "MMS",
+    "name": {
+      "en": "Marked start, screen",
+      "de": "Markierung Anfang, Bildschirm"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "Marked start for whole screen.",
+      "de": "Markierung Anfang für den ganzen Bildschirm."
+    },
+    "long": {
+      "en": "CSI 0 53: marked start for whole screen.",
+      "de": "Markiert den Bereich. Das Attribut ändert die Anzeige nicht; es sollte künftigen Anwendungen dienen. Bereich: den ganzen Bildschirm."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.5.3",
+      "T.101 Annex C P1 3.5.3"
+    ],
+    "btx": true
+  },
+  {
+    "key": "csi:1:53",
+    "mnemonic": "MMS",
+    "name": {
+      "en": "Marked start, row",
+      "de": "Markierung Anfang, Zeile"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "Marked start for one row (the current row).",
+      "de": "Markierung Anfang für eine Zeile (die aktuelle)."
+    },
+    "long": {
+      "en": "CSI 1 53: marked start for one row (the current row).",
+      "de": "Markiert den Bereich. Das Attribut ändert die Anzeige nicht; es sollte künftigen Anwendungen dienen. Bereich: eine Zeile (die aktuelle)."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.5.3",
+      "T.101 Annex C P1 3.5.3"
+    ],
+    "btx": true
+  },
+  {
+    "key": "csi:2:53",
+    "mnemonic": "MMS",
+    "name": {
+      "en": "Marked start, position",
+      "de": "Markierung Anfang, Position"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "Marked start for the position (serial or parallel, depending on the invoked C1 set).",
+      "de": "Markierung Anfang für die Position (seriell oder parallel, je nach aktuellem C1-Satz)."
+    },
+    "long": {
+      "en": "CSI 2 53: marked start for the position (serial or parallel, depending on the invoked C1 set).",
+      "de": "Markiert den Bereich. Das Attribut ändert die Anzeige nicht; es sollte künftigen Anwendungen dienen. Bereich: die Position (seriell oder parallel, je nach aktuellem C1-Satz)."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.5.3",
+      "T.101 Annex C P1 3.5.3"
+    ],
+    "btx": true
+  },
+  {
+    "key": "csi:54",
+    "mnemonic": "MMT",
+    "name": {
+      "en": "Marked stop",
+      "de": "Markierung Ende"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "Marked stop for screen, row or position.",
+      "de": "Markierung Ende für Bildschirm, Zeile oder Position."
+    },
+    "long": {
+      "en": "The parameter selects the scope: 0 = whole screen, 1 = current row, 2 = serial or parallel position. The scope 2 reading depends on the invoked C1 set. Protect and mark have no visible effect; they are meant for terminals that support input fields.",
+      "de": "Der Parameter wählt den Geltungsbereich: 0 = Bildschirm, 1 = aktuelle Zeile, 2 = serielle oder parallele Position. Die Deutung von 2 hängt vom aktuellen C1-Satz ab. Beendet die Markierung. Geschützt und Markiert haben keine sichtbare Wirkung, sie sind für Terminals mit Eingabefeldern gedacht."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.5.3",
+      "T.101 Annex C P1 3.5.3"
+    ],
+    "btx": true
+  },
+  {
+    "key": "csi:0:54",
+    "mnemonic": "MMT",
+    "name": {
+      "en": "Marked stop, screen",
+      "de": "Markierung Ende, Bildschirm"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "Marked stop for whole screen.",
+      "de": "Markierung Ende für den ganzen Bildschirm."
+    },
+    "long": {
+      "en": "CSI 0 54: marked stop for whole screen.",
+      "de": "Beendet die Markierung. Bereich: den ganzen Bildschirm."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.5.3",
+      "T.101 Annex C P1 3.5.3"
+    ],
+    "btx": true
+  },
+  {
+    "key": "csi:1:54",
+    "mnemonic": "MMT",
+    "name": {
+      "en": "Marked stop, row",
+      "de": "Markierung Ende, Zeile"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "Marked stop for one row (the current row).",
+      "de": "Markierung Ende für eine Zeile (die aktuelle)."
+    },
+    "long": {
+      "en": "CSI 1 54: marked stop for one row (the current row).",
+      "de": "Beendet die Markierung. Bereich: eine Zeile (die aktuelle)."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.5.3",
+      "T.101 Annex C P1 3.5.3"
+    ],
+    "btx": true
+  },
+  {
+    "key": "csi:2:54",
+    "mnemonic": "MMT",
+    "name": {
+      "en": "Marked stop, position",
+      "de": "Markierung Ende, Position"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "Marked stop for the position (serial or parallel, depending on the invoked C1 set).",
+      "de": "Markierung Ende für die Position (seriell oder parallel, je nach aktuellem C1-Satz)."
+    },
+    "long": {
+      "en": "CSI 2 54: marked stop for the position (serial or parallel, depending on the invoked C1 set).",
+      "de": "Beendet die Markierung. Bereich: die Position (seriell oder parallel, je nach aktuellem C1-Satz)."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.5.3",
+      "T.101 Annex C P1 3.5.3"
+    ],
+    "btx": true
+  },
+  {
+    "key": "csi:52",
+    "mnemonic": "PMI",
+    "name": {
+      "en": "Protected idle",
+      "de": "Schutz Ruhezustand"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "Stops the application of protection (parameter 2 only).",
+      "de": "Beendet die Schutzwirkung (nur Parameter 2)."
+    },
+    "long": {
+      "en": "Defined only for the serial or parallel form (CSI 2 52). It stops the application, which lets protection coexist with idle input fields.",
+      "de": "Nur für die serielle oder parallele Form definiert (CSI 2 52). Es beendet die Anwendung des Schutzes."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.5.3",
+      "T.101 Annex C P1 3.5.3"
+    ],
+    "btx": true
+  },
+  {
+    "key": "csi:2:52",
+    "mnemonic": "PMI",
+    "name": {
+      "en": "Protected idle",
+      "de": "Schutz Ruhezustand"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "CSI 2 52.",
+      "de": "CSI 2 52."
+    },
+    "long": {
+      "en": "Stops protection in serial or parallel form.",
+      "de": "Beendet den Schutz in serieller oder paralleler Form."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.5.3",
+      "T.101 Annex C P1 3.5.3"
+    ],
+    "btx": true
+  },
+  {
+    "key": "csi:55",
+    "mnemonic": "CSA",
+    "name": {
+      "en": "Create scroll area",
+      "de": "Scrollbereich anlegen"
+    },
+    "category": "format",
+    "short": {
+      "en": "Defines a scroll area between two rows.",
+      "de": "Legt einen Scrollbereich zwischen zwei Zeilen an."
+    },
+    "long": {
+      "en": "Parameters are upper row and lower row (decimal, leading zeros may be omitted): CSI top ; bottom 55. A scroll area is a block of whole rows. Inside it, cursor moves past the edge scroll the content instead of wrapping.",
+      "de": "Parameter sind obere und untere Zeile (dezimal, führende Nullen dürfen entfallen): CSI oben ; unten 55. Ein Scrollbereich besteht aus ganzen Zeilen. Darin scrollt der Inhalt, wenn der Cursor über den Rand wandert, statt umzubrechen."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.5.5",
+      "T.101 Annex C P1 3.5.5"
+    ],
+    "btx": true
+  },
+  {
+    "key": "csi:56",
+    "mnemonic": "DSA",
+    "name": {
+      "en": "Delete scroll area",
+      "de": "Scrollbereich löschen"
+    },
+    "category": "format",
+    "short": {
+      "en": "Removes all or part of a scroll area.",
+      "de": "Entfernt einen Scrollbereich ganz oder teilweise."
+    },
+    "long": {
+      "en": "Same parameter form as CSA: CSI top ; bottom 56. Without a defined area the whole screen simply wraps.",
+      "de": "Gleiche Parameterform wie CSA: CSI oben ; unten 56. Ohne definierten Bereich läuft der Bildschirm einfach um."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.5.5",
+      "T.101 Annex C P1 3.5.5"
+    ],
+    "btx": true
+  },
+  {
+    "key": "csi:60",
+    "mnemonic": "SCROLL",
+    "name": {
+      "en": "Scroll control",
+      "de": "Scrollsteuerung"
+    },
+    "category": "format",
+    "short": {
+      "en": "CSI n 60 scrolls or switches implicit scrolling.",
+      "de": "CSI n 60 scrollt oder schaltet das automatische Scrollen um."
+    },
+    "long": {
+      "en": "Parameter 0 scrolls up, 1 scrolls down, 2 activates implicit scrolling (the default), 3 deactivates it so the cursor may cross the area border.",
+      "de": "Parameter 0 scrollt nach oben, 1 nach unten, 2 aktiviert das automatische Scrollen (Grundzustand), 3 deaktiviert es, sodass der Cursor die Bereichsgrenze überschreiten darf."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.5.5",
+      "T.101 Annex C P1 3.5.5"
+    ],
+    "btx": true
+  },
+  {
+    "key": "csi:0:60",
+    "mnemonic": "SCU",
+    "name": {
+      "en": "Scroll up",
+      "de": "Aufwärts scrollen"
+    },
+    "category": "format",
+    "short": {
+      "en": "CSI 0 60: scroll up.",
+      "de": "CSI 0 60: Aufwärts scrollen."
+    },
+    "long": {
+      "en": "Scrolls the designated area up by one row.",
+      "de": "Scrollt den Bereich um eine Zeile nach oben."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.5.5",
+      "T.101 Annex C P1 3.5.5"
+    ],
+    "btx": true
+  },
+  {
+    "key": "csi:1:60",
+    "mnemonic": "SCD",
+    "name": {
+      "en": "Scroll down",
+      "de": "Abwärts scrollen"
+    },
+    "category": "format",
+    "short": {
+      "en": "CSI 1 60: scroll down.",
+      "de": "CSI 1 60: Abwärts scrollen."
+    },
+    "long": {
+      "en": "Scrolls the designated area down by one row.",
+      "de": "Scrollt den Bereich um eine Zeile nach unten."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.5.5",
+      "T.101 Annex C P1 3.5.5"
+    ],
+    "btx": true
+  },
+  {
+    "key": "csi:2:60",
+    "mnemonic": "AIS",
+    "name": {
+      "en": "Activate implicit scrolling",
+      "de": "Autoscroll ein"
+    },
+    "category": "format",
+    "short": {
+      "en": "CSI 2 60: activate implicit scrolling.",
+      "de": "CSI 2 60: Autoscroll ein."
+    },
+    "long": {
+      "en": "Cursor moves past the area edge scroll it (default).",
+      "de": "Cursorbewegungen über den Rand scrollen den Bereich (Grundzustand)."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.5.5",
+      "T.101 Annex C P1 3.5.5"
+    ],
+    "btx": false
+  },
+  {
+    "key": "csi:3:60",
+    "mnemonic": "DIS",
+    "name": {
+      "en": "Deactivate implicit scrolling",
+      "de": "Autoscroll aus"
+    },
+    "category": "format",
+    "short": {
+      "en": "CSI 3 60: deactivate implicit scrolling.",
+      "de": "CSI 3 60: Autoscroll aus."
+    },
+    "long": {
+      "en": "The cursor may leave the scroll area without scrolling.",
+      "de": "Der Cursor darf den Scrollbereich ohne Scrollen verlassen."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.5.5",
+      "T.101 Annex C P1 3.5.5"
+    ],
+    "btx": false
+  },
+  {
+    "key": "csi:72",
+    "mnemonic": "AUTOPAGE",
+    "name": {
+      "en": "Auto page request, no clear",
+      "de": "Automatische Seitennachforderung (ohne Löschen)"
+    },
+    "category": "protocol",
+    "short": {
+      "en": "Mupid extension: CSI 2 x 72 sends a key to the host without clearing.",
+      "de": "Mupid-Erweiterung: CSI 2 x 72 sendet eine Taste an die Zentrale, ohne zu löschen."
+    },
+    "long": {
+      "en": "Not part of Annex C; documented only in the community document as Mupid-specific. The terminal sends the digit or terminator i to the host and suppresses the following clear screen. A decoder should skip it for display.",
+      "de": "Nicht Teil von Annex C; nur im Community-Dokument als Mupid-spezifisch beschrieben. Das Terminal sendet die Ziffer oder den Abschluss i an die Zentrale und unterdrückt das folgende Löschen. Ein Decoder soll es bei der Anzeige überspringen."
+    },
+    "spec": [
+      "CEPT-Codes für BTX 15"
+    ],
+    "btx": false
+  },
+  {
+    "key": "csi:73",
+    "mnemonic": "AUTOPAGE",
+    "name": {
+      "en": "Auto page request",
+      "de": "Automatische Seitennachforderung"
+    },
+    "category": "protocol",
+    "short": {
+      "en": "Mupid extension: CSI 2 x 73 sends a key to the host.",
+      "de": "Mupid-Erweiterung: CSI 2 x 73 sendet eine Taste an die Zentrale."
+    },
+    "long": {
+      "en": "Not part of Annex C; Mupid-specific. For example 9B 2F 73 sends the terminator key to the host so the next page loads automatically. Treated as non-display by a decoder.",
+      "de": "Nicht Teil von Annex C; Mupid-spezifisch. Zum Beispiel sendet 9B 2F 73 den Abschluss an die Zentrale, damit die nächste Seite automatisch geladen wird. Ein Decoder behandelt es als nicht anzeigerelevant."
+    },
+    "spec": [
+      "CEPT-Codes für BTX 15"
+    ],
+    "btx": false
+  },
+  {
+    "key": "csi:74",
+    "mnemonic": "WAIT",
+    "name": {
+      "en": "Wait (Mupid)",
+      "de": "Warten (Mupid)"
+    },
+    "category": "protocol",
+    "short": {
+      "en": "Mupid extension: CSI t 74 waits t/10 seconds.",
+      "de": "Mupid-Erweiterung: CSI t 74 wartet t/10 Sekunden."
+    },
+    "long": {
+      "en": "Two decimal digits give tenths of seconds. The standard way is the timing unit US 2E 21. The reference treats the Mupid form as uncertain.",
+      "de": "Zwei Dezimalziffern geben Zehntelsekunden an. Der Standardweg ist die Timing-Einheit US 2E 21. Die Referenz behandelt die Mupid-Form als unsicher."
+    },
+    "spec": [
+      "CEPT-Codes für BTX 15"
+    ],
+    "btx": false
+  },
+  {
+    "key": "csi:75",
+    "mnemonic": "WAITKEY",
+    "name": {
+      "en": "Wait for key (Mupid)",
+      "de": "Auf Taste warten (Mupid)"
+    },
+    "category": "protocol",
+    "short": {
+      "en": "Mupid extension: CSI 75 pauses until a key is pressed.",
+      "de": "Mupid-Erweiterung: CSI 75 hält an, bis eine Taste gedrückt wird."
+    },
+    "long": {
+      "en": "Not in Annex C. Also uncertain per the reference. Useful for animations that wait for the user.",
+      "de": "Nicht in Annex C. Laut Referenz ebenfalls unsicher. Nützlich für Abläufe, die auf den Benutzer warten."
+    },
+    "spec": [
+      "CEPT-Codes für BTX 15"
+    ],
+    "btx": false
+  },
+  {
+    "key": "designate:primary",
+    "mnemonic": "DESIG",
+    "name": {
+      "en": "Designate Primary set (G0)",
+      "de": "Zuweisen: Primärsatz (G0)"
+    },
+    "category": "charset",
+    "short": {
+      "en": "Loads a G register with Primary set (G0).",
+      "de": "Lädt ein G-Register mit Primärsatz (G0)."
+    },
+    "long": {
+      "en": "ESC I F loads a register: I = 0x28 to 0x2B selects G0 to G3, F selects the set. Latin letters, digits and punctuation, the default text set. The register does not change what is shown until it is invoked into GL or GR with a shift.",
+      "de": "ESC I F lädt ein Register: I = 0x28 bis 0x2B wählt G0 bis G3, F den Satz. Lateinische Buchstaben, Ziffern und Satzzeichen, der Standardtextsatz. Die Anzeige ändert sich erst, wenn das Register mit einer Umschaltung in GL oder GR aufgerufen wird."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.4.3",
+      "T.101 Annex C P1 3.4.3"
+    ],
+    "btx": true
+  },
+  {
+    "key": "designate:mosaic2",
+    "mnemonic": "DESIG",
+    "name": {
+      "en": "Designate Mosaic set 2 (G1)",
+      "de": "Zuweisen: Mosaiksatz 2 (G1)"
+    },
+    "category": "charset",
+    "short": {
+      "en": "Loads a G register with Mosaic set 2 (G1).",
+      "de": "Lädt ein G-Register mit Mosaiksatz 2 (G1)."
+    },
+    "long": {
+      "en": "ESC I F loads a register: I = 0x28 to 0x2B selects G0 to G3, F selects the set. The default G1 set with the 2 by 3 block mosaics. The register does not change what is shown until it is invoked into GL or GR with a shift.",
+      "de": "ESC I F lädt ein Register: I = 0x28 bis 0x2B wählt G0 bis G3, F den Satz. Der Standardsatz für G1 mit den 2-mal-3-Blockmosaiken. Die Anzeige ändert sich erst, wenn das Register mit einer Umschaltung in GL oder GR aufgerufen wird."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.4.3",
+      "T.101 Annex C P1 3.4.3"
+    ],
+    "btx": true
+  },
+  {
+    "key": "designate:supplementary",
+    "mnemonic": "DESIG",
+    "name": {
+      "en": "Designate Supplementary set (G2)",
+      "de": "Zuweisen: Ergänzungssatz (G2)"
+    },
+    "category": "charset",
+    "short": {
+      "en": "Loads a G register with Supplementary set (G2).",
+      "de": "Lädt ein G-Register mit Ergänzungssatz (G2)."
+    },
+    "long": {
+      "en": "ESC I F loads a register: I = 0x28 to 0x2B selects G0 to G3, F selects the set. Accents, umlauts and special symbols, the default for GR. The register does not change what is shown until it is invoked into GL or GR with a shift.",
+      "de": "ESC I F lädt ein Register: I = 0x28 bis 0x2B wählt G0 bis G3, F den Satz. Akzente, Umlaute und Sonderzeichen, Standard für GR. Die Anzeige ändert sich erst, wenn das Register mit einer Umschaltung in GL oder GR aufgerufen wird."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.4.3",
+      "T.101 Annex C P1 3.4.3"
+    ],
+    "btx": true
+  },
+  {
+    "key": "designate:mosaic3",
+    "mnemonic": "DESIG",
+    "name": {
+      "en": "Designate Mosaic set 3 (G3)",
+      "de": "Zuweisen: Mosaiksatz 3 (G3)"
+    },
+    "category": "charset",
+    "short": {
+      "en": "Loads a G register with Mosaic set 3 (G3).",
+      "de": "Lädt ein G-Register mit Mosaiksatz 3 (G3)."
+    },
+    "long": {
+      "en": "ESC I F loads a register: I = 0x28 to 0x2B selects G0 to G3, F selects the set. Smoothed mosaics and line-drawing characters. The register does not change what is shown until it is invoked into GL or GR with a shift.",
+      "de": "ESC I F lädt ein Register: I = 0x28 bis 0x2B wählt G0 bis G3, F den Satz. Geglättete Mosaike und Linienzeichen. Die Anzeige ändert sich erst, wenn das Register mit einer Umschaltung in GL oder GR aufgerufen wird."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.4.3",
+      "T.101 Annex C P1 3.4.3"
+    ],
+    "btx": true
+  },
+  {
+    "key": "designate:drcs",
+    "mnemonic": "DESIG",
+    "name": {
+      "en": "Designate Custom characters (DRCS)",
+      "de": "Zuweisen: Eigene Zeichen (DRCS)"
+    },
+    "category": "charset",
+    "short": {
+      "en": "Loads a G register with Custom characters (DRCS).",
+      "de": "Lädt ein G-Register mit Eigene Zeichen (DRCS)."
+    },
+    "long": {
+      "en": "ESC I F loads a register: I = 0x28 to 0x2B selects G0 to G3, F selects the set. Designates the user-defined character set into a register. The register does not change what is shown until it is invoked into GL or GR with a shift.",
+      "de": "ESC I F lädt ein Register: I = 0x28 bis 0x2B wählt G0 bis G3, F den Satz. Weist den benutzerdefinierten Zeichensatz einem Register zu. Die Anzeige ändert sich erst, wenn das Register mit einer Umschaltung in GL oder GR aufgerufen wird."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.4.3",
+      "T.101 Annex C P1 3.4.3",
+      "ETS 300 072 P4 5.0"
+    ],
+    "btx": true
+  },
+  {
+    "key": "designate:greek",
+    "mnemonic": "DESIG",
+    "name": {
+      "en": "Designate Greek set",
+      "de": "Zuweisen: Griechischer Satz"
+    },
+    "category": "charset",
+    "short": {
+      "en": "Loads a G register with Greek set.",
+      "de": "Lädt ein G-Register mit Griechischer Satz."
+    },
+    "long": {
+      "en": "ESC I F loads a register: I = 0x28 to 0x2B selects G0 to G3, F selects the set. Optional Greek primary set, from the ETS; not used in Btx. The register does not change what is shown until it is invoked into GL or GR with a shift.",
+      "de": "ESC I F lädt ein Register: I = 0x28 bis 0x2B wählt G0 bis G3, F den Satz. Optionaler griechischer Primärsatz aus der ETS; in Btx nicht benutzt. Die Anzeige ändert sich erst, wenn das Register mit einer Umschaltung in GL oder GR aufgerufen wird."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.4.3",
+      "T.101 Annex C P1 3.4.3"
+    ],
+    "btx": false
+  },
+  {
+    "key": "designate:unknown",
+    "mnemonic": "DESIG",
+    "name": {
+      "en": "Designate Unknown set",
+      "de": "Zuweisen: Unbekannter Satz"
+    },
+    "category": "charset",
+    "short": {
+      "en": "Loads a G register with Unknown set.",
+      "de": "Lädt ein G-Register mit Unbekannter Satz."
+    },
+    "long": {
+      "en": "ESC I F loads a register: I = 0x28 to 0x2B selects G0 to G3, F selects the set. A designation whose final byte is not known. The register does not change what is shown until it is invoked into GL or GR with a shift. A decoder should ignore sets it cannot show.",
+      "de": "ESC I F lädt ein Register: I = 0x28 bis 0x2B wählt G0 bis G3, F den Satz. Eine Zuweisung mit unbekanntem Endbyte. Die Anzeige ändert sich erst, wenn das Register mit einer Umschaltung in GL oder GR aufgerufen wird. Ein Decoder soll Sätze ignorieren, die er nicht darstellen kann."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.4.3",
+      "T.101 Annex C P1 3.4.3"
+    ],
+    "btx": false
+  },
+  {
+    "key": "shift:2:GL",
+    "mnemonic": "LS2",
+    "name": {
+      "en": "Locking shift LS2",
+      "de": "Dauerumschaltung LS2"
+    },
+    "category": "charset",
+    "short": {
+      "en": "Invokes G2 into GL (ESC 6E).",
+      "de": "Ruft G2 in GL auf (ESC 6E)."
+    },
+    "long": {
+      "en": "Locking shift that stays in force until another shift. Works in 7-bit and 8-bit environments. SI and SO cover G0 and G1.",
+      "de": "Dauerumschaltung, die bis zur nächsten Umschaltung gilt. Funktioniert in 7-Bit- und 8-Bit-Umgebung. SI und SO decken G0 und G1 ab."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.1.2",
+      "T.101 Annex C P1 3.1.2"
+    ],
+    "btx": true
+  },
+  {
+    "key": "shift:3:GL",
+    "mnemonic": "LS3",
+    "name": {
+      "en": "Locking shift LS3",
+      "de": "Dauerumschaltung LS3"
+    },
+    "category": "charset",
+    "short": {
+      "en": "Invokes G3 into GL (ESC 6F).",
+      "de": "Ruft G3 in GL auf (ESC 6F)."
+    },
+    "long": {
+      "en": "Locking shift that stays in force until another shift. Works in 7-bit and 8-bit environments. SI and SO cover G0 and G1.",
+      "de": "Dauerumschaltung, die bis zur nächsten Umschaltung gilt. Funktioniert in 7-Bit- und 8-Bit-Umgebung. SI und SO decken G0 und G1 ab."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.1.2",
+      "T.101 Annex C P1 3.1.2"
+    ],
+    "btx": true
+  },
+  {
+    "key": "shift:1:GR",
+    "mnemonic": "LS1R",
+    "name": {
+      "en": "Locking shift LS1R",
+      "de": "Dauerumschaltung LS1R"
+    },
+    "category": "charset",
+    "short": {
+      "en": "Invokes G1 into GR (ESC 7E).",
+      "de": "Ruft G1 in GR auf (ESC 7E)."
+    },
+    "long": {
+      "en": "Locking shift that stays in force until another shift. GR shifts exist only in the 8-bit environment and there is no LS0R; GR holds G1, G2 or G3. The default is G2 in GR.",
+      "de": "Dauerumschaltung, die bis zur nächsten Umschaltung gilt. GR-Umschaltungen gibt es nur in der 8-Bit-Umgebung, ein LS0R existiert nicht; GR enthält G1, G2 oder G3. Standard ist G2 in GR."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.1.2",
+      "T.101 Annex C P1 3.1.2"
+    ],
+    "btx": false
+  },
+  {
+    "key": "shift:2:GR",
+    "mnemonic": "LS2R",
+    "name": {
+      "en": "Locking shift LS2R",
+      "de": "Dauerumschaltung LS2R"
+    },
+    "category": "charset",
+    "short": {
+      "en": "Invokes G2 into GR (ESC 7D).",
+      "de": "Ruft G2 in GR auf (ESC 7D)."
+    },
+    "long": {
+      "en": "Locking shift that stays in force until another shift. GR shifts exist only in the 8-bit environment and there is no LS0R; GR holds G1, G2 or G3. The default is G2 in GR.",
+      "de": "Dauerumschaltung, die bis zur nächsten Umschaltung gilt. GR-Umschaltungen gibt es nur in der 8-Bit-Umgebung, ein LS0R existiert nicht; GR enthält G1, G2 oder G3. Standard ist G2 in GR."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.1.2",
+      "T.101 Annex C P1 3.1.2"
+    ],
+    "btx": false
+  },
+  {
+    "key": "shift:3:GR",
+    "mnemonic": "LS3R",
+    "name": {
+      "en": "Locking shift LS3R",
+      "de": "Dauerumschaltung LS3R"
+    },
+    "category": "charset",
+    "short": {
+      "en": "Invokes G3 into GR (ESC 7C).",
+      "de": "Ruft G3 in GR auf (ESC 7C)."
+    },
+    "long": {
+      "en": "Locking shift that stays in force until another shift. GR shifts exist only in the 8-bit environment and there is no LS0R; GR holds G1, G2 or G3. The default is G2 in GR.",
+      "de": "Dauerumschaltung, die bis zur nächsten Umschaltung gilt. GR-Umschaltungen gibt es nur in der 8-Bit-Umgebung, ein LS0R existiert nicht; GR enthält G1, G2 oder G3. Standard ist G2 in GR."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.1.2",
+      "T.101 Annex C P1 3.1.2"
+    ],
+    "btx": false
+  },
+  {
+    "key": "c1select:serial",
+    "mnemonic": "SERIAL",
+    "name": {
+      "en": "Invoke serial C1 set",
+      "de": "Serielles C1-Set aufrufen"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "ESC 22 40: attributes become serial.",
+      "de": "ESC 22 40: Attribute werden seriell."
+    },
+    "long": {
+      "en": "Switches to the serial attribute mode of videotex: attribute controls occupy a cell and act to the right until the row end. Parallel attribute values are kept but have no effect while serial is active. This is the typical Btx mode.",
+      "de": "Schaltet in den seriellen Attributmodus: Attributsteuerungen belegen eine Zelle und wirken nach rechts bis zum Zeilenende. Parallele Attributwerte bleiben erhalten, wirken aber nicht, solange seriell aktiv ist. Das ist der typische Btx-Modus."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3"
+    ],
+    "btx": true
+  },
+  {
+    "key": "c1select:parallel",
+    "mnemonic": "PARALLEL",
+    "name": {
+      "en": "Invoke parallel C1 set",
+      "de": "Paralleles C1-Set aufrufen"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "ESC 22 41: attributes become parallel.",
+      "de": "ESC 22 41: Attribute werden parallel."
+    },
+    "long": {
+      "en": "Switches to the parallel attribute mode: attribute controls take no cell and apply to every character written afterwards. Also ends the L set. Pitfall: all later C1 bytes now have different meanings.",
+      "de": "Schaltet in den parallelen Attributmodus: Attributsteuerungen belegen keine Zelle und gelten für jedes danach geschriebene Zeichen. Beendet auch den L-Satz. Falle: Alle späteren C1-Bytes haben nun andere Bedeutungen."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.3",
+      "T.101 Annex C P1 3.3"
+    ],
+    "btx": true
+  },
+  {
+    "key": "fullattr:screen",
+    "mnemonic": "FULLSCR",
+    "name": {
+      "en": "Full-screen attribute",
+      "de": "Vollbildattribut"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "ESC 23 20 Fe applies an attribute to the whole screen.",
+      "de": "ESC 23 20 Fe wendet ein Attribut auf den ganzen Bildschirm an."
+    },
+    "long": {
+      "en": "Fe is always a byte from the parallel C1 set. In practice the background colors (Fe 50-57) and transparent background (5E) are what Btx uses; the standard also allows flash, lining, conceal, invert and box. It does not delete markers.",
+      "de": "Fe stammt immer aus dem parallelen C1-Satz. In der Praxis nutzt Btx die Hintergrundfarben (Fe 50-57) und den transparenten Hintergrund (5E); der Standard erlaubt auch Blinken, Unterstreichen, Verdecken, Invertieren und Fenster. Marker werden nicht gelöscht."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.5.2",
+      "T.101 Annex C P1 3.5.2"
+    ],
+    "btx": true
+  },
+  {
+    "key": "fullattr:row",
+    "mnemonic": "FULLROW",
+    "name": {
+      "en": "Full-row attribute",
+      "de": "Vollzeilenattribut"
+    },
+    "category": "attribute",
+    "short": {
+      "en": "ESC 23 21 Fe applies an attribute to the whole current row.",
+      "de": "ESC 23 21 Fe wendet ein Attribut auf die ganze aktuelle Zeile an."
+    },
+    "long": {
+      "en": "Overwrites the attribute on all positions of the row and deletes contradictory serial markers there. The background form also colors the margins and so makes full-width colored bars.",
+      "de": "Überschreibt das Attribut auf allen Positionen der Zeile und löscht dort gegenteilige serielle Marker. Die Hintergrundform färbt auch die Ränder und ergibt so vollbreite Farbbalken."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.5.2",
+      "T.101 Annex C P1 3.5.2"
+    ],
+    "btx": true
+  },
+  {
+    "key": "device:35",
+    "mnemonic": "RDW",
+    "name": {
+      "en": "Recording wait",
+      "de": "Aufzeichnung warten"
+    },
+    "category": "device",
+    "short": {
+      "en": "Recording wait (ESC 35).",
+      "de": "Aufzeichnung warten (ESC 35)."
+    },
+    "long": {
+      "en": "Device control with no effect on the stored page. A decoder must still parse it. Defaults: recording and hard copy stopped, auxiliary off, display on.",
+      "de": "Gerätesteuerung ohne Wirkung auf die gespeicherte Seite. Ein Decoder muss sie dennoch verarbeiten. Grundzustand: Aufzeichnung und Hardcopy aus, Zusatzgerät aus, Anzeige ein."
+    },
+    "spec": [
+      "ETS 300 072 P1 2.4",
+      "T.101 Annex C P1 2.4"
+    ],
+    "btx": false
+  },
+  {
+    "key": "device:36",
+    "mnemonic": "RDS",
+    "name": {
+      "en": "Recording start",
+      "de": "Aufzeichnung start"
+    },
+    "category": "device",
+    "short": {
+      "en": "Recording start (ESC 36).",
+      "de": "Aufzeichnung start (ESC 36)."
+    },
+    "long": {
+      "en": "Device control with no effect on the stored page. A decoder must still parse it. Defaults: recording and hard copy stopped, auxiliary off, display on.",
+      "de": "Gerätesteuerung ohne Wirkung auf die gespeicherte Seite. Ein Decoder muss sie dennoch verarbeiten. Grundzustand: Aufzeichnung und Hardcopy aus, Zusatzgerät aus, Anzeige ein."
+    },
+    "spec": [
+      "ETS 300 072 P1 2.4",
+      "T.101 Annex C P1 2.4"
+    ],
+    "btx": false
+  },
+  {
+    "key": "device:37",
+    "mnemonic": "RDT",
+    "name": {
+      "en": "Recording stop",
+      "de": "Aufzeichnung stop"
+    },
+    "category": "device",
+    "short": {
+      "en": "Recording stop (ESC 37).",
+      "de": "Aufzeichnung stop (ESC 37)."
+    },
+    "long": {
+      "en": "Device control with no effect on the stored page. A decoder must still parse it. Defaults: recording and hard copy stopped, auxiliary off, display on.",
+      "de": "Gerätesteuerung ohne Wirkung auf die gespeicherte Seite. Ein Decoder muss sie dennoch verarbeiten. Grundzustand: Aufzeichnung und Hardcopy aus, Zusatzgerät aus, Anzeige ein."
+    },
+    "spec": [
+      "ETS 300 072 P1 2.4",
+      "T.101 Annex C P1 2.4"
+    ],
+    "btx": false
+  },
+  {
+    "key": "device:38",
+    "mnemonic": "HCW",
+    "name": {
+      "en": "Hard copy wait",
+      "de": "Hardcopy warten"
+    },
+    "category": "device",
+    "short": {
+      "en": "Hard copy wait (ESC 38).",
+      "de": "Hardcopy warten (ESC 38)."
+    },
+    "long": {
+      "en": "Device control with no effect on the stored page. A decoder must still parse it. Defaults: recording and hard copy stopped, auxiliary off, display on.",
+      "de": "Gerätesteuerung ohne Wirkung auf die gespeicherte Seite. Ein Decoder muss sie dennoch verarbeiten. Grundzustand: Aufzeichnung und Hardcopy aus, Zusatzgerät aus, Anzeige ein."
+    },
+    "spec": [
+      "ETS 300 072 P1 2.4",
+      "T.101 Annex C P1 2.4"
+    ],
+    "btx": false
+  },
+  {
+    "key": "device:39",
+    "mnemonic": "HCS",
+    "name": {
+      "en": "Hard copy start",
+      "de": "Hardcopy start"
+    },
+    "category": "device",
+    "short": {
+      "en": "Hard copy start (ESC 39).",
+      "de": "Hardcopy start (ESC 39)."
+    },
+    "long": {
+      "en": "Device control with no effect on the stored page. A decoder must still parse it. Defaults: recording and hard copy stopped, auxiliary off, display on.",
+      "de": "Gerätesteuerung ohne Wirkung auf die gespeicherte Seite. Ein Decoder muss sie dennoch verarbeiten. Grundzustand: Aufzeichnung und Hardcopy aus, Zusatzgerät aus, Anzeige ein."
+    },
+    "spec": [
+      "ETS 300 072 P1 2.4",
+      "T.101 Annex C P1 2.4"
+    ],
+    "btx": false
+  },
+  {
+    "key": "device:3A",
+    "mnemonic": "HCT",
+    "name": {
+      "en": "Hard copy stop",
+      "de": "Hardcopy stop"
+    },
+    "category": "device",
+    "short": {
+      "en": "Hard copy stop (ESC 3A).",
+      "de": "Hardcopy stop (ESC 3A)."
+    },
+    "long": {
+      "en": "Device control with no effect on the stored page. A decoder must still parse it. Defaults: recording and hard copy stopped, auxiliary off, display on.",
+      "de": "Gerätesteuerung ohne Wirkung auf die gespeicherte Seite. Ein Decoder muss sie dennoch verarbeiten. Grundzustand: Aufzeichnung und Hardcopy aus, Zusatzgerät aus, Anzeige ein."
+    },
+    "spec": [
+      "ETS 300 072 P1 2.4",
+      "T.101 Annex C P1 2.4"
+    ],
+    "btx": false
+  },
+  {
+    "key": "device:3B",
+    "mnemonic": "EBU",
+    "name": {
+      "en": "Empty buffer",
+      "de": "Puffer leeren"
+    },
+    "category": "device",
+    "short": {
+      "en": "Empty buffer (ESC 3B).",
+      "de": "Puffer leeren (ESC 3B)."
+    },
+    "long": {
+      "en": "Device control with no effect on the stored page. A decoder must still parse it. Its exact effect is not detailed in the reference. Defaults: recording and hard copy stopped, auxiliary off, display on.",
+      "de": "Gerätesteuerung ohne Wirkung auf die gespeicherte Seite. Ein Decoder muss sie dennoch verarbeiten. Die genaue Wirkung beschreibt die Referenz nicht. Grundzustand: Aufzeichnung und Hardcopy aus, Zusatzgerät aus, Anzeige ein."
+    },
+    "spec": [
+      "ETS 300 072 P1 2.4",
+      "T.101 Annex C P1 2.4"
+    ],
+    "btx": false
+  },
+  {
+    "key": "device:3C",
+    "mnemonic": "DDO",
+    "name": {
+      "en": "Display device on",
+      "de": "Anzeige ein"
+    },
+    "category": "device",
+    "short": {
+      "en": "Display device on (ESC 3C).",
+      "de": "Anzeige ein (ESC 3C)."
+    },
+    "long": {
+      "en": "Device control with no effect on the stored page. A decoder must still parse it. Defaults: recording and hard copy stopped, auxiliary off, display on.",
+      "de": "Gerätesteuerung ohne Wirkung auf die gespeicherte Seite. Ein Decoder muss sie dennoch verarbeiten. Grundzustand: Aufzeichnung und Hardcopy aus, Zusatzgerät aus, Anzeige ein."
+    },
+    "spec": [
+      "ETS 300 072 P1 2.4",
+      "T.101 Annex C P1 2.4"
+    ],
+    "btx": false
+  },
+  {
+    "key": "device:3D",
+    "mnemonic": "DDF",
+    "name": {
+      "en": "Display device off",
+      "de": "Anzeige aus"
+    },
+    "category": "device",
+    "short": {
+      "en": "Display device off (ESC 3D).",
+      "de": "Anzeige aus (ESC 3D)."
+    },
+    "long": {
+      "en": "Device control with no effect on the stored page. A decoder must still parse it. While the display is off, received data is not shown but is still interpreted, so a page can be built unseen. Defaults: recording and hard copy stopped, auxiliary off, display on.",
+      "de": "Gerätesteuerung ohne Wirkung auf die gespeicherte Seite. Ein Decoder muss sie dennoch verarbeiten. Bei ausgeschalteter Anzeige werden empfangene Daten nicht gezeigt, aber trotzdem ausgeführt; so lässt sich eine Seite unsichtbar aufbauen. Grundzustand: Aufzeichnung und Hardcopy aus, Zusatzgerät aus, Anzeige ein."
+    },
+    "spec": [
+      "ETS 300 072 P1 2.4",
+      "T.101 Annex C P1 2.4"
+    ],
+    "btx": false
+  },
+  {
+    "key": "device:3E",
+    "mnemonic": "ADO",
+    "name": {
+      "en": "Auxiliary device on",
+      "de": "Zusatzgerät ein"
+    },
+    "category": "device",
+    "short": {
+      "en": "Auxiliary device on (ESC 3E).",
+      "de": "Zusatzgerät ein (ESC 3E)."
+    },
+    "long": {
+      "en": "Device control with no effect on the stored page. A decoder must still parse it. Defaults: recording and hard copy stopped, auxiliary off, display on.",
+      "de": "Gerätesteuerung ohne Wirkung auf die gespeicherte Seite. Ein Decoder muss sie dennoch verarbeiten. Grundzustand: Aufzeichnung und Hardcopy aus, Zusatzgerät aus, Anzeige ein."
+    },
+    "spec": [
+      "ETS 300 072 P1 2.4",
+      "T.101 Annex C P1 2.4"
+    ],
+    "btx": false
+  },
+  {
+    "key": "device:3F",
+    "mnemonic": "ADF",
+    "name": {
+      "en": "Auxiliary device off",
+      "de": "Zusatzgerät aus"
+    },
+    "category": "device",
+    "short": {
+      "en": "Auxiliary device off (ESC 3F).",
+      "de": "Zusatzgerät aus (ESC 3F)."
+    },
+    "long": {
+      "en": "Device control with no effect on the stored page. A decoder must still parse it. Defaults: recording and hard copy stopped, auxiliary off, display on.",
+      "de": "Gerätesteuerung ohne Wirkung auf die gespeicherte Seite. Ein Decoder muss sie dennoch verarbeiten. Grundzustand: Aufzeichnung und Hardcopy aus, Zusatzgerät aus, Anzeige ein."
+    },
+    "spec": [
+      "ETS 300 072 P1 2.4",
+      "T.101 Annex C P1 2.4"
+    ],
+    "btx": false
+  },
+  {
+    "key": "esc",
+    "mnemonic": "ESC",
+    "name": {
+      "en": "Unknown escape sequence",
+      "de": "Unbekannte Escape-Sequenz"
+    },
+    "category": "other",
+    "short": {
+      "en": "A complete ESC sequence the editor does not recognize.",
+      "de": "Eine vollständige ESC-Sequenz, die der Editor nicht kennt."
+    },
+    "long": {
+      "en": "It is skipped without effect on the screen. If it comes from a real page, check the byte view: a wrong byte earlier may have shifted the sequence boundaries.",
+      "de": "Sie wird ohne Wirkung auf den Bildschirm übersprungen. Stammt sie aus einer echten Seite, lohnt ein Blick in die Bytes: ein falsches Byte davor kann die Sequenzgrenzen verschoben haben."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.2",
+      "T.101 Annex C P1 3.2"
+    ],
+    "btx": false
+  },
+  {
+    "key": "apa",
+    "mnemonic": "APA",
+    "name": {
+      "en": "Active position addressing",
+      "de": "Cursor positionieren"
+    },
+    "category": "cursor",
+    "short": {
+      "en": "US row col sets the cursor, both 1-based.",
+      "de": "US Zeile Spalte setzt den Cursor, beide ab 1."
+    },
+    "long": {
+      "en": "Row and column bytes are 0x40 plus the number, so 1F 41 41 is the top-left corner and 1F 58 68 is row 24, column 40. APA also resets the parallel attributes. It is the usual way to place text; rows beyond the format size need two parameter bytes.",
+      "de": "Zeilen- und Spaltenbyte sind 0x40 plus Nummer, 1F 41 41 ist also oben links, 1F 58 68 ist Zeile 24, Spalte 40. APA setzt außerdem die Parallelattribute zurück. Es ist der übliche Weg, Text zu platzieren; bei Formaten über 63 Zeilen braucht es zwei Parameterbytes."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.2.1",
+      "T.101 Annex C P1 3.2.1"
+    ],
+    "btx": true
+  },
+  {
+    "key": "reset:40",
+    "mnemonic": "RESET 40",
+    "name": {
+      "en": "Service break (serial)",
+      "de": "Servicesprung (seriell)"
+    },
+    "category": "reset",
+    "short": {
+      "en": "Service break (serial): US 2F 40.",
+      "de": "Servicesprung (seriell): US 2F 40."
+    },
+    "long": {
+      "en": "Jumps to column 1 of row RN and saves the terminal state until the next US. Used for system messages on row 24. Pitfall: the first reset on a page also clears everything drawn before it.",
+      "de": "Springt in Spalte 1 der Zeile RN und rettet den Terminalzustand bis zum nächsten US. Wird für Systemmeldungen in Zeile 24 genutzt. Falle: Der erste Reset auf einer Seite löscht auch alles davor Gezeichnete."
+    },
+    "spec": [
+      "ETS 300 072 P8 3.1-3.3",
+      "T.101 Annex C P8 3.1-3.3"
+    ],
+    "btx": true
+  },
+  {
+    "key": "reset:41",
+    "mnemonic": "RESET 41",
+    "name": {
+      "en": "General display reset (serial)",
+      "de": "Allgemeiner Reset (seriell)"
+    },
+    "category": "reset",
+    "short": {
+      "en": "General display reset (serial): US 2F 41.",
+      "de": "Allgemeiner Reset (seriell): US 2F 41."
+    },
+    "long": {
+      "en": "Clears the screen, resets all alphamosaic attributes including the full-screen background, restores default sets and the format 24 by 40, and selects the serial C1 set. Pitfall: the first reset on a page also clears everything drawn before it.",
+      "de": "Löscht den Bildschirm, setzt alle Alphamosaikattribute einschließlich Vollbildhintergrund zurück, stellt Standardsätze und das Format 24 mal 40 her und wählt den seriellen C1-Satz. Falle: Der erste Reset auf einer Seite löscht auch alles davor Gezeichnete."
+    },
+    "spec": [
+      "ETS 300 072 P8 3.1-3.3",
+      "T.101 Annex C P8 3.1-3.3"
+    ],
+    "btx": true
+  },
+  {
+    "key": "reset:42",
+    "mnemonic": "RESET 42",
+    "name": {
+      "en": "General display reset (parallel)",
+      "de": "Allgemeiner Reset (parallel)"
+    },
+    "category": "reset",
+    "short": {
+      "en": "General display reset (parallel): US 2F 42.",
+      "de": "Allgemeiner Reset (parallel): US 2F 42."
+    },
+    "long": {
+      "en": "Same as US 2F 41 but selects the parallel C1 set. Pitfall: the first reset on a page also clears everything drawn before it.",
+      "de": "Wie US 2F 41, wählt aber den parallelen C1-Satz. Falle: Der erste Reset auf einer Seite löscht auch alles davor Gezeichnete."
+    },
+    "spec": [
+      "ETS 300 072 P8 3.1-3.3",
+      "T.101 Annex C P8 3.1-3.3"
+    ],
+    "btx": true
+  },
+  {
+    "key": "reset:43",
+    "mnemonic": "RESET 43",
+    "name": {
+      "en": "Reset sets (serial)",
+      "de": "Sätze zurücksetzen (seriell)"
+    },
+    "category": "reset",
+    "short": {
+      "en": "Reset sets (serial): US 2F 43.",
+      "de": "Sätze zurücksetzen (seriell): US 2F 43."
+    },
+    "long": {
+      "en": "Restores default G0-G3 designations and invocations and selects the serial C1 set; screen and attributes stay untouched. Pitfall: the first reset on a page also clears everything drawn before it.",
+      "de": "Stellt die Standardzuweisungen und -aufrufe G0-G3 wieder her und wählt den seriellen C1-Satz; Bildschirm und Attribute bleiben unberührt. Falle: Der erste Reset auf einer Seite löscht auch alles davor Gezeichnete."
+    },
+    "spec": [
+      "ETS 300 072 P8 3.1-3.3",
+      "T.101 Annex C P8 3.1-3.3"
+    ],
+    "btx": true
+  },
+  {
+    "key": "reset:44",
+    "mnemonic": "RESET 44",
+    "name": {
+      "en": "Reset sets (parallel)",
+      "de": "Sätze zurücksetzen (parallel)"
+    },
+    "category": "reset",
+    "short": {
+      "en": "Reset sets (parallel): US 2F 44.",
+      "de": "Sätze zurücksetzen (parallel): US 2F 44."
+    },
+    "long": {
+      "en": "Same as US 2F 43 but selects the parallel C1 set. Pitfall: the first reset on a page also clears everything drawn before it.",
+      "de": "Wie US 2F 43, wählt aber den parallelen C1-Satz. Falle: Der erste Reset auf einer Seite löscht auch alles davor Gezeichnete."
+    },
+    "spec": [
+      "ETS 300 072 P8 3.1-3.3",
+      "T.101 Annex C P8 3.1-3.3"
+    ],
+    "btx": true
+  },
+  {
+    "key": "reset:45",
+    "mnemonic": "RESET 45",
+    "name": {
+      "en": "Service break (parallel)",
+      "de": "Servicesprung (parallel)"
+    },
+    "category": "reset",
+    "short": {
+      "en": "Service break (parallel): US 2F 45.",
+      "de": "Servicesprung (parallel): US 2F 45."
+    },
+    "long": {
+      "en": "Same as service break 40 but with the parallel C1 set. Not listed in the community document. Pitfall: the first reset on a page also clears everything drawn before it.",
+      "de": "Wie Servicesprung 40, aber mit parallelem C1-Satz. Im Community-Dokument nicht aufgeführt. Falle: Der erste Reset auf einer Seite löscht auch alles davor Gezeichnete."
+    },
+    "spec": [
+      "ETS 300 072 P8 3.1-3.3",
+      "T.101 Annex C P8 3.1-3.3"
+    ],
+    "btx": false
+  },
+  {
+    "key": "reset:4F",
+    "mnemonic": "RESET 4F",
+    "name": {
+      "en": "Return from service break",
+      "de": "Rückkehr vom Servicesprung"
+    },
+    "category": "reset",
+    "short": {
+      "en": "Return from service break: US 2F 4F.",
+      "de": "Rückkehr vom Servicesprung: US 2F 4F."
+    },
+    "long": {
+      "en": "Restores the state saved by the service break, including the cursor position. Valid only after a service break. Pitfall: the first reset on a page also clears everything drawn before it.",
+      "de": "Stellt den beim Servicesprung gesicherten Zustand wieder her, einschließlich Cursorposition. Nur nach einem Servicesprung gültig. Falle: Der erste Reset auf einer Seite löscht auch alles davor Gezeichnete."
+    },
+    "spec": [
+      "ETS 300 072 P8 3.1-3.3",
+      "T.101 Annex C P8 3.1-3.3"
+    ],
+    "btx": true
+  },
+  {
+    "key": "format",
+    "mnemonic": "FORMAT",
+    "name": {
+      "en": "Define format",
+      "de": "Format definieren"
+    },
+    "category": "format",
+    "short": {
+      "en": "US 2D sets the screen format and wraparound.",
+      "de": "US 2D legt das Bildschirmformat und den Zeilenumbruch fest."
+    },
+    "long": {
+      "en": "Y selects 24 by 40 (default, 41), 20 by 40 (42), 80 columns (43, 44), 48 by 20 (45) or an explicit size (4F). A trailing 71 turns wraparound off. Profile 1 uses only 24 by 40 and 20 by 40. After FORMAT nothing may be assumed about the screen contents, so a decoder clears it.",
+      "de": "Y wählt 24 mal 40 (Standard, 41), 20 mal 40 (42), 80 Spalten (43, 44), 48 mal 20 (45) oder eine explizite Größe (4F). Ein abschließendes 71 schaltet den Zeilenumbruch aus. Profil 1 nutzt nur 24 mal 40 und 20 mal 40. Nach FORMAT darf nichts über den Bildinhalt angenommen werden, ein Decoder löscht ihn daher."
+    },
+    "spec": [
+      "ETS 300 072 P6 1.0-3.0",
+      "T.101 Annex C P6"
+    ],
+    "btx": true
+  },
+  {
+    "key": "unit:20",
+    "mnemonic": "TFI",
+    "name": {
+      "en": "Terminal facility identifier",
+      "de": "Terminal-Kennung"
+    },
+    "category": "device",
+    "short": {
+      "en": "US 20 asks the terminal about its capabilities.",
+      "de": "US 20 fragt die Fähigkeiten des Terminals ab."
+    },
+    "long": {
+      "en": "A request and reply mechanism (Part 10) a terminal answers, never page content. An editor does not emit it; a decoder must tolerate it.",
+      "de": "Ein Frage-Antwort-Mechanismus (Teil 10), den das Terminal beantwortet, nie Seiteninhalt. Ein Editor erzeugt es nicht; ein Decoder muss es tolerieren."
+    },
+    "spec": [
+      "ETS 300 076"
+    ],
+    "btx": false
+  },
+  {
+    "key": "unit:21",
+    "mnemonic": "TFI",
+    "name": {
+      "en": "Terminal facility query",
+      "de": "Terminal-Abfrage"
+    },
+    "category": "device",
+    "short": {
+      "en": "US 21 ends a \"can you execute this\" query.",
+      "de": "US 21 beendet eine Abfrage \"kannst du das ausführen\"."
+    },
+    "long": {
+      "en": "Used inside a TFI exchange: the service sends US 20 header US 21 and the terminal answers yes or no. Not page content.",
+      "de": "Wird im TFI-Austausch genutzt: Die Zentrale sendet US 20 Kopf US 21 und das Terminal antwortet ja oder nein. Kein Seiteninhalt."
+    },
+    "spec": [
+      "ETS 300 076"
+    ],
+    "btx": false
+  },
+  {
+    "key": "unit:23",
+    "mnemonic": "DRCS",
+    "name": {
+      "en": "Define custom characters",
+      "de": "Eigene Zeichen definieren"
+    },
+    "category": "drcs",
+    "short": {
+      "en": "US 23 loads dynamically redefinable characters.",
+      "de": "US 23 lädt frei definierbare Zeichen."
+    },
+    "long": {
+      "en": "A header unit (Y = 20) sets the cell size and bits per dot, followed by pattern units for character codes. Up to 94 characters fit into one set. Pitfall: a set must be designated into a G register and invoked before the characters show.",
+      "de": "Eine Kopfeinheit (Y = 20) legt Zellgröße und Bit pro Punkt fest, danach folgen Musterdaten für Zeichencodes. In einen Satz passen bis zu 94 Zeichen. Falle: Der Satz muss einem G-Register zugewiesen und aufgerufen werden, bevor die Zeichen erscheinen."
+    },
+    "spec": [
+      "ETS 300 072 P4"
+    ],
+    "btx": true
+  },
+  {
+    "key": "unit:26",
+    "mnemonic": "COLOR",
+    "name": {
+      "en": "Define colors",
+      "de": "Farben definieren"
+    },
+    "category": "color",
+    "short": {
+      "en": "US 26 loads the color map or color tables.",
+      "de": "US 26 lädt die Farbpalette oder Farbtafeln."
+    },
+    "long": {
+      "en": "Defines entries of the 32-entry color map with R, G, B bits; in Profile 1 only entries 16-31 can be redefined. US 26 21 resets all tables to defaults. Without a definition, colors outside the default range show the default palette.",
+      "de": "Definiert Einträge der 32-teiligen Farbpalette mit R-, G-, B-Bits; in Profil 1 sind nur die Einträge 16-31 änderbar. US 26 21 setzt alle Tafeln auf Standard zurück."
+    },
+    "spec": [
+      "ETS 300 072 P5"
+    ],
+    "btx": true
+  },
+  {
+    "key": "unit:2E",
+    "mnemonic": "WAIT",
+    "name": {
+      "en": "Timing control",
+      "de": "Wartezeit"
+    },
+    "category": "protocol",
+    "short": {
+      "en": "US 2E 21 digits 3B waits in tenths of a second.",
+      "de": "US 2E 21 Ziffern 3B wartet in Zehntelsekunden."
+    },
+    "long": {
+      "en": "Data received during the wait is buffered; a general display reset aborts it. Example for 30 seconds: 1F 2E 21 33 30 30 3B. Not required by Profile 1.",
+      "de": "Während der Wartezeit empfangene Daten werden gepuffert; ein General Display Reset bricht sie ab. Beispiel für 30 Sekunden: 1F 2E 21 33 30 30 3B. Von Profil 1 nicht verlangt."
+    },
+    "spec": [
+      "ETS 300 072 P11"
+    ],
+    "btx": false
+  },
+  {
+    "key": "unit:3F",
+    "mnemonic": "TRANS",
+    "name": {
+      "en": "Transparent data",
+      "de": "Transparente Daten"
+    },
+    "category": "protocol",
+    "short": {
+      "en": "US 3F carries raw data bytes.",
+      "de": "US 3F überträgt rohe Datenbytes."
+    },
+    "long": {
+      "en": "N = 0 means the mode ends at the next US, N from 1 to 254 gives a byte count. A natural 1F inside the data is doubled. Used for photos and geometry, not for alphamosaic pages.",
+      "de": "N = 0 bedeutet Ende beim nächsten US, N von 1 bis 254 gibt eine Bytezahl an. Ein echtes 1F in den Daten wird verdoppelt. Für Fotos und Geometrie, nicht für Alphamosaikseiten."
+    },
+    "spec": [
+      "ETS 300 074"
+    ],
+    "btx": false
+  },
+  {
+    "key": "unit:30",
+    "mnemonic": "GEO",
+    "name": {
+      "en": "Reserved or geometric unit",
+      "de": "Reserviert oder Geometrie"
+    },
+    "category": "other",
+    "short": {
+      "en": "US 30: reserved (geometric in older versions).",
+      "de": "US 30: reserviert (Geometrie in älteren Versionen)."
+    },
+    "long": {
+      "en": "The community document uses it for graphics; Annex C reserves it. Out of scope for the editor.",
+      "de": "Das Community-Dokument nutzt es für Grafik; Annex C reserviert es. Für den Editor nicht relevant."
+    },
+    "spec": [
+      "T.101 Annex C P0 1.1.1"
+    ],
+    "btx": false
+  },
+  {
+    "key": "unit:31",
+    "mnemonic": "GEO3D",
+    "name": {
+      "en": "Geometric 3D",
+      "de": "Geometrie 3D"
+    },
+    "category": "other",
+    "short": {
+      "en": "US 31: geometric 3D unit.",
+      "de": "US 31: geometrische 3D-Einheit."
+    },
+    "long": {
+      "en": "Out of scope for an alphamosaic editor. The payload is skipped.",
+      "de": "Für einen Alphamosaik-Editor nicht relevant. Die Daten werden übersprungen."
+    },
+    "spec": [
+      "T.101 Annex C P0 1.1.1"
+    ],
+    "btx": false
+  },
+  {
+    "key": "unit:32",
+    "mnemonic": "GEO2D",
+    "name": {
+      "en": "Geometric 2D",
+      "de": "Geometrie 2D"
+    },
+    "category": "other",
+    "short": {
+      "en": "US 32: geometric 2D unit.",
+      "de": "US 32: geometrische 2D-Einheit."
+    },
+    "long": {
+      "en": "Out of scope for an alphamosaic editor. The payload is skipped.",
+      "de": "Für einen Alphamosaik-Editor nicht relevant. Die Daten werden übersprungen."
+    },
+    "spec": [
+      "T.101 Annex C P0 1.1.1"
+    ],
+    "btx": false
+  },
+  {
+    "key": "unit:34",
+    "mnemonic": "PHOTO",
+    "name": {
+      "en": "Photographic pixel data",
+      "de": "Fotografische Pixeldaten"
+    },
+    "category": "other",
+    "short": {
+      "en": "US 34: photographic pixel data.",
+      "de": "US 34: fotografische Pixeldaten."
+    },
+    "long": {
+      "en": "Out of scope; payload skipped.",
+      "de": "Nicht relevant; Daten werden übersprungen."
+    },
+    "spec": [
+      "T.101 Annex C P0 1.1.1"
+    ],
+    "btx": false
+  },
+  {
+    "key": "unit:35",
+    "mnemonic": "PHOTO",
+    "name": {
+      "en": "Photographic table data",
+      "de": "Fotografische Tabellendaten"
+    },
+    "category": "other",
+    "short": {
+      "en": "US 35: photographic table data.",
+      "de": "US 35: fotografische Tabellendaten."
+    },
+    "long": {
+      "en": "Out of scope; payload skipped.",
+      "de": "Nicht relevant; Daten werden übersprungen."
+    },
+    "spec": [
+      "T.101 Annex C P0 1.1.1"
+    ],
+    "btx": false
+  },
+  {
+    "key": "unit:3B",
+    "mnemonic": "SOUND",
+    "name": {
+      "en": "Sound",
+      "de": "Ton"
+    },
+    "category": "other",
+    "short": {
+      "en": "US 3B: sound unit.",
+      "de": "US 3B: Toneinheit."
+    },
+    "long": {
+      "en": "Confirmed in the ETS part 0 table, nothing more is specified in the reference. Skipped.",
+      "de": "Im ETS-Teil 0 belegt; die Referenz enthält nichts weiter dazu. Wird übersprungen."
+    },
+    "spec": [
+      "ETS 300 072 P0 1.1.1"
+    ],
+    "btx": false
+  },
+  {
+    "key": "unit:3C",
+    "mnemonic": "PRIV",
+    "name": {
+      "en": "Private use",
+      "de": "Privat"
+    },
+    "category": "other",
+    "short": {
+      "en": "US 3C: private use.",
+      "de": "US 3C: privat."
+    },
+    "long": {
+      "en": "Free for private agreements; the community document uses it for Mupid teleprogram data. Skipped.",
+      "de": "Für private Vereinbarungen frei; das Community-Dokument nutzt es für Mupid-Teleprogramme. Wird übersprungen."
+    },
+    "spec": [
+      "ETS 300 072 P0 1.1.1"
+    ],
+    "btx": false
+  },
+  {
+    "key": "unit:3D",
+    "mnemonic": "KEYDEF",
+    "name": {
+      "en": "Unassigned / Mupid key definition",
+      "de": "Nicht vergeben / Mupid-Tastendefinition"
+    },
+    "category": "protocol",
+    "short": {
+      "en": "US 3D: unassigned; Mupid key definition.",
+      "de": "US 3D: nicht vergeben; Mupid-Tastendefinition."
+    },
+    "long": {
+      "en": "Annex C leaves it unassigned. The community document defines the text sent by auto-page keys with it. Skipped.",
+      "de": "Annex C lässt es unbelegt. Das Community-Dokument definiert damit die Texte der Auto-Seitenabruf-Tasten. Wird übersprungen."
+    },
+    "spec": [
+      "CEPT-Codes für BTX 15"
+    ],
+    "btx": false
+  },
+  {
+    "key": "unit:3E",
+    "mnemonic": "SOFT",
+    "name": {
+      "en": "Telesoftware",
+      "de": "Telesoftware"
+    },
+    "category": "other",
+    "short": {
+      "en": "US 3E: telesoftware (Part 9 not specified).",
+      "de": "US 3E: Telesoftware (Teil 9 nicht ausgearbeitet)."
+    },
+    "long": {
+      "en": "Annex C names it but Part 9 is empty. Skipped.",
+      "de": "Annex C nennt es, Teil 9 ist aber leer. Wird übersprungen."
+    },
+    "spec": [
+      "T.101 Annex C P0 1.1.1"
+    ],
+    "btx": false
+  },
+  {
+    "key": "unit",
+    "mnemonic": "UNIT",
+    "name": {
+      "en": "Unknown unit",
+      "de": "Unbekannte Einheit"
+    },
+    "category": "other",
+    "short": {
+      "en": "A US unit with an unlisted type byte.",
+      "de": "Eine US-Einheit mit nicht aufgeführtem Typbyte."
+    },
+    "long": {
+      "en": "The payload up to the next US is skipped.",
+      "de": "Die Daten bis zum nächsten US werden übersprungen."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.2",
+      "T.101 Annex C P1 3.2"
+    ],
+    "btx": false
+  },
+  {
+    "key": "ignored:after-unit",
+    "mnemonic": "",
+    "name": {
+      "en": "Ignored after unit",
+      "de": "Nach Einheit ignoriert"
+    },
+    "category": "other",
+    "short": {
+      "en": "A stray byte directly after a unit header, skipped.",
+      "de": "Ein Zusatzbyte direkt nach einem Einheitenkopf, übersprungen."
+    },
+    "long": {
+      "en": "Decoders skip bytes they cannot fit into the unit they are inside. This usually means the page is malformed or uses an extension the editor does not know.",
+      "de": "Decoder überspringen Bytes, die nicht in die laufende Einheit passen. Meist ist die Seite fehlerhaft oder nutzt eine unbekannte Erweiterung."
+    },
+    "spec": [
+      "ETS 300 072 P0 1.1"
+    ],
+    "btx": false
+  },
+  {
+    "key": "ignored:truncated",
+    "mnemonic": "",
+    "name": {
+      "en": "Ignored, truncated",
+      "de": "Abgeschnitten ignoriert"
+    },
+    "category": "other",
+    "short": {
+      "en": "The stream ends in the middle of a sequence.",
+      "de": "Der Datenstrom endet mitten in einer Sequenz."
+    },
+    "long": {
+      "en": "The bytes are kept for the byte view but have no effect. Check the end of the file: a missing byte often cuts a sequence short.",
+      "de": "Die Bytes bleiben in der Byteansicht, haben aber keine Wirkung. Das Dateiende prüfen: ein fehlendes Byte kürzt häufig eine Sequenz ab."
+    },
+    "spec": [
+      "ETS 300 072 P0 1.1"
+    ],
+    "btx": false
+  },
+  {
+    "key": "ignored:bad-parameter",
+    "mnemonic": "",
+    "name": {
+      "en": "Ignored, bad parameter",
+      "de": "Ungültiger Parameter, ignoriert"
+    },
+    "category": "other",
+    "short": {
+      "en": "A parameter byte is out of range, so the sequence is skipped.",
+      "de": "Ein Parameterbyte liegt außerhalb des Bereichs, die Sequenz wird übersprungen."
+    },
+    "long": {
+      "en": "Examples: an APA row byte below 0x40 or an RPT parameter outside 0x40-0x7F. Real decoders differ here, so the editor skips and marks it.",
+      "de": "Beispiele: ein APA-Zeilenbyte unter 0x40 oder ein RPT-Parameter außerhalb 0x40-0x7F. Echte Decoder verhalten sich hier unterschiedlich, der Editor überspringt und markiert es."
+    },
+    "spec": [
+      "ETS 300 072 P1 3.2.1"
+    ],
+    "btx": false
+  }
+]
