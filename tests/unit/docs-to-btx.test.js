@@ -169,14 +169,14 @@ test('history site: Leitseite, map, timeline, photos and credits are all there a
 
 test('btx logo: cut into 12 x 10 cells, identical cells share a character', async () => {
   const { LOGO_LARGE, LOGO_SMALL, cutLogo, placeBtxLogo } = await import('../../tools/history-graphics/btx-logo.mjs');
-  assert.deepEqual([cutLogo(LOGO_LARGE).cols, cutLogo(LOGO_LARGE).rows], [10, 5]);
-  assert.deepEqual([cutLogo(LOGO_SMALL).cols, cutLogo(LOGO_SMALL).rows], [2, 2]);
+  assert.deepEqual([cutLogo(LOGO_LARGE).cols, cutLogo(LOGO_LARGE).rows], [13, 7]);
+  assert.deepEqual([cutLogo(LOGO_SMALL).cols, cutLogo(LOGO_SMALL).rows], [4, 2]);
   const { createDocument } = await import('../../core/document.js');
   const { validate } = await import('../../core/encoder.js');
   const doc = createDocument();
   placeBtxLogo(doc, { size: 'large', row: 7, col: 16 });
   const before = Object.keys(doc.drcs['1/40'].glyphs).length;
-  assert.ok(before < 50, 'duplicates are shared');
+  assert.ok(before < 91, 'duplicates are shared');
   placeBtxLogo(doc, { size: 'large', row: 7, col: 16 });
   assert.equal(Object.keys(doc.drcs['1/40'].glyphs).length, before, 'placing it again defines nothing new');
   assert.deepEqual(validate(doc), []);
@@ -344,4 +344,59 @@ test('btx-docs is German: every English chapter has a translation and the German
   const config = sites(ROOT).find((s) => s.config.name === 'btx-docs')?.config;
   assert.equal(config?.input, 'docs/learn/format/de');
   assert.equal(config?.lang, 'de');
+});
+
+test('btx-docs-en is English: English chapters and examples, period hints, same page numbers as btx-docs', () => {
+  const found = sites(ROOT).find((s) => s.config.name === 'btx-docs-en');
+  assert.ok(found?.enabled);
+  const { config } = found;
+  assert.equal(config.input, 'docs/learn/format');
+  assert.equal(config.lang, 'en');
+  assert.equal(config.base, '1983');
+  assert.equal(config.pictures?.examples, EXAMPLES);
+  const { project, report } = buildSite(config, ROOT);
+  checkProject(project);
+  const de = buildSite(/** @type {NonNullable<ReturnType<typeof sites>[number]['config']>} */ (sites(ROOT).find((s) => s.config.name === 'btx-docs')?.config), ROOT).project;
+  assert.deepEqual(Object.keys(project.pages).filter((id) => /^1983\d+a$/.test(id)), Object.keys(de.pages).filter((id) => /^1983\d+a$/.test(id)), 'the chapter menus have the same numbers');
+  // Every link resolves (checkProject) and the Leitseite offers the chapters and the index.
+  const home = project.pages[project.start].doc.meta.links;
+  assert.deepEqual(Object.keys(home).sort(), ['#', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9']);
+  // Period navigation hints, in English.
+  const text = (/** @type {string} */ id) => rowsOf(project.pages[id].doc).join('\n');
+  assert.match(rowsOf(project.pages[project.start].doc)[22], /Your choice/);
+  const body = Object.keys(project.pages).find((id) => /^198311b$/.test(id)) ?? '';
+  assert.match(rowsOf(project.pages[body].doc)[22], /Back: \*#\s+Index: 0\s+Continue with #/);
+  assert.match(text('19830a'), /Contents/);
+  // No German navigation text anywhere.
+  for (const [id, page] of Object.entries(project.pages)) {
+    const rows = rowsOf(page.doc);
+    assert.ok(!/Zurück|weiter mit|Ihre Wahl|Inhaltsverzeichnis/.test(rows[22] + rows[1] + rows[3]), id);
+  }
+  assert.deepEqual(report.warnings.filter((w) => /not reviewed|does not fit/.test(w)), []);
+  // Native examples carry the English texts, not the German ones.
+  assert.ok(report.graphics.filter((g) => g.mode === 'native').length >= 20);
+});
+
+test('btx-history-en is prepared but stays off until the history builder is finished', () => {
+  const found = sites(ROOT).find((s) => s.config.name === 'btx-history-en');
+  assert.equal(found?.enabled, false);
+  assert.equal(found?.config.out, 'samples/btx-history-en');
+  assert.equal(found?.config.input, 'docs/history/en');
+  assert.equal(found?.config.lang, 'en');
+});
+
+test('docs/history/en translates every German history file with the same footnotes and no dashes', () => {
+  const german = readdirSync(join(ROOT, 'docs/history')).filter((f) => f.endsWith('.md'));
+  const english = readdirSync(join(ROOT, 'docs/history/en')).filter((f) => f.endsWith('.md'));
+  assert.equal(english.length, german.length);
+  const notes = (/** @type {string} */ t) => [...t.matchAll(/^\[\^(\w+)\]:/gm)].map((m) => m[1]);
+  const heads = (/** @type {string} */ t) => (t.match(/^#{1,3} /gm) ?? []).length;
+  for (const file of german) {
+    const de = readFileSync(join(ROOT, 'docs/history', file), 'utf8');
+    const en = readdirSync(join(ROOT, 'docs/history/en')).map((f) => readFileSync(join(ROOT, 'docs/history/en', f), 'utf8'));
+    assert.ok(en.some((t) => JSON.stringify(notes(t)) === JSON.stringify(notes(de)) && heads(t) === heads(de)), `${file}: an English file has the same footnotes and headings`);
+  }
+  for (const f of english) {
+    assert.ok(!/[–—]/.test(readFileSync(join(ROOT, 'docs/history/en', f), 'utf8')), `${f}: no en or em dashes`);
+  }
 });

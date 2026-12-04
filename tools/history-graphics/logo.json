@@ -1,0 +1,29 @@
+{
+  "file": "Bildschirmtext_Logo.svg",
+  "title": "Bildschirmtext Logo",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/9/91/Bildschirmtext_Logo.svg",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Bildschirmtext_Logo.svg",
+  "author": "Deutsche Bundespost bzw. Deutsche Post (vectorized)",
+  "license": "Public domain",
+  "restrictions": "trademarked",
+  "note": "Public domain as a work, but a trademark of its time: used here only to show the period look of Bildschirmtext.",
+  "sha256": "8c5cc8ae206a5f72b32012cfa127d787e61098bb017e1b0e8a86a42a0d47a3b1",
+  "density": 384,
+  "crop": {
+    "x": 160,
+    "y": 80,
+    "width": 2880,
+    "height": 1960
+  },
+  "background": "#124884",
+  "large": {
+    "cols": 13,
+    "rows": 7,
+    "threshold": 50
+  },
+  "small": {
+    "cols": 4,
+    "rows": 2,
+    "threshold": 45
+  }
+}

@@ -36,6 +36,7 @@ const MAGENTA = 5;
 const CYAN = 6;
 const WHITE = 7;
 const OPERATOR_ROW = 4;
+const LOGO_BLUE = 16;
 const MENU_FIRST_ROW = 15;
 const HINT_ROW = LAYOUT.hintRow;
 
@@ -351,12 +352,13 @@ export function historySite(root) {
       glyphs.forEach((glyph, i) => changes.push({ row: row - 1, col: col - 1 + i, glyph, attr: { bg: 8, ...attr } }));
     };
     const put = (/** @type {number} */ row, /** @type {number} */ col, /** @type {string} */ text, /** @type {Partial<import('../../core/types').Attributes>} */ attr) => putGlyphs(row, col, textToGlyphs(text), attr);
-    placeBtxLogo(doc, { size: 'small', row: 2, col: 2 });
-    put(2, 5, 'Bildschirmtext', { fg: WHITE, size: 'dh' });
+    // The blue of the logo field is the one of the original logo.
+    applyOp(doc, { type: 'color', index: LOGO_BLUE, rgb: [17, 68, 136] });
+    placeBtxLogo(doc, { size: 'small', row: 2, col: 2, bg: LOGO_BLUE });
+    put(2, 7, 'Bildschirmtext', { fg: WHITE, size: 'dh' });
     put(OPERATOR_ROW, LEFT, 'Deutsche Bundespost', { fg: WHITE });
     put(5, LEFT, '01.09.1983 10:00', { fg: YELLOW });
-    const logo = placeBtxLogo(doc, { size: 'large', row: 7, col: 16 });
-    put(7 + logo.rows, 14, 'Bildschirmtext', { fg: WHITE });
+    placeBtxLogo(doc, { size: 'large', row: 7, col: 14, bg: LOGO_BLUE });
     put(14, LEFT, 'Die Geschichte von Bildschirmtext', { fg: CYAN });
     put(HINT_ROW, LEFT, 'Weiter mit #  oder  *Seitennummer#', { fg: YELLOW });
     const byFile = (/** @type {string} */ f) => toc.find((c) => c.file === f);

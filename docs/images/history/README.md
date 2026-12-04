@@ -52,8 +52,22 @@ are used.
 
 ## Btx logo
 
-The telephone logo on the Leitseite (and the small one in its title row) is our own pixel
-drawing, made after the historic Bildschirmtext logo of the Deutsche Bundespost (a trademark of
-its time), to show the period look. It is not copied from any image. The drawing is written as
-rows of `#` and `.` in `tools/history-graphics/btx-logo.mjs` and sent as custom characters
-(12 x 10 dots, 1 bit), not as a picture file.
+| File | `Bildschirmtext_Logo.svg` (not committed; downloaded into `.cache/history/`) |
+|---|---|
+| Author | Deutsche Bundespost bzw. Deutsche Post (vectorized, the original logo) |
+| License | Public domain; Commons marks it "trademarked": a trademark of its time, used here only to show the period look |
+| Source | https://commons.wikimedia.org/wiki/File:Bildschirmtext_Logo.svg |
+| URL | https://upload.wikimedia.org/wikipedia/commons/9/91/Bildschirmtext_Logo.svg |
+| Script | `tools/history-graphics/logo.mjs` (settings and SHA-256 in `logo.json`) |
+
+The Leitseite shows the logo as custom characters (12 x 10 dots, 1 bit, white on the blue of the
+original). `logo.mjs` renders the SVG with ImageMagick at 4 times its size, crops it, reduces it
+with a box filter to the dot grid (13 x 7 cells for the Leitseite, 4 x 2 for the title row; a dot
+is 1.5 times as high as wide) and thresholds it at 50 % (45 % for the small one):
+
+    magick -density 384 -background "#124884" Bildschirmtext_Logo.svg -alpha remove -alpha off \
+      -crop 2880x1960+160+80 +repage -colorspace Gray -filter Box -resize 156x70! \
+      -threshold 50% -depth 8 gray:-
+
+The resulting `#`/`.` grids are committed in `tools/history-graphics/btx-logo.mjs`, so building
+the site needs no network.
