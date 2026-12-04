@@ -75,12 +75,12 @@ test('menuPage refuses what does not fit', () => {
 test('textPage: wrapped umlaut text, hint and # link', () => {
   const doc = textPage({
     title: 'Öffnungszeiten',
-    text: 'Unsere Kundencenter sind für Sie da: Montag bis Freitag von 8 bis 18 Uhr, größere Anliegen nach Vereinbarung.\n\nPreis: 3,50 €',
+    text: 'Unsere Kundencenter sind für Sie da: Montag bis Freitag von 8 bis 18 Uhr, größere Anliegen nach Vereinbarung.\n\nPreis: 3,50 DM',
     next: '77774a',
   });
   roundtrips(doc);
   assert.match(rowText(doc, 7), /^ {2}Unsere Kundencenter sind für Sie da:/);
-  assert.ok(Array.from({ length: TEXT_LINES }, (_, r) => rowText(doc, 7 + r)).some((t) => /Preis: 3,50 EUR/.test(t)));
+  assert.ok(Array.from({ length: TEXT_LINES }, (_, r) => rowText(doc, 7 + r)).some((t) => /Preis: 3,50 DM/.test(t)));
   assert.match(rowText(doc, 23), /weiter mit #$/);
   assert.deepEqual(doc.meta.links, { '#': '77774a' });
   assert.equal(Object.keys(textPage({ title: 'a', text: 'b' }).meta.links).length, 0);

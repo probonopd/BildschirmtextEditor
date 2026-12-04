@@ -49,6 +49,13 @@ const HINT_ROW = 23;
 const LEFT = 3;
 const RIGHT = 38;
 
+/**
+ * The page grid shared by every generator, so tools that lay out their own content (the
+ * Markdown converter in tools/docs-to-btx) keep the look of the templates. Rows and columns
+ * are 1-based.
+ */
+export const LAYOUT = { cols: COLS, titleRow: TITLE_ROW, subtitleRow: SUBTITLE_ROW, separatorRow: SEPARATOR_ROW, firstBodyRow: FIRST_BODY_ROW, lastBodyRow: LAST_BODY_ROW, hintRow: HINT_ROW, left: LEFT, right: RIGHT };
+
 /** Color map entries used when no palette is given, and the palette slots otherwise. */
 const THEME_DEFAULT = { bg: 12, bar: 4, title: 3, subtitle: 6, text: 7, key: 3, hint: 3, line: 6 };
 const THEME_PALETTE = { ...THEME_DEFAULT, bg: 16, bar: 17 };
@@ -65,7 +72,7 @@ const THEME_PALETTE = { ...THEME_DEFAULT, bg: 16, bar: 17 };
 /**
  * Collects cell changes in 1-based coordinates and applies them as one operation.
  */
-class Sheet {
+export class Sheet {
   /**
    * @param {PageStyle} style
    * @param {string} title
