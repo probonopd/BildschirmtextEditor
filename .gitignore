@@ -1,0 +1,3 @@
+# Copyrighted ETSI/ITU documents, books and their OCR output; fetch with tools/fetch-specs.sh
+docs/specs/
+node_modules/
