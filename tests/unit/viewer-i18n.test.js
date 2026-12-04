@@ -21,7 +21,7 @@ test('viewer dictionaries have the same keys and placeholders, no dashes', () =>
   for (const [key, text] of Object.entries(en)) {
     assert.ok(text.length > 0 && de[key].length > 0, key);
     assert.equal(holders(de[key]), holders(text), key);
-    assert.ok(!/[–—]/.test(text + de[key]), key);
+    assert.ok(!/[\u2013\u2014]/.test(text + de[key]), key);
   }
 });
 

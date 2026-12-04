@@ -28,7 +28,7 @@ test('placeholders match, no empty strings, no dashes', () => {
     for (const [key, text] of Object.entries(dict)) {
       assert.equal(typeof text, 'string', `${name} ${key}`);
       assert.ok(text.trim().length > 0, `${name} ${key} is empty`);
-      assert.ok(!/[–—]/.test(text), `${name} ${key} has an em or en dash`);
+      assert.ok(!/[\u2013\u2014]/.test(text), `${name} ${key} has an em or en dash`);
     }
   }
 });
