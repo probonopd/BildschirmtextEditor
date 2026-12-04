@@ -357,6 +357,7 @@ export type EditOp =
   | { type: 'rowBg'; row: number; color: number | null }
   | { type: 'screenBg'; color: number }
   | { type: 'color'; index: number; rgb: Rgb }
+  | { type: 'dclut'; table: 'dclut4' | 'dclut16'; entries: number[] }
   | { type: 'drcsGlyph'; key: string; code: number; glyph: DrcsGlyph | null }
   | { type: 'drcsFormat'; key: string; width: number; height: number; bits: number }
   | { type: 'meta'; patch: Partial<PageMeta> }
@@ -391,4 +392,69 @@ export interface Displayable {
   dclut16: number[];
   drcs: Record<string, DrcsSet>;
   cursor?: { row: number; col: number; visible: boolean };
+}
+
+// ---------------------------------------------------------------------------------------
+// Projects: several linked pages of one provider (core/project.js)
+
+/** One page of a project, stored under its full page id such as "77771a". */
+export interface ProjectPage {
+  /** Name shown in the editor, in link maps and in generated index pages. */
+  title: string;
+  doc: PageDocument;
+}
+
+/** A provider's offering ("Angebot"): pages that share the provider's page number. */
+export interface Project {
+  format: 'btx-project';
+  version: 1;
+  name: string;
+  /** The provider's page number, e.g. "7777"; every page id starts with it. */
+  base: string;
+  publisher: { name: string; /** 0-7 */ color: number };
+  /** Page id shown first (the Leitseite). */
+  start: string;
+  pages: Record<string, ProjectPage>;
+}
+
+export interface ProjectIssue {
+  severity: 'error' | 'warning' | 'info';
+  code: string;
+  message: string;
+  /** Page id the issue belongs to, if any. */
+  page?: string;
+  /** Link key, for link issues. */
+  key?: string;
+}
+
+export interface LinkEdge {
+  from: string;
+  to: string;
+  key: string;
+  /** True for the follow-up sub-page the server sends on '#' when no '#' link is set. */
+  implicit: boolean;
+  /** The target page is not part of the project. */
+  broken: boolean;
+}
+
+export interface LinkNode {
+  id: string;
+  title: string;
+  start: boolean;
+  /** Reachable from the start page by following links. */
+  reachable: boolean;
+  /** Page of another provider (outside the base); not a project page. */
+  external: boolean;
+}
+
+export interface LinkGraph {
+  nodes: LinkNode[];
+  edges: LinkEdge[];
+}
+
+/** One file of a bildschirmtext server data directory. */
+export interface ServerFile {
+  /** Relative path such as "data/7777/a.meta". */
+  path: string;
+  bytes: Uint8Array;
 }

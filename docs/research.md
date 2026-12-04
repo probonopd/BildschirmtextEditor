@@ -208,3 +208,29 @@ URL size limits with DRCS/palette (versioned, compressed format); file:// restri
 4. Encoder + round trip.
 5. Editor UI MVP: text, mosaic paint, colors, attributes, import/export.
 6. Palette/DRCS editors, hex view, URL sharing, server export, polish.
+
+## 5. Public servers and external computers (research 2026-12-04)
+
+(U) = unverified.
+
+| Server | Access | Third-party pages | Status |
+|---|---|---|---|
+| bildschirmtext/bildschirmtext ("Neu-Ulm") | stdin/stdout; `socat TCP-LISTEN:20000,reuseaddr,fork 'exec:python neu-ulm.py'`; `--modem`; RS232 | via `data/<provider>/` in the repo (PR; no documented process, mailing list lists.hanse.de/mailman/listinfo/btx) | active (2025) |
+| CCC BTX service | TCP 195.201.94.166:20000 (2019), dial-in via eventphone at events | pages requested from Casandro as edit.tf/teletext URLs; start `*3603#` | 2019 info, current host (U) |
+| Modem tooling | asterisk-modem-box, esp32_dbt03, rpi-dbt03 | - | active |
+| FOSDEM 2025 reenactment (JS + Common Lisp) | no public server or repo found | - | talk only |
+| MiniPavi (Minitel, for comparison) | TCP 516, WebSocket 8182/8181, phone | anyone hosts an HTTP service the gateway calls | active |
+
+Not found: btx.pm, bildschirmtext.de, a Telekom-Museum or btx-museum server.
+
+External computers:
+- Neu-Ulm has no external-computer API. Dynamic pages are Python classes selected by page-number prefix in
+  `create_page()` (Login, Historic 71/78, User 7, Messaging 8, MediaWiki 55/35/45, Image 666, RSS 6502),
+  each returning `(meta, cept_bytes)`; static files are the fallback.
+- MiniPavi's HTTP callback per user interaction is the modern equivalent of a Rechnerverbund.
+- No EHKP 4/5/6 specification scan or emulation found; only Computerwoche articles and the Datex-P
+  handbook (osmocom.org, datex-p-teil3.pdf, teil6.pdf).
+
+Consequences for the editor: export the server data layout as ZIP with contribution instructions;
+optionally a small reference "external computer" adapter (Python module mimicking the `*_UI` classes,
+or an HTTP callback in MiniPavi style), clearly labeled as our own convention, not EHKP.

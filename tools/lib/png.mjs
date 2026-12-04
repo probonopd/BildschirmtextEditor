@@ -3,8 +3,8 @@
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
-// Minimal PNG encoder and PPM decoder for the Node tools; no dependencies on purpose.
-import { deflateSync } from 'node:zlib';
+// Minimal PNG encoder/decoder and PPM decoder for the Node tools; no dependencies on purpose.
+import { deflateSync, inflateSync } from 'node:zlib';
 
 /** @type {Uint32Array} */
 const CRC_TABLE = (() => {
@@ -123,4 +123,83 @@ export function decodePpm(bytes) {
     rgba[i * 4 + 3] = 255;
   }
   return { width, height, rgba };
+}
+
+/**
+ * Decodes a non-interlaced 8-bit RGB or RGBA PNG to RGBA.
+ * @param {Uint8Array} bytes
+ * @returns {{width: number, height: number, data: Uint8ClampedArray}}
+ */
+export function decodePng(bytes) {
+  const sig = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
+  if (sig.some((b, i) => bytes[i] !== b)) {
+    throw new Error('decodePng: not a PNG file');
+  }
+  const buf = Buffer.from(bytes.buffer, bytes.byteOffset, bytes.length);
+  let width = 0;
+  let height = 0;
+  let colorType = -1;
+  /** @type {Buffer[]} */
+  const idat = [];
+  for (let pos = 8; pos + 8 <= buf.length;) {
+    const len = buf.readUInt32BE(pos);
+    const type = buf.toString('latin1', pos + 4, pos + 8);
+    const body = buf.subarray(pos + 8, pos + 8 + len);
+    if (type === 'IHDR') {
+      width = body.readUInt32BE(0);
+      height = body.readUInt32BE(4);
+      colorType = body[9];
+      if (body[8] !== 8 || (colorType !== 2 && colorType !== 6) || body[12] !== 0) {
+        throw new Error('decodePng: only non-interlaced 8-bit RGB and RGBA are supported');
+      }
+    } else if (type === 'IDAT') {
+      idat.push(body);
+    } else if (type === 'IEND') {
+      break;
+    }
+    pos += 12 + len;
+  }
+  const bpp = colorType === 6 ? 4 : 3;
+  const stride = width * bpp;
+  const raw = inflateSync(Buffer.concat(idat));
+  if (raw.length < (stride + 1) * height) {
+    throw new Error('decodePng: truncated image data');
+  }
+  const pix = new Uint8Array(stride * height);
+  for (let y = 0; y < height; y++) {
+    const filter = raw[y * (stride + 1)];
+    for (let x = 0; x < stride; x++) {
+      const cur = raw[y * (stride + 1) + 1 + x];
+      const left = x >= bpp ? pix[y * stride + x - bpp] : 0;
+      const up = y > 0 ? pix[(y - 1) * stride + x] : 0;
+      const upLeft = y > 0 && x >= bpp ? pix[(y - 1) * stride + x - bpp] : 0;
+      let v;
+      if (filter === 0) {
+        v = cur;
+      } else if (filter === 1) {
+        v = cur + left;
+      } else if (filter === 2) {
+        v = cur + up;
+      } else if (filter === 3) {
+        v = cur + ((left + up) >> 1);
+      } else if (filter === 4) {
+        const p = left + up - upLeft;
+        const pa = Math.abs(p - left);
+        const pb = Math.abs(p - up);
+        const pc = Math.abs(p - upLeft);
+        v = cur + (pa <= pb && pa <= pc ? left : pb <= pc ? up : upLeft);
+      } else {
+        throw new Error(`decodePng: bad filter type ${filter}`);
+      }
+      pix[y * stride + x] = v & 0xff;
+    }
+  }
+  const data = new Uint8ClampedArray(width * height * 4);
+  for (let i = 0; i < width * height; i++) {
+    data[i * 4] = pix[i * bpp];
+    data[i * 4 + 1] = pix[i * bpp + 1];
+    data[i * 4 + 2] = pix[i * bpp + 2];
+    data[i * 4 + 3] = bpp === 4 ? pix[i * bpp + 3] : 255;
+  }
+  return { width, height, data };
 }

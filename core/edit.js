@@ -76,6 +76,12 @@ export function applyOp(doc, op) {
       doc.colorMap[op.index] = /** @type {import('./types').Rgb} */ ([...op.rgb]);
       return { type: 'color', index: op.index, rgb: old };
     }
+    case 'dclut': {
+      // Lookup tables of multi-color custom characters: entries are color map indexes.
+      const old = [...doc[op.table]];
+      doc[op.table] = [...op.entries];
+      return { type: 'dclut', table: op.table, entries: old };
+    }
     case 'drcsGlyph': {
       const set = doc.drcs[op.key];
       if (!set) {
