@@ -68,7 +68,10 @@ importer shows this cost for the result (`estimateBytes`).
    - `6x10x16`: the best 16 colors, all of colors 16-31.
 3. Dithering is optional: `ordered` adds a fixed pattern, `fs` (Floyd-Steinberg) spreads each
    error to neighboring dots. It gives smoother ramps but makes cells unique, which costs
-   characters.
+   characters. `atkinson` (Bill Atkinson's dithering from the 1984 Macintosh) passes on only
+   six eighths of the error: highlights and shadows become clean areas, contrast stays high
+   and there is less noise. With only two colors per cell this usually looks best and keeps
+   more custom characters identical (shareable).
 4. Custom characters are deduplicated. A cell of one color becomes a space with a background
    color. In `12x10x1` a shape and its inverse in swapped colors count as one character.
 5. If more characters are needed than fit, the importer says how many were needed and how many

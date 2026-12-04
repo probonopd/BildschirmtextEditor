@@ -47,7 +47,7 @@ import { codeFromSextants } from './mosaic.js';
  * @property {number} [col] first target column; default 0
  * @property {number} [rows] default: to the bottom of the page
  * @property {number} [cols] default: to the right edge
- * @property {'none' | 'ordered' | 'fs'} [dither] default 'none'
+ * @property {'none' | 'ordered' | 'fs' | 'atkinson'} [dither] default 'none'
  * @property {'stretch' | 'cover' | 'contain'} [fit] how the picture meets the rectangle; default 'stretch'
  * @property {boolean} [usePageColors] mosaic and 12x10x1: also use the colors 16-31 the page already has
  * @property {boolean} [adaptiveColors] mosaic and 1-bit DRCS: define colors 16-31 from the picture and use them too
@@ -169,7 +169,7 @@ export function estimateBytes(doc) {
  * @property {number} rows
  * @property {number} cols
  * @property {{ppx: number, ppy: number, bits: number, step: number}} info
- * @property {'none' | 'ordered' | 'fs'} dither
+ * @property {'none' | 'ordered' | 'fs' | 'atkinson'} dither
  * @property {string} key
  * @property {ImportOptions} options
  */
@@ -498,6 +498,24 @@ function bestFixedFour(grid, doc) {
 }
 
 /**
+ * Error diffusion kernels: [dx, dy, weight] for the neighbors that receive the color error
+ * of a dot.
+ *
+ * Floyd-Steinberg passes on all of the error, which keeps average colors exact but leaves
+ * a fine noise everywhere. Atkinson (Bill Atkinson, for the 1984 Macintosh) passes on only
+ * six eighths, spread wider: highlights and shadows clip to clean areas and contrast stays
+ * high. That suits Btx well, where each mosaic cell or 2-color character has only two
+ * colors and noise costs extra characters (identical characters are shared, noisy ones are
+ * not).
+ *
+ * @type {Record<string, [number, number, number][] | undefined>}
+ */
+const DIFFUSION = {
+  fs: [[1, 0, 7 / 16], [-1, 1, 3 / 16], [0, 1, 5 / 16], [1, 1, 1 / 16]],
+  atkinson: [[1, 0, 1 / 8], [2, 0, 1 / 8], [-1, 1, 1 / 8], [0, 1, 1 / 8], [1, 1, 1 / 8], [0, 2, 1 / 8]],
+};
+
+/**
  * Map every dot to its nearest palette entry, optionally spreading the error to the
  * neighbors (Floyd-Steinberg) or adding a threshold pattern first (ordered).
  *
@@ -505,7 +523,7 @@ function bestFixedFour(grid, doc) {
  * @param {number} gw
  * @param {number} gh
  * @param {number[][]} pal 8-bit RGB
- * @param {'none' | 'ordered' | 'fs'} dither
+ * @param {'none' | 'ordered' | 'fs' | 'atkinson'} dither
  * @returns {Uint8Array} palette position per dot
  */
 function mapDots(grid, gw, gh, pal, dither) {
@@ -530,19 +548,15 @@ function mapDots(grid, gw, gh, pal, dither) {
         }
       }
       out[y * gw + x] = best;
-      if (dither === 'fs') {
+      const kernel = DIFFUSION[dither];
+      if (kernel) {
         for (let ch = 0; ch < 3; ch++) {
           const e = v[ch] - pal[best][ch];
-          if (x + 1 < gw) {
-            work[o + 3 + ch] += (e * 7) / 16;
-          }
-          if (y + 1 < gh) {
-            if (x > 0) {
-              work[o + gw * 3 - 3 + ch] += (e * 3) / 16;
-            }
-            work[o + gw * 3 + ch] += (e * 5) / 16;
-            if (x + 1 < gw) {
-              work[o + gw * 3 + 3 + ch] += e / 16;
+          for (const [dx, dy, w] of kernel) {
+            const tx = x + dx;
+            const ty = y + dy;
+            if (tx >= 0 && tx < gw && ty < gh) {
+              work[(ty * gw + tx) * 3 + ch] += e * w;
             }
           }
         }
@@ -635,13 +649,14 @@ function quantizePairs(p, pal) {
         cell = { fg: single, bg: single, mask };
       }
       cells.push(cell);
-      if (dither === 'fs') {
+      const kernel = DIFFUSION[dither];
+      if (kernel) {
         const here = cr * cols + cc;
         for (let q = 0; q < n; q++) {
           const x = cc * ppx + (q % ppx);
           const y = cr * ppy + Math.floor(q / ppx);
           const chosen = pal[cell.mask[q] ? cell.fg : cell.bg];
-          for (const [dx, dy, w] of /** @type {const} */ ([[1, 0, 7 / 16], [-1, 1, 3 / 16], [0, 1, 5 / 16], [1, 1, 1 / 16]])) {
+          for (const [dx, dy, w] of kernel) {
             const tx = x + dx;
             const ty = y + dy;
             if (tx < 0 || ty < 0 || tx >= gw || ty >= gh) {

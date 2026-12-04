@@ -12,7 +12,7 @@
  *
  * Options:
  *   --mode <m>        mosaic (default), 12x10x1, 12x10x4 or 6x10x16
- *   --dither <d>      none (default), ordered or fs
+ *   --dither <d>      none (default), ordered, fs (Floyd-Steinberg) or atkinson
  *   --fit <f>         stretch (default), cover or contain
  *   --rect <r,c,R,C>  target: first row, first column, rows, columns; default 0,0,24,40
  *   --adaptive        mosaic, 12x10x1: define colors 16-31 from the picture

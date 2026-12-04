@@ -56,7 +56,7 @@ function assertRoundtrip(doc) {
 for (const [name, img] of /** @type {[string, ReturnType<typeof image>][]} */ ([
   ['gradient', gradient], ['checkerboard', checker], ['solid', solid], ['shape', shape]])) {
   for (const mode of MODES) {
-    for (const dither of /** @type {const} */ (['none', 'ordered', 'fs'])) {
+    for (const dither of /** @type {const} */ (['none', 'ordered', 'fs', 'atkinson'])) {
       test(`${name} as ${mode} (${dither}) encodes and round-trips`, () => {
         const doc = createDocument();
         const r = importImage(doc, img, { mode, dither, onOverflow: 'merge', adaptiveColors: mode === 'mosaic' });
