@@ -161,3 +161,8 @@ test('full row background goes to the row, not to the cells (3.2)', () => {
   assert.equal(s.rowBg[2], 1);
   assert.equal(s.cells[2][0].attr.bg, 8);
 });
+
+test('DEL with the mosaic set invoked is a solid block (3.1)', () => {
+  const s = run('0e 7f');
+  assert.deepEqual(s.cells[0][0].glyph, { set: 'mosaic2', code: 0x5f });
+});

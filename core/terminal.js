@@ -315,6 +315,11 @@ function receiveGraphic(ctx, byte) {
   } else {
     const set = s.g[register];
     glyph = { set, code };
+    if (set === 'mosaic2' && code === 0x7f) {
+      // DEL in mosaic mode fills the cell with the foreground color (reference 3.1), which is
+      // the solid block 0x5F; normalized so both look the same to comparisons.
+      glyph = { set: 'mosaic2', code: 0x5f };
+    }
     if (set === 'drcs') {
       glyph.drcs = s.gDrcs[register] ?? '1/40';
     }

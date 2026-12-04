@@ -22,7 +22,8 @@
  *   --cols <a-b>     crop to columns a..b (1-based, inclusive), default all
  *   --grid           draw the 12 x 10 cell grid over the picture
  *   --reveal         show concealed characters
- *   --time <s>       flash phase in seconds (0 = everything on)
+ *   --time <s>       flash phase in seconds (0 = everything on); repeat it to give each
+ *                    side-by-side input its own phase, the last value applies to the rest
  *   --gap <n>        pixels between side-by-side pictures, default 8
  *   --bg <rrggbb>    color shown outside and between pictures, default 303030
  */
@@ -125,11 +126,15 @@ function main() {
   const hexes = [];
   /** @type {string[]} */
   const files = [];
-  const withValue = new Set(['--out', '--scale', '--rows', '--cols', '--time', '--gap', '--bg', '--hex']);
+  /** @type {number[]} */
+  const times = [];
+  const withValue = new Set(['--out', '--scale', '--rows', '--cols', '--gap', '--bg', '--hex']);
   for (let i = 0; i < args.length; i++) {
     const a = args[i];
     if (a === '--hex') {
       hexes.push(args[++i]);
+    } else if (a === '--time') {
+      times.push(Number(args[++i]));
     } else if (withValue.has(a)) {
       opt[a] = args[++i];
     } else if (a.startsWith('--')) {
@@ -151,13 +156,13 @@ function main() {
   const bgRgb = [0, 2, 4].map((k) => parseInt(bg.slice(k, k + 2), 16));
 
   const inputs = [...hexes.map(parseHex), ...files.map((f) => new Uint8Array(readFileSync(f)))];
-  const pics = inputs.map((bytes) => renderStream(bytes, {
+  const pics = inputs.map((bytes, n) => renderStream(bytes, {
     rows: /** @type {string | undefined} */ (opt['--rows']),
     cols: /** @type {string | undefined} */ (opt['--cols']),
     scale,
     grid: opt['--grid'] === true,
     reveal: opt['--reveal'] === true,
-    time: Number(opt['--time'] ?? 0),
+    time: times[Math.min(n, times.length - 1)] ?? 0,
   }));
 
   const width = pics.reduce((s, p) => s + p.width, 0) + gap * (pics.length - 1);
@@ -176,6 +181,6 @@ function main() {
   writeFileSync(String(opt['--out']), encodePng(width, height, out));
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   main();
 }
