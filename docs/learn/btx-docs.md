@@ -89,6 +89,36 @@ node tools/docs-to-btx.mjs --in docs/other --base 1984 --out samples/other \
 `--extra picture.png=Title` adds a picture page (a map, a timeline) to the Leitseite menu; in
 `sites.mjs` the same is the `extras` list.
 
+## The history site
+
+`btx-history` ("Die Geschichte von Bildschirmtext", base 1977, the year of the Funkausstellung
+presentation) is built from `docs/history/` and has more than the generic pipeline gives:
+
+| Page | Content |
+|---|---|
+| `1977a` | Leitseite: title graphic (a television and "Btx" in mosaic cells), menu 1-7, `0` = Inhaltsverzeichnis |
+| `19770011a`... | Die Kapitel (menu), Landkarte, Legende, Zeitleiste (Grafik), Bilder, five photo pages, Bildnachweis (4 pages) |
+| `197701`-`197710` | The ten chapters, each with its Quellen pages |
+| `197711`-`197713` | Personen, Orte (two small tables: role and coordinates), Zeitleiste (dated list lines in four periods) |
+
+* The map is a picture (`docs/images/history/map.png`, Natural Earth data) converted by
+  `core/imageimport.js` without dithering; the numbers 1-12 of the places are text cells in
+  white on red over it, at the position `tools/history-graphics/projection.mjs` computes. The
+  keys 1-12 on the map and on the legend page jump to the chapter of the place.
+* The timeline graphic and the title are drawn as mosaic cells (`tools/history-graphics/cells.mjs`).
+* The photos are converted like all pictures (best of three techniques), each with caption,
+  author and license on the page and a Bildnachweis with license address and source, as the CC BY-SA
+  licenses require; the conversion is named as a modification.
+* `personen.md`, `orte.md` and `zeitleiste.md` are appended as chapters 11-13 (`appendix`); their
+  tables that are too wide for 40 columns are rewritten by `transform` in `history-site.mjs`.
+* A section of more than 26 pages (long source lists) is split, as a page id has one letter.
+
+The source pictures are committed, so building and the tests need no network. To change the map
+or the photos see `docs/images/history/README.md`; `npm run history:graphics` fetches the data
+(Natural Earth, Wikimedia Commons; needs ImageMagick) and verifies license and SHA-256 first.
+`SiteConfig` has the hooks that make this possible: `appendix`, `transform`, `chapterTitle`,
+`extend` (more pages) and `homePage` (own Leitseite).
+
 ## Code
 
 | File | Task |
@@ -99,4 +129,6 @@ node tools/docs-to-btx.mjs --in docs/other --base 1984 --out samples/other \
 | `tools/docs-to-btx/layout.mjs` | lists, tables, code to lines; pagination |
 | `tools/docs-to-btx/build.mjs` | page numbers, menus, index, picture pages |
 | `tools/docs-to-btx/output.mjs` | the files and the contact sheet |
+| `tools/docs-to-btx/history-site.mjs` | Leitseite, map, timeline, photos and credits of the history site |
+| `tools/history-graphics/` | map renderer, photo fetcher, mosaic canvas, places and image list |
 | `tests/unit/docs-to-btx.test.js` | round trip of every page, links, up-to-date samples |

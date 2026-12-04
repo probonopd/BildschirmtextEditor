@@ -11,6 +11,7 @@
 
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { historySite } from './history-site.mjs';
 
 /** @typedef {import('./build.mjs').SiteConfig} SiteConfig */
 
@@ -52,6 +53,8 @@ export function sites(root) {
         contactSheet: 'docs/images/btx-history-overview.png',
         lang: 'de',
         hyphenate: true,
+        chapterTitle: (title) => title.replace(/^Kapitel \d+:\s*/, '').split(': ')[0].replace(/ in Berlin.*$/, '').replace(/ \(.*\)$/, ''),
+        ...historySite(root),
       },
       enabled: existsSync(join(root, 'docs/history/README.md')),
     },

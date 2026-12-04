@@ -32,7 +32,7 @@ import { decodePng } from '../lib/png.mjs';
 import { parseChapter, plain } from './markdown.mjs';
 import { layoutBlock, paginate, textLines } from './layout.mjs';
 import { substitute, cellsOf, wrapWords, toWords } from './wrap.mjs';
-import { COLORS, TEXTS, WIDTH, BODY_FIRST, BODY_LAST, shorten, colorOfStyle } from './style.mjs';
+import { COLORS, TEXTS, WIDTH, BODY_FIRST, BODY_LAST, shorten, fitLabel, colorOfStyle } from './style.mjs';
 
 /** @typedef {import('../../core/types').Project} Project */
 /** @typedef {import('../../core/types').PageDocument} PageDocument */
@@ -62,6 +62,11 @@ import { COLORS, TEXTS, WIDTH, BODY_FIRST, BODY_LAST, shorten, colorOfStyle } fr
  * @property {'de' | 'en'} lang language of the navigation texts
  * @property {boolean} hyphenate hyphenate long words (German text)
  * @property {RegExp} [chapterFiles] which files are chapters; default NN-name.md
+ * @property {string[]} [appendix] more Markdown files (names in `input`) that become chapters after the numbered ones
+ * @property {(title: string) => string} [chapterTitle] the short chapter title for menus and title bars; default the part before the colon without the number
+ * @property {(file: string, markdown: string) => string} [transform] rewrite a chapter's Markdown before it is read (a table that is too wide for 40 columns)
+ * @property {(api: SiteApi) => void} [extend] adds site specific pages (maps, photos, a timeline) after the chapters
+ * @property {(api: SiteApi) => PageDocument} [homePage] builds the Leitseite instead of the generic chapter menu
  * @property {Extra[]} [extras]
  */
 
@@ -74,6 +79,28 @@ const LETTERS = 'abcdefghijklmnopqrstuvwxyz';
  * @param {number} width
  */
 const pad = (n, width) => String(n).padStart(width, '0');
+
+/**
+ * What a site hook gets: the pages built so far and the helpers to build more in the same style.
+ *
+ * @typedef {object} SiteApi
+ * @property {SiteConfig} config
+ * @property {string} root
+ * @property {import('./style.mjs').Texts} texts
+ * @property {Project} project
+ * @property {Report} report
+ * @property {string} home id of the Leitseite
+ * @property {string} indexPrefix prefix of the Inhaltsverzeichnis and of extra pages
+ * @property {(number: number) => string} prefixOf prefix of chapter n (1-based)
+ * @property {{prefix: string, number: number, title: string, short: string, file: string, sections: {title: string, first: string}[]}[]} toc
+ * @property {() => string} nextExtraId a fresh page id for an extra page
+ * @property {(id: string, title: string, doc: PageDocument) => void} add
+ * @property {{label: string, number: string, head: boolean}[]} indexEntries lines the Inhaltsverzeichnis gets after the chapters
+ * @property {typeof frame} frame
+ * @property {typeof menuPageOf} menuPageOf
+ * @property {typeof navHints} navHints
+ * @property {typeof graphicPage} graphicPage
+ */
 
 /**
  * What the converter found and did, for the person who runs it.
@@ -94,11 +121,11 @@ export function buildSite(config, root) {
   /** @type {Report} */
   const report = { warnings: [], unmapped: new Map(), graphics: [] };
   const dir = resolve(root, config.input);
-  const files = readdirSync(dir).filter((f) => (config.chapterFiles ?? /^\d.*\.md$/).test(f)).sort();
+  const files = [...readdirSync(dir).filter((f) => (config.chapterFiles ?? /^\d.*\.md$/).test(f)).sort(), ...(config.appendix ?? [])];
   if (files.length === 0) {
     throw new Error(`No chapters (NN-name.md) in ${config.input}.`);
   }
-  const chapters = files.map((f) => parseChapter(readFileSync(join(dir, f), 'utf8'), f));
+  const chapters = files.map((f) => parseChapter(config.transform ? config.transform(f, readFileSync(join(dir, f), 'utf8')) : readFileSync(join(dir, f), 'utf8'), f));
   const cd = String(chapters.length).length;
   const prefixOf = (/** @type {number} */ c) => `${config.base}${pad(c, cd)}`;
   const indexPrefix = `${config.base}${'0'.repeat(cd)}`;
@@ -109,7 +136,7 @@ export function buildSite(config, root) {
   project.pages = {};
   project.start = home;
 
-  /** @type {{prefix: string, number: number, title: string, short: string, sections: {title: string, first: string}[]}[]} */
+  /** @type {{prefix: string, number: number, title: string, short: string, file: string, sections: {title: string, first: string}[]}[]} */
   const toc = [];
 
   /** @param {string} id @param {string} title @param {PageDocument} doc */
@@ -120,7 +147,7 @@ export function buildSite(config, root) {
   chapters.forEach((chapter, ci) => {
     const number = ci + 1;
     const prefix = prefixOf(number);
-    const short = chapterShort(chapter.title);
+    const short = config.chapterTitle ? shorten(config.chapterTitle(chapter.title), 28) : chapterShort(chapter.title);
     /** @type {Context} */
     const ctx = {
       hyphenate: config.hyphenate,
@@ -149,16 +176,23 @@ export function buildSite(config, root) {
       }
     }
     sections.push(current);
+    // A "## Quellen" heading of the Markdown has no text of its own (the footnotes are
+    // collected on the Quellen pages), so it would only be an empty page.
+    for (let i = sections.length - 1; i >= 0; i--) {
+      if (sections[i].title === texts.sources && sections[i].blocks.length === 1) {
+        sections.splice(i, 1);
+      }
+    }
     // Labels of footnotes that are defined but never referenced still get a line.
     const labels = [...chapter.footnoteOrder, ...[...chapter.footnotes.keys()].filter((k) => !chapter.footnoteOrder.includes(k))];
     if (labels.length > 0) {
       sections.push({ title: texts.sources, blocks: [], sources: true });
     }
-    const sd = String(sections.length).length;
-    const sectionPrefix = (/** @type {number} */ s) => `${prefix}${pad(s, sd)}`;
-
     // Layout first: the number of pages of every section decides the counters and links.
-    const laid = sections.map((section, si) => {
+    // A section of more than 26 pages (a long list of sources or a table) is split, as a-z are all a page id has.
+    /** @type {{section: {title: string, blocks: Block[], sources?: boolean}, pages: Page[]}[]} */
+    const pieces = [];
+    for (const section of sections) {
       /** @type {(Layout | Graphic)[]} */
       let layouts;
       if (section.sources) {
@@ -170,13 +204,16 @@ export function buildSite(config, root) {
       if (pages.length === 0) {
         pages.push({ lines: [] });
       }
-      if (pages.length > 26) {
-        throw new Error(`${chapter.file}: section "${section.title}" needs ${pages.length} pages; a section holds 26 (a-z).`);
+      const parts = Math.ceil(pages.length / 24);
+      for (let k = 0; k < parts; k++) {
+        pieces.push({ section: parts > 1 ? { ...section, title: `${section.title} ${k + 1}` } : section, pages: pages.slice(k * 24, (k + 1) * 24) });
       }
-      return { section, pages, prefix: sectionPrefix(si + 1) };
-    });
+    }
+    const sd = String(pieces.length).length;
+    const sectionPrefix = (/** @type {number} */ s) => `${prefix}${pad(s, sd)}`;
+    const laid = pieces.map((piece, si) => ({ ...piece, prefix: sectionPrefix(si + 1) }));
 
-    toc.push({ prefix, number, title: chapter.title, short, sections: laid.map((l) => ({ title: l.section.title, first: `${l.prefix}a` })) });
+    toc.push({ prefix, number, title: chapter.title, short, file: chapter.file, sections: laid.map((l) => ({ title: l.section.title, first: `${l.prefix}a` })) });
 
     // Chapter menu.
     const menuItems = laid.map((l, si) => ({ key: String(si + 1), label: l.section.title, target: `${l.prefix}a` }));
@@ -204,12 +241,21 @@ export function buildSite(config, root) {
     });
   });
 
+  let extraCount = 0;
+  /** @type {SiteApi} */
+  const api = {
+    config, root, texts, project, report, home, indexPrefix, prefixOf, toc, add,
+    nextExtraId: () => `${indexPrefix}${++extraCount}a`,
+    indexEntries: [], frame, menuPageOf, navHints, graphicPage,
+  };
   // Extras: pictures such as a map or a timeline.
   const extras = (config.extras ?? []).map((extra, k) => ({ extra, id: `${indexPrefix}${k + 1}a` }));
   for (const { extra, id } of extras) {
     const links = { '0': home, '#': home };
+    extraCount++;
     add(id, extra.title, graphicPage(config, texts, root, shorten(extra.title, 28), '', { kind: 'graphic', alt: extra.caption ?? extra.title, src: extra.image }, links, id, report));
   }
+  config.extend?.(api);
 
   // Leitseite: the chapters, the extras, the index.
   const items = [
@@ -219,7 +265,7 @@ export function buildSite(config, root) {
   ];
   /** @type {Record<string, string>} */
   const homeLinks = { '#': items[0].target };
-  add(home, config.title, menuPageOf(texts, config.title, config.subtitle ?? '', items, homeLinks, null));
+  add(home, config.title, config.homePage ? config.homePage(api) : menuPageOf(texts, config.title, config.subtitle ?? '', items, homeLinks, null));
 
   // Inhaltsverzeichnis: every chapter and section with the number to type.
   /** @type {{label: string, number: string, head: boolean}[]} */
@@ -230,6 +276,7 @@ export function buildSite(config, root) {
       entries.push({ label: `  ${s.title}`, number: s.first.slice(0, -1), head: false });
     }
   }
+  entries.push(...api.indexEntries);
   const perPage = BODY_LAST - BODY_FIRST + 1;
   const indexCount = Math.ceil(entries.length / perPage);
   for (let i = 0; i < indexCount; i++) {
@@ -326,7 +373,7 @@ function sourcesLayout(labels, chapter, ctx) {
  * @param {{left?: string, right?: string}} hints
  * @returns {Sheet}
  */
-function frame(texts, title, label, counter, hints) {
+export function frame(texts, title, label, counter, hints) {
   const sheet = new Sheet({ logo: texts.price, subtitle: undefined }, title);
   if (label) {
     sheet.line(LAYOUT.subtitleRow, LEFT - 1, label, { fg: COLORS.code }, WIDTH - counter.length - 1);
@@ -415,7 +462,7 @@ function menuPageOf(texts, title, subtitle, items, extraLinks, homeLabel) {
   all.forEach((item, i) => {
     const row = BODY_FIRST + i * spacing;
     const key = textToGlyphs(item.key);
-    const label = textToGlyphs(shorten(substitute(item.label), WIDTH - key.length - 2));
+    const label = textToGlyphs(fitLabel(substitute(item.label), WIDTH - key.length - 2));
     const dots = WIDTH - label.length - key.length;
     sheet.put(row, LEFT, label, { fg: COLORS.text });
     sheet.put(row, LEFT + label.length, Array.from({ length: dots }, () => ({ set: /** @type {const} */ ('primary'), code: 0x2e })), { fg: COLORS.text });
@@ -441,7 +488,7 @@ function indexPageOf(texts, title, entries, counter, links) {
     const row = BODY_FIRST + i;
     const number = textToGlyphs(e.number);
     const indent = e.label.startsWith('  ') ? 2 : 0;
-    const label = textToGlyphs(shorten(substitute(e.label.trim()), WIDTH - number.length - 2 - indent));
+    const label = textToGlyphs(fitLabel(substitute(e.label.trim()), WIDTH - number.length - 2 - indent));
     const dots = WIDTH - indent - label.length - number.length;
     sheet.put(row, LEFT + indent, label, { fg: e.head ? COLORS.heading : COLORS.text });
     sheet.put(row, LEFT + indent + label.length, Array.from({ length: dots }, () => ({ set: /** @type {const} */ ('primary'), code: 0x2e })), { fg: e.head ? COLORS.heading : COLORS.text });
@@ -450,10 +497,23 @@ function indexPageOf(texts, title, entries, counter, links) {
   return sheet.finish(links);
 }
 
-/** Rows of a picture page: the picture, then up to two caption lines. */
+/** Rows of a picture page: the picture, then up to three caption lines. */
 const PICTURE_FIRST = BODY_FIRST;
 const PICTURE_ROWS = 10;
 const CAPTION_LINES = 3;
+
+/**
+ * @typedef {object} PictureOptions
+ * @property {number} [first] first row of the picture, 1-based; default the first body row
+ * @property {number} [rows] height of the picture in rows; default 10
+ * @property {number} [cols] width in columns; default from the aspect ratio of the PNG
+ * @property {number} [captionLines] default 3
+ * @property {string} [label] cyan text at the left of row 5; default "Grafik"
+ * @property {string[]} [modes] import modes to try; default all three
+ * @property {'none' | 'atkinson'} [dither] default 'atkinson'; flat drawings (maps) look better without
+ * @property {{row: number, col: number, text: string, fg: number}[]} [lines] more text, 1-based
+ * @property {(doc: PageDocument, rect: {row: number, col: number, rows: number, cols: number}) => void} [overlay] drawn after the picture
+ */
 
 /**
  * A picture page: the PNG converted to the best of three Btx techniques, with its caption.
@@ -467,27 +527,33 @@ const CAPTION_LINES = 3;
  * @param {Record<string, string>} links
  * @param {string} id
  * @param {Report} report
+ * @param {PictureOptions} [opts]
  * @returns {PageDocument}
  */
-function graphicPage(config, texts, baseDir, title, counter, graphic, links, id, report) {
+function graphicPage(config, texts, baseDir, title, counter, graphic, links, id, report, opts = {}) {
   const path = resolve(baseDir, graphic.src);
-  const sheet = frame(texts, title, `${texts.graphic}`, counter, navHints(texts, true));
+  const pictureRows = opts.rows ?? PICTURE_ROWS;
+  const captionLines = opts.captionLines ?? CAPTION_LINES;
+  const sheet = frame(texts, title, opts.label ?? texts.graphic, counter, navHints(texts, true));
+  for (const l of opts.lines ?? []) {
+    sheet.line(l.row, l.col, l.text, { fg: l.fg }, RIGHT - l.col + 1);
+  }
   let alt = graphic.alt;
   /** @type {import('./wrap.mjs').Cell[][]} */
   let caption;
   for (;;) {
-    caption = wrapWords(toWords([{ text: alt, style: 'plain' }], () => COLORS.code), WIDTH, { hyphenate: config.hyphenate });
-    if (caption.length <= CAPTION_LINES) {
+    caption = captionLines === 0 ? [] : wrapWords(toWords([{ text: alt, style: 'plain' }], () => COLORS.code), WIDTH, { hyphenate: config.hyphenate });
+    if (caption.length <= captionLines) {
       break;
     }
     // A caption that is too long ends in "..." at a word boundary instead of being cut.
-    alt = shorten(alt, Math.min(alt.length - 1, WIDTH * CAPTION_LINES - 8));
+    alt = shorten(alt, Math.min(alt.length - 1, WIDTH * captionLines - 8));
     if (!report.warnings.some((w) => w.startsWith(`${id}: caption`))) {
-      report.warnings.push(`${id}: caption of ${graphic.src} shortened to ${CAPTION_LINES} lines`);
+      report.warnings.push(`${id}: caption of ${graphic.src} shortened to ${captionLines} lines`);
     }
   }
   caption.forEach((cells, i) => {
-    sheet.put(PICTURE_FIRST + PICTURE_ROWS + 1 + i, LEFT, cells.map((c) => c.g), { fg: COLORS.code });
+    sheet.put((opts.first ?? PICTURE_FIRST) + pictureRows + 1 + i, LEFT, cells.map((c) => c.g), { fg: COLORS.code });
   });
   const doc = sheet.finish(links);
   if (!existsSync(path)) {
@@ -496,21 +562,24 @@ function graphicPage(config, texts, baseDir, title, counter, graphic, links, id,
   }
   const image = decodePng(new Uint8Array(readFileSync(path)));
   const aspect = image.width / image.height;
-  let cols = 40;
+  let cols = opts.cols ?? 40;
   let rows = Math.round((cols * 8) / (aspect * 10));
-  if (rows > PICTURE_ROWS) {
-    rows = PICTURE_ROWS;
+  if (opts.cols === undefined && rows > pictureRows) {
+    rows = pictureRows;
     cols = Math.floor((rows * 10 * aspect) / 8);
+  } else if (opts.cols !== undefined) {
+    rows = pictureRows;
   }
   rows = Math.max(1, rows);
   cols = Math.max(1, Math.min(40, cols));
-  const row = PICTURE_FIRST - 1 + Math.floor((PICTURE_ROWS - rows) / 2);
+  const row = (opts.first ?? PICTURE_FIRST) - 1 + Math.floor((pictureRows - rows) / 2);
   const col = Math.floor((40 - cols) / 2);
-  const best = bestImport(doc, image, { row, col, rows, cols });
+  const best = bestImport(doc, image, { row, col, rows, cols }, opts.modes, opts.dither);
   report.graphics.push({ page: id, mode: best.mode, bytes: best.bytes, error: best.error });
   for (const op of best.ops) {
     applyOp(doc, op);
   }
+  opts.overlay?.(doc, { row, col, rows, cols });
   return doc;
 }
 
@@ -521,9 +590,11 @@ function graphicPage(config, texts, baseDir, title, counter, graphic, links, id,
  * @param {PageDocument} doc
  * @param {{width: number, height: number, data: Uint8ClampedArray}} image
  * @param {{row: number, col: number, rows: number, cols: number}} rect
+ * @param {string[]} [modes] restrict to these modes
+ * @param {'none' | 'atkinson'} [dither]
  * @returns {{mode: string, bytes: number, error: number, ops: import('../../core/types').EditOp[]}}
  */
-function bestImport(doc, image, rect) {
+function bestImport(doc, image, rect, modes, dither) {
   /** @type {import('../../core/imageimport.js').ImportOptions[]} */
   const candidates = [
     { mode: 'mosaic', adaptiveColors: true, dither: 'atkinson' },
@@ -533,9 +604,12 @@ function bestImport(doc, image, rect) {
   /** @type {{mode: string, bytes: number, error: number, ops: import('../../core/types').EditOp[], score: number} | null} */
   let best = null;
   for (const options of candidates) {
+    if (modes && !modes.includes(/** @type {string} */ (options.mode))) {
+      continue;
+    }
     let result;
     try {
-      result = importImage(doc, image, { ...options, ...rect, fit: 'stretch' });
+      result = importImage(doc, image, { ...options, ...(dither ? { dither } : {}), ...rect, fit: 'stretch' });
     } catch {
       continue;
     }

@@ -129,3 +129,27 @@ export function shorten(title, max) {
   }
   return out.length + 3 <= max && out !== title ? `${out}...` : `${title.slice(0, max - 2)}..`;
 }
+
+/**
+ * A menu label that fits `max` cells without "...": leader dots follow it, so an ellipsis
+ * would read as part of the dots. It is cut at the last colon, comma or dash, else at the
+ * last word that fits.
+ *
+ * @param {string} label
+ * @param {number} max
+ * @returns {string}
+ */
+export function fitLabel(label, max) {
+  if (label.length <= max) {
+    return label;
+  }
+  const head = label.slice(0, max + 1);
+  for (const sep of [': ', ', ', ' - ', ' (']) {
+    const at = head.lastIndexOf(sep);
+    if (at >= 8) {
+      return head.slice(0, at);
+    }
+  }
+  const at = head.lastIndexOf(' ');
+  return at >= 8 ? head.slice(0, at) : label.slice(0, max);
+}

@@ -1,0 +1,83 @@
+{
+  "thumbWidth": 800,
+  "allowedLicenses": [
+    "CC BY-SA 2.0",
+    "CC BY-SA 2.5",
+    "CC BY-SA 3.0",
+    "CC BY-SA 4.0",
+    "CC BY 3.0",
+    "Public domain"
+  ],
+  "images": [
+    {
+      "id": "modem-dbt03",
+      "file": "Modem DBT-03.jpg",
+      "title": "Modem DBT-03",
+      "caption": "Das erste Btx-Modem DBT-03 der Post, 1200/75 Bit/s",
+      "author": "Nightflyer",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "chapter": 7,
+      "gravity": "center",
+      "sha256": "2858c408ee65ed8ea1a37041a1f41068deb38e19e7e1b32ded2f24f717b4adef",
+      "pageUrl": "https://commons.wikimedia.org/wiki/File%3AModem_DBT-03.jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "id": "prestel-terminal",
+      "file": "Prestel-Terminal.jpg",
+      "title": "Prestel-Terminal",
+      "caption": "Tandata TD1400, ein Prestel-Terminal aus Großbritannien",
+      "author": "Wiffy",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "chapter": 1,
+      "gravity": "center",
+      "sha256": "96e41bc25ab537abf3acc91cfb813c3e4ac6794a6c4f817c7b8e984ff62669c0",
+      "pageUrl": "https://commons.wikimedia.org/wiki/File%3APrestel-Terminal.jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "id": "viewdata-seite",
+      "file": "Viewdata Graphics 1.jpg",
+      "title": "Viewdata-Seite 1978",
+      "caption": "Viewdata-Seite von 1978 aus dem Versuchsdienst der britischen Post",
+      "author": "Bernard Marti",
+      "license": "CC BY-SA 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+      "chapter": 1,
+      "gravity": "center",
+      "sha256": "002c40ea5f98dca0e8f0f594c5943acb4cdf34a24de2cd039d5a7d06b219c8fb",
+      "pageUrl": "https://commons.wikimedia.org/wiki/File%3AViewdata_Graphics_1.jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "id": "mupid",
+      "file": "Btx-Museum 1 mupid Btx-Decoder C2D mit Tastatur C2D-Keyboard 15.jpg",
+      "title": "MUPID-Decoder",
+      "caption": "MUPID-Decoder C2D mit Tastatur aus Österreich",
+      "author": "KlausNahr",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "chapter": 8,
+      "gravity": "center",
+      "sha256": "18dcb6faa3f70e20a415286ce84eb3ef433c08b17b1ccc782125416d6901da97",
+      "pageUrl": "https://commons.wikimedia.org/wiki/File%3ABtx-Museum_1_mupid_Btx-Decoder_C2D_mit_Tastatur_C2D-Keyboard_15.jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "id": "adastral-park",
+      "file": "Adastral Park, Martlesham Heath - geograph.org.uk - 6497502.jpg",
+      "title": "Martlesham Heath",
+      "caption": "Adastral Park bei Martlesham Heath, Suffolk (Aufnahme 2018)",
+      "author": "Helen Steed",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "chapter": 1,
+      "gravity": "center",
+      "sha256": "4f0f53abe38d33a52216d42ba5b22718dc27cf90e067aa78355ddf087a20f35f",
+      "pageUrl": "https://commons.wikimedia.org/wiki/File%3AAdastral_Park%2C_Martlesham_Heath_-_geograph.org.uk_-_6497502.jpg",
+      "source": "Wikimedia Commons"
+    }
+  ]
+}

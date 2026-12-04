@@ -10,7 +10,9 @@
     "typecheck": "tsc -p .",
     "docs:btx": "node tools/docs-to-btx.mjs",
     "serve": "node tools/serve.mjs",
-    "standalone": "node tools/build-standalone.mjs"
+    "standalone": "node tools/build-standalone.mjs",
+    "history:graphics": "node tools/history-graphics/build.mjs",
+    "history:btx": "node tools/docs-to-btx.mjs --site btx-history"
   },
   "devDependencies": {
     "@types/node": "22.19.1",

@@ -1,0 +1,14 @@
+[
+  { "n": 1, "name": "London (Dollis Hill)", "lat": 51.5641, "lon": -0.2341, "chapter": 1, "note": "Post-Forschungsstation" },
+  { "n": 2, "name": "Martlesham Heath", "lat": 52.061177, "lon": 1.272471, "chapter": 1, "note": "Forschungszentrum ab 1975" },
+  { "n": 3, "name": "Vélizy-Villacoublay", "lat": 48.7842, "lon": 2.1892, "chapter": 8, "note": "Télétel-Versuch 1981" },
+  { "n": 4, "name": "Bonn", "lat": 50.7353, "lon": 7.1022, "chapter": 2, "note": "Postministerium" },
+  { "n": 5, "name": "Düsseldorf/Neuss", "lat": 51.2256, "lon": 6.7767, "chapter": 3, "note": "Feldversuch ab 1980" },
+  { "n": 6, "name": "Darmstadt (FTZ)", "lat": 49.86883, "lon": 8.62686, "chapter": 2, "note": "Technisches Zentralamt" },
+  { "n": 7, "name": "Ulm", "lat": 48.39861, "lon": 9.99111, "chapter": 4, "note": "Leitzentrale" },
+  { "n": 8, "name": "Erlangen", "lat": 49.5925, "lon": 11.005, "chapter": 10, "note": "XCept 1992/93" },
+  { "n": 9, "name": "Hamburg", "lat": 53.55, "lon": 10.0, "chapter": 6, "note": "Haspa-Hack 1984" },
+  { "n": 10, "name": "Berlin", "lat": 52.52, "lon": 13.405, "chapter": 3, "note": "IFA, Feldversuch" },
+  { "n": 11, "name": "Wien", "lat": 48.2083, "lon": 16.3725, "chapter": 8, "note": "MUPID 1982" },
+  { "n": 12, "name": "Graz", "lat": 47.07083, "lon": 15.43861, "chapter": 8, "note": "TU Graz, MUPID" }
+]
