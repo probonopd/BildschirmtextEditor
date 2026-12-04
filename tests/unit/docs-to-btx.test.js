@@ -309,7 +309,7 @@ test('btx-docs is German: every English chapter has a translation and the German
   assert.deepEqual(german, english);
   for (const file of german) {
     const text = readFileSync(join(ROOT, 'docs/learn/format/de', file), 'utf8');
-    assert.ok(!/[–—]/.test(text), `${file}: no en or em dashes`);
+    assert.ok(!/[\u2013\u2014]/.test(text), `${file}: no en or em dashes`);
     for (const [, src] of text.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)) {
       assert.ok(existsSync(resolve(ROOT, 'docs/learn/format/de', src)), `${file}: ${src} exists`);
     }
