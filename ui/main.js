@@ -91,7 +91,7 @@ async function main() {
 
   const page = createPageView($('#page'), store);
   const editor = createEditor({ app: store, catalog, pageView: page, say });
-  createByteView($('#bytes'), store);
+  createByteView($('#bytes'), store, editor.byteEdit);
   createInspector($('#inspector'), store);
   createExplain($('#explain'), store);
   const stepper = createStepper($('#stepper'), store);

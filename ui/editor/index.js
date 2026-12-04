@@ -66,12 +66,26 @@ export function createEditor({ app, catalog, pageView, say }) {
 
   // ---- keyboard ---------------------------------------------------------------------
   document.addEventListener('keydown', (e) => {
-    if (app.get().mode !== 'edit' || e.defaultPrevented) {
+    const mode = app.get().mode;
+    if ((mode !== 'edit' && mode !== 'bytes') || e.defaultPrevented) {
       return;
     }
     const target = /** @type {HTMLElement} */ (e.target);
     const inField = !!target.closest('input[type=text], input[type=number], textarea, select, dialog');
     const mod = e.ctrlKey || e.metaKey;
+    if (mode === 'bytes') {
+      // Inside a text field the browser undoes the typing; elsewhere undo steps through the byte edits.
+      const key = e.key.toLowerCase();
+      if (mod && !e.altKey && !inField && (key === 'z' || key === 'y')) {
+        e.preventDefault();
+        if (key === 'y' || e.shiftKey) {
+          stream.redo();
+        } else {
+          stream.undo();
+        }
+      }
+      return;
+    }
     if (mod && !e.altKey && !inField) {
       const key = e.key.toLowerCase();
       if (key === 'z') {
@@ -193,6 +207,39 @@ export function createEditor({ app, catalog, pageView, say }) {
     }
   }
 
+  /** Whether the one-time note about byte edits was shown. */
+  let byteEditNote = false;
+
+  /**
+   * An edit made in the byte view. The edited bytes are authoritative (docs/design/core.md,
+   * decision 8), so it switches to Bytes mode first; going back to visual editing re-encodes.
+   * @param {{offset: number, remove: number, insert: Uint8Array}} edit
+   * @returns {Promise<boolean>} whether the edit was applied
+   */
+  async function editBytes(edit) {
+    const before = app.get().doc?.bytes;
+    if (app.get().mode === 'edit') {
+      sync.flush();
+    }
+    // An encoding that finished just now changed the bytes under the edit's offsets.
+    const now = app.get().doc?.bytes;
+    if (before && now && (before.length !== now.length || before.some((b, i) => b !== now[i]))) {
+      return false;
+    }
+    if (app.get().mode !== 'bytes') {
+      await setMode('bytes');
+      if (app.get().mode !== 'bytes') {
+        return false;
+      }
+      if (!byteEditNote) {
+        byteEditNote = true;
+        showBanner(t('editor.bytes.editNote'));
+      }
+    }
+    stream.applyEdit(edit);
+    return true;
+  }
+
   async function adoptStream() {
     const doc = app.get().doc;
     if (!doc) {
@@ -273,6 +320,8 @@ export function createEditor({ app, catalog, pageView, say }) {
       setMode('edit').then(() => importer.open(file));
     },
     setMode,
+    /** What the byte view needs to edit bytes in place. */
+    byteEdit: { apply: editBytes, undo: () => stream.undo(), redo: () => stream.redo() },
     offerRestore,
     /** @returns {string} the document as a .btxpage.json text */
     json: () => documentToJson(session.doc),

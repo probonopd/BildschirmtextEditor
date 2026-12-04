@@ -15,10 +15,14 @@ import { el, clear } from '../dom.js';
 import { createDoc } from '../model.js';
 import { hex2 } from '../format.js';
 import { t } from '../i18n.js';
+import { spliceBytes, tokenIndexAt } from './byteedit.js';
 
 /** @typedef {ReturnType<typeof import('../store.js').createStore<import('../model.js').AppState>>} AppStore */
 
 const DEBOUNCE_MS = 150;
+
+/** Undo steps kept for byte edits. */
+const HISTORY_LIMIT = 200;
 
 /**
  * Parse hex text. Bytes are separated by white space or commas; "1F2F42" is read as three
@@ -105,11 +109,15 @@ export function createStreamEdit(root, app, catalog, hooks) {
     }
   } });
   const adopt = el('button', { class: 'btn', type: 'button', text: t('editor.stream.adopt'), title: t('editor.stream.adoptTitle'), onclick: hooks.adopt });
-  root.append(
+  // The text form is the alternative to editing in the byte view; folded away so the
+  // byte view keeps the room.
+  const details = /** @type {HTMLDetailsElement} */ (el('details', { class: 'stream-details' },
+    el('summary', { class: 'stream-title', text: t('editor.stream.allAsText') }),
     el('p', { class: 'hint', text: t('editor.stream.hint') }),
-    area, status, flags,
-    el('div', { class: 'row-gap' }, format, adopt),
-    el('p', { class: 'hint', text: t('editor.stream.adoptHint') }));
+    area,
+    el('div', { class: 'row-gap' }, format),
+    el('p', { class: 'hint', text: t('editor.stream.adoptHint') })));
+  root.append(status, flags, el('div', { class: 'row-gap' }, adopt), details);
 
   /** @type {number[]} */
   let starts = [];
@@ -117,6 +125,46 @@ export function createStreamEdit(root, app, catalog, hooks) {
   let dirty = false;
   /** @type {ReturnType<typeof setTimeout> | null} */
   let timer = null;
+
+  /**
+   * Undo history of the stream. Each step is the bytes before an edit and the offset to select
+   * again; the text area edits are steps too, so Ctrl+Z works across both ways of editing.
+   * @type {{undo: {bytes: Uint8Array, select: number | null}[], redo: {bytes: Uint8Array, select: number | null}[]}}
+   */
+  const history = { undo: [], redo: [] };
+  /**
+   * The document this controller last put on screen; anything else means the stream was swapped from outside.
+   * @type {import('../model.js').Doc | null}
+   */
+  let lastDoc = null;
+
+  /**
+   * @param {Uint8Array} bytes
+   * @param {number | null} select
+   */
+  function remember(bytes, select) {
+    history.undo.push({ bytes, select });
+    if (history.undo.length > HISTORY_LIMIT) {
+      history.undo.shift();
+    }
+    history.redo = [];
+  }
+
+  /**
+   * Show a stream the panel produced: the text area follows, so both editors stay in sync.
+   * @param {Uint8Array} bytes
+   * @param {number | null} select offset of the token to select afterwards
+   */
+  function show(bytes, select) {
+    const shown = app.get().doc;
+    const doc = createDoc(bytes, shown?.name ?? 'stream', catalog);
+    const token = select === null ? -1 : tokenIndexAt(doc.tokens, Math.min(select, Math.max(0, bytes.length - 1)));
+    app.set({ doc, step: doc.tokens.length, selToken: token >= 0 ? token : null, selCell: null, hoverToken: null });
+    lastDoc = doc;
+    area.value = formatTokens(doc);
+    dirty = true;
+    decodeNow(false);
+  }
 
   /** @param {boolean} [replace] false: only describe the stream that is already shown */
   function decodeNow(replace = true) {
@@ -133,7 +181,11 @@ export function createStreamEdit(root, app, catalog, hooks) {
     const shown = app.get().doc;
     const doc = replace || !shown ? createDoc(parsed.bytes, shown?.name ?? 'stream', catalog) : shown;
     if (doc !== shown) {
+      if (shown) {
+        remember(shown.bytes, null);
+      }
       app.set({ doc, step: doc.tokens.length, selToken: null, hoverToken: null });
+      lastDoc = doc;
     }
     const ignored = doc.tokens.map((t, i) => ({ t, i })).filter(({ t }) => t.kind === 'ignored');
     const noted = doc.traces.filter((tr) => tr.notes.length > 0).length;
@@ -146,6 +198,7 @@ export function createStreamEdit(root, app, catalog, hooks) {
           app.set({ selToken: i, selCell: null });
           const from = starts[tok.offset];
           const to = (starts[tok.offset + tok.length - 1] ?? from) + 2;
+          details.open = true;
           area.focus();
           area.setSelectionRange(from, to);
         } }));
@@ -160,14 +213,57 @@ export function createStreamEdit(root, app, catalog, hooks) {
     timer = setTimeout(() => decodeNow(), DEBOUNCE_MS);
   });
 
+  /**
+   * @param {'undo' | 'redo'} way
+   * @returns {boolean} whether a step was taken
+   */
+  function step(way) {
+    const doc = app.get().doc;
+    if (!doc || doc !== lastDoc) {
+      history.undo = [];
+      history.redo = [];
+      return false;
+    }
+    const from = way === 'undo' ? history.undo : history.redo;
+    const to = way === 'undo' ? history.redo : history.undo;
+    const entry = from.pop();
+    if (!entry) {
+      return false;
+    }
+    to.push({ bytes: doc.bytes, select: entry.select });
+    show(entry.bytes, entry.select);
+    return true;
+  }
+
   return {
     /** Load the current stream into the text area (on entering the mode). */
     enter() {
       const doc = app.get().doc;
       area.value = doc ? formatTokens(doc) : '';
       dirty = false;
+      history.undo = [];
+      history.redo = [];
+      lastDoc = doc ?? null;
       decodeNow(false);
     },
+    /**
+     * Replace, insert or delete bytes of the stream that is shown (Bytes mode only).
+     * @param {{offset: number, remove: number, insert: Uint8Array}} edit
+     */
+    applyEdit(edit) {
+      const doc = app.get().doc;
+      if (!doc) {
+        return;
+      }
+      const bytes = spliceBytes(doc.bytes, edit.offset, edit.remove, edit.insert);
+      if (doc !== lastDoc) {
+        history.undo = [];
+      }
+      remember(doc.bytes, edit.offset);
+      show(bytes, edit.offset);
+    },
+    undo: () => step('undo'),
+    redo: () => step('redo'),
     get dirty() {
       return dirty;
     },

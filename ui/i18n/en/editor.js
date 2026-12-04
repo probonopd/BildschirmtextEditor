@@ -254,6 +254,8 @@ export default {
 
   // Stream editing (Bytes mode)
   'editor.stream.aria': 'Byte stream as hex',
+  'editor.bytes.editNote': 'Edited bytes are authoritative, so the page is now in Bytes mode. Returning to visual editing re-encodes the page: the editor reads the screen these bytes produce and writes its own bytes for it. Ctrl+Z undoes byte edits here.',
+  'editor.stream.allAsText': 'Edit all bytes as text',
   'editor.stream.placeholder': '1F 2F 42   ; reset\n1F 41 41   ; position row 1, column 1\n48 45 4C 4C 4F',
   'editor.stream.hint': 'The bytes are the page here: edit them and the page is decoded again after every change. Bytes the decoder skips are flagged below. Hex pairs are separated by spaces; ";" starts a comment.',
   'editor.stream.format': 'One token per line',

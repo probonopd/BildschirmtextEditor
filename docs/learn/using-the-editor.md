@@ -32,7 +32,11 @@ Shortcuts work when the page is not focused for typing; Alt+1 to Alt+6 always wo
 
 ## Bytes mode
 
-The bytes are the page here. Edit the hex text (spaces between bytes, `;` starts a comment) and the page is decoded again after every change. Bytes the decoder skips are listed as flags; click one to select it in the text. "Adopt as document" returns to visual editing after a warning: the page is read as it appears on screen, and the encoder writes normalized bytes. That is a real property of the format: the screen is kept, the byte-level choices are not.
+The bytes are the page here. Every token of the Bytes panel shows **all** of its bytes (never cut off): long units such as custom character or color definitions wrap over several lines of 8 bytes, with the offset of each continuation line in the margin.
+
+**Edit bytes in place** in any mode. Click the hex of a token (or focus its row and press Enter) and it turns into a hex editor: pairs of digits, separated by spaces or not. Enter or leaving the field applies, Esc cancels, and a field with an odd digit or a non-hex character is marked red with the reason as tooltip. The **+** button (Insert key) inserts bytes after the token, **x** (Delete key) deletes the token; the arrow keys move between rows. Every change decodes the stream again at once and updates page, tokens, inspector and explanation, keeps the scroll position and keeps the edited token selected. **Ctrl+Z** and **Ctrl+Y** undo and redo byte edits.
+
+The bytes are authoritative: an edit made in View or Edit mode switches to Bytes mode and a note says so once. The same stream can also be edited as one text under "Edit all bytes as text" (spaces between bytes, `;` starts a comment); both ways stay in sync. Bytes the decoder skips are listed as flags; click one to select it in the text. "Adopt as document" returns to visual editing after a warning: the page is read as it appears on screen, and the encoder writes normalized bytes. That is a real property of the format: the screen is kept, the byte-level choices are not.
 
 ## Saving
 

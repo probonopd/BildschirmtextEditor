@@ -6,27 +6,38 @@
 
 /**
  * @file The byte view: the token list with offsets, hex bytes, names and explanations.
- * Consecutive printable characters are shown as one text run.
+ * Consecutive printable characters are shown as one text run. Every byte is shown (long units
+ * wrap over several lines) and can be edited in place: the stream is then decoded anew.
  */
 
 import { el, clear } from './dom.js';
 import { t, pick, getLang } from './i18n.js';
-import { hexBytes, detail, hex2, noteText, positionText } from './format.js';
+import { detail, hex2, noteText, positionText } from './format.js';
 import { viewState } from './model.js';
 import { computeHighlight } from './highlight.js';
 import { intentText, intentFinder } from './intent.js';
+import { BYTES_PER_LINE, parseHexInput, splitLines, hexText, tokenRange } from './editor/byteedit.js';
 
 /** @typedef {import('./model.js').AppState} AppState */
 /** @typedef {ReturnType<typeof import('./store.js').createStore<AppState>>} Store */
 
-/** Longest run of hex bytes shown for one row, like tools/ceptdump.mjs. */
-const MAX_HEX = 10;
+/**
+ * What the byte view needs from the editor to change bytes.
+ * @typedef {object} ByteActions
+ * @property {(edit: {offset: number, remove: number, insert: Uint8Array}) => Promise<boolean>} apply
+ *   replace, insert or delete bytes; resolves once the stream was decoded anew
+ * @property {() => boolean} undo
+ * @property {() => boolean} redo
+ */
+
+/** @typedef {{row: HTMLElement, area: HTMLTextAreaElement, kind: 'replace' | 'insert', holder: HTMLElement}} EditState */
 
 /**
  * @param {HTMLElement} root
  * @param {Store} store
+ * @param {ByteActions} [actions] without it the byte view is read-only
  */
-export function createByteView(root, store) {
+export function createByteView(root, store, actions) {
   const list = el('div', { class: 'byte-list', role: 'list', 'aria-label': t('viewer.byteview.aria') });
   root.append(list);
 
@@ -41,6 +52,14 @@ export function createByteView(root, store) {
   let renderedStep = -1;
   /** @type {import('./model.js').Doc | null} */
   let renderedDoc = null;
+  /** The bytes each row shows: where they start and how many. */
+  /** @type {WeakMap<HTMLElement, {offset: number, length: number}>} */
+  const ranges = new WeakMap();
+  /**
+   * The inline hex editor that is open, if any.
+   * @type {EditState | null}
+   */
+  let editing = null;
 
   /** @param {AppState} app */
   function build(app) {
@@ -50,6 +69,7 @@ export function createByteView(root, store) {
     hlTokens = [];
     selTokens = [];
     renderedStep = -1;
+    editing = null;
     const doc = app.doc;
     if (!doc) {
       list.append(el('p', { class: 'hint pad', text: t('viewer.byteview.empty') }));
@@ -73,7 +93,7 @@ export function createByteView(root, store) {
       const raw = doc.bytes.subarray(tok.offset, tok.offset + tok.length);
       const row = el('div', { class: `tok cat-${entry.category}`, role: 'listitem', 'data-t': i, tabIndex: -1 },
         el('span', { class: 'off', text: String(tok.offset) }),
-        el('span', { class: 'hex', text: hexBytes(raw, MAX_HEX) }),
+        hexCell(raw, tok.offset),
         el('span', { class: 'mn', text: entry.mnemonic || (tok.kind === 'char' ? 'CHR' : '?') }),
         el('span', { class: 'desc' },
           el('span', { class: 'name', text: pick(entry.name) }),
@@ -82,7 +102,9 @@ export function createByteView(root, store) {
         intentLine(why(tok.offset)),
         doc.traces[i]?.notes.length
           ? el('span', { class: 'notes' }, ...doc.traces[i].notes.map((n) => el('span', { class: 'note', text: noteText(n), title: t('viewer.byteview.noteTitle', { note: noteText(n) }) })))
-          : null);
+          : null,
+        actionButtons());
+      ranges.set(row, tokenRange(doc.tokens, i));
       tokenEls.set(i, row);
       rowEls.set(i, row);
       frag.append(row);
@@ -90,6 +112,45 @@ export function createByteView(root, store) {
     }
     list.append(frag);
     renderedDoc = doc;
+    // one tab stop for the whole list; the arrow keys move within it
+    /** @type {HTMLElement | null} */ (list.querySelector('.tok'))?.setAttribute('tabindex', '0');
+  }
+
+  /**
+   * All bytes of a unit, a fixed number per line. Continuation lines carry their offset so a
+   * long unit (a DRCS definition has hundreds of bytes) can still be located.
+   * @param {Uint8Array} raw
+   * @param {number} offset
+   */
+  function hexCell(raw, offset) {
+    const cell = el('span', { class: 'hex', title: actions ? t('viewer.byteview.editTitle') : null });
+    fillHex(cell, raw, offset);
+    return cell;
+  }
+
+  /**
+   * @param {HTMLElement} cell
+   * @param {Uint8Array} raw
+   * @param {number} offset
+   */
+  function fillHex(cell, raw, offset) {
+    clear(cell);
+    for (const line of splitLines(raw)) {
+      cell.append(el('span', { class: 'hx-line' },
+        line.offset > 0 ? el('span', { class: 'hx-off', text: String(offset + line.offset) }) : null,
+        Array.from(line.bytes, hex2).join(' ')));
+    }
+  }
+
+  /** Edit, insert and delete controls; shown on hover, selection and keyboard focus. */
+  function actionButtons() {
+    if (!actions) {
+      return null;
+    }
+    return el('span', { class: 'acts' },
+      el('button', { class: 'act', type: 'button', 'data-act': 'edit', text: 'Hex', title: t('viewer.byteview.edit'), 'aria-label': t('viewer.byteview.edit'), tabIndex: -1 }), // i18n-ok hex label
+      el('button', { class: 'act', type: 'button', 'data-act': 'insert', text: '+', title: t('viewer.byteview.insert'), 'aria-label': t('viewer.byteview.insert'), tabIndex: -1 }),
+      el('button', { class: 'act', type: 'button', 'data-act': 'delete', text: 'x', title: t('viewer.byteview.delete'), 'aria-label': t('viewer.byteview.delete'), tabIndex: -1 }));
   }
 
   /** @param {import('../core/types').Intent | null} intent */
@@ -118,9 +179,11 @@ export function createByteView(root, store) {
     }
     const row = el('div', { class: 'tok cat-text run-row', role: 'listitem', 'data-t': from, tabIndex: -1 },
       el('span', { class: 'off', text: String(first.offset) }),
-      el('span', { class: 'hex', text: hexBytes(raw, MAX_HEX) }),
+      hexCell(raw, first.offset),
       el('span', { class: 'mn', text: 'TEXT' }), // i18n-ok mnemonic
-      el('span', { class: 'desc' }, el('span', { class: 'name', text: t('viewer.characters', { count: to - from }) }), text, intentLine(why(first.offset))));
+      el('span', { class: 'desc' }, el('span', { class: 'name', text: t('viewer.characters', { count: to - from }) }), text, intentLine(why(first.offset))),
+      actionButtons());
+    ranges.set(row, tokenRange(doc.tokens, from, to));
     for (let k = from; k < to; k++) {
       rowEls.set(k, row);
     }
@@ -221,12 +284,207 @@ export function createByteView(root, store) {
     return target ? Number(/** @type {HTMLElement} */ (target).dataset.t) : null;
   }
 
+  // ---- editing bytes in place ---------------------------------------------------------
+  /** @param {EditState} e */
+  function close(e) {
+    if (e.kind === 'insert') {
+      e.holder.remove();
+    } else if (renderedDoc) {
+      const range = ranges.get(e.row) ?? { offset: 0, length: 0 };
+      fillHex(e.holder, renderedDoc.bytes.subarray(range.offset, range.offset + range.length), range.offset);
+    }
+  }
+
+  function cancelEdit() {
+    const e = editing;
+    if (e) {
+      // cleared first: removing the focused field fires blur, which must not apply anything
+      editing = null;
+      close(e);
+    }
+  }
+
+  /** @param {HTMLTextAreaElement} area */
+  function validate(area) {
+    const parsed = parseHexInput(area.value);
+    area.classList.toggle('invalid', parsed.error !== null);
+    area.setAttribute('aria-invalid', String(parsed.error !== null));
+    area.title = parsed.error ? t(parsed.error.code === 'odd' ? 'viewer.byteview.errOdd' : 'viewer.byteview.errChars', { text: parsed.error.text }) : t('viewer.byteview.editHint');
+    return parsed;
+  }
+
+  /**
+   * Apply an edit and keep the list where it was; the edited token stays selected.
+   * @param {{offset: number, remove: number, insert: Uint8Array}} edit
+   * @returns {Promise<boolean>}
+   */
+  async function run(edit) {
+    if (!actions) {
+      return false;
+    }
+    const top = root.scrollTop;
+    const ok = await actions.apply(edit);
+    root.scrollTop = top;
+    const sel = store.get().selToken;
+    const row = sel === null ? null : rowEls.get(sel);
+    if (row) {
+      row.focus({ preventScroll: true });
+      row.scrollIntoView({ block: 'nearest' });
+    }
+    return ok;
+  }
+
+  /**
+   * @param {HTMLElement} row
+   * @param {'replace' | 'insert'} kind
+   */
+  function startEdit(row, kind) {
+    const range = ranges.get(row);
+    if (!actions || !range || !renderedDoc) {
+      return;
+    }
+    cancelEdit();
+    const raw = renderedDoc.bytes.subarray(range.offset, range.offset + range.length);
+    const area = /** @type {HTMLTextAreaElement} */ (el('textarea', {
+      class: 'hex-edit', spellcheck: false, rows: Math.max(1, Math.ceil(raw.length / BYTES_PER_LINE)),
+      'aria-label': t(kind === 'insert' ? 'viewer.byteview.insert' : 'viewer.byteview.edit'),
+    }));
+    area.value = kind === 'insert' ? '' : hexText(raw);
+    /** @type {HTMLElement} */
+    let holder;
+    if (kind === 'insert') {
+      holder = el('div', { class: 'tok ins-row' },
+        el('span', { class: 'off', text: String(range.offset + range.length) }),
+        el('span', { class: 'hex' }, area),
+        el('span', { class: 'mn', text: '+' }),
+        el('span', { class: 'desc hint', text: t('viewer.byteview.insertHint') }));
+      row.after(holder);
+    } else {
+      holder = /** @type {HTMLElement} */ (row.querySelector('.hex'));
+      clear(holder);
+      holder.append(area);
+    }
+    /** @type {EditState} */
+    const e = { row, area, kind, holder };
+    editing = e;
+    validate(area);
+    area.addEventListener('input', () => {
+      const parsed = validate(area);
+      if (!parsed.error) {
+        area.rows = Math.max(1, Math.ceil(parsed.bytes.length / BYTES_PER_LINE));
+      }
+    });
+    area.addEventListener('keydown', async (ev) => {
+      ev.stopPropagation();
+      if (ev.key === 'Escape') {
+        ev.preventDefault();
+        cancelEdit();
+        row.focus({ preventScroll: true });
+      } else if (ev.key === 'Enter' && !ev.shiftKey) {
+        ev.preventDefault();
+        await commit(e);
+      }
+    });
+    area.addEventListener('blur', async () => {
+      if (editing === e && !validate(area).error) {
+        await commit(e);
+      } else if (editing === e) {
+        cancelEdit();
+      }
+    });
+    area.focus();
+    area.select();
+  }
+
+  /**
+   * @param {EditState} e
+   * @returns {Promise<void>}
+   */
+  async function commit(e) {
+    if (editing !== e) {
+      return;
+    }
+    const parsed = validate(e.area);
+    if (parsed.error) {
+      return;
+    }
+    const range = ranges.get(e.row);
+    const doc = renderedDoc;
+    if (!range || !doc) {
+      cancelEdit();
+      return;
+    }
+    const same = e.kind === 'replace'
+      && parsed.bytes.length === range.length
+      && parsed.bytes.every((b, i) => b === doc.bytes[range.offset + i]);
+    if (same || (e.kind === 'insert' && parsed.bytes.length === 0)) {
+      cancelEdit();
+      e.row.focus({ preventScroll: true });
+      return;
+    }
+    editing = null;
+    const edit = e.kind === 'insert'
+      ? { offset: range.offset + range.length, remove: 0, insert: parsed.bytes }
+      : { offset: range.offset, remove: range.length, insert: parsed.bytes };
+    if (!(await run(edit))) {
+      close(e);
+    }
+  }
+
+  /** @param {HTMLElement} row */
+  function deleteRow(row) {
+    const range = ranges.get(row);
+    if (range) {
+      cancelEdit();
+      run({ offset: range.offset, remove: range.length, insert: new Uint8Array() });
+    }
+  }
+
   list.addEventListener('pointerover', (e) => store.set({ hoverToken: tokenAt(e) }));
   list.addEventListener('pointerleave', () => store.set({ hoverToken: null }));
   list.addEventListener('click', (e) => {
+    const target = /** @type {HTMLElement} */ (e.target);
     const token = tokenAt(e);
     if (token !== null) {
       store.set({ selToken: token, selCell: null });
+    }
+    const row = /** @type {HTMLElement | null} */ (target.closest('.tok[data-t]'));
+    const act = /** @type {HTMLElement | null} */ (target.closest('[data-act]'))?.dataset.act;
+    if (!row || !actions || target.closest('textarea')) {
+      return;
+    }
+    if (act === 'edit' || (!act && target.closest('.hex'))) {
+      startEdit(row, 'replace');
+    } else if (act === 'insert') {
+      startEdit(row, 'insert');
+    } else if (act === 'delete') {
+      deleteRow(row);
+    }
+  });
+  list.addEventListener('keydown', (e) => {
+    const row = /** @type {HTMLElement} */ (e.target);
+    if (!actions || !row.classList.contains('tok') || e.ctrlKey || e.metaKey || e.altKey) {
+      return;
+    }
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      startEdit(row, 'replace');
+    } else if (e.key === 'Insert') {
+      e.preventDefault();
+      startEdit(row, 'insert');
+    } else if (e.key === 'Delete') {
+      e.preventDefault();
+      deleteRow(row);
+    } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      let next = e.key === 'ArrowDown' ? row.nextElementSibling : row.previousElementSibling;
+      while (next && !(/** @type {HTMLElement} */ (next)).dataset.t) {
+        next = e.key === 'ArrowDown' ? next.nextElementSibling : next.previousElementSibling;
+      }
+      if (next) {
+        store.set({ selToken: Number(/** @type {HTMLElement} */ (next).dataset.t), selCell: null });
+        /** @type {HTMLElement} */ (next).focus();
+      }
     }
   });
 

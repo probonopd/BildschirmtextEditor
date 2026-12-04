@@ -8,11 +8,11 @@ Der Editor zeigt Bildschirmtext-Seiten (Btx) so, wie ein Decoder der Zeit sie au
 - **Btx-Angebote** (letzte Gruppe im Beispiel-Menü, oder die Tasten 4 und 5 auf der Startseite): der Btx-Lehrgang (`*1983#`) und die Geschichte von Bildschirmtext (`*1977#`) öffnen sich als Projekt im Modus Blättern; Ziffern, `#` und `*Seite#` wie am Terminal. Die Adresse enthält `#offering=btx-docs` bzw. `#offering=btx-history`.
 - **Bearbeiten**: die Seite visuell ändern. Die Bytes erzeugt der Editor; Probleme (zum Beispiel zu viele frei definierbare Zeichen) erscheinen im Bereich "Probleme".
 - **Blättern**: durch ein Projekt aus verknüpften Seiten klicken wie an einem Terminal 1985 (Menünummer, `*Seitennummer#`, `#` für die Folgeseite).
-- **Bytes**: den Datenstrom selbst bearbeiten; die Seite folgt sofort.
+- **Bytes**: den Datenstrom selbst bearbeiten; die Seite folgt sofort. Die Byteliste zeigt alle Bytes jedes Tokens (nie abgekürzt); ein Klick auf das Hex eines Tokens (oder Eingabetaste auf der Zeile) öffnet einen Hex-Editor, Eingabetaste übernimmt, Esc bricht ab. "+" (Einfg) fügt Bytes nach dem Token ein, "x" (Entf) löscht es, Strg+Z und Strg+Y machen Änderungen rückgängig. Eine Änderung in Ansicht oder Bearbeiten wechselt in den Bytes-Modus. Alternativ lassen sich alle Bytes unter "Alle Bytes als Text bearbeiten" als Text ändern.
 
 ## Begriffe
 
-Seite, Anbieter, Leitseite, Folgeseite, Zeichensatz (G0-G3), frei definierbare Zeichen (DRCS), Farbtafel (32 Einträge), Mosaik, Attribut (seriell oder parallel). Die Hintergründe stehen im [Lehrgang](../format/01-overview.md) (englisch).
+Seite, Anbieter, Leitseite, Folgeseite, Zeichensatz (G0-G3), frei definierbare Zeichen (DRCS), Farbtafel (32 Einträge), Mosaik, Attribut (seriell oder parallel). Die Hintergründe stehen im [Lehrgang](../format/de/README.md).
 
 ## Dateien
 
