@@ -20,7 +20,7 @@
 import { glyphs, glyphWidth } from './glyphs.js';
 import { TRANSPARENT } from './terminal.js';
 
-/** @typedef {import('./types').TerminalState} TerminalState */
+/** @typedef {import('./types').Displayable} TerminalState */
 /** @typedef {import('./types').Cell} Cell */
 /** @typedef {import('./types').Rgb} Rgb */
 /** @typedef {import('./types').Glyph} Glyph */
@@ -105,7 +105,7 @@ export function render(s, opts = {}) {
     }
   }
 
-  if (opts.cursor && s.cursor.visible) {
+  if (opts.cursor && s.cursor?.visible) {
     const x0 = s.cursor.col * cellW;
     const y0 = s.cursor.row * cellH;
     for (let y = 0; y < cellH; y++) {

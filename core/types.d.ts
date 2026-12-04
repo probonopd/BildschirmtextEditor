@@ -313,3 +313,82 @@ export interface TerminalOptions {
   /** Decoders return from a service break at any US, not only at US 2/15 4/15. */
   serviceBreakEndsAtUs: boolean;
 }
+
+// ---------------------------------------------------------------------------------------
+// Editing (core/document.js, core/edit.js, core/encoder.js)
+
+/** One cell of a document: what is shown, without stream history. */
+export interface DocCell {
+  glyph: Glyph;
+  attr: Attributes;
+}
+
+/** Page metadata as used by the bildschirmtext server (.meta files). */
+export interface PageMeta {
+  /** Key typed by the user ('#', '0'-'99') -> target page id. */
+  links: Record<string, string>;
+  publisherName?: string;
+  /** Color of the publisher name in the header row, 0-7. */
+  publisherColor?: number;
+  /** Clear the screen before showing the page (default true). */
+  clearScreen?: boolean;
+  /** Free text, not sent anywhere. */
+  notes?: string;
+}
+
+/** An editable page: the screen as the user sees it, plus metadata. */
+export interface PageDocument {
+  rows: number;
+  cols: number;
+  cells: DocCell[][];
+  screenBg: number;
+  rowBg: (number | null)[];
+  /** 32 entries; only 16-31 can be changed by a Btx page (Profile 1). */
+  colorMap: Rgb[];
+  dclut4: number[];
+  dclut16: number[];
+  drcs: Record<string, DrcsSet>;
+  meta: PageMeta;
+}
+
+/** Edit operations. apply() returns the inverse operation, which gives undo for free. */
+export type EditOp =
+  | { type: 'cells'; changes: { row: number; col: number; glyph?: Glyph; attr?: Partial<Attributes> }[] }
+  | { type: 'rowBg'; row: number; color: number | null }
+  | { type: 'screenBg'; color: number }
+  | { type: 'color'; index: number; rgb: Rgb }
+  | { type: 'drcsGlyph'; key: string; code: number; glyph: DrcsGlyph | null }
+  | { type: 'drcsFormat'; key: string; width: number; height: number; bits: number }
+  | { type: 'meta'; patch: Partial<PageMeta> }
+  | { type: 'batch'; ops: EditOp[] }
+  | { type: 'replace'; doc: PageDocument };
+
+/** Why the encoder emitted a token; shown in the byte view of generated pages. */
+export interface Intent {
+  why: string;
+  row?: number;
+  col?: number;
+}
+
+/** A problem that prevents or affects encoding, with a user-facing explanation key. */
+export interface Problem {
+  severity: 'error' | 'warning';
+  code: string;
+  message: string;
+  row?: number;
+  col?: number;
+}
+
+/** Anything the renderer can draw: a decoded terminal state or an edited document. */
+export interface Displayable {
+  rows: number;
+  cols: number;
+  cells: DocCell[][];
+  screenBg: number;
+  rowBg: (number | null)[];
+  colorMap: Rgb[];
+  dclut4: number[];
+  dclut16: number[];
+  drcs: Record<string, DrcsSet>;
+  cursor?: { row: number; col: number; visible: boolean };
+}

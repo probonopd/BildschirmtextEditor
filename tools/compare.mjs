@@ -7,7 +7,7 @@
 /**
  * Compare our renderer with the reference decoder (XCept/btx_decoder) on corpus pages.
  *
- * Usage: node tools/compare.mjs [--out dir] [--limit n] [page ...]
+ * Usage: node tools/compare.mjs [--out dir] [--limit n] [--encoded] [page ...]
  * Without pages, every page of .cache/corpus/bildschirmtext/data is used.
  *
  * Prints one line per page with the share of differing pixels, sorted worst first, and
@@ -16,6 +16,9 @@
  * Known oracle limitations that cause expected differences (docs/research.md 2.0): XCept
  * does not flash, caps redefined colors at 0xF0 per channel, and lacks some DRCS sizes.
  * Pixels are therefore compared with a tolerance of 16 per channel.
+ *
+ * With --encoded, the oracle renders both the original stream and our re-encoding of it
+ * (decode -> document -> encode), which checks the encoder against an independent decoder.
  */
 
 import { readdirSync, statSync, mkdirSync, writeFileSync, existsSync } from 'node:fs';
@@ -26,6 +29,8 @@ import { renderWithOracle } from './oracle/render.mjs';
 import { encodePng } from './lib/png.mjs';
 import { decode } from '../core/decode.js';
 import { render, WIDTH, HEIGHT } from '../core/render.js';
+import { documentFromState } from '../core/document.js';
+import { encode } from '../core/encoder.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const corpus = join(root, '.cache/corpus/bildschirmtext/data');
@@ -78,11 +83,14 @@ function main() {
   const args = process.argv.slice(2);
   let out = join(root, '.cache/compare');
   let limit = Infinity;
+  let encoded = false;
   /** @type {string[]} */
   const pages = [];
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--out') {
       out = args[++i];
+    } else if (args[i] === '--encoded') {
+      encoded = true;
     } else if (args[i] === '--limit') {
       limit = Number(args[++i]);
     } else {
@@ -108,7 +116,9 @@ function main() {
       }
       throw e;
     }
-    const ours = render(decode(bytes).state);
+    const ours = encoded
+      ? renderWithOracle(encode(documentFromState(decode(bytes).state)).bytes).rgba
+      : render(decode(bytes).state);
     const oracle = renderWithOracle(bytes);
     const diff = new Uint8ClampedArray(WIDTH * HEIGHT * 4);
     const share = compareImages(ours, oracle.rgba, diff);

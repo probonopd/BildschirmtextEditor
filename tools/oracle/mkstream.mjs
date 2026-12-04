@@ -10,6 +10,9 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { assembleServerPage, parseMeta, definePalette } from '../../core/io/serverpage.js';
+
+export { definePalette };
 
 /** Thrown for pages needing the server's CM (composed media) generator, which we do not reimplement. */
 export class UnsupportedPageError extends Error {
@@ -20,49 +23,13 @@ export class UnsupportedPageError extends Error {
   }
 }
 
-const HIDE_CURSOR = [0x14];
-const SERIAL_LIMITED_MODE = [0x1f, 0x2f, 0x43];
-const CLEAR_SCREEN = [0x0c];
-const PARALLEL_MODE = [0x1b, 0x22, 0x41];
-const CURSOR_HOME = [0x1f, 0x41, 0x41];
-
-/**
- * Packs a palette into the CLUT definition sequence (server/cept.py define_palette).
- * @param {string[]} palette "#rrggbb" or "#rgb" entries
- * @param {number} [startColor]
- * @returns {number[]}
- */
-export function definePalette(palette, startColor = 16) {
-  const out = [0x1f, 0x26, 0x20, 0x1f, 0x26, 0x30 + Math.floor(startColor / 10), 0x30 + (startColor % 10)];
-  for (const hex of palette) {
-    let r;
-    let g;
-    let b;
-    if (hex.length === 7) {
-      r = parseInt(hex.slice(1, 3), 16);
-      g = parseInt(hex.slice(3, 5), 16);
-      b = parseInt(hex.slice(5, 7), 16);
-    } else if (hex.length === 4) {
-      r = parseInt(hex[1], 16) << 4;
-      g = parseInt(hex[2], 16) << 4;
-      b = parseInt(hex[3], 16) << 4;
-    } else {
-      throw new Error(`incorrect palette color "${hex}"`);
-    }
-    /** @param {number} v @param {number} n */
-    const bit = (v, n) => (v >> n) & 1;
-    out.push(0x40 | bit(r, 7) << 5 | bit(g, 7) << 4 | bit(b, 7) << 3 | bit(r, 6) << 2 | bit(g, 6) << 1 | bit(b, 6));
-    out.push(0x40 | bit(r, 5) << 5 | bit(g, 5) << 4 | bit(b, 5) << 3 | bit(r, 4) << 2 | bit(g, 4) << 1 | bit(b, 4));
-  }
-  return out;
-}
-
 /**
  * @param {string} path
  * @returns {any}
  */
 function readJson(path) {
-  return JSON.parse(readFileSync(path, 'utf8'));
+  // strict: the oracle comparison must skip pages the real server cannot serve either
+  return parseMeta(readFileSync(path, 'utf8'), { strict: true });
 }
 
 /**
@@ -94,44 +61,21 @@ export function buildStream(pagePath) {
   if (!existsSync(pagePath + '.cept') && existsSync(pagePath + '.cm')) {
     throw new UnsupportedPageError(`${name}: .cm pages are not supported`);
   }
-  // a.glob overrides the page's own meta, as in the server
-  if (existsSync(dir + 'a.glob')) {
-    Object.assign(meta, readJson(dir + 'a.glob'));
-  }
+  const glob = existsSync(dir + 'a.glob') ? readJson(dir + 'a.glob') : undefined;
+  // the glob can override which palette and include are used
+  const effective = { ...meta, ...glob };
 
-  /** @type {number[]} */
-  const out = [...HIDE_CURSOR];
-  if (meta.clear_screen) {
-    out.push(...SERIAL_LIMITED_MODE, ...CLEAR_SCREEN);
-  }
-  if (meta.palette) {
-    const pal = readJson(`${dir}${meta.palette}.pal`);
-    out.push(...definePalette(pal.palette, pal.start_color ?? 16));
-  }
-  if (meta.include) {
-    const base = dir + meta.include;
+  const pal = effective.palette ? readJson(`${dir}${effective.palette}.pal`) : undefined;
+  /** @type {Uint8Array | undefined} */
+  let include;
+  if (effective.include) {
+    const base = dir + effective.include;
     if (existsSync(base + '.inc.cm') && !existsSync(base + '.inc')) {
-      throw new UnsupportedPageError(`${meta.include}.inc.cm needs the CM generator`);
+      throw new UnsupportedPageError(`${effective.include}.inc.cm needs the CM generator`);
     }
-    const inc = readCept(existsSync(base + '.inc') ? base + '.inc' : base + '.cept');
-    // the palette definition has to be terminated by a 0x1f
-    if (inc[0] !== 0x1f) {
-      out.push(...CURSOR_HOME);
-    }
-    for (const b of inc) {
-      out.push(b);
-    }
+    include = readCept(existsSync(base + '.inc') ? base + '.inc' : base + '.cept');
   }
-  if (meta.cls2) {
-    out.push(...SERIAL_LIMITED_MODE, ...CLEAR_SCREEN);
-  }
-  if (meta.parallel_mode) {
-    out.push(...PARALLEL_MODE);
-  }
-  for (const b of readCept(pagePath + '.cept')) {
-    out.push(b);
-  }
-  return Uint8Array.from(out);
+  return assembleServerPage({ meta, glob, pal, include, cept: readCept(pagePath + '.cept') });
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
