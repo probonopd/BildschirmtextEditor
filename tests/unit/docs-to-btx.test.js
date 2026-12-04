@@ -5,7 +5,7 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, rmSync, existsSync, readdirSync, statSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, existsSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -18,6 +18,10 @@ import { validateProject } from '../../core/project.js';
 import { encode } from '../../core/encoder.js';
 import { decode } from '../../core/decode.js';
 import { firstDifference, isBlank } from '../../core/screen.js';
+import { render, WIDTH } from '../../core/render.js';
+import { createDocument } from '../../core/document.js';
+import { exampleParts, groupParts, placeParts } from '../../tools/docs-to-btx/pictures.mjs';
+import { EXAMPLES } from '../../docs/images/format/examples.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -187,4 +191,114 @@ test('history transform: timeline table becomes dated list lines in period secti
   assert.match(out, /- \*\*23\.09\.1974\*\* Ceefax\[\^4\]/);
   assert.match(out, /## 1980 bis 1989/);
   assert.equal(transformHistory('01-x.md', 'unchanged'), 'unchanged');
+});
+
+test('btx-docs pictures: every picture page is a native CEPT example or a reviewed conversion', () => {
+  const config = sites(ROOT).find((s) => s.config.name === 'btx-docs')?.config;
+  assert.ok(config?.pictures);
+  const { project, report } = buildSite(config, ROOT);
+  const { examples, verdicts } = config.pictures;
+
+  // Every picture the chapters reference has a decision; nothing relies on the error threshold.
+  const referenced = new Set();
+  for (const file of readdirSync(resolve(ROOT, config.input)).filter((f) => /^\d.*\.md$/.test(f))) {
+    for (const m of readFileSync(join(ROOT, config.input, file), 'utf8').matchAll(/!\[[^\]]*\]\(([^)\s]+)/g)) {
+      referenced.add(m[1].split('/').pop() ?? '');
+    }
+  }
+  for (const name of referenced) {
+    assert.ok(examples[name.replace(/\.png$/, '')] || verdicts[name], `${name} is neither a CEPT example nor in the picture verdicts`);
+  }
+  assert.deepEqual(report.warnings.filter((w) => /not reviewed|does not fit/.test(w)), []);
+  for (const [name, v] of Object.entries(verdicts)) {
+    assert.ok(v.reason.length > 10 && !v.reason.includes('\n'), `${name}: one line of reason`);
+  }
+
+  const shown = new Set(report.graphics.map((g) => g.src.split('/').pop()));
+  for (const g of report.graphics) {
+    const name = g.src.split('/').pop() ?? '';
+    assert.ok(g.mode === 'native' || verdicts[name]?.keep === true, `${g.page}: ${name} is converted but not on the allowlist`);
+    assert.ok(project.pages[g.page]);
+  }
+  for (const [name, v] of Object.entries(verdicts)) {
+    assert.equal(shown.has(name), v.keep, `${name}: ${v.keep ? 'kept but missing' : 'dropped but present'}`);
+  }
+  assert.deepEqual(report.dropped.map((d) => d.src).sort(), Object.keys(verdicts).filter((n) => !verdicts[n].keep).sort());
+});
+
+test('btx-docs pictures: a native page shows the example cell for cell', () => {
+  const config = sites(ROOT).find((s) => s.config.name === 'btx-docs')?.config;
+  assert.ok(config?.pictures);
+  const { project, report } = buildSite(config, ROOT);
+  const natives = report.graphics.filter((g) => g.mode === 'native');
+  assert.ok(natives.length >= 20);
+  for (const g of natives) {
+    const example = EXAMPLES[(g.src.split('/').pop() ?? '').replace(/\.png$/, '')];
+    const parts = exampleParts(example);
+    const page = render(project.pages[g.page].doc);
+    if (!g.regions) {
+      // a whole page: identical to the example
+      assert.deepEqual(Array.from(page), Array.from(render(parts[0].doc)), g.page);
+      continue;
+    }
+    for (const region of g.regions) {
+      const part = parts[region.input];
+      const want = render(part.doc);
+      for (let y = 0; y < region.rows * 10; y++) {
+        for (let x = 0; x < region.cols * 12; x++) {
+          const a = ((part.r0 * 10 + y) * WIDTH + part.c0 * 12 + x) * 4;
+          const b = (((region.row - 1) * 10 + y) * WIDTH + (region.col - 1) * 12 + x) * 4;
+          assert.deepEqual(Array.from(page.subarray(b, b + 3)), Array.from(want.subarray(a, a + 3)), `${g.page} (${g.src}) differs at ${x},${y}`);
+        }
+      }
+    }
+  }
+});
+
+test('pictures: examples that cannot share a page are split, and one that clashes with the page is refused', () => {
+  // Left and right redefine color 19 differently: two pages.
+  assert.deepEqual(groupParts(exampleParts(EXAMPLES['color-redefine'])), [[0], [1]]);
+  // Serial and parallel side by side agree on everything global: one page.
+  assert.deepEqual(groupParts(exampleParts(EXAMPLES['serial-vs-parallel'])), [[0, 1]]);
+  // A page that already uses color 19 keeps it.
+  const doc = createDocument();
+  doc.cells[10][10].attr.fg = 19;
+  const parts = exampleParts(EXAMPLES['color-redefine']);
+  const refused = placeParts(doc, parts, [1], { first: 7, rows: 10 });
+  assert.equal(refused.ok, false);
+  assert.match(refused.ok ? '' : refused.reason, /color 19/);
+  // The refused page is untouched.
+  assert.deepEqual(doc, (() => {
+    const copy = createDocument();
+    copy.cells[10][10].attr.fg = 19;
+    return copy;
+  })());
+  // Too tall for the picture area.
+  const tall = placeParts(createDocument(), exampleParts(EXAMPLES['overview']), [0], { first: 7, rows: 10 });
+  assert.equal(tall.ok, false);
+});
+
+test('pictures: an unreviewed picture is dropped when its conversion error is high', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'btx-pic-'));
+  try {
+    const image = join(ROOT, 'docs/images/format/real-page.png');
+    writeFileSync(join(dir, '01-a.md'), `# Eins\n\n## Bild\n\n![A page](${image})\n\nText.\n`);
+    const base = { name: 'fixture', title: 'T', publisherName: 'T', publisherColor: 7, base: '1983', input: dir, out: 'unused', contactSheet: 'unused', lang: /** @type {const} */ ('de'), hyphenate: false };
+    const strict = buildSite({ ...base, pictures: { examples: {}, verdicts: {}, maxError: 2 } }, ROOT);
+    assert.equal(strict.report.graphics.length, 0);
+    assert.equal(strict.report.dropped.length, 1);
+    assert.match(strict.report.dropped[0].reason, /not reviewed/);
+    const lenient = buildSite({ ...base, pictures: { examples: {}, verdicts: {}, maxError: 100 } }, ROOT);
+    assert.equal(lenient.report.graphics.length, 1);
+    assert.ok(lenient.report.warnings.some((w) => /not reviewed/.test(w)));
+    // a reviewed verdict decides, whatever the error
+    const listed = buildSite({ ...base, pictures: { examples: {}, verdicts: { 'real-page.png': { keep: true, reason: 'looked at it' } }, maxError: 2 } }, ROOT);
+    assert.equal(listed.report.graphics.length, 1);
+    assert.deepEqual(listed.report.warnings, []);
+    const denied = buildSite({ ...base, pictures: { examples: {}, verdicts: { 'real-page.png': { keep: false, reason: 'blurred bars' } }, maxError: 100 } }, ROOT);
+    assert.equal(denied.report.graphics.length, 0);
+    assert.deepEqual(denied.report.dropped, [{ src: 'real-page.png', reason: 'blurred bars' }]);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });

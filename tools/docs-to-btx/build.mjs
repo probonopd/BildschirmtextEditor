@@ -20,15 +20,18 @@
  */
 
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
-import { join, dirname, resolve } from 'node:path';
+import { join, dirname, resolve, basename } from 'node:path';
 import { createProject, validateProject } from '../../core/project.js';
 import { Sheet, LAYOUT } from '../../core/templates.js';
 import { cloneDocument } from '../../core/document.js';
 import { applyOp } from '../../core/edit.js';
 import { encode } from '../../core/encoder.js';
 import { importImage } from '../../core/imageimport.js';
+import { decode } from '../../core/decode.js';
+import { documentFromState } from '../../core/document.js';
 import { unmappedChars, textToGlyphs } from '../../core/text.js';
 import { decodePng } from '../lib/png.mjs';
+import { exampleParts, groupParts, placeParts } from './pictures.mjs';
 import { parseChapter, plain } from './markdown.mjs';
 import { layoutBlock, paginate, textLines } from './layout.mjs';
 import { substitute, cellsOf, wrapWords, toWords } from './wrap.mjs';
@@ -68,6 +71,20 @@ import { COLORS, TEXTS, WIDTH, BODY_FIRST, BODY_LAST, shorten, fitLabel, colorOf
  * @property {(api: SiteApi) => void} [extend] adds site specific pages (maps, photos, a timeline) after the chapters
  * @property {(api: SiteApi) => PageDocument} [homePage] builds the Leitseite instead of the generic chapter menu
  * @property {Extra[]} [extras]
+ * @property {PicturePolicy} [pictures] which pictures of the Markdown get a page; without it every picture is converted
+ */
+
+/**
+ * Which pictures of the Markdown chapters appear as Btx pages. A picture that is a CEPT
+ * example (`examples`) is shown as that example. Any other is converted only if its entry in
+ * `verdicts` says so (a person looked at the result); one without an entry is converted and
+ * kept only if the conversion error stays at or below `maxError`, so that an unreviewed
+ * picture never appears as unrecognizable mosaics.
+ *
+ * @typedef {object} PicturePolicy
+ * @property {Record<string, import('../../docs/images/format/examples.mjs').Example>} examples by file name without ".png"
+ * @property {Record<string, {keep: boolean, reason: string}>} verdicts by file name, with a one-line reason
+ * @property {number} maxError conversion error (importImage stats) above which an unreviewed picture is dropped
  */
 
 const LEFT = LAYOUT.left;
@@ -108,7 +125,8 @@ const pad = (n, width) => String(n).padStart(width, '0');
  * @typedef {object} Report
  * @property {string[]} warnings
  * @property {Map<string, string[]>} unmapped character -> chapters where it was replaced
- * @property {{page: string, mode: string, bytes: number, error: number}[]} graphics
+ * @property {{page: string, src: string, mode: string, bytes: number, error: number, regions?: import('./pictures.mjs').Placement[]}[]} graphics
+ * @property {{src: string, reason: string}[]} dropped pictures that got no page
  */
 
 /**
@@ -119,7 +137,7 @@ const pad = (n, width) => String(n).padStart(width, '0');
 export function buildSite(config, root) {
   const texts = TEXTS[config.lang];
   /** @type {Report} */
-  const report = { warnings: [], unmapped: new Map(), graphics: [] };
+  const report = { warnings: [], unmapped: new Map(), graphics: [], dropped: [] };
   const dir = resolve(root, config.input);
   const files = [...readdirSync(dir).filter((f) => (config.chapterFiles ?? /^\d.*\.md$/).test(f)).sort(), ...(config.appendix ?? [])];
   if (files.length === 0) {
@@ -198,7 +216,8 @@ export function buildSite(config, root) {
       if (section.sources) {
         layouts = [sourcesLayout(labels, chapter, ctx)];
       } else {
-        layouts = section.blocks.map((b) => layoutBlock(b, ctx)).filter((l) => l !== null);
+        layouts = section.blocks.map((b) => layoutBlock(b, ctx)).filter((l) => l !== null)
+          .flatMap((l) => /** @type {(Layout | Graphic)[]} */ (l.kind === 'graphic' ? planPicture(config, texts, dir, l, report) : [l]));
       }
       const pages = paginate(layouts);
       if (pages.length === 0) {
@@ -534,6 +553,9 @@ function graphicPage(config, texts, baseDir, title, counter, graphic, links, id,
   const path = resolve(baseDir, graphic.src);
   const pictureRows = opts.rows ?? PICTURE_ROWS;
   const captionLines = opts.captionLines ?? CAPTION_LINES;
+  if (graphic.native?.page) {
+    return wholePage(graphic.native, links, id, report, graphic.src);
+  }
   const sheet = frame(texts, title, opts.label ?? texts.graphic, counter, navHints(texts, true));
   for (const l of opts.lines ?? []) {
     sheet.line(l.row, l.col, l.text, { fg: l.fg }, RIGHT - l.col + 1);
@@ -556,6 +578,15 @@ function graphicPage(config, texts, baseDir, title, counter, graphic, links, id,
     sheet.put((opts.first ?? PICTURE_FIRST) + pictureRows + 1 + i, LEFT, cells.map((c) => c.g), { fg: COLORS.code });
   });
   const doc = sheet.finish(links);
+  if (graphic.native) {
+    const parts = exampleParts(graphic.native.example);
+    const placed = placeParts(doc, parts, graphic.native.group, { first: opts.first ?? PICTURE_FIRST, rows: pictureRows });
+    if (!placed.ok) {
+      throw new Error(`${id}: the example ${graphic.src} does not fit: ${placed.reason}`);
+    }
+    report.graphics.push({ page: id, src: graphic.src, mode: 'native', bytes: encode(doc).bytes.length, error: 0, regions: placed.regions });
+    return doc;
+  }
   if (!existsSync(path)) {
     report.warnings.push(`${id}: image ${graphic.src} not found`);
     return doc;
@@ -575,7 +606,7 @@ function graphicPage(config, texts, baseDir, title, counter, graphic, links, id,
   const row = (opts.first ?? PICTURE_FIRST) - 1 + Math.floor((pictureRows - rows) / 2);
   const col = Math.floor((40 - cols) / 2);
   const best = bestImport(doc, image, { row, col, rows, cols }, opts.modes, opts.dither);
-  report.graphics.push({ page: id, mode: best.mode, bytes: best.bytes, error: best.error });
+  report.graphics.push({ page: id, src: graphic.src, mode: best.mode, bytes: best.bytes, error: best.error });
   for (const op of best.ops) {
     applyOp(doc, op);
   }
@@ -633,4 +664,72 @@ function bestImport(doc, image, rect, modes, dither) {
     throw new Error('No import mode produced an encodable picture.');
   }
   return best;
+}
+
+/**
+ * The page of an example that needs the whole screen (a sample page): it is the page.
+ *
+ * @param {import('./layout.mjs').NativePicture} native
+ * @param {Record<string, string>} links
+ * @param {string} id
+ * @param {Report} report
+ * @param {string} src
+ * @returns {PageDocument}
+ */
+function wholePage(native, links, id, report, src) {
+  const part = exampleParts(native.example)[native.group[0]];
+  const doc = documentFromState(/** @type {any} */ (part.doc), { links });
+  report.graphics.push({ page: id, src, mode: 'native', bytes: encode(doc).bytes.length, error: 0 });
+  return doc;
+}
+
+/**
+ * Decide what a picture of the Markdown becomes: pages that show its CEPT example, the
+ * picture itself (converted), or nothing. The rules are in PicturePolicy.
+ *
+ * @param {SiteConfig} config
+ * @param {import('./style.mjs').Texts} texts
+ * @param {string} dir directory of the chapters
+ * @param {Graphic} graphic
+ * @param {Report} report
+ * @returns {Graphic[]}
+ */
+function planPicture(config, texts, dir, graphic, report) {
+  const policy = config.pictures;
+  if (!policy) {
+    return [graphic];
+  }
+  const name = basename(graphic.src);
+  const example = policy.examples[name.replace(/\.png$/, '')];
+  if (example) {
+    const parts = exampleParts(example);
+    if (parts.length === 1 && parts[0].r1 - parts[0].r0 > PICTURE_ROWS) {
+      return [{ ...graphic, native: { example, group: [0], page: true } }];
+    }
+    const groups = groupParts(parts);
+    const fit = groups.map((group) => placeParts(frame(texts, '', '', '', navHints(texts, true)).finish({}), parts, group, { first: PICTURE_FIRST, rows: PICTURE_ROWS }));
+    const failed = fit.find((f) => !f.ok);
+    if (!failed) {
+      return groups.map((group, k) => ({ ...graphic, alt: groups.length > 1 ? (example.captions?.[k] ?? graphic.alt) : (example.nativeCaption ?? graphic.alt), native: { example, group, page: false } }));
+    }
+    report.warnings.push(`${name}: the example does not fit a picture page (${failed.ok ? '' : failed.reason}); converting the picture instead`);
+  }
+  const verdict = policy.verdicts[name];
+  if (verdict) {
+    if (verdict.keep) {
+      return [graphic];
+    }
+    report.dropped.push({ src: name, reason: verdict.reason });
+    return [];
+  }
+  // Unreviewed: convert once to see how it turns out.
+  const scratch = /** @type {Report} */ ({ warnings: [], unmapped: new Map(), graphics: [], dropped: [] });
+  graphicPage(config, texts, dir, '', '', graphic, {}, 'trial', scratch);
+  const error = scratch.graphics[0]?.error ?? Infinity;
+  if (error > policy.maxError) {
+    report.dropped.push({ src: name, reason: `not reviewed, conversion error ${error.toFixed(1)} is above ${policy.maxError}` });
+    return [];
+  }
+  report.warnings.push(`${name}: not reviewed, kept with conversion error ${error.toFixed(1)}; look at it and add it to the pictures verdicts`);
+  return [graphic];
 }

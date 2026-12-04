@@ -106,7 +106,10 @@ function main() {
     const pages = Object.keys(project.pages).length;
     console.log(`${config.name}: ${pages} pages, ${stats.cept} bytes of CEPT, ${stats.bytes} bytes written to ${config.out}`);
     for (const g of report.graphics) {
-      console.log(`  graphic ${g.page}: ${g.mode}, ${g.bytes} bytes, error ${g.error.toFixed(1)}`);
+      console.log(`  graphic ${g.page} ${g.src}: ${g.mode}, ${g.bytes} bytes, error ${g.error.toFixed(1)}`);
+    }
+    for (const d of report.dropped) {
+      console.log(`  dropped picture ${d.src}: ${d.reason}`);
     }
     for (const [ch, where] of report.unmapped) {
       console.log(`  replaced ${JSON.stringify(ch)} (U+${ch.codePointAt(0)?.toString(16).padStart(4, '0')}) in ${[...new Set(where)].join(', ')}`);

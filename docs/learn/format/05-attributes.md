@@ -224,6 +224,7 @@ therefore put an `APB` (`08`) behind them if they do not want a gap. Chapter 9 c
 ## Conceal and reveal
 
 ![Concealed text: the answer is not drawn](../../images/format/conceal.png)
+
 ![The same page after the user pressed the reveal key](../../images/format/conceal-revealed.png)
 
 `98` (CDY) hides characters: they are drawn as spaces. The user can reveal them with a key on the

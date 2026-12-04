@@ -56,13 +56,44 @@ a chapter with footnotes gets a last section "Quellen" with the sources.
 | list | mosaic bullet (G1, the middle third of a cell) and hanging indent |
 | table | aligned columns; too wide: the narrowest wrapping that adds the fewest lines; still too wide: one `Heading: value` record per row; header yellow, hairline below, header repeated on the next page |
 | fenced code | yellow text on a black band (row background) |
-| `![alt](x.png)` | a "Grafik" page: the picture converted by `core/imageimport.js` |
+| `![alt](x.png)` | a "Grafik" page: the CEPT example behind the picture, or the picture converted by `core/imageimport.js`, or nothing (see Pictures) |
 | link to another chapter | the text followed by `*19835#`; other links are dropped |
 | `[^n]` | `[n]` in cyan; the definitions go to the "Quellen" pages, URLs broken after `/`, `.`, `-`, `?`, `&`, `=` |
 
-A picture is converted three ways (mosaic with adaptive colors and Atkinson dithering, 12 x 10 x 1
-DRCS, 6 x 10 x 16 DRCS with merging) and the one with the best mix of error and size is kept; the
-tool prints the choice per page. The caption is the alt text, at most three lines.
+## Pictures
+
+The rule: what is not recognizable in CEPT is left out. The illustrations of the format chapters
+are themselves renders of a few CEPT bytes (text, mosaic grids, layers), and converting a
+picture of text to mosaics again destroys it. So each picture gets one of three outcomes, decided
+in `tools/docs-to-btx/build.mjs` (`planPicture`) from the `pictures` policy of the site in
+`tools/docs-to-btx/sites.mjs`:
+
+1. **Native example.** If the picture is listed in `docs/images/format/examples.mjs` (the same
+   file renders the PNGs, `make-images.mjs`), the Btx page shows the example itself: the bytes
+   are decoded with `core/decode.js` and the cropped cells (the picture's `rows` and `cols`) are
+   copied 1:1 into the picture area, with the custom characters, color map entries and DCLUTs
+   they need. The picture band gets the background rows of the example. `scale` is ignored (a
+   decoder shows the example at its native size), the grid is not drawn, and a flash example is
+   live. Side-by-side inputs share a page while their colors, DCLUTs and custom characters agree
+   and they fit in 40 columns (`serial-vs-parallel`); otherwise each input gets its own page
+   with its own caption (`color-redefine`, `drcs-color`). An example taller than the picture
+   area (`overview`) is the page itself, without the frame. If an example clashes with the
+   frame (it redefines a color the page uses) the picture goes to rule 2.
+2. **Reviewed conversion.** Any other picture (an oracle comparison, a photo, a diagram) is
+   converted only when its entry in `verdicts` says `keep: true`. Each entry has a one-line
+   reason; someone looked at the resulting page. A conversion is tried three ways (mosaic with
+   adaptive colors and Atkinson dithering, 12 x 10 x 1 DRCS, 6 x 10 x 16 DRCS with merging) and
+   the one with the best mix of error and size is kept; the tool prints the choice per page.
+   The caption is the alt text, at most three lines.
+3. **Left out.** An entry with `keep: false` drops the page (the tool prints each dropped
+   picture with its reason). A picture without an entry is converted once and kept only when the
+   error is at most `maxError` (2); it still gets a warning until someone reviews it and adds a
+   verdict, so unreviewed garbage never appears.
+
+`tests/unit/docs-to-btx.test.js` checks that every picture of the chapters has an example or a
+verdict, that every converted page is on the allowlist, and that each native page is pixel for
+pixel the example. Pages with native examples also look the same in the XCept reference decoder
+(`node tools/oracle/render.mjs`).
 
 Characters Btx cannot show are replaced (arrows by `->`, curly quotes by plain ones, the rest as
 in `core/text.js`) and listed when the tool runs.
@@ -128,6 +159,8 @@ or the photos see `docs/images/history/README.md`; `npm run history:graphics` fe
 | `tools/docs-to-btx/wrap.mjs` | styled words, wrapping, German hyphenation |
 | `tools/docs-to-btx/layout.mjs` | lists, tables, code to lines; pagination |
 | `tools/docs-to-btx/build.mjs` | page numbers, menus, index, picture pages |
+| `tools/docs-to-btx/pictures.mjs` | CEPT examples copied onto picture pages |
+| `docs/images/format/examples.mjs` | the CEPT examples behind the pictures (PNGs and Btx pages) |
 | `tools/docs-to-btx/output.mjs` | the files and the contact sheet |
 | `tools/docs-to-btx/history-site.mjs` | Leitseite, map, timeline, photos and credits of the history site |
 | `tools/history-graphics/` | map renderer, photo fetcher, mosaic canvas, places and image list |

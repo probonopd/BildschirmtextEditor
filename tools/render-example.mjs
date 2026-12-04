@@ -68,7 +68,7 @@ export function parseHex(text) {
  * @param {number} max
  * @returns {[number, number]} 0-based half-open
  */
-function parseRange(range, max) {
+export function parseRange(range, max) {
   if (!range) {
     return [0, max];
   }
@@ -118,6 +118,31 @@ export function renderStream(bytes, o) {
   return { width: w, height: h, rgba };
 }
 
+/**
+ * Place pictures next to each other on a background.
+ *
+ * @param {{width: number, height: number, rgba: Uint8ClampedArray}[]} pics
+ * @param {number} gap pixels between pictures
+ * @param {number[]} bgRgb
+ * @returns {{width: number, height: number, rgba: Uint8Array}}
+ */
+export function placeSideBySide(pics, gap, bgRgb) {
+  const width = pics.reduce((s, p) => s + p.width, 0) + gap * (pics.length - 1);
+  const height = Math.max(...pics.map((p) => p.height));
+  const out = new Uint8Array(width * height * 4);
+  for (let i = 0; i < width * height; i++) {
+    out.set([bgRgb[0], bgRgb[1], bgRgb[2], 255], i * 4);
+  }
+  let x0 = 0;
+  for (const p of pics) {
+    for (let y = 0; y < p.height; y++) {
+      out.set(p.rgba.subarray(y * p.width * 4, (y + 1) * p.width * 4), (y * width + x0) * 4);
+    }
+    x0 += p.width + gap;
+  }
+  return { width, height, rgba: out };
+}
+
 function main() {
   const args = process.argv.slice(2);
   /** @type {Record<string, string | boolean>} */
@@ -165,20 +190,8 @@ function main() {
     time: times[Math.min(n, times.length - 1)] ?? 0,
   }));
 
-  const width = pics.reduce((s, p) => s + p.width, 0) + gap * (pics.length - 1);
-  const height = Math.max(...pics.map((p) => p.height));
-  const out = new Uint8Array(width * height * 4);
-  for (let i = 0; i < width * height; i++) {
-    out.set([bgRgb[0], bgRgb[1], bgRgb[2], 255], i * 4);
-  }
-  let x0 = 0;
-  for (const p of pics) {
-    for (let y = 0; y < p.height; y++) {
-      out.set(p.rgba.subarray(y * p.width * 4, (y + 1) * p.width * 4), (y * width + x0) * 4);
-    }
-    x0 += p.width + gap;
-  }
-  writeFileSync(String(opt['--out']), encodePng(width, height, out));
+  const out = placeSideBySide(pics, gap, bgRgb);
+  writeFileSync(String(opt['--out']), encodePng(out.width, out.height, out.rgba));
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

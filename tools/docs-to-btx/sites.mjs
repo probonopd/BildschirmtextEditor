@@ -12,8 +12,26 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { historySite } from './history-site.mjs';
+import { EXAMPLES } from '../../docs/images/format/examples.mjs';
 
 /** @typedef {import('./build.mjs').SiteConfig} SiteConfig */
+
+/**
+ * Verdicts for the pictures of docs/learn/format that are not CEPT examples (those are shown
+ * as the example itself, see tools/docs-to-btx/pictures.mjs). Each was looked at on its
+ * Btx page; a picture that is not listed is converted and dropped when the conversion
+ * error is above `maxError` (2; the pictures below that were all recognizable, those above
+ * were not). Reason per picture in one line.
+ *
+ * @type {Record<string, {keep: boolean, reason: string}>}
+ */
+const FORMAT_PICTURES = {
+  'xcept-serial-csi-flash.png': { keep: true, reason: 'two lines of "ab cd", clearly readable in text DRCS' },
+  'xcept-color-cap.png': { keep: true, reason: 'flat color areas (white, light gray, red) survive the conversion' },
+  'xcept-repeat-shifted.png': { keep: false, reason: 'the four mosaics and the three letters of the picture turn into white blocks' },
+  'xcept-baked-colors.png': { keep: false, reason: 'small yellow text on black turns into brown specks' },
+  'real-page.png': { keep: false, reason: 'a page full of small text turns into blurred bars' },
+};
 
 /**
  * @param {string} root repository root
@@ -35,6 +53,7 @@ export function sites(root) {
         contactSheet: 'docs/images/btx-docs-overview.png',
         lang: 'de',
         hyphenate: false,
+        pictures: { examples: EXAMPLES, verdicts: FORMAT_PICTURES, maxError: 2 },
       },
       enabled: true,
     },

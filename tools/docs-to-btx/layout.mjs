@@ -47,6 +47,12 @@ import { LAYOUT } from '../../core/templates.js';
  * @property {'graphic'} kind
  * @property {string} alt
  * @property {string} src
+ * @property {NativePicture} [native] show a CEPT example instead of converting the picture (pictures.mjs)
+ *
+ * @typedef {object} NativePicture
+ * @property {import('../../docs/images/format/examples.mjs').Example} example
+ * @property {number[]} group the inputs of the example this page shows
+ * @property {boolean} page the example is a whole page of its own, without the frame
  */
 
 /**
