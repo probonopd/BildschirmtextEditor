@@ -53,6 +53,7 @@ import { lookup } from '../core/catalog.js';
  * @property {import('../core/types').Project | null} project the open project (several linked pages), or null
  * @property {number} projectRev bumped when anything in the project changed
  * @property {string | null} currentPage id of the page being edited in the project
+ * @property {import('./page-links.js').Hotspot[]} hotspots clickable page numbers and menu entries of the shown page (Browse and View with a project)
  * @property {boolean} dragging a tool stroke is in progress (panels must not scroll around)
  */
 
@@ -78,6 +79,7 @@ export const INITIAL_STATE = {
   project: null,
   projectRev: 0,
   currentPage: null,
+  hotspots: [],
   dragging: false,
 };
 

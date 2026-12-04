@@ -12,9 +12,10 @@
  */
 
 import {
-  createProject, addPage, removePage, renamePage, projectToJson, projectFromJson, nextSubPage,
+  createProject, addPage, removePage, renamePage, projectToJson, projectFromJson, nextSubPage, resolveTarget,
 } from '../../core/project.js';
 import { t } from '../i18n.js';
+import { findHotspots } from '../page-links.js';
 import { zipStore } from '../../core/io/zip.js';
 import { exportProject } from '../../core/io/serverexport.js';
 import { importServerZip } from '../../core/io/serverimport.js';
@@ -106,8 +107,45 @@ export function createProjectController(app, session) {
       throw new Error(t('project.error.noPage', { id }));
     }
     session.open(page.doc, id);
-    app.set({ currentPage: id });
+    app.set({ currentPage: id, hotspots: findHotspots(page.doc, page.doc.meta.links) });
   }
+
+  /** Pages left by clicking in View mode, so that "*#" can go back as on a terminal. */
+  /** @type {string[]} */
+  const viewHistory = [];
+
+  // In View mode a click on a page number or menu entry opens that page of the project,
+  // the way the keys would have on a decoder (Browse mode handles its own clicks).
+  document.addEventListener('btx-hotspot', (e) => {
+    const { keys, mode } = /** @type {CustomEvent<{keys: string[], mode: string}>} */ (e).detail;
+    const current = app.get().currentPage;
+    if (mode !== 'view' || !project || !current) {
+      return;
+    }
+    const links = project.pages[current]?.doc.meta.links ?? {};
+    const typed = keys.join('');
+    /** @type {string | null} */
+    let target = null;
+    if (typed === '*#') {
+      target = viewHistory.pop() ?? null;
+      if (target && project.pages[target]) {
+        select(target);
+      }
+      return;
+    }
+    if (typed.startsWith('*') && typed.endsWith('#')) {
+      target = resolveTarget(typed.slice(1, -1));
+    } else if (typed === '#') {
+      target = links['#'] ? resolveTarget(links['#']) : nextSubPage(current);
+    } else {
+      const key = typed.replace(/#$/, '');
+      target = links[key] ? resolveTarget(links[key]) : null;
+    }
+    if (target && project.pages[target]) {
+      viewHistory.push(current);
+      select(target);
+    }
+  });
 
   /**
    * @param {Project} next

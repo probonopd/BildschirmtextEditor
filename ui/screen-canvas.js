@@ -14,6 +14,7 @@ import { el } from './dom.js';
 import { t } from './i18n.js';
 import { viewState, displayState } from './model.js';
 import { computeHighlight, cellKey } from './highlight.js';
+import { hotspotAt } from './page-links.js';
 
 /** @typedef {import('./model.js').AppState} AppState */
 /** @typedef {ReturnType<typeof import('./store.js').createStore<AppState>>} Store */
@@ -232,12 +233,34 @@ export function createPageView(root, store) {
     return [r, c];
   }
 
+  /**
+   * The clickable spot under the mouse, in the modes where the page is read rather than
+   * edited.
+   *
+   * @param {MouseEvent} e
+   */
+  function hotspotUnder(e) {
+    const app = store.get();
+    if (app.mode !== 'browse' && app.mode !== 'view') {
+      return null;
+    }
+    const cell = cellAt(e);
+    return cell ? hotspotAt(app.hotspots, cell[0], cell[1]) : null;
+  }
+
   stage.addEventListener('pointermove', (e) => {
     const cell = cellAt(e);
     store.set({ hoverCell: cell ? toOrigin(cell) : null });
+    stage.style.cursor = hotspotUnder(e) ? 'pointer' : '';
   });
   stage.addEventListener('pointerleave', () => store.set({ hoverCell: null }));
   stage.addEventListener('click', (e) => {
+    const spot = hotspotUnder(e);
+    if (spot) {
+      // Browse mode and the project view type the keys (ui/browse.js, ui/editor/project.js).
+      document.dispatchEvent(new CustomEvent('btx-hotspot', { detail: { keys: spot.keys, mode: store.get().mode } }));
+      return;
+    }
     if (store.get().mode !== 'view') {
       // In the editing modes the tools own the mouse (ui/editor/tools.js).
       return;
