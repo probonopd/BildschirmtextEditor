@@ -68,7 +68,7 @@ export function icon(name) {
  * @param {ParentNode} root
  */
 export function decorateModes(root) {
-  for (const name of /** @type {const} */ (['view', 'edit', 'browse', 'bytes'])) {
+  for (const name of /** @type {const} */ (['browse', 'view', 'edit', 'bytes'])) {
     root.querySelector(`#mode-${name}`)?.prepend(icon(name));
   }
 }

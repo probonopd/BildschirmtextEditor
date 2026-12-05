@@ -325,7 +325,7 @@ async function main() {
 
   // Modes
   /** @type {[string, 'view' | 'edit' | 'bytes' | 'browse'][]} */
-  const modes = [['#mode-view', 'view'], ['#mode-edit', 'edit'], ['#mode-browse', 'browse'], ['#mode-bytes', 'bytes']];
+  const modes = [['#mode-browse', 'browse'], ['#mode-view', 'view'], ['#mode-edit', 'edit'], ['#mode-bytes', 'bytes']];
   for (const [selector, mode] of modes) {
     $(selector).addEventListener('click', () => editor.setMode(mode));
   }
