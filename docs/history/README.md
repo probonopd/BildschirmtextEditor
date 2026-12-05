@@ -19,6 +19,8 @@ English translation: [docs/history/en/](en/README.md).
 9. [Niedergang und T-Online](09-niedergang-und-t-online.md): Prognosen, Datex-J, Abschaltung
 10. [Die Wiederbelebung](10-wiederbelebung.md): XCept aus Erlangen, GitHub-Projekt, 36C3, FOSDEM 2025
 
+Ergänzung: [Btx im ICE und Inhouse-Btx](inhouse-btx-ice.md): Fahrgastinformation im InterCityExperimental und ICE 1, zwischengespeicherte Btx-Seiten im Zug, private Btx-Systeme von Unternehmen
+
 Register und Materialien: [Personen](personen.md), [Orte mit Koordinaten](orte.md), [Zeitleiste](zeitleiste.md), [Bildkandidaten](bilder.md).
 
 ## So lesen
