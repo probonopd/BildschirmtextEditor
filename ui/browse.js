@@ -16,6 +16,7 @@ import { t } from './i18n.js';
 import { createBrowser, pressKey, browseFrame } from './browse-model.js';
 import { resolveTarget } from '../core/project.js';
 import { icon } from './icons.js';
+import { BIT_RATES } from './stepper.js';
 import { encode, to4 } from '../core/encoder.js';
 import { TRANSPARENT } from '../core/terminal.js';
 import { decode, decodeWithSnapshots } from '../core/decode.js';
@@ -25,26 +26,37 @@ import { findHotspots } from './page-links.js';
 /**
  * A Btx line delivered 1200 bit/s to the subscriber, and each byte took 10 bits on the line
  * (start bit, 8 data bits, stop bit), so a page arrived at 120 bytes per second and built up
- * visibly. Browse mode replays that by decoding a growing prefix of the page's real bytes.
+ * visibly. Browse mode replays that by decoding a growing prefix of the page's real bytes, at
+ * the line speed chosen in the top bar (the same speeds as Abspielen), or at once.
  */
-export const BYTES_PER_SECOND = 1200 / 10;
+const BITS_PER_BYTE = 10;
+/** The Btx line, used until the reader chooses another speed. */
+const DEFAULT_BIT_RATE = 1200;
+/** "At once": no transfer is replayed. */
+const INSTANT = 0;
 
-/** localStorage key of the "play at 1200 bit/s" choice. */
-const SPEED_KEY = 'btx.browse.realSpeed';
+/** localStorage key of the chosen line speed in bit/s (0: at once). */
+const SPEED_KEY = 'btx.browse.bitRate';
+/** The earlier on/off choice; "off" meant at once. */
+const OLD_SPEED_KEY = 'btx.browse.realSpeed';
 
-/** @returns {boolean} */
+/** @returns {number} bit/s, or INSTANT */
 function loadSpeedChoice() {
   try {
-    return localStorage.getItem(SPEED_KEY) !== 'off';
+    const saved = localStorage.getItem(SPEED_KEY);
+    if (saved !== null && (Number(saved) === INSTANT || BIT_RATES.includes(Number(saved)))) {
+      return Number(saved);
+    }
+    return localStorage.getItem(OLD_SPEED_KEY) === 'off' ? INSTANT : DEFAULT_BIT_RATE;
   } catch {
-    return true;
+    return DEFAULT_BIT_RATE;
   }
 }
 
-/** @param {boolean} on */
-function saveSpeedChoice(on) {
+/** @param {number} rate */
+function saveSpeedChoice(rate) {
   try {
-    localStorage.setItem(SPEED_KEY, on ? 'on' : 'off');
+    localStorage.setItem(SPEED_KEY, String(rate));
   } catch {
     // Without storage the choice simply does not survive a reload.
   }
@@ -70,12 +82,20 @@ export function createBrowse(root, app, pageView, restoreEditor, corpus, openPag
   const screen = el('div', { class: 'browse-info' });
   const keypad = el('div', { class: 'keypad' });
   const links = el('div', { class: 'browse-links' });
-  const speed = /** @type {HTMLInputElement} */ (el('input', { type: 'checkbox' }));
-  speed.checked = loadSpeedChoice();
+  let bitRate = loadSpeedChoice();
+  const speed = /** @type {HTMLSelectElement} */ (el('select', { 'aria-label': t('project.browse.speed'), class: 'speed' },
+    el('option', { value: String(INSTANT), text: t('project.browse.speed.instant'), selected: bitRate === INSTANT }),
+    ...BIT_RATES.map((rate) => el('option', { value: String(rate), text: t('viewer.stepper.rate', { rate }), selected: rate === bitRate }))));
   speed.addEventListener('change', () => {
-    saveSpeedChoice(speed.checked);
-    if (!speed.checked) {
+    const before = bitRate;
+    bitRate = Number(speed.value);
+    saveSpeedChoice(bitRate);
+    if (bitRate === INSTANT) {
       finishTransfer();
+    } else if (transfer && before !== INSTANT) {
+      // Keep what has arrived so far and go on at the new speed from there.
+      const arrived = ((performance.now() - transfer.start) / 1000) * (before / BITS_PER_BYTE);
+      transfer.start = performance.now() - (arrived / (bitRate / BITS_PER_BYTE)) * 1000;
     }
   });
   const fullscreen = el('button', {
@@ -83,7 +103,7 @@ export function createBrowse(root, app, pageView, restoreEditor, corpus, openPag
     title: t('project.browse.fullscreen.title'), onclick: () => pageView.toggleFullscreen(),
   }, icon('fullscreen'), el('span', { text: t('project.browse.fullscreen') }));
   actions.append(
-    el('label', { class: 'btn check browse-only', title: t('project.browse.speed.title') }, speed, icon('modem'), el('span', { text: t('project.browse.speed') })),
+    el('label', { class: 'btn check browse-only', title: t('project.browse.speed.title') }, icon('modem'), el('span', { text: t('project.browse.speed') }), speed),
     fullscreen);
   root.append(keypad, screen, links, el('p', { class: 'hint', text: t('project.browse.hint') }));
 
@@ -119,7 +139,7 @@ export function createBrowse(root, app, pageView, restoreEditor, corpus, openPag
     }
     const doc = browseFrame(browser);
     app.set({ hotspots: findHotspots(doc, browser.project.pages[browser.id].doc.meta.links) });
-    if (speed.checked && browser.id !== shownPageId) {
+    if (bitRate !== INSTANT && browser.id !== shownPageId) {
       startTransfer(browser.id, doc);
     } else if (transfer) {
       // Typing during a transfer changes only the input line; keep the transfer running on
@@ -178,7 +198,7 @@ export function createBrowse(root, app, pageView, restoreEditor, corpus, openPag
       if (!transfer) {
         return;
       }
-      const arrived = Math.floor(((performance.now() - transfer.start) / 1000) * BYTES_PER_SECOND);
+      const arrived = Math.floor(((performance.now() - transfer.start) / 1000) * (bitRate / BITS_PER_BYTE));
       const { tokens, stateAt } = transfer.decoded;
       // A token takes effect when its last byte has arrived.
       let k = 0;

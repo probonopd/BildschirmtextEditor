@@ -213,8 +213,9 @@ export default {
   'project.image.msg.unknownMode': 'Unbekannte Darstellung beim Import: {mode}.',
   'project.image.msg.noFit': 'Der Bereich {cols} x {rows} ab Spalte {col}, Zeile {row} passt nicht auf die Seite.',
 
-  'project.browse.speed': 'Mit 1200 bit/s übertragen',
-  'project.browse.speed.title': 'Seiten kommen so schnell wie über eine Btx-Leitung der 1980er Jahre, 120 Bytes pro Sekunde, und bauen sich wie damals auf dem Bildschirm auf. Ausschalten, um Seiten sofort anzuzeigen.',
+  'project.browse.speed': 'Übertragung',
+  'project.browse.speed.instant': 'sofort',
+  'project.browse.speed.title': 'Seiten kommen so schnell wie über eine Leitung mit der gewählten Geschwindigkeit; die Btx-Leitung der 1980er Jahre hatte 1200 bit/s, 120 Byte pro Sekunde. "sofort" zeigt Seiten ohne Übertragung.',
   'project.browse.hint': 'Wie am Btx-Terminal eingeben: eine Zahl für eine Menüauswahl, *Seitennummer# für eine beliebige Seite, # für die Folgeseite, *# zurück. Kopf- und Eingabezeile zeichnet das System, wie es der Server tat.',
   'project.browse.key': 'Taste {key}',
   'project.browse.back': '*#  zurück',

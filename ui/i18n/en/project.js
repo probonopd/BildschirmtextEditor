@@ -213,8 +213,9 @@ export default {
   'project.image.msg.unknownMode': 'Unknown import mode {mode}.',
   'project.image.msg.noFit': 'The target {cols} x {rows} at column {col}, row {row} does not fit on the page.',
 
-  'project.browse.speed': 'Transmit at 1200 bit/s',
-  'project.browse.speed.title': 'Pages arrive at the speed of a 1980s Btx line, 120 bytes per second, and build up on the screen as they did then. Switch off to show pages at once.',
+  'project.browse.speed': 'Transmission',
+  'project.browse.speed.instant': 'instant',
+  'project.browse.speed.title': 'Pages arrive as fast as over a line of the chosen speed; the Btx line of the 1980s had 1200 bit/s, 120 bytes per second. "instant" shows pages without a transfer.',
   'project.browse.hint': 'Type like on a terminal: a number for a menu choice, *page number# for any page, # for the next page, *# to go back. The header and input line are drawn by the system, as the server did.',
   'project.browse.key': 'Key {key}',
   'project.browse.back': '*#  back',
