@@ -92,6 +92,7 @@ export function createPageView(root, store) {
       crt = createCrtView(crtCanvas, { preset, strength });
     }
     if (want && crt) {
+      crt.setFrameless(document.fullscreenElement === stage);
       crt.setPreset(preset, strength);
     }
     if (want !== crtActive) {

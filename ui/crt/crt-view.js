@@ -28,6 +28,7 @@ const SRC_H = 240;
  * @property {'webgl' | '2d'} backend
  * @property {(rgba: Uint8ClampedArray) => void} setSource the page changed
  * @property {(presetId: string, strength: number) => void} setPreset strength is 0..1
+ * @property {(on: boolean) => void} setFrameless draw no housing around the glass (full screen)
  * @property {(clientX: number, clientY: number) => {u: number, v: number} | null} pointToPage
  *   position on the page (0..1) under a mouse position, null outside the picture
  * @property {() => void} redraw
@@ -67,6 +68,9 @@ class ViewBase {
   constructor(canvas, preset, strength) {
     this.canvas = canvas;
     this.presetId = preset;
+    /** Full screen draws no housing around the glass (setFrameless). */
+    /** @type {boolean} */
+    this.frameless = false;
     this.strength = strength;
     /** @type {Uint8ClampedArray | null} */
     this.rgba = null;
@@ -93,12 +97,31 @@ class ViewBase {
 
   /** @returns {import('./crt-math.js').CrtParams | null} null means the plain picture */
   effective() {
-    const p = resolveParams(this.presetId, this.strength);
+    let p = resolveParams(this.presetId, this.strength);
+    if (p && this.frameless) {
+      // Full screen: the monitor's housing would only take space from the picture.
+      p = { ...p, bezel: 0 };
+    }
     if (p && this.reduced?.matches) {
       // Motion sickness and photosensitivity: keep the still look, drop everything that moves.
       return { ...p, flicker: 0, noise: 0, jitter: 0, persistence: 0 };
     }
     return p;
+  }
+
+  /**
+   * Draw the glass without the surrounding housing, as in full screen.
+   *
+   * @param {boolean} on
+   */
+  setFrameless(on) {
+    if (this.frameless === on) {
+      return;
+    }
+    this.frameless = on;
+    this.params = this.effective();
+    this.paramsChanged();
+    this.wake();
   }
 
   syncSize() {

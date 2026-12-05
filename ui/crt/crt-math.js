@@ -196,7 +196,7 @@ export const PRESETS = [
   {
     id: 'rgb-monitor', labelKey: 'display.preset.rgbMonitor',
     params: {
-      ...NEUTRAL, curvature: 0.05, corner: 0.035, aberration: 0.002, scanlines: 0.75,
+      ...NEUTRAL, curvature: 0.017, corner: 0.035, aberration: 0.002, scanlines: 0.75,
       beamMin: 0.26, beamMax: 0.42, mask: 1, maskStrength: 0.3, bloom: 0.25, noise: 0.008,
       vignette: 0.25, gloss: 0.03, brightness: 1.06,
     },
@@ -204,7 +204,7 @@ export const PRESETS = [
   {
     id: 'tv-scart', labelKey: 'display.preset.tvScart',
     params: {
-      ...NEUTRAL, persistence: 0.35, curvature: 0.07, corner: 0.06, aberration: 0.003,
+      ...NEUTRAL, persistence: 0.35, curvature: 0.023, corner: 0.06, aberration: 0.003,
       scanlines: 0.8, beamMin: 0.27, beamMax: 0.44, mask: 2, maskStrength: 0.35, bloom: 0.4,
       noise: 0.015, flicker: 0.012, vignette: 0.35, bezel: 0.045, gloss: 0.07, brightness: 1.1,
     },
@@ -213,7 +213,7 @@ export const PRESETS = [
     id: 'tv-composite', labelKey: 'display.preset.tvComposite',
     params: {
       ...NEUTRAL, signal: 1, chromaSigma: 1.3, lumaSigma: 0.45, persistence: 0.4,
-      curvature: 0.08, corner: 0.06, aberration: 0.004, scanlines: 0.8, beamMin: 0.27,
+      curvature: 0.027, corner: 0.06, aberration: 0.004, scanlines: 0.8, beamMin: 0.27,
       beamMax: 0.45, mask: 2, maskStrength: 0.35, bloom: 0.45, noise: 0.025, flicker: 0.015,
       jitter: 0.12, vignette: 0.38, bezel: 0.045, gloss: 0.07, brightness: 1.1,
     },
@@ -222,7 +222,7 @@ export const PRESETS = [
     id: 'tv-antenna', labelKey: 'display.preset.tvAntenna',
     params: {
       ...NEUTRAL, signal: 2, chromaSigma: 1.7, lumaSigma: 0.6, ghost: 0.2, persistence: 0.45,
-      curvature: 0.09, corner: 0.065, aberration: 0.005, scanlines: 0.75, beamMin: 0.28,
+      curvature: 0.03, corner: 0.065, aberration: 0.005, scanlines: 0.75, beamMin: 0.28,
       beamMax: 0.46, mask: 2, maskStrength: 0.35, bloom: 0.5, noise: 0.1, flicker: 0.03,
       jitter: 0.45, vignette: 0.42, bezel: 0.05, gloss: 0.08, brightness: 1.12,
     },
@@ -231,7 +231,7 @@ export const PRESETS = [
     id: 'tube-monitor', labelKey: 'display.preset.tubeMonitor',
     params: {
       ...NEUTRAL, signal: 1, chromaSigma: 0.8, lumaSigma: 0.35, persistence: 0.7,
-      curvature: 0.16, corner: 0.09, aberration: 0.007, scanlines: 0.9, beamMin: 0.24,
+      curvature: 0.053, corner: 0.09, aberration: 0.007, scanlines: 0.9, beamMin: 0.24,
       beamMax: 0.42, mask: 1, maskStrength: 0.2, bloom: 0.85, noise: 0.04, flicker: 0.05,
       jitter: 0.25, vignette: 0.6, bezel: 0.07, gloss: 0.18, brightness: 1.15,
     },
