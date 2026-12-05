@@ -6,13 +6,13 @@
 
 /**
  * @file The arithmetic of the window layout, kept free of the DOM so it can be tested: how far
- * a splitter may move, what its arrow keys do, how the saved layout is read back, and the
- * limits of the page zoom.
+ * the splitter may move, what its arrow keys do, how the saved layout is read back, which tab
+ * of the inspector a mode starts with, and the limits of the page zoom.
  */
 
 /** Narrowest a side column may get; below this its panels stop being usable. */
 export const MIN_COLUMN = 220;
-/** Space the middle column keeps whatever the side columns do, so the page stays visible. */
+/** Space the page column keeps whatever the inspector does, so the page stays visible. */
 export const MIN_MIDDLE = 360;
 export const KEY_STEP = 16;
 export const KEY_STEP_BIG = 64;
@@ -48,10 +48,53 @@ export function splitterKey(key, shift) {
   }
 }
 
+/** The tabs of the inspector on the right, in the order they are shown. */
+export const INSPECTOR_TABS = /** @type {const} */ (['bytes', 'explain', 'cell', 'decoder']);
+
+/** @typedef {typeof INSPECTOR_TABS[number]} InspectorTab */
+
+/**
+ * @param {unknown} id
+ * @returns {id is InspectorTab}
+ */
+export function isInspectorTab(id) {
+  return INSPECTOR_TABS.includes(/** @type {any} */ (id));
+}
+
+/**
+ * The tab a mode shows until the user picks another: the bytes explain what View shows, while
+ * editing is about the cell under the cursor.
+ *
+ * @param {'browse' | 'view' | 'edit'} mode
+ * @returns {InspectorTab}
+ */
+export function defaultTab(mode) {
+  return mode === 'edit' ? 'cell' : 'bytes';
+}
+
+/**
+ * The tab a key on the tab strip moves to (arrow keys wrap around, Home and End go to the ends).
+ *
+ * @param {InspectorTab} current
+ * @param {string} key
+ * @returns {InspectorTab | null} null for keys that do not move the choice
+ */
+export function tabForKey(current, key) {
+  const at = INSPECTOR_TABS.indexOf(current);
+  const n = INSPECTOR_TABS.length;
+  switch (key) {
+    case 'ArrowRight': return INSPECTOR_TABS[(at + 1) % n];
+    case 'ArrowLeft': return INSPECTOR_TABS[(at + n - 1) % n];
+    case 'Home': return INSPECTOR_TABS[0];
+    case 'End': return INSPECTOR_TABS[n - 1];
+    default: return null;
+  }
+}
+
 /**
  * @typedef {object} ModeLayout
- * @property {number} [edit] width of the editing column in px
- * @property {number} [right] width of the byte column in px
+ * @property {number} [right] width of the inspector column in px
+ * @property {InspectorTab} [tab] the tab of the inspector
  * @property {Record<string, boolean>} [open] panels by key: unfolded or not
  */
 
@@ -80,18 +123,11 @@ export function parseLayout(raw) {
     }
     /** @type {ModeLayout} */
     const layout = {};
-    for (const key of /** @type {const} */ (['edit', 'right'])) {
-      if (typeof m[key] === 'number' && Number.isFinite(m[key]) && m[key] >= MIN_COLUMN && m[key] <= 4000) {
-        layout[key] = Math.round(m[key]);
-      }
+    if (typeof m.right === 'number' && Number.isFinite(m.right) && m.right >= MIN_COLUMN && m.right <= 4000) {
+      layout.right = Math.round(m.right);
     }
-    if (m.open && typeof m.open === 'object') {
-      layout.open = {};
-      for (const [k, v] of Object.entries(m.open)) {
-        if (typeof v === 'boolean') {
-          layout.open[k] = v;
-        }
-      }
+    if (isInspectorTab(m.tab)) {
+      layout.tab = m.tab;
     }
     out[mode] = layout;
   }

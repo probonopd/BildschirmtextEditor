@@ -16,6 +16,8 @@ The viewer shows a BTX page the way a decoder of the time drew it, and lets you 
 
 ## The panels
 
+Beside the page, the right side is one **inspector** with four tabs: **Bytes**, **Explain**, **Cell** and **Decoder**. They share the room, so the page can be large; the arrow keys, Home and End move between the tabs, and the browser remembers the tab you chose separately for View and Edit (View starts with Bytes, Edit with Cell). Under the page, View has the stepper; Edit hides it. Browse shows the page and the keypad only.
+
 ### Page
 
 The 40 x 24 screen, drawn by the same renderer the tests compare against a reference decoder. Toggles above it:
@@ -90,7 +92,7 @@ The editor behaves like a desktop program: the window itself does not scroll (on
 
 The shortcuts are named in the Open and Save menus. They do not apply while a text field has the focus, and digits, `*` and `#` always belong to the page. **Ctrl and the mouse wheel** over the page zoom the page alone (not the browser window). A **right click** on the page opens a small menu: Copy, Paste and Select all in Edit (with the pencil tool the right button draws; hold Shift for the menu), Explain cell and Save as PNG in View, Back `*#` in Browse. **Esc** closes it.
 
-The columns are separated by dividers that can be dragged (or focused and moved with the arrow keys, Shift for bigger steps, Home and End for the limits; a double click resets). Panels fold and unfold with a click on their title. Both, the widths and which panels are open, are remembered in the browser separately for Browse, View and Edit.
+The page and the inspector are separated by a divider that can be dragged (or focused and moved with the arrow keys, Shift for bigger steps, Home and End for the limits; a double click resets). Panels fold and unfold with a click on their title. Both, the widths and which panels are open, are remembered in the browser separately for Browse, View and Edit.
 
 ## Install and offline use
 

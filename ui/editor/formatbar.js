@@ -9,7 +9,8 @@
  * where what is written is chosen: text and background color, size, flash, lined, invert,
  * conceal, box and character set. It shows the attributes of the editor state (which follow
  * the text cursor) and changes them through applyFormat(), so a selection is formatted in
- * one step and the Characters panel follows the character set.
+ * one step and the characters popover follows the character set. The color popover also leads
+ * to the editor of the color table, and the character set control to the grid of its characters.
  */
 
 import { el } from '../dom.js';
@@ -48,8 +49,10 @@ const FLASHES = [
  *
  * @param {Session} session
  * @param {{label: string, getCurrent: () => number, onPick: (index: number) => void,
- *   inside: () => Node, onOpen?: () => void, onClose?: (refocus: boolean) => void}} o
- *   `inside` is the element whose pointer events must not count as clicks outside.
+ *   inside: () => Node, onOpen?: () => void, onClose?: (refocus: boolean) => void,
+ *   footer?: {label: string, run: () => void}}} o
+ *   `inside` is the element whose pointer events must not count as clicks outside; `footer`
+ *   is a button below the colors.
  * @returns {{node: HTMLElement, open: () => void, close: (refocus: boolean) => void, isOpen: () => boolean, refresh: () => void}}
  */
 export function createColorPopover(session, o) {
@@ -64,6 +67,13 @@ export function createColorPopover(session, o) {
     });
     swatches.push(sw);
     pop.append(sw);
+  }
+  const footer = o.footer;
+  if (footer) {
+    pop.append(el('button', { class: 'btn small color-pop-footer', type: 'button', text: footer.label, onclick: () => {
+      close(false);
+      footer.run();
+    } }));
   }
 
   /** @param {boolean} refocus */
@@ -122,14 +132,24 @@ export function createColorPopover(session, o) {
 }
 
 /**
+ * What the format bar opens besides its own popovers; the editor owns them, so that only one
+ * is open at a time.
+ *
+ * @typedef {object} BarPanels
+ * @property {(anchor: HTMLElement) => void} editColors open the editor of the color table at a button
+ * @property {(anchor: HTMLElement) => void} toggleCharacters open or close the grid of characters at a button
+ */
+
+/**
  * A swatch button that opens a popover with the color map, like a word processor's text
  * color button.
  *
  * @param {Session} session
  * @param {'fg' | 'bg'} key
+ * @param {BarPanels} panels
  * @returns {{node: HTMLElement, refresh: () => void}}
  */
-function colorControl(session, key) {
+function colorControl(session, key, panels) {
   const ed = session.ed;
   const chip = el('span', { class: 'swatch big' });
   const button = /** @type {HTMLButtonElement} */ (el('button', {
@@ -145,6 +165,7 @@ function colorControl(session, key) {
     getCurrent: () => ed.get()[key],
     onPick: (i) => applyFormat(session, { [key]: i }),
     inside: () => node,
+    footer: { label: t('editor.bar.editColors'), run: () => panels.editColors(button) },
     onOpen: () => button.setAttribute('aria-expanded', 'true'),
     onClose: (refocus) => {
       button.setAttribute('aria-expanded', 'false');
@@ -172,12 +193,13 @@ function colorControl(session, key) {
 
 /**
  * @param {Session} session
+ * @param {BarPanels} panels
  * @returns {HTMLElement} the group to put into the toolbar
  */
-export function createFormatBar(session) {
+export function createFormatBar(session, panels) {
   const ed = session.ed;
-  const fg = colorControl(session, 'fg');
-  const bg = colorControl(session, 'bg');
+  const fg = colorControl(session, 'fg', panels);
+  const bg = colorControl(session, 'bg', panels);
 
   const size = /** @type {HTMLSelectElement} */ (el('select', { 'aria-label': t('editor.bar.size'), title: t('editor.bar.size') },
     ...SIZES.map((s) => el('option', { value: s.value, text: t(s.labelKey), title: t(s.tipKey) }))));
@@ -202,15 +224,19 @@ export function createFormatBar(session) {
   const charset = /** @type {HTMLSelectElement} */ (el('select', { 'aria-label': t('editor.bar.charset'), title: t('editor.bar.charsetTitle') },
     ...CHARSETS.map((id) => el('option', { value: id, text: t(`editor.picker.tab.${id}`), title: t(`editor.picker.tab.${id}.tip`) }))));
   charset.addEventListener('change', () => {
-    // A custom set without characters has no glyph to select; the panel then offers "+".
+    // A custom set without characters has no glyph to select; the grid then offers "+".
     const glyph = firstGlyphOf(session.doc, charset.value);
     ed.set(glyph ? { glyph, charset: charset.value } : { charset: charset.value });
   });
 
+  const chars = /** @type {HTMLButtonElement} */ (el('button', { class: 'btn', type: 'button', title: t('editor.bar.charsTitle'), 'aria-haspopup': 'dialog', 'aria-expanded': 'false' },
+    el('span', { text: t('editor.bar.chars') }), el('span', { class: 'caret', 'aria-hidden': 'true' })));
+  chars.addEventListener('click', () => panels.toggleCharacters(chars));
+
   const group = el('div', { class: 'tool-group format-bar', role: 'toolbar', 'aria-label': t('editor.bar.aria') },
     fg.node, bg.node, size,
     flashToggle, flashMenu, ...styleButtons.values(),
-    charset);
+    charset, chars);
 
   function refresh() {
     const e = ed.get();

@@ -29,16 +29,6 @@ export default {
   'project.new.error.name': 'Please name the project.',
   'project.new.error.base': 'The provider number must consist of digits only.',
 
-  'project.empty.hint': 'You are editing a single page. A project is a Btx offering: many pages under one provider number that link to each other.',
-  'project.btn.new': 'New project...',
-  'project.btn.fromPage': 'Project from this page...',
-  'project.btn.fromPage.title': 'Use the page being edited as the start page of a new project',
-  'project.btn.open': 'Open project...',
-  'project.btn.importZip': 'Import server ZIP...',
-  'project.btn.importZip.title': 'Read a bildschirmtext server data directory as a project',
-  'project.opened': 'Opened {name}',
-  'project.imported': 'Imported {name}',
-  'project.importWarnings': 'Import warnings: {warnings}',
 
   'project.pages': 'Pages',
   'project.chip.start': 'start',
@@ -87,10 +77,6 @@ export default {
   'project.problems.summary.none': 'Project problems (none)',
   'project.problems.none': 'No problems found.',
 
-  'project.btn.save': 'Save project',
-  'project.btn.save.title': 'Download the project as .btxproject.json',
-  'project.btn.exportZip': 'Export server ZIP',
-  'project.btn.exportZip.title': 'The data directory for the bildschirmtext server, as one ZIP',
   'project.btn.close': 'Close project',
   'project.btn.close.title': 'Keep editing the current page as a single page',
 

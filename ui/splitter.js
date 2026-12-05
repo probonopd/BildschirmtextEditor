@@ -5,17 +5,19 @@
  */
 
 /**
- * @file Draggable dividers between the columns, and the memory of the layout: column widths
- * and which panels are unfolded are kept per mode, because each mode shows different columns
- * and wants different room.
+ * @file The draggable divider between the page and the inspector, and the memory of the
+ * layout: the inspector's width and its tab are kept per mode, because each mode wants
+ * different room.
  */
 
 import { el } from './dom.js';
 import { t } from './i18n.js';
-import { clampColumn, splitterKey, parseLayout, MIN_COLUMN, MIN_MIDDLE } from './layout-math.js';
+import { clampColumn, splitterKey, parseLayout, defaultTab, MIN_COLUMN, MIN_MIDDLE } from './layout-math.js';
+import { createInspectorTabs } from './inspector-tabs.js';
 
 const STORAGE_KEY = 'btx-editor:layout';
 const GAP = 12;
+const CSS_VAR = '--w-right';
 
 /** @returns {string | null} */
 function readStorage() {
@@ -38,12 +40,12 @@ function writeStorage(value) {
 /**
  * @param {HTMLElement} main the grid of the columns
  * @param {ReturnType<typeof import('./store.js').createStore<import('./model.js').AppState>>} store
+ * @returns {{selectTab: (id: import('./layout-math.js').InspectorTab) => void}}
  */
 export function createLayoutMemory(main, store) {
   let layout = parseLayout(readStorage());
   /** @type {'browse' | 'view' | 'edit'} */
   let mode = store.get().mode;
-  let restoring = false;
 
   function save() {
     writeStorage(JSON.stringify(layout));
@@ -62,129 +64,82 @@ export function createLayoutMemory(main, store) {
     save();
   }
 
-  const left = /** @type {HTMLElement} */ (main.querySelector('.col-left'));
-  const edit = /** @type {HTMLElement} */ (main.querySelector('.col-edit'));
   const right = /** @type {HTMLElement} */ (main.querySelector('.col-right'));
+  const tabs = createInspectorTabs(/** @type {HTMLElement} */ (main.querySelector('.tab-strip')), (tab) => remember({ tab }));
 
-  /**
-   * One divider. `side` is the column whose width it sets; a divider left of the byte column
-   * grows that column when dragged to the left.
-   *
-   * @param {'edit' | 'right'} side
-   */
-  function makeSplitter(side) {
-    const column = side === 'edit' ? edit : right;
-    const bar = el('div', {
-      class: 'splitter', role: 'separator', tabIndex: 0, 'aria-orientation': 'vertical',
-      'aria-label': t('app.splitter.label'), title: t('app.splitter.title'),
-    });
-    main.append(bar);
-    const cssVar = side === 'edit' ? '--w-edit' : '--w-right';
-    // How much of the row the other columns must keep: the middle one, and the edit column
-    // when the right one is moved (and vice versa).
-    const reserved = () => MIN_MIDDLE + 2 * GAP + (side === 'edit' ? (right.offsetParent ? MIN_COLUMN : 0) : (edit.offsetParent ? edit.offsetWidth : 0));
+  /** The divider; it sets the width of the inspector, so dragging it left widens that. */
+  const bar = el('div', {
+    class: 'splitter', role: 'separator', tabIndex: 0, 'aria-orientation': 'vertical',
+    'aria-label': t('app.splitter.label'), title: t('app.splitter.title'),
+  });
+  main.append(bar);
 
-    /** @param {number} width */
-    function setWidth(width) {
-      const inner = main.clientWidth - 2 * parseFloat(getComputedStyle(main).paddingLeft);
-      const value = clampColumn(width, inner, reserved());
-      main.style.setProperty(cssVar, `${value}px`);
-      bar.setAttribute('aria-valuenow', String(value));
-      place();
-      return value;
-    }
-
-    function place() {
-      const box = column.getBoundingClientRect();
-      const host = main.getBoundingClientRect();
-      bar.hidden = box.width === 0;
-      const edge = side === 'edit' ? box.right : box.left;
-      bar.style.left = `${edge - host.left + main.scrollLeft - (side === 'edit' ? -GAP / 2 : GAP / 2) - 4}px`;
-    }
-
-    /** @param {PointerEvent} e */
-    function onMove(e) {
-      const host = main.getBoundingClientRect();
-      const pad = parseFloat(getComputedStyle(main).paddingLeft);
-      const width = side === 'edit' ? e.clientX - host.left - pad - GAP / 2 : host.right - pad - e.clientX - GAP / 2;
-      remember({ [side]: setWidth(width) });
-    }
-
-    bar.addEventListener('pointerdown', (e) => {
-      e.preventDefault();
-      bar.setPointerCapture(e.pointerId);
-      bar.classList.add('active');
-      document.body.classList.add('resizing');
-      bar.addEventListener('pointermove', onMove);
-    });
-    const end = () => {
-      bar.classList.remove('active');
-      document.body.classList.remove('resizing');
-      bar.removeEventListener('pointermove', onMove);
-    };
-    bar.addEventListener('pointerup', end);
-    bar.addEventListener('pointercancel', end);
-    bar.addEventListener('dblclick', () => {
-      main.style.removeProperty(cssVar);
-      remember({}, [side]);
-      place();
-    });
-    bar.addEventListener('keydown', (e) => {
-      const move = splitterKey(e.key, e.shiftKey);
-      if (move === null) {
-        return;
-      }
-      e.preventDefault();
-      const now = column.getBoundingClientRect().width;
-      // The edit column grows to the right, the byte column to the left.
-      const sign = side === 'edit' ? 1 : -1;
-      const wanted = move === 'min' ? MIN_COLUMN : move === 'max' ? 4000 : now + sign * move;
-      remember({ [side]: setWidth(wanted) });
-    });
-    return { place, setWidth, cssVar };
+  /** @param {number} width */
+  function setWidth(width) {
+    const inner = main.clientWidth - 2 * parseFloat(getComputedStyle(main).paddingLeft);
+    const value = clampColumn(width, inner, MIN_MIDDLE + 2 * GAP);
+    main.style.setProperty(CSS_VAR, `${value}px`);
+    bar.setAttribute('aria-valuenow', String(value));
+    place();
+    return value;
   }
 
-  const splitters = { edit: makeSplitter('edit'), right: makeSplitter('right') };
-
-  function placeAll() {
-    splitters.edit.place();
-    splitters.right.place();
+  function place() {
+    const box = right.getBoundingClientRect();
+    const host = main.getBoundingClientRect();
+    bar.hidden = box.width === 0;
+    bar.style.left = `${box.left - host.left + main.scrollLeft - GAP / 2 - 4}px`;
   }
 
-  /** Apply what was saved for the current mode: widths and unfolded panels. */
+  /** @param {PointerEvent} e */
+  function onMove(e) {
+    const host = main.getBoundingClientRect();
+    const pad = parseFloat(getComputedStyle(main).paddingLeft);
+    remember({ right: setWidth(host.right - pad - e.clientX - GAP / 2) });
+  }
+
+  bar.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    bar.setPointerCapture(e.pointerId);
+    bar.classList.add('active');
+    document.body.classList.add('resizing');
+    bar.addEventListener('pointermove', onMove);
+  });
+  const end = () => {
+    bar.classList.remove('active');
+    document.body.classList.remove('resizing');
+    bar.removeEventListener('pointermove', onMove);
+  };
+  bar.addEventListener('pointerup', end);
+  bar.addEventListener('pointercancel', end);
+  bar.addEventListener('dblclick', () => {
+    main.style.removeProperty(CSS_VAR);
+    remember({}, ['right']);
+    place();
+  });
+  bar.addEventListener('keydown', (e) => {
+    const move = splitterKey(e.key, e.shiftKey);
+    if (move === null) {
+      return;
+    }
+    e.preventDefault();
+    const now = right.getBoundingClientRect().width;
+    // The inspector grows to the left, so the arrow that moves the divider right makes it narrower.
+    const wanted = move === 'min' ? MIN_COLUMN : move === 'max' ? 4000 : now - move;
+    remember({ right: setWidth(wanted) });
+  });
+
+  /** Apply what was saved for the current mode: the width and the tab. */
   function apply() {
-    restoring = true;
     const saved = layout[mode] ?? {};
-    for (const side of /** @type {const} */ (['edit', 'right'])) {
-      if (saved[side]) {
-        splitters[side].setWidth(saved[side]);
-      } else {
-        main.style.removeProperty(splitters[side].cssVar);
-      }
+    if (saved.right) {
+      setWidth(saved.right);
+    } else {
+      main.style.removeProperty(CSS_VAR);
     }
-    for (const d of Array.from(main.querySelectorAll('details'))) {
-      const key = panelKey(d);
-      if (key && saved.open && key in saved.open) {
-        /** @type {HTMLDetailsElement} */ (d).open = saved.open[key];
-      }
-    }
-    restoring = false;
-    placeAll();
+    tabs.select(saved.tab ?? defaultTab(mode), false);
+    place();
   }
-
-  /** @param {Element} d */
-  function panelKey(d) {
-    return d.querySelector('summary [data-i18n]')?.getAttribute('data-i18n') ?? null;
-  }
-
-  // The toggle event does not bubble; the capture phase on the grid still sees it.
-  main.addEventListener('toggle', (e) => {
-    const d = /** @type {HTMLDetailsElement} */ (e.target);
-    const key = restoring || !(d instanceof HTMLDetailsElement) ? null : panelKey(d);
-    if (key) {
-      remember({ open: { ...layout[mode]?.open, [key]: d.open } });
-    }
-  }, true);
 
   store.subscribe((app, prev) => {
     if (app.mode !== prev.mode) {
@@ -192,7 +147,8 @@ export function createLayoutMemory(main, store) {
       apply();
     }
   });
-  new ResizeObserver(placeAll).observe(main);
-  window.addEventListener('resize', placeAll);
+  new ResizeObserver(place).observe(main);
+  window.addEventListener('resize', place);
   apply();
+  return { selectTab: (tab) => tabs.select(tab) };
 }

@@ -160,8 +160,8 @@ main {
   /* The dividers (ui/splitter.js) are placed against the grid. */
   position: relative;
   display: grid;
-  /* --w-right is the width the user dragged the byte column to; unset: the default share. */
-  grid-template-columns: minmax(440px, 1.15fr) var(--w-right, minmax(400px, 1fr));
+  /* --w-right is the width the user dragged the inspector to; unset: a share that leaves the page the room. */
+  grid-template-columns: minmax(440px, 1fr) var(--w-right, minmax(340px, 28%));
   gap: 12px;
   padding: 12px;
 }
@@ -197,10 +197,23 @@ details[open] > summary.panel-head::before { content: "-"; }
 .toggles { display: flex; gap: 6px; flex-wrap: wrap; }
 .toggle { padding: 2px 9px; font-size: 12px; }
 
-.bytes-panel { flex: 1; min-height: 160px; display: flex; flex-direction: column; }
-.explain-panel { flex: 0 0 38%; display: flex; flex-direction: column; }
+/* The inspector: one panel with tabs, so that Bytes, Explain, Cell and Decoder state share the room. */
+.inspector-panel { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.tab-strip { display: flex; gap: 2px; padding: 6px 8px 0; border-bottom: 1px solid var(--line); }
+.tab {
+  font: inherit; color: var(--muted); background: none; cursor: pointer;
+  padding: 5px 12px; border: 1px solid transparent; border-bottom: 0; border-radius: 6px 6px 0 0;
+  margin-bottom: -1px;
+}
+.tab:hover { color: var(--text); }
+.tab[aria-selected="true"] { color: var(--text); font-weight: 600; background: var(--panel); border-color: var(--line); }
+.tab-panel { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.tab-meta { padding: 4px 12px 0; }
+.tab-meta .hint { font-size: 12px; }
 .scroll { overflow: auto; flex: 1; min-height: 0; }
 .bytes-panel .panel-body { padding: 4px 0; }
+/* The stepper plays a stream; editing has no use for it, and the page gets its room. */
+body[data-mode="edit"] .stepper.view-only { display: none; }
 
 .hint, .muted { color: var(--muted); font-size: 13px; margin: 0; }
 
@@ -439,8 +452,7 @@ body[data-mode="view"] .page-stage:fullscreen .tape-bubble:not([hidden]) {
   body { display: block; height: auto; }
   main { display: flex; flex-direction: column; }
   .col-left { overflow: visible; }
-  .bytes-panel { min-height: 320px; max-height: 70vh; }
-  .explain-panel { max-height: none; }
+  .inspector-panel { min-height: 320px; max-height: 70vh; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -451,7 +463,7 @@ body[data-mode="view"] .page-stage:fullscreen .tape-bubble:not([hidden]) {
 /* Chrome is not text: dragging over it must not select labels and buttons as on a web page.
    Text that is read, copied or edited stays selectable. */
 body { user-select: none; -webkit-user-select: none; }
-input, textarea, [contenteditable="true"], #explain, #bytes, #stream-body, #inspector, #state, #problems-body, .boot-notice, dialog p, dialog pre {
+input, textarea, [contenteditable="true"], #explain, #bytes, #stream-body, #inspector, #state, .popover-body, .boot-notice, dialog p, dialog pre {
   user-select: text;
   -webkit-user-select: text;
 }
@@ -514,8 +526,9 @@ body.resizing .page-stage { pointer-events: none; }
 
 .edit-only { display: none; }
 body[data-mode="edit"] .edit-only { display: block; }
+/* A button's own display must not defeat the hidden attribute. */
+[hidden] { display: none !important; }
 body[data-mode="edit"] .toolbar.edit-only { display: flex; }
-body[data-mode="edit"] main { grid-template-columns: var(--w-edit, minmax(300px, 340px)) minmax(420px, 1.1fr) var(--w-right, minmax(360px, 1fr)); }
 
 .banners { display: flex; flex-direction: column; }
 .banner {
@@ -536,10 +549,6 @@ body[data-mode="edit"] main { grid-template-columns: var(--w-edit, minmax(300px,
 .tool-group { display: inline-flex; gap: 4px; flex-wrap: wrap; }
 .tool-message { color: var(--accent); font-size: 13px; margin-left: auto; }
 
-.col-edit { min-height: 0; min-width: 0; overflow-y: auto; flex-direction: column; gap: 12px; padding-right: 2px; }
-.col-edit .panel-head h2 { flex: none; }
-.col-edit details > .panel-body { padding-top: 8px; }
-.col-edit h4 { margin-top: 10px; }
 .row-gap { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 6px 0; }
 .seg-row { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 4px; }
 .toggle-row { display: flex; flex-wrap: wrap; gap: 4px 12px; }
@@ -625,11 +634,6 @@ dialog::backdrop { background: rgba(20, 24, 34, 0.45); }
 .drcs-codes { display: flex; flex-wrap: wrap; gap: 3px; margin: 6px 0; max-height: 96px; overflow: auto; }
 .confirm-dialog p { max-width: 460px; }
 
-@media (max-width: 900px) {
-  body[data-mode="edit"] main { display: flex; flex-direction: column; }
-  .col-edit { overflow: visible; }
-}
-body[data-mode="edit"] .col-edit { display: flex; }
 
 /* ---- projects, browse, image import ---------------------------------------------- */
 .browse-only { display: none; }
@@ -842,3 +846,30 @@ details > summary { cursor: pointer; font-size: 13px; margin: 8px 0 4px; }
 .drcs-convert .hint.warn { color: var(--note-text); }
 .drcs-right { max-width: 340px; }
 .drcs-right .hint { margin: 0; }
+
+/* ---- popovers and the drawer ------------------------------------------------------ */
+.popover {
+  position: fixed; z-index: 40;
+  width: 360px; max-width: calc(100vw - 16px);
+  overflow: auto;
+  background: var(--panel); border: 1px solid var(--btn-line); border-radius: 9px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.3);
+}
+.popover:focus { outline: none; }
+.popover-body { padding: 10px 12px; }
+.popover-body h4 { margin-top: 10px; }
+.popover-title { margin: 0 0 8px; font-weight: 600; }
+.popover-pages { width: 380px; }
+.popover-drawer { height: auto; }
+.popover-problems { width: 420px; }
+
+.statusbar-problems {
+  font: inherit; color: var(--text); background: none; cursor: pointer;
+  padding: 0 8px; border: 1px solid transparent; border-radius: 5px;
+}
+.statusbar-problems:hover, .statusbar-problems[aria-expanded="true"] { border-color: var(--btn-line); background: var(--panel); }
+.statusbar-problems.error { color: var(--error); font-weight: 600; }
+body:not([data-mode="edit"]) .statusbar-problems { display: none; }
+.color-pop-footer { grid-column: 1 / -1; justify-content: center; }
+.popover .char-grid { grid-template-columns: repeat(6, 1fr); }
+.popover .picker-scroll { max-height: 320px; }

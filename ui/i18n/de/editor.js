@@ -34,7 +34,11 @@ export default {
   'editor.bar.size': 'Größe der Zeichen',
   'editor.bar.flashTitle': 'Blinken ein oder aus, für die gewählten Zellen und was Sie als Nächstes schreiben',
   'editor.bar.charset': 'Zeichensatz',
-  'editor.bar.charsetTitle': 'Zeichensatz des Zeichenfelds, den Stempel und Rechteck verwenden. Getippter Text wählt seinen Satz selbst.',
+  'editor.bar.charsetTitle': 'Zeichensatz des Zeichenfensters, den Stempel und Rechteck verwenden. Getippter Text wählt seinen Satz selbst.',
+  'editor.bar.chars': 'Zeichen',
+  'editor.bar.charsTitle': 'Die Zeichen des gewählten Satzes anzeigen, um eines für Stempel und Rechteck zu wählen',
+  'editor.bar.editColors': 'Farbtafel bearbeiten...',
+  'editor.toolbar.pagesTitle': 'Die Seiten des Projekts',
 
   // Tools
   'editor.tool.select.label': 'Text',
@@ -42,7 +46,7 @@ export default {
   'editor.tool.pencil.label': 'Mosaik',
   'editor.tool.pencil.tip': 'Mosaikstift: zeichnet in Blockpixeln von 2 x 3 (80 x 72 auf der Seite). Linke Taste setzt, rechte Taste oder Alt löscht. Eine Zelle kann nur eine Vordergrundfarbe zeigen; wer in einer neuen Farbe zeichnet, färbt die ganze Zelle um.',
   'editor.tool.stamp.label': 'Stempel',
-  'editor.tool.stamp.tip': 'Das im Bereich "Zeichen" gewählte Zeichen mit den aktuellen Attributen stempeln. Zum Malen ziehen.',
+  'editor.tool.stamp.tip': 'Das im Zeichenfenster gewählte Zeichen mit den aktuellen Attributen stempeln. Zum Malen ziehen.',
   'editor.tool.rect.label': 'Rechteck',
   'editor.tool.rect.tip': 'Ein Rechteck aus Zellen mit Leerzeichen in der Hintergrundfarbe füllen oder mit dem gewählten Zeichen.',
   'editor.tool.brush.label': 'Pinsel',
@@ -271,13 +275,13 @@ export default {
   'editor.restore.discard': 'Verwerfen',
 
   // Problems
-  'editor.problems.none': 'keine',
   'editor.problems.errors.one': '{count} Fehler',
   'editor.problems.errors.other': '{count} Fehler',
   'editor.problems.warnings.one': '{count} Warnung',
   'editor.problems.warnings.other': '{count} Warnungen',
   'editor.problems.summary': '{errors}, {warnings}',
-  'editor.problems.ok': 'Die Seite lässt sich ohne Probleme codieren.',
+  'editor.problems.indicator.one': '⚠ {count} Problem',
+  'editor.problems.indicator.other': '⚠ {count} Probleme',
   'editor.problems.error': 'Fehler',
   'editor.problems.warning': 'Warnung',
   'editor.problems.where': 'Zeile {row}, Spalte {col}',

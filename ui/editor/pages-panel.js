@@ -5,17 +5,16 @@
  */
 
 /**
- * @file The Pages panel: the pages of the open project, adding, renaming and deleting,
- * the link editor and link map of the current page, project problems, and saving or
- * exporting the project.
+ * @file The page list of the open project, shown in a drawer: adding, renaming and deleting
+ * pages, the link editor and link map of the current page and the project problems. Starting,
+ * opening, saving and exporting a project are in the Open and Save menus.
  */
 
 import { el, clear } from '../dom.js';
 import { t } from '../i18n.js';
 import { issueText, errorText } from './core-text.js';
 import { validateProject, linkGraph } from '../../core/project.js';
-import { exportFile } from '../export.js';
-import { formDialog, confirmDialog, showBanner } from './notices.js';
+import { formDialog, confirmDialog } from './notices.js';
 import { suggestPageId } from './project.js';
 import { renderLinkEditor } from './links.js';
 import { drawLinkMap } from './linkmap.js';
@@ -27,11 +26,6 @@ import { newFromTemplate } from './templates-dialog.js';
 /** @typedef {import('./session.js').Session} Session */
 /** @typedef {ReturnType<typeof import('../store.js').createStore<import('../model.js').AppState>>} AppStore */
 
-const COLOR_NAMES = ['black', 'red', 'green', 'yellow', 'blue', 'magenta', 'cyan', 'white'];
-
-/** @param {string} name */
-const colorLabel = (name) => t(`project.color.${name}`);
-
 /**
  * @param {HTMLElement} root
  * @param {AppStore} app
@@ -40,9 +34,6 @@ const colorLabel = (name) => t(`project.color.${name}`);
  * @param {(message: string, isError?: boolean) => void} say
  */
 export function createPagesPanel(root, app, session, projects, say) {
-  const fileInput = /** @type {HTMLInputElement} */ (el('input', { type: 'file', accept: '.json,.zip', hidden: true }));
-  document.body.append(fileInput);
-
   /** @param {(...args: any[]) => void | Promise<void>} fn */
   function guarded(fn) {
     return async (/** @type {any[]} */ ...args) => {
@@ -53,31 +44,6 @@ export function createPagesPanel(root, app, session, projects, say) {
       }
     };
   }
-
-  /** @param {string} accept @param {(file: File) => Promise<void>} handle */
-  function pickFile(accept, handle) {
-    fileInput.accept = accept;
-    fileInput.onchange = guarded(async () => {
-      const file = fileInput.files?.[0];
-      fileInput.value = '';
-      if (file) {
-        await handle(file);
-      }
-    });
-    fileInput.click();
-  }
-
-  const newProject = guarded(async (fromCurrent = false) => {
-    const v = await formDialog(fromCurrent ? t('project.new.fromPage.title') : t('project.new.title'), [
-      { name: 'name', label: t('project.new.name'), value: t('project.new.defaultName') },
-      { name: 'base', label: t('project.new.base'), value: '7777', hint: t('project.new.base.hint') },
-      { name: 'publisher', label: t('project.new.publisher'), value: t('project.new.defaultName'), hint: t('project.new.publisher.hint') },
-      { name: 'color', label: t('project.new.color'), type: 'select', value: '7', options: COLOR_NAMES.map((n, i) => [String(i), colorLabel(n)]) },
-    ], t('project.new.create'), (v) => (/^[0-9]+$/.test(String(v.base)) ? (String(v.name).trim() ? null : t('project.new.error.name')) : t('project.new.error.base')));
-    if (v) {
-      projects.create({ name: String(v.name), base: String(v.base), publisherName: String(v.publisher), publisherColor: Number(v.color) }, fromCurrent === true);
-    }
-  });
 
   /** The large link map; picking a page there edits it. */
   const showLinkMap = guarded(async () => {
@@ -99,22 +65,6 @@ export function createPagesPanel(root, app, session, projects, say) {
     const project = app.get().project;
     clear(root);
     if (!project) {
-      root.append(
-        el('p', { class: 'hint', text: t('project.empty.hint') }),
-        el('div', { class: 'row-gap' },
-          el('button', { class: 'btn small', type: 'button', text: t('project.btn.new'), onclick: () => newProject(false) }),
-          el('button', { class: 'btn small', type: 'button', text: t('project.btn.fromPage'), title: t('project.btn.fromPage.title'), onclick: () => newProject(true) }),
-          el('button', { class: 'btn small', type: 'button', text: t('project.btn.open'), onclick: () => pickFile('.json', async (f) => {
-            projects.openJson(await f.text());
-            say(t('project.opened', { name: f.name }));
-          }) }),
-          el('button', { class: 'btn small', type: 'button', text: t('project.btn.importZip'), title: t('project.btn.importZip.title'), onclick: () => pickFile('.zip', async (f) => {
-            const warnings = projects.importZip(new Uint8Array(await f.arrayBuffer()));
-            say(t('project.imported', { name: f.name }));
-            if (warnings.length > 0) {
-              showBanner(t('project.importWarnings', { warnings: warnings.join(' ') }));
-            }
-          }) })));
       return;
     }
 
@@ -206,10 +156,6 @@ export function createPagesPanel(root, app, session, projects, say) {
       issues.length === 0 ? el('p', { class: 'hint', text: t('project.problems.none') }) : probs));
 
     root.append(el('div', { class: 'row-gap' },
-      el('button', { class: 'btn small', type: 'button', text: t('project.btn.save'), title: t('project.btn.save.title'), onclick: () => exportFile(projects.json(), `${project.base}.btxproject.json`, 'application/json') }),
-      el('button', { class: 'btn small', type: 'button', text: t('project.btn.exportZip'), title: t('project.btn.exportZip.title'), onclick: guarded(() => {
-        exportFile(projects.exportZip(), `${project.base}-server-data.zip`, 'application/zip');
-      }) }),
       el('button', { class: 'btn small', type: 'button', text: t('project.btn.close'), title: t('project.btn.close.title'), onclick: () => projects.close() })));
   }
 

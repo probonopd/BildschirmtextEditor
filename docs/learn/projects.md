@@ -60,7 +60,7 @@ German text goes through `core/text.js`: `textToGlyphs` writes umlauts as the G2
 
 ## Building the structure automatically
 
-"Given a bunch of pages, build the Leitseite": `core/autostructure.js` (`structureProject`, `previewStructure`) does what a provider's editors did by hand. In the editor it is the **Build offering structure** button ("Angebot automatisch gliedern") in the Pages panel: a dialog with the options and the list of planned changes, which updates while you change the options and applies nothing until you press the button. The result is one step: **Undo structure** ("Gliederung rückgängig") in the panel takes all of it back, including renumbered pages. Then the large link map opens to show the result.
+"Given a bunch of pages, build the Leitseite": `core/autostructure.js` (`structureProject`, `previewStructure`) does what a provider's editors did by hand. In the editor it is the **Build offering structure** button ("Angebot automatisch gliedern") in the Pages drawer: a dialog with the options and the list of planned changes, which updates while you change the options and applies nothing until you press the button. The result is one step: **Undo structure** ("Gliederung rückgängig") in the drawer takes all of it back, including renumbered pages. Then the large link map opens to show the result.
 
 What it does:
 
@@ -74,7 +74,7 @@ It never overwrites a page's own content. It adds generated pages, which carry a
 
 ## The link map
 
-The Pages panel shows a small overview; **Open large link map** ("Großen Verknüpfungsplan öffnen") opens a full-window view (`ui/editor/linkmap-view.js`, layout in `core/linklayout.js`):
+The Pages drawer (the **Pages** button of the Edit toolbar) shows a small overview; **Open large link map** ("Großen Verknüpfungsplan öffnen") opens a full-window view (`ui/editor/linkmap-view.js`, layout in `core/linklayout.js`):
 
 - The Leitseite is at the top, every menu level below it, and the sub-pages `a`, `b`, `c` of one page side by side, joined by `#` arrows. Each page is a box with its number, its title and a small picture of the page (rendered a few at a time, none above 250 pages). Arrows carry the key to press; several keys to the same page share one label.
 - Red dashed: a link to a page that does not exist (shown as a ghost box), and pages with errors. Dashed orange in a lower band: pages the start page cannot reach by links. A dashed arrow is the `#` the server adds by itself. The messages of `validateProject` are listed beside the map; a click on a page number there centers it.

@@ -9,7 +9,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { shortcutFor, shortcutLabel, SHORTCUTS } from '../../ui/shortcuts.js';
-import { clampColumn, splitterKey, parseLayout, clampZoom, zoomByWheel, MIN_COLUMN, ZOOM_MAX, ZOOM_MIN } from '../../ui/layout-math.js';
+import { clampColumn, splitterKey, parseLayout, clampZoom, zoomByWheel, defaultTab, tabForKey, INSPECTOR_TABS, MIN_COLUMN, ZOOM_MAX, ZOOM_MIN } from '../../ui/layout-math.js';
 import { statusFields } from '../../ui/statusbar.js';
 import { placeMenu } from '../../ui/context-menu.js';
 import { setLang } from '../../ui/i18n.js';
@@ -86,8 +86,8 @@ test('splitter keys: arrows step, Shift steps further, Home and End go to the li
 });
 
 test('a saved layout is read back per mode and anything odd is dropped', () => {
-  const saved = JSON.stringify({ edit: { edit: 310, right: 500, open: { 'app.panel.colors': false, bad: 'yes' } }, view: { right: 10 }, junk: 1, browse: 5 });
-  assert.deepEqual(parseLayout(saved), { edit: { edit: 310, right: 500, open: { 'app.panel.colors': false } }, view: {} });
+  const saved = JSON.stringify({ edit: { edit: 310, right: 500, tab: 'explain', open: { 'app.panel.colors': false } }, view: { right: 10, tab: 'nonsense' }, junk: 1, browse: 5 });
+  assert.deepEqual(parseLayout(saved), { edit: { right: 500, tab: 'explain' }, view: {} });
   assert.deepEqual(parseLayout('not json'), {});
   assert.deepEqual(parseLayout(null), {});
 });
@@ -119,4 +119,16 @@ test('the status bar shows the fields that belong to the mode', () => {
 test('a context menu opens inside the window', () => {
   assert.deepEqual(placeMenu(10, 20, 200, 100, 1280, 800), { left: 10, top: 20 });
   assert.deepEqual(placeMenu(1270, 790, 200, 100, 1280, 800), { left: 1076, top: 696 });
+});
+
+test('each mode starts with its own inspector tab and the arrow keys walk through all of them', () => {
+  assert.equal(defaultTab('view'), 'bytes');
+  assert.equal(defaultTab('edit'), 'cell');
+  assert.deepEqual(INSPECTOR_TABS, ['bytes', 'explain', 'cell', 'decoder']);
+  assert.equal(tabForKey('bytes', 'ArrowRight'), 'explain');
+  assert.equal(tabForKey('decoder', 'ArrowRight'), 'bytes');
+  assert.equal(tabForKey('bytes', 'ArrowLeft'), 'decoder');
+  assert.equal(tabForKey('cell', 'Home'), 'bytes');
+  assert.equal(tabForKey('cell', 'End'), 'decoder');
+  assert.equal(tabForKey('cell', 'a'), null);
 });

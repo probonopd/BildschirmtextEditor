@@ -29,16 +29,6 @@ export default {
   'project.new.error.name': 'Bitte dem Projekt einen Namen geben.',
   'project.new.error.base': 'Die Anbieternummer darf nur aus Ziffern bestehen.',
 
-  'project.empty.hint': 'Sie editieren eine einzelne Seite. Ein Projekt ist ein Btx-Angebot: viele Seiten unter einer Anbieternummer, die miteinander verknüpft sind.',
-  'project.btn.new': 'Neues Projekt...',
-  'project.btn.fromPage': 'Projekt aus dieser Seite...',
-  'project.btn.fromPage.title': 'Die editierte Seite als Leitseite eines neuen Projekts verwenden',
-  'project.btn.open': 'Projekt öffnen...',
-  'project.btn.importZip': 'Server-ZIP importieren...',
-  'project.btn.importZip.title': 'Ein Datenverzeichnis des Bildschirmtext-Servers als Projekt einlesen',
-  'project.opened': '{name} geöffnet',
-  'project.imported': '{name} importiert',
-  'project.importWarnings': 'Warnungen beim Import: {warnings}',
 
   'project.pages': 'Seiten',
   'project.chip.start': 'Leitseite',
@@ -87,10 +77,6 @@ export default {
   'project.problems.summary.none': 'Probleme im Projekt (keine)',
   'project.problems.none': 'Keine Probleme gefunden.',
 
-  'project.btn.save': 'Projekt sichern',
-  'project.btn.save.title': 'Das Projekt als .btxproject.json herunterladen',
-  'project.btn.exportZip': 'Server-ZIP exportieren',
-  'project.btn.exportZip.title': 'Das Datenverzeichnis für den Bildschirmtext-Server als ZIP-Datei',
   'project.btn.close': 'Projekt schließen',
   'project.btn.close.title': 'Die aktuelle Seite als Einzelseite weiter editieren',
 

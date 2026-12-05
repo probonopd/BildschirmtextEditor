@@ -5,7 +5,7 @@
  */
 
 /**
- * @file The Characters panel: the glyphs of the character set chosen in the format bar,
+ * @file The characters popover: the glyphs of the character set chosen in the format bar,
  * drawn with the renderer's own bitmaps, to pick the glyph the stamp and rectangle tools
  * use. For the page's own (DRCS) characters it also is where they are made and edited: a
  * "+" tile creates one and every character has a pencil that opens the editor.

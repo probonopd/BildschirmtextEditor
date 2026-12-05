@@ -5,7 +5,7 @@
  */
 
 /**
- * @file The Problems panel: what the encoder refused or warns about, with links that jump
+ * @file The problems list: what the encoder refused or warns about, with links that jump
  * to the cell concerned.
  */
 
@@ -45,39 +45,56 @@ export function problemMessage(problem) {
 /** @typedef {ReturnType<typeof import('../store.js').createStore<import('../model.js').AppState>>} AppStore */
 
 /**
- * @param {HTMLElement} root
- * @param {AppStore} app
- * @param {Session} session
- * @param {() => void} focusPage
+ * @param {Problem[]} problems
+ * @returns {{count: number, errors: number, warnings: number}}
  */
-export function createProblems(root, app, session, focusPage) {
-  const title = document.getElementById('problems-count');
+export function countProblems(problems) {
+  const errors = problems.filter((p) => p.severity === 'error').length;
+  return { count: problems.length, errors, warnings: problems.length - errors };
+}
+
+/**
+ * The problems of the page: a button in the status bar that appears while there are some, and
+ * the list in the popover it opens.
+ *
+ * @param {object} o
+ * @param {HTMLElement} o.body content of the popover
+ * @param {HTMLElement} o.indicator the status bar button, hidden without problems
+ * @param {ReturnType<typeof import('../popover.js').createPopover>} o.popover
+ * @param {AppStore} o.app
+ * @param {Session} o.session
+ * @param {() => void} o.focusPage
+ */
+export function createProblems({ body, indicator, popover, app, session, focusPage }) {
+  indicator.addEventListener('click', () => popover.toggle());
 
   function refresh() {
     const problems = app.get().problems;
-    clear(root);
-    const errors = problems.filter((p) => p.severity === 'error').length;
-    if (title) {
-      title.textContent = problems.length === 0 ? t('editor.problems.none') : t('editor.problems.summary', { errors: t('editor.problems.errors', { count: errors }), warnings: t('editor.problems.warnings', { count: problems.length - errors }) });
-      title.classList.toggle('error', errors > 0);
-    }
-    if (problems.length === 0) {
-      root.append(el('p', { class: 'hint', text: t('editor.problems.ok') }));
+    const { count, errors, warnings } = countProblems(problems);
+    clear(body);
+    indicator.hidden = count === 0;
+    indicator.textContent = t('editor.problems.indicator', { count });
+    indicator.classList.toggle('error', errors > 0);
+    if (count === 0) {
+      // Nothing left to show: the panel would only be an empty box.
+      popover.close(false);
       return;
     }
+    body.append(el('p', { class: 'popover-title', text: t('editor.problems.summary', { errors: t('editor.problems.errors', { count: errors }), warnings: t('editor.problems.warnings', { count: warnings }) }) }));
     const list = el('ul', { class: 'problems' });
     for (const p of problems) {
       const where = p.row === undefined || p.col === undefined ? null
         : el('button', { class: 'link', type: 'button', text: t('editor.problems.where', { row: p.row + 1, col: p.col + 1 }), onclick: () => {
           session.ed.set({ selection: null });
           session.setCursor([p.row ?? 0, p.col ?? 0]);
+          popover.close(false);
           focusPage();
         } });
       list.append(el('li', { class: `problem ${p.severity}` },
         el('span', { class: 'sev', text: p.severity === 'error' ? t('editor.problems.error') : t('editor.problems.warning') }),
         el('span', { text: problemMessage(p) }), where));
     }
-    root.append(list);
+    body.append(list);
   }
 
   app.subscribe((now, prev) => {

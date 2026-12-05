@@ -20,13 +20,17 @@
     <select id="menu-open" class="menu" data-i18n-aria-label="app.menu.open" aria-label="Open">
       <option value="" data-i18n="app.menu.open">Open</option>
       <option value="new" data-i18n="app.newPage">New page</option>
+      <option value="newProject" data-i18n="app.newProject">New project...</option>
       <option value="files" data-i18n="app.openFiles">Open files...</option>
       <option value="image" data-i18n="app.importImage">Import image</option>
+      <option value="fromPage" data-i18n="app.projectFromPage">Project from this page...</option>
     </select>
     <input type="file" id="file" hidden multiple accept=".cept,.meta,.pal,.inc,.glob,.bin,.json,.zip">
     <select id="menu-save" class="menu" data-i18n-aria-label="app.menu.save" aria-label="Save">
       <option value="" data-i18n="app.menu.save">Save</option>
       <option value="json" data-i18n="app.savePage">Page (.btxpage.json)</option>
+      <option value="project" data-i18n="app.saveProject">Project (.btxproject.json)</option>
+      <option value="zip" data-i18n="app.exportZip">Export server ZIP</option>
       <option value="png" data-i18n="app.exportPng">Picture (PNG)</option>
       <option value="cept" data-i18n="app.exportCept">Byte stream (.cept)</option>
     </select>
@@ -37,59 +41,47 @@
   <div id="banners" class="banners"></div>
   <div id="toolbar" class="toolbar edit-only" role="group" data-i18n-aria-label="app.editTools" aria-label="Edit tools"></div>
   <main>
-    <aside class="col-edit edit-only" data-i18n-aria-label="app.editPanels" aria-label="Editing panels">
-      <details class="panel" id="pages-panel" open>
-        <summary class="panel-head"><h2 data-i18n="app.panel.pages">Pages</h2></summary>
-        <div id="pages-body" class="panel-body"></div>
-      </details>
-      <details class="panel" open>
-        <summary class="panel-head"><h2 data-i18n="app.panel.colors">Colors</h2></summary>
-        <div id="palette-body" class="panel-body"></div>
-      </details>
-      <details class="panel" open>
-        <summary class="panel-head"><h2 data-i18n="app.panel.characters">Characters</h2></summary>
-        <div id="chars-body" class="panel-body"></div>
-      </details>
-      <details class="panel" open>
-        <summary class="panel-head"><h2 data-i18n="app.panel.problems">Problems</h2><span class="hint" id="problems-count"></span></summary>
-        <div id="problems-body" class="panel-body"></div>
-      </details>
-    </aside>
-    <section class="col-left" data-i18n-aria-label="app.pageAndDecoder" aria-label="Page and decoder">
-      <div class="panel">
+    <section class="col-left" data-i18n-aria-label="app.pageArea" aria-label="Page">
+      <div class="panel page-panel">
         <div class="panel-head">
           <h2 data-i18n="app.panel.page">Page</h2>
           <div class="toggles" id="toggles"></div>
         </div>
         <div id="page" class="panel-body page-body"></div>
-        <div id="stepper" class="stepper viewer-only" role="group" data-i18n-aria-label="app.stepper" aria-label="Stepper"></div>
+        <div id="stepper" class="stepper viewer-only view-only" role="group" data-i18n-aria-label="app.stepper" aria-label="Stepper"></div>
       </div>
       <div class="panel browse-only">
         <div class="panel-head"><h2 data-i18n="app.panel.browse">Browse</h2></div>
         <div id="browse-body" class="panel-body"></div>
       </div>
-      <div class="panel viewer-only">
-        <div class="panel-head"><h2 data-i18n="app.panel.cell">Cell</h2></div>
-        <div id="inspector" class="panel-body"></div>
-      </div>
-      <details class="panel viewer-only" open>
-        <summary class="panel-head"><h2 data-i18n="app.panel.decoder">Decoder state</h2></summary>
-        <div id="state" class="panel-body"></div>
-      </details>
     </section>
-    <section class="col-right viewer-only" data-i18n-aria-label="app.bytesAndExplanation" aria-label="Bytes and explanation">
-      <div class="panel bytes-panel">
-        <div class="panel-head"><h2 data-i18n="app.panel.bytes">Bytes</h2><span class="hint" id="byte-count"></span></div>
-        <div id="stream-body" class="stream-edit"></div>
-        <div id="bytes" class="panel-body scroll"></div>
-      </div>
-      <div class="panel explain-panel">
-        <div class="panel-head"><h2 data-i18n="app.panel.explain">Explain</h2></div>
-        <div id="explain" class="panel-body scroll"></div>
+    <section class="col-right viewer-only" data-i18n-aria-label="app.inspector" aria-label="Inspector">
+      <div class="panel inspector-panel">
+        <div class="tab-strip" role="tablist" data-i18n-aria-label="app.inspector" aria-label="Inspector">
+          <button class="tab" type="button" role="tab" id="tab-bytes" data-tab="bytes" aria-controls="tabpanel-bytes" data-i18n="app.panel.bytes">Bytes</button>
+          <button class="tab" type="button" role="tab" id="tab-explain" data-tab="explain" aria-controls="tabpanel-explain" data-i18n="app.panel.explain">Explain</button>
+          <button class="tab" type="button" role="tab" id="tab-cell" data-tab="cell" aria-controls="tabpanel-cell" data-i18n="app.panel.cell">Cell</button>
+          <button class="tab" type="button" role="tab" id="tab-decoder" data-tab="decoder" aria-controls="tabpanel-decoder" data-i18n="app.panel.decoder">Decoder</button>
+        </div>
+        <div class="tab-panel bytes-panel" role="tabpanel" id="tabpanel-bytes" aria-labelledby="tab-bytes" data-tab="bytes">
+          <div class="tab-meta"><span class="hint" id="byte-count"></span></div>
+          <div id="stream-body" class="stream-edit"></div>
+          <div id="bytes" class="panel-body scroll"></div>
+        </div>
+        <div class="tab-panel" role="tabpanel" id="tabpanel-explain" aria-labelledby="tab-explain" data-tab="explain" hidden>
+          <div id="explain" class="panel-body scroll"></div>
+        </div>
+        <div class="tab-panel" role="tabpanel" id="tabpanel-cell" aria-labelledby="tab-cell" data-tab="cell" hidden>
+          <div id="inspector" class="panel-body scroll"></div>
+        </div>
+        <div class="tab-panel" role="tabpanel" id="tabpanel-decoder" aria-labelledby="tab-decoder" data-tab="decoder" hidden>
+          <div id="state" class="panel-body scroll"></div>
+        </div>
       </div>
     </section>
   </main>
   <footer class="statusbar" id="statusbar">
+    <button class="statusbar-problems" id="problems-indicator" type="button" hidden aria-haspopup="dialog" aria-expanded="false"></button>
     <span id="status" role="status" aria-live="polite"></span>
   </footer>
   <div id="boot-notice" class="boot-notice" role="alert" hidden></div>

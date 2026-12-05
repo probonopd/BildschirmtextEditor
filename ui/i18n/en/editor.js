@@ -34,7 +34,11 @@ export default {
   'editor.bar.size': 'Size of the characters',
   'editor.bar.flashTitle': 'Flash on or off for the selected cells and what you type next',
   'editor.bar.charset': 'Character set',
-  'editor.bar.charsetTitle': 'Character set of the characters panel, used by the stamp and rectangle tools. Typed text picks its set itself.',
+  'editor.bar.charsetTitle': 'Character set of the characters popover, used by the stamp and rectangle tools. Typed text picks its set itself.',
+  'editor.bar.chars': 'Characters',
+  'editor.bar.charsTitle': 'Show the characters of the chosen set to pick one for the stamp and rectangle tools',
+  'editor.bar.editColors': 'Edit color table...',
+  'editor.toolbar.pagesTitle': 'The pages of the project',
 
   // Tools
   'editor.tool.select.label': 'Text',
@@ -42,7 +46,7 @@ export default {
   'editor.tool.pencil.label': 'Mosaic',
   'editor.tool.pencil.tip': 'Mosaic pencil: draws in 2 x 3 block pixels (80 x 72 on the page). Left button sets, right button or Alt clears. A cell can show only one foreground color, so drawing in a new color recolors the whole cell.',
   'editor.tool.stamp.label': 'Stamp',
-  'editor.tool.stamp.tip': 'Stamp the glyph chosen in the Characters panel, with the current attributes. Drag to paint.',
+  'editor.tool.stamp.tip': 'Stamp the glyph chosen in the characters popover, with the current attributes. Drag to paint.',
   'editor.tool.rect.label': 'Rectangle',
   'editor.tool.rect.tip': 'Fill a rectangle of cells with blanks in the background color, or with the chosen glyph.',
   'editor.tool.brush.label': 'Brush',
@@ -271,13 +275,13 @@ export default {
   'editor.restore.discard': 'Discard',
 
   // Problems
-  'editor.problems.none': 'none',
   'editor.problems.errors.one': '{count} error',
   'editor.problems.errors.other': '{count} errors',
   'editor.problems.warnings.one': '{count} warning',
   'editor.problems.warnings.other': '{count} warnings',
   'editor.problems.summary': '{errors}, {warnings}',
-  'editor.problems.ok': 'The page encodes without problems.',
+  'editor.problems.indicator.one': '⚠ {count} problem',
+  'editor.problems.indicator.other': '⚠ {count} problems',
   'editor.problems.error': 'Error',
   'editor.problems.warning': 'Warning',
   'editor.problems.where': 'row {row}, col {col}',

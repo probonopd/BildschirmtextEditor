@@ -5,7 +5,8 @@
  */
 
 /**
- * @file The edit toolbar: tools, clipboard buttons, the formatting bar, undo and redo.
+ * @file The edit toolbar: tools, clipboard buttons, the formatting bar, undo and redo, and the
+ * button of the page list drawer while a project is open.
  */
 
 import { el } from '../dom.js';
@@ -23,8 +24,10 @@ const MOD = t('editor.toolbar.mod');
  * @param {HTMLElement} root
  * @param {Session} session
  * @param {ReturnType<typeof import('./tools.js').createTools>} tools
+ * @param {import('./formatbar.js').BarPanels & {togglePages: (anchor: HTMLElement) => void}} panels
+ * @returns {{pagesButton: HTMLButtonElement}}
  */
-export function createToolbar(root, session, tools) {
+export function createToolbar(root, session, tools, panels) {
   const ed = session.ed;
 
   /** @type {Map<string, HTMLButtonElement>} */
@@ -47,9 +50,12 @@ export function createToolbar(root, session, tools) {
   const message = el('span', { class: 'tool-message', role: 'status', 'aria-live': 'polite' });
 
   // Undo and redo sit at the right end of the formatting row, where the room is.
-  const formatBar = createFormatBar(session);
+  const formatBar = createFormatBar(session, panels);
   formatBar.append(message, el('div', { class: 'tool-group' }, undo, redo));
-  root.append(group,
+  // Only a project has a list of pages; the button appears with it (ui/editor/index.js).
+  const pagesButton = /** @type {HTMLButtonElement} */ (el('button', { class: 'btn', type: 'button', hidden: true, text: t('app.panel.pages'), title: t('editor.toolbar.pagesTitle'), 'aria-haspopup': 'dialog', 'aria-expanded': 'false' }));
+  pagesButton.addEventListener('click', () => panels.togglePages(pagesButton));
+  root.append(pagesButton, group,
     clip,
     createToolOptions(session),
     formatBar);
@@ -65,4 +71,5 @@ export function createToolbar(root, session, tools) {
   }
   ed.subscribe(refresh);
   refresh();
+  return { pagesButton };
 }

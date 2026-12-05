@@ -152,7 +152,7 @@ async function main() {
   createViewTape(page, store, () => stepper.togglePlay());
   createViewKeys(page, store);
   createStatePanel($('#state'), store);
-  createLayoutMemory($('main'), store);
+  const layout = createLayoutMemory($('main'), store);
   store.subscribe(statusBar.refresh);
   editor.session.ed.subscribe(statusBar.refresh);
   page.onZoom(statusBar.refresh);
@@ -382,12 +382,34 @@ async function main() {
   /** @type {Record<string, () => void>} */
   const menuActions = {
     new: () => editor.newPage(),
+    newProject: () => editor.newProject(false),
+    fromPage: () => editor.newProject(true),
     files: () => $('#file').click(),
     image: () => editor.importImage(),
     json: () => exportPageJson(editor.json(), editor.session.name),
+    project: () => editor.saveProject(),
+    zip: () => editor.exportZip(),
     png: exportPicture,
     cept: exportStream,
   };
+  // Entries about a project are there only while it makes sense: saving and exporting need one,
+  // and a project made from the page needs a page that is not part of a project yet.
+  /** @type {[string, string, (hasProject: boolean) => boolean][]} */
+  const projectEntries = [['#menu-open', 'fromPage', (has) => !has], ['#menu-save', 'project', (has) => has], ['#menu-save', 'zip', (has) => has]];
+  function syncMenus() {
+    const has = !!store.get().project;
+    for (const [menuId, value, wanted] of projectEntries) {
+      const option = /** @type {HTMLOptionElement} */ ($(`${menuId} option[value="${value}"]`));
+      option.hidden = !wanted(has);
+      option.disabled = !wanted(has);
+    }
+  }
+  store.subscribe((app, prev) => {
+    if (app.project !== prev.project) {
+      syncMenus();
+    }
+  });
+  syncMenus();
   // The shortcut is part of the entry, as in a desktop menu; the menus and their titles name it.
   const keyNames = { ctrl: t('editor.toolbar.mod'), shift: t('app.key.shift') };
   /** @type {[string, string, import('./shortcuts.js').ActionId][]} */
@@ -468,6 +490,7 @@ async function main() {
             if (cell) {
               page.selectCell(cell);
             }
+            layout.selectTab('explain');
             $('#explain').scrollIntoView({ block: 'nearest' });
           },
         },

@@ -26,6 +26,8 @@ import { createAutosave, loadAutosave, clearAutosave, parseDocument } from './pe
 import { showBanner, confirmDialog } from './notices.js';
 import { createProjectController, suggestPageId } from './project.js';
 import { createPagesPanel } from './pages-panel.js';
+import { createProjectActions } from './project-actions.js';
+import { createPopover } from '../popover.js';
 import { newPageDialog } from './templates-dialog.js';
 import { createImageImport } from './import-image.js';
 import { createBrowse } from '../browse.js';
@@ -51,12 +53,42 @@ export function createEditor({ app, catalog, pageView, say, corpus, openOverview
 
   const drcs = createDrcsEditor(session);
   const importer = createImageImport(session);
-  createToolbar($('#toolbar'), session, tools);
-  createPagesPanel($('#pages-body'), app, session, projects, say);
+  const projectActions = createProjectActions(projects, say);
+
+  // The tools of Edit mode that are needed now and then open next to their button, so that the
+  // page can use the window.
+  const colorsPopover = createPopover({ label: t('app.panel.colors'), className: 'popover-colors' });
+  const charsPopover = createPopover({ label: t('app.panel.characters'), className: 'popover-chars' });
+  const pagesDrawer = createPopover({ label: t('app.panel.pages'), drawer: true, className: 'popover-pages' });
+  const problemsPopover = createPopover({ label: t('app.panel.problems'), anchor: $('#problems-indicator'), className: 'popover-problems' });
+  const toolbar = createToolbar($('#toolbar'), session, tools, {
+    editColors: (anchor) => colorsPopover.open(anchor),
+    toggleCharacters: (anchor) => charsPopover.toggle(anchor),
+    togglePages: (anchor) => pagesDrawer.toggle(anchor),
+  });
+  createPagesPanel(pagesDrawer.body, app, session, projects, say);
+  // The list belongs to the project: without one there is nothing to show.
+  app.subscribe((now, prev) => {
+    if (now.project !== prev.project) {
+      toolbar.pagesButton.hidden = !now.project;
+      if (!now.project) {
+        pagesDrawer.close(false);
+      }
+    }
+  });
+  toolbar.pagesButton.hidden = !app.get().project;
   const browse = createBrowse($('#browse-body'), app, pageView, () => session.refresh(), corpus, (id) => projects.select(id), $('#topbar-actions'));
-  createPalette($('#palette-body'), session);
-  createCharPicker($('#chars-body'), session, () => ({ catalog }), drcs);
-  createProblems($('#problems-body'), app, session, () => pageView.stage.focus({ preventScroll: true }));
+  createPalette(colorsPopover.body, session);
+  createCharPicker(charsPopover.body, session, () => ({ catalog }), drcs);
+  createProblems({ body: problemsPopover.body, indicator: $('#problems-indicator'), popover: problemsPopover, app, session, focusPage: () => pageView.stage.focus({ preventScroll: true }) });
+  // Popovers are Edit mode tools; leaving the mode takes them away.
+  app.subscribe((now, prev) => {
+    if (now.mode !== prev.mode) {
+      for (const p of [colorsPopover, charsPopover, pagesDrawer, problemsPopover]) {
+        p.close(false);
+      }
+    }
+  });
 
   /** Whether the document came from a byte stream whose re-encoding has not been explained yet. */
   let adoptedNote = false;
@@ -161,6 +193,15 @@ export function createEditor({ app, catalog, pageView, say, corpus, openOverview
     const id = suggestPageId(project, app.get().currentPage ?? undefined);
     projects.add(id, name, doc);
     projects.select(id);
+  }
+
+  /**
+   * @param {boolean} fromPage use the page being edited as the start page of the project
+   */
+  async function newProject(fromPage) {
+    if (await projectActions.newProject(fromPage)) {
+      await setMode('edit');
+    }
   }
 
   async function newPage() {
@@ -316,6 +357,9 @@ export function createEditor({ app, catalog, pageView, say, corpus, openOverview
     adoptLoaded,
     setDocument,
     newPage,
+    newProject,
+    saveProject: projectActions.saveProject,
+    exportZip: projectActions.exportZip,
     openJson,
     openProject,
     openOffering,
