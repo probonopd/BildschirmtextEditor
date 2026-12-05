@@ -35,7 +35,7 @@ export const COLORS = {
 
 /** Page width available for text, between the margins of the templates. */
 export const WIDTH = LAYOUT.right - LAYOUT.left + 1;
-/** Longest title: the title bar holds the icon (3 columns), a blank, the title and the price (7 characters and a blank). */
+/** Longest title: the title bar holds the icon (3 columns), a blank and the title, with room kept on the right. */
 export const TITLE_MAX = LAYOUT.right - 4 - 1 - 8;
 /** First and last row of the body; row 7 stays blank below the hairline like on corpus pages. */
 export const BODY_FIRST = LAYOUT.firstBodyRow + 1;
@@ -53,7 +53,6 @@ export const HAIRLINE = /** @type {import('../../core/types').Glyph} */ ({ set: 
  * @property {string} index hint "to the Leitseite"
  * @property {string} next  hint "next page"
  * @property {string} choose prompt of menus
- * @property {string} price price shown in the title bar; Btx prices were in DM
  * @property {string} chapter
  * @property {string} contents title of the index pages
  * @property {string} sources title of the footnote pages
@@ -70,7 +69,6 @@ export const TEXTS = {
     index: 'Übersicht: 0',
     next: 'weiter mit #',
     choose: 'Ihre Wahl',
-    price: '0,00 DM',
     chapter: 'Kapitel',
     contents: 'Inhaltsverzeichnis',
     sources: 'Quellen',
@@ -84,7 +82,6 @@ export const TEXTS = {
     index: 'Index: 0',
     next: 'Continue with #',
     choose: 'Your choice',
-    price: '0,00 DM',
     chapter: 'Chapter',
     contents: 'Contents',
     sources: 'Sources',

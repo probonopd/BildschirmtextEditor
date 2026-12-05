@@ -148,7 +148,6 @@ export function buildSite(config, root) {
   const prefixOf = (/** @type {number} */ c) => `${config.base}${pad(c, cd)}`;
   const indexPrefix = `${config.base}${'0'.repeat(cd)}`;
   const home = `${config.base}a`;
-  const price = texts.price;
 
   const project = createProject({ name: config.title, base: config.base, publisherName: config.publisherName, publisherColor: config.publisherColor });
   project.pages = {};
@@ -383,7 +382,7 @@ function sourcesLayout(labels, chapter, ctx) {
 }
 
 /**
- * The frame of every page: title bar, hairline, subtitle row, price, hint bar.
+ * The frame of every page: title bar, hairline, subtitle row, hint bar.
  *
  * @param {import('./style.mjs').Texts} texts
  * @param {string} title
@@ -393,7 +392,10 @@ function sourcesLayout(labels, chapter, ctx) {
  * @returns {Sheet}
  */
 export function frame(texts, title, label, counter, hints) {
-  const sheet = new Sheet({ logo: texts.price, subtitle: undefined }, title);
+  // No price in the page: the Btx system wrote it once, at the right of its header row 1,
+  // next to the provider's name (as in recorded sessions of the time), and Browse mode does
+  // the same.
+  const sheet = new Sheet({ subtitle: undefined }, title);
   if (label) {
     sheet.line(LAYOUT.subtitleRow, LEFT - 1, label, { fg: COLORS.code }, WIDTH - counter.length - 1);
   }

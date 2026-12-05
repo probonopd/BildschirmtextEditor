@@ -167,7 +167,9 @@ export function browseFrame(b) {
   };
   // A page that names its publisher (pages of the corpus do) overrides the project's.
   put(0, 1, (page.doc.meta.publisherName ?? b.project.publisher.name).slice(0, 30), page.doc.meta.publisherColor ?? b.project.publisher.color);
-  put(0, doc.cols - 9, 'DM  0,00', 7);
+  // The price, right-aligned in the system's header row, written as in recorded sessions of
+  // the time ("0,00 DM"); pages themselves do not repeat it.
+  put(0, doc.cols - 8, '0,00 DM', 7);
   put(last, 1, b.message || (b.input === '' ? '' : b.input), b.message ? 1 : 7);
   put(last, doc.cols - b.id.length - 1, b.id, 6);
   ops.push({ type: 'cells', changes });
