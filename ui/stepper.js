@@ -14,10 +14,12 @@ import { t } from './i18n.js';
 /** @typedef {import('./model.js').AppState} AppState */
 /** @typedef {ReturnType<typeof import('./store.js').createStore<AppState>>} Store */
 
-/** playDelay value for playing at the speed of the line instead of a fixed time per unit. */
-export const REALTIME = 0;
-/** 1200 bit/s with a start and a stop bit around each byte. */
-const BYTES_PER_SECOND = 1200 / 10;
+/**
+ * Line speeds Abspielen offers: an acoustic coupler, the Btx line, faster modems of the
+ * later years and the last analog modems. Each byte also carries a start and a stop bit.
+ */
+export const BIT_RATES = [300, 1200, 2400, 9600, 33600];
+const BITS_PER_BYTE = 10;
 /**
  * Fired on document while playing in real time, with the number of bytes that have arrived
  * (null when playing ends), so that the byte list can show a long unit filling up byte by
@@ -42,10 +44,10 @@ export function createStepper(root, store) {
   }));
   const label = el('output', { class: 'step-label', for: 'step-slider', 'aria-live': 'off' });
   const speed = /** @type {HTMLSelectElement} */ (el('select', { 'aria-label': t('viewer.stepper.speed'), class: 'speed' },
-    el('option', { value: String(REALTIME), text: t('viewer.stepper.realtime'), title: t('viewer.stepper.realtime.title'), selected: true }),
-    el('option', { value: '250', text: t('viewer.stepper.slow') }),
-    el('option', { value: '60', text: t('viewer.stepper.normal') }),
-    el('option', { value: '12', text: t('viewer.stepper.fast') })));
+    ...BIT_RATES.map((rate) => el('option', {
+      value: String(rate), text: t('viewer.stepper.rate', { rate }), title: t('viewer.stepper.rate.title', { rate, bytes: rate / BITS_PER_BYTE }),
+      selected: rate === store.get().playBitRate,
+    }))));
 
   /** @param {string} text @param {string} title @param {() => void} fn */
   const button = (text, title, fn) => el('button', { class: 'btn', text, title, 'aria-label': title, onclick: fn, type: 'button' });
@@ -59,14 +61,8 @@ export function createStepper(root, store) {
   });
 
   /** @type {number | undefined} */
-  let timer;
-  /** @type {number | undefined} */
   let frame;
   function stop() {
-    if (timer !== undefined) {
-      clearInterval(timer);
-      timer = undefined;
-    }
     if (frame !== undefined) {
       cancelAnimationFrame(frame);
       frame = undefined;
@@ -75,10 +71,10 @@ export function createStepper(root, store) {
   }
 
   /**
-   * Play as the bytes arrived on the line: 1200 bit/s are 120 bytes per second, and a unit
-   * takes effect once its last byte is in.
+   * Play as the bytes arrived on the line (1200 bit/s are 120 bytes per second); a unit takes
+   * effect once its last byte is in.
    */
-  function playRealtime() {
+  function playLine() {
     const doc = store.get().doc;
     if (!doc) {
       return;
@@ -92,7 +88,7 @@ export function createStepper(root, store) {
       if (!cur.playing || cur.doc !== doc) {
         return;
       }
-      const arrived = startByte + ((now - t0) / 1000) * BYTES_PER_SECOND;
+      const arrived = startByte + ((now - t0) / 1000) * (cur.playBitRate / BITS_PER_BYTE);
       announce(Math.floor(arrived));
       let k = cur.step;
       while (k < tokens.length && tokens[k].offset + tokens[k].length <= arrived) {
@@ -128,7 +124,7 @@ export function createStepper(root, store) {
     store.set({ playing: false });
     go(Number(slider.value));
   });
-  speed.addEventListener('change', () => store.set({ playDelay: Number(speed.value) }));
+  speed.addEventListener('change', () => store.set({ playBitRate: Number(speed.value) }));
 
   root.append(
     button('|<', t('viewer.stepper.first'), () => go(0)),
@@ -148,19 +144,10 @@ export function createStepper(root, store) {
     label.title = tok ? t('viewer.stepper.progress', { tokens: t('viewer.tokens', { count: app.step }), bytes: t('viewer.bytes', { count: tok.offset + tok.length }) }) : '';
     play.textContent = t(app.playing ? 'viewer.stepper.pause' : 'viewer.stepper.play');
     play.setAttribute('aria-label', t(app.playing ? 'viewer.stepper.pause' : 'viewer.stepper.play'));
-    if (app.playing !== prev.playing || app.playDelay !== prev.playDelay) {
+    if (app.playing !== prev.playing || app.playBitRate !== prev.playBitRate) {
       stop();
-      if (app.playing && app.playDelay === REALTIME) {
-        playRealtime();
-      } else if (app.playing) {
-        timer = window.setInterval(() => {
-          const cur = store.get();
-          if (cur.step >= total()) {
-            store.set({ playing: false });
-          } else {
-            store.set({ step: cur.step + 1 });
-          }
-        }, app.playDelay);
+      if (app.playing) {
+        playLine();
       }
     }
   });

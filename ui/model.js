@@ -43,8 +43,7 @@ import { lookup } from '../core/catalog.js';
  * @property {boolean} flash animate flashing
  * @property {'en' | 'de'} lang
  * @property {boolean} playing
- * @property {number} playDelay milliseconds per token while playing, 0 for the speed of a
- *   1200 bit/s line (ui/stepper.js)
+ * @property {number} playBitRate line speed Abspielen plays at, in bit/s (ui/stepper.js)
  * @property {'view' | 'edit' | 'bytes' | 'browse'} mode view: the stream as loaded; edit: the document is
  *   authoritative; bytes: the stream is authoritative and editable; browse: click through a project
  *   like on a terminal
@@ -74,7 +73,7 @@ export const INITIAL_STATE = {
   flash: true,
   lang: 'en',
   playing: false,
-  playDelay: 0,
+  playBitRate: 1200,
   mode: 'view',
   page: null,
   pageRev: 0,
