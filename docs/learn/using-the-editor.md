@@ -23,6 +23,10 @@ Shortcuts work when the page is not focused for typing; Alt+1 to Alt+6 always wo
 | Brush | B | Applies only the ticked attributes | Attributes are separate from characters: they are controls in the stream |
 | Pick | I | Takes glyph and attributes from a cell | |
 
+## Formatting bar
+
+The second row of the toolbar works like a word processor's: text and fill color (a swatch button with a drop-down of the 32 colors, usable with the keyboard: arrow keys, Enter, Esc), size, flash (button plus kind), lined, invert, conceal and the character set. With a rectangle selected, a change formats all selected cells as one undo step; without a selection it sets the attributes of what you type or draw next. The bar and the Colors and Attributes panels show the same current attributes, and clicking or walking the cursor onto a cell (and undo or redo with a selection) makes the bar show that cell's formatting. The character set menu is the one of the Characters panel: it picks the set the stamp and rectangle tools draw from; typed text chooses its set itself. Undo and redo sit at the right end of that row.
+
 ## Colors, attributes, characters
 
 - **Colors**: 32 entries. 0-7 are the basic colors, 8-15 half intensity, with 8 transparent (the checkerboard: the screen shows through). Only 16-31 can be redefined by a page: double-click one for the RGB editor with 4 bits per channel, 4096 colors. Left click chooses the foreground, right click the background. "Screen" and "Row" set the background of the whole screen or of the cursor's row.

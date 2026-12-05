@@ -15,7 +15,18 @@ import { t } from '../i18n.js';
 
 /** @typedef {import('./session.js').Session} Session */
 
-const TRANSPARENT = 8;
+export const TRANSPARENT = 8;
+
+/**
+ * Paint a swatch with a color map entry; the transparent entry is shown as a checkerboard.
+ * @param {HTMLElement} node
+ * @param {import('../../core/types').PageDocument} doc
+ * @param {number} index
+ */
+export function paintSwatch(node, doc, index) {
+  node.classList.toggle('transparent', index === TRANSPARENT);
+  node.style.background = index === TRANSPARENT ? '' : rgbCss(doc.colorMap[index] ?? [0, 0, 0]);
+}
 
 /** Rows of the palette with their meaning (reference 5.2). */
 const GROUPS = [
@@ -144,8 +155,7 @@ export function createPalette(root, session) {
 
   /** @param {HTMLElement} node @param {number} index */
   function paint(node, index) {
-    node.classList.toggle('transparent', index === TRANSPARENT);
-    node.style.background = index === TRANSPARENT ? '' : rgbCss(session.doc.colorMap[index] ?? [0, 0, 0]);
+    paintSwatch(node, session.doc, index);
   }
 
   function refresh() {

@@ -5,11 +5,12 @@
  */
 
 /**
- * @file The edit toolbar: tools, undo and redo, clipboard buttons.
+ * @file The edit toolbar: tools, clipboard buttons, the formatting bar, undo and redo.
  */
 
 import { el } from '../dom.js';
 import { TOOL_INFO } from './tools.js';
+import { createFormatBar } from './formatbar.js';
 import { t } from '../i18n.js';
 
 /** @typedef {import('./session.js').Session} Session */
@@ -45,11 +46,13 @@ export function createToolbar(root, session, tools, openDrcs) {
     el('button', { class: 'btn', type: 'button', text: t('editor.toolbar.copyText'), title: t('editor.toolbar.copyTextTitle'), onclick: () => tools.select.copyText() }));
   const message = el('span', { class: 'tool-message', role: 'status', 'aria-live': 'polite' });
 
+  // Undo and redo sit at the right end of the formatting row, where the room is.
+  const formatBar = createFormatBar(session);
+  formatBar.append(message, el('div', { class: 'tool-group' }, undo, redo));
   root.append(group,
-    el('div', { class: 'tool-group' }, undo, redo),
     clip,
     el('button', { class: 'btn', type: 'button', text: t('editor.toolbar.custom'), title: t('editor.toolbar.customTitle'), onclick: openDrcs }),
-    message);
+    formatBar);
 
   function refresh() {
     const e = ed.get();

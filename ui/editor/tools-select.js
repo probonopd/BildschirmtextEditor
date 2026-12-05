@@ -11,6 +11,7 @@
 
 import { glyphForChar, charForGlyph } from './charmap.js';
 import { rectOf, paintable, advanceFor, clearChanges, copyRegion, pasteChanges } from './ops.js';
+import { adoptCell } from './formatting.js';
 import { spaceGlyph } from '../../core/terminal.js';
 import { t } from '../i18n.js';
 
@@ -48,6 +49,11 @@ export function createSelectTool(session, view) {
     const [r, c] = ed.get().cursor ?? [0, 0];
     const doc = session.doc;
     session.setCursor([Math.max(0, Math.min(doc.rows - 1, r + dr)), Math.max(0, Math.min(doc.cols - 1, c + dc))], !keepLine);
+    if (!keepLine) {
+      // Walking over styled text shows its formatting; typing, which also moves the
+      // cursor, keeps what the user chose.
+      adoptCell(session, ed.get().cursor);
+    }
   }
 
   function endGroupSoon() {
@@ -164,6 +170,7 @@ export function createSelectTool(session, view) {
       selecting = true;
       ed.set({ selection: null });
       session.setCursor([pt.row, pt.col]);
+      adoptCell(session, [pt.row, pt.col]);
     },
 
     move(pt, _e, pressed) {
@@ -209,8 +216,8 @@ export function createSelectTool(session, view) {
           }
           return true;
         }
-        case 'Home': session.setCursor([e0.cursor?.[0] ?? 0, 0]); return true;
-        case 'End': session.setCursor([e0.cursor?.[0] ?? 0, session.doc.cols - 1]); return true;
+        case 'Home': session.setCursor([e0.cursor?.[0] ?? 0, 0]); adoptCell(session, ed.get().cursor); return true;
+        case 'End': session.setCursor([e0.cursor?.[0] ?? 0, session.doc.cols - 1]); adoptCell(session, ed.get().cursor); return true;
         case 'Enter':
           if (e0.cursor) {
             session.commit();

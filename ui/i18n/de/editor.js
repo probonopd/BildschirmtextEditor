@@ -28,6 +28,15 @@ export default {
   'editor.toolbar.copyTextTitle': 'Auswahl als einfachen Text für andere Programme kopieren (Mosaike und frei definierbare Zeichen werden zu Leerzeichen)',
   'editor.toolbar.custom': 'Frei definierbare Zeichen...',
   'editor.toolbar.customTitle': 'Eigene Zeichen (DRCS) definieren und wie Text verwenden',
+  'editor.bar.aria': 'Formatierung',
+  'editor.bar.fg.label': 'Text',
+  'editor.bar.fg.title': 'Textfarbe: die gewählten Zellen und was Sie als Nächstes schreiben',
+  'editor.bar.bg.label': 'Fläche',
+  'editor.bar.bg.title': 'Hintergrundfarbe: die gewählten Zellen und was Sie als Nächstes schreiben',
+  'editor.bar.size': 'Größe der Zeichen',
+  'editor.bar.flashTitle': 'Blinken ein oder aus, für die gewählten Zellen und was Sie als Nächstes schreiben',
+  'editor.bar.charset': 'Zeichensatz',
+  'editor.bar.charsetTitle': 'Zeichensatz des Zeichenfelds, den Stempel und Rechteck verwenden. Getippter Text wählt seinen Satz selbst.',
 
   // Tools
   'editor.tool.select.label': 'Text',

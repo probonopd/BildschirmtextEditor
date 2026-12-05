@@ -28,6 +28,15 @@ export default {
   'editor.toolbar.copyTextTitle': 'Copy the selection as plain text for other programs (mosaics and custom characters become spaces)',
   'editor.toolbar.custom': 'Custom characters...',
   'editor.toolbar.customTitle': 'Define your own characters (DRCS) and use them like text',
+  'editor.bar.aria': 'Formatting',
+  'editor.bar.fg.label': 'Text',
+  'editor.bar.fg.title': 'Text color: the selected cells, and what you type next',
+  'editor.bar.bg.label': 'Fill',
+  'editor.bar.bg.title': 'Background color: the selected cells, and what you type next',
+  'editor.bar.size': 'Size of the characters',
+  'editor.bar.flashTitle': 'Flash on or off for the selected cells and what you type next',
+  'editor.bar.charset': 'Character set',
+  'editor.bar.charsetTitle': 'Character set of the characters panel, used by the stamp and rectangle tools. Typed text picks its set itself.',
 
   // Tools
   'editor.tool.select.label': 'Text',

@@ -16,13 +16,13 @@ import { t } from '../i18n.js';
 /** @typedef {import('./session.js').Session} Session */
 
 /** @type {{value: string, labelKey: string, tipKey: string}[]} */
-const SIZES = ['normal', 'dh', 'dw', 'ds'].map((value) => ({ value, labelKey: `editor.attr.size.${value}`, tipKey: `editor.attr.size.${value}.tip` }));
+export const SIZES = ['normal', 'dh', 'dw', 'ds'].map((value) => ({ value, labelKey: `editor.attr.size.${value}`, tipKey: `editor.attr.size.${value}.tip` }));
 
 /**
  * The control codes are not translated; the description is optional.
  * @type {{value: string, code: string, described: boolean}[]}
  */
-const FLASHES = [
+export const FLASHES = [
   { value: 'steady', code: 'STD: 89', described: false },
   { value: 'normal', code: 'FSH: 88', described: true },
   { value: 'inverted', code: 'IVF: 9B 30 41', described: true },

@@ -184,6 +184,10 @@ export function createCharPicker(root, session, context) {
   const last = { glyph: null, rev: -1 };
   ed.subscribe((now) => {
     if (now.glyph !== last.glyph || now.rev !== last.rev) {
+      if (now.glyph !== last.glyph && TAB_IDS.includes(now.glyph.set)) {
+        // The formatting bar and the eyedropper change the set without using this panel.
+        tab = now.glyph.set;
+      }
       last.glyph = now.glyph;
       last.rev = now.rev;
       refresh();

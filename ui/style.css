@@ -701,3 +701,20 @@ details > summary { cursor: pointer; font-size: 13px; margin: 8px 0 4px; }
   .lm-body { flex-direction: column; }
   .lm-side { flex: 0 0 30%; }
 }
+
+/* formatting bar */
+/* The formatting bar does not fit next to the tools at 1280 px, so it gets a row of its own. */
+.format-bar { flex: 1 0 100%; align-items: center; gap: 4px 6px; }
+.format-bar .tool-group { flex-wrap: nowrap; }
+.format-bar .flash-menu { max-width: 8em; }
+.color-ctl { position: relative; display: inline-flex; }
+.color-btn .swatch.big { width: 18px; height: 18px; }
+.color-btn .caret { border: 4px solid transparent; border-top-color: currentColor; border-bottom-width: 0; }
+.color-pop {
+  position: absolute; top: calc(100% + 4px); left: 0; z-index: 20;
+  display: grid; grid-template-columns: repeat(8, 24px); gap: 3px;
+  padding: 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 7px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+.color-pop[hidden] { display: none; }
+.color-pop .pal-sw { width: 24px; }

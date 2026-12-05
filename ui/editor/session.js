@@ -15,6 +15,7 @@ import { createDocument } from '../../core/document.js';
 import { createStore } from '../store.js';
 import { viewState } from '../model.js';
 import { attributesFrom } from './ops.js';
+import { adoptCell } from './formatting.js';
 import { t } from '../i18n.js';
 
 /** @typedef {import('../../core/types').PageDocument} PageDocument */
@@ -155,6 +156,7 @@ export function createSession(app) {
       if (history.undo()) {
         dirty = true;
         bump();
+        this.showSelectionFormat();
       }
     },
 
@@ -163,6 +165,15 @@ export function createSession(app) {
       if (history.redo()) {
         dirty = true;
         bump();
+        this.showSelectionFormat();
+      }
+    },
+
+    /** After undo or redo the formatting bar shows what the selection now looks like. */
+    showSelectionFormat() {
+      const selection = ed.get().selection;
+      if (selection) {
+        adoptCell(this, [selection.r0, selection.c0], false);
       }
     },
 
