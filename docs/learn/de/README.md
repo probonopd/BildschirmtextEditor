@@ -10,6 +10,10 @@ Der Editor zeigt Bildschirmtext-Seiten (Btx) so, wie ein Decoder der Zeit sie au
 - **Blättern**: durch ein Projekt aus verknüpften Seiten klicken wie an einem Terminal 1985 (Menünummer, `*Seitennummer#`, `#` für die Folgeseite).
 - **Bytes**: den Datenstrom selbst bearbeiten; die Seite folgt sofort. Die Byteliste zeigt alle Bytes jedes Tokens (nie abgekürzt); ein Klick auf das Hex eines Tokens (oder Eingabetaste auf der Zeile) öffnet einen Hex-Editor, Eingabetaste übernimmt, Esc bricht ab. "+" (Einfg) fügt Bytes nach dem Token ein, "x" (Entf) löscht es, Strg+Z und Strg+Y machen Änderungen rückgängig. Eine Änderung in Ansicht oder Bearbeiten wechselt in den Bytes-Modus. Alternativ lassen sich alle Bytes unter "Alle Bytes als Text bearbeiten" als Text ändern.
 
+## Anzeige und Vollbild
+
+Die Auswahl **Anzeige** neben Raster, Aufdecken, Cursor und Blinken zeichnet die Seite scharf (exakte Pixel) oder wie einen RGB-Monitor, einen Fernseher (SCART, Composite, Antenne) oder einen Röhrenmonitor der Zeit: gewölbte Scheibe, Zeilenstruktur, Maske, Glühen, Nachleuchten, Rauschen, Rahmen. Der Regler daneben stellt die Stärke ein. Ansicht beginnt mit "Scharf", Blättern mit "Fernseher (SCART)"; die Wahl bleibt im Browser gespeichert. Beim Bearbeiten werden immer die exakten Pixel gezeigt. Im Blättern-Modus zeigt **Vollbild** (oder die Taste **F**) die Seite allein auf dem ganzen Bildschirm im Format 4:3; Ziffern, `*` und `#` funktionieren weiter, Klicks auf Seitennummern treffen auch auf dem gewölbten Bild, **Esc** beendet den Vollbildmodus.
+
 ## Begriffe
 
 Seite, Anbieter, Leitseite, Folgeseite, Zeichensatz (G0-G3), frei definierbare Zeichen (DRCS), Farbtafel (32 Einträge), Mosaik, Attribut (seriell oder parallel). Die Hintergründe stehen im [Lehrgang](../format/de/README.md).

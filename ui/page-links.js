@@ -74,10 +74,11 @@ export function findHotspots(doc, links) {
       if (!/^\d+$/.test(key)) {
         continue;
       }
-      // Not part of a longer number, a page number or a price such as "0,00 DM".
-      const re = new RegExp(`(^|[^0-9*,.])(${key})(?![0-9#]|[,.][0-9])`, 'g');
+      // Not part of a longer number, a page number or a price such as "0,00 DM", but dot
+      // leaders before the number ("Kapitel ....... 1") are the usual menu style.
+      const re = new RegExp(`(?<![0-9*])(?<![0-9][.,])${key}(?![0-9#]|[,.][0-9])`, 'g');
       for (const m of text.matchAll(re)) {
-        const at = /** @type {number} */ (m.index) + m[1].length;
+        const at = /** @type {number} */ (m.index);
         if (taken.some(([a, b]) => at >= a && at <= b)) {
           continue;
         }

@@ -56,3 +56,10 @@ test('prices are not menu keys', () => {
   assert.equal(hotspotAt(spots, 0, 30), null);
   assert.deepEqual(hotspotAt(spots, 1, 3)?.keys, ['0']);
 });
+
+test('numbers after dot leaders are menu keys, decimals are not', () => {
+  const doc = page([' Die Kapitel.............1', ' Preis 1.50 und 2,5']);
+  const spots = findHotspots(doc, { 1: 'a', 2: 'b', 5: 'c' });
+  assert.deepEqual(hotspotAt(spots, 0, 3)?.keys, ['1']);
+  assert.equal(hotspotAt(spots, 1, 3), null);
+});

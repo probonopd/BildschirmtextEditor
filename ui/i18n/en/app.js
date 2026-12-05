@@ -63,6 +63,18 @@ export default {
   'app.toggle.cursor.title': 'Show the cursor if the page switched it on',
   'app.toggle.flash': 'Flash',
   'app.toggle.flash.title': 'Animate flashing text',
+  // Display look (CRT)
+  'display.label': 'Display',
+  'display.title': 'How the page is drawn: exact pixels, or like a monitor or television of the time',
+  'display.strength': 'Strength of the display effects',
+  'display.editing': 'Editing always shows the exact pixels',
+  'display.fullscreen.hint': 'Esc leaves full screen, F toggles it',
+  'display.preset.sharp': 'Sharp',
+  'display.preset.rgbMonitor': 'RGB monitor',
+  'display.preset.tvScart': 'Television (SCART)',
+  'display.preset.tvComposite': 'Television (composite)',
+  'display.preset.tvAntenna': 'Television (antenna)',
+  'display.preset.tubeMonitor': 'Tube monitor',
 
   // Status line, errors
   'app.status.loading': 'Loading {path} ...',

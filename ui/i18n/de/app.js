@@ -63,6 +63,18 @@ export default {
   'app.toggle.cursor.title': 'Den Cursor anzeigen, wenn die Seite ihn eingeschaltet hat',
   'app.toggle.flash': 'Blinken',
   'app.toggle.flash.title': 'Blinkenden Text animieren',
+  // Darstellung (Bildröhre)
+  'display.label': 'Anzeige',
+  'display.title': 'Wie die Seite gezeichnet wird: exakte Pixel oder wie ein Monitor oder Fernseher der Zeit',
+  'display.strength': 'Stärke der Anzeigeeffekte',
+  'display.editing': 'Beim Bearbeiten werden immer die exakten Pixel gezeigt',
+  'display.fullscreen.hint': 'Esc beendet den Vollbildmodus, F schaltet ihn um',
+  'display.preset.sharp': 'Scharf',
+  'display.preset.rgbMonitor': 'RGB-Monitor',
+  'display.preset.tvScart': 'Fernseher (SCART)',
+  'display.preset.tvComposite': 'Fernseher (Composite)',
+  'display.preset.tvAntenna': 'Fernseher (Antenne)',
+  'display.preset.tubeMonitor': 'Röhrenmonitor',
 
   // Status line, errors
   'app.status.loading': '{path} wird geladen ...',

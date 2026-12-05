@@ -29,6 +29,7 @@ import { exportPng, exportCept, exportPageJson } from './export.js';
 import { createEditor } from './editor/index.js';
 import { demoStream, DEMO_NAME } from './demo.js';
 import { welcomeDocument } from './welcome.js';
+import { createDisplayControl } from './crt/display-control.js';
 import { findHotspots } from './page-links.js';
 import { documentFromState } from '../core/document.js';
 import { OFFERINGS, isOffering, offeringLabel, fetchOffering } from './offerings.js';
@@ -132,6 +133,7 @@ async function main() {
     store.subscribe((app) => b.setAttribute('aria-pressed', String(app[key])));
     toggles.append(b);
   }
+  createDisplayControl(toggles, store);
 
   // Samples
   const select = /** @type {HTMLSelectElement} */ ($('#sample'));

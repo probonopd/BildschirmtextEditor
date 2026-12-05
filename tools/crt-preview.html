@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRT preview</title>
+<style>
+  html, body { margin: 0; background: #111; color: #ddd; font: 14px sans-serif; }
+  #bar { padding: 8px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  button { font: inherit; padding: 3px 8px; }
+  #stage { width: min(96vw, 1280px); aspect-ratio: 4 / 3; margin: 0 auto; background: #000; }
+  canvas { width: 100%; height: 100%; display: block; }
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="stage"><canvas id="c"></canvas></div>
+<script type="module">
+// Visual check harness for ui/crt/crt-view.js, not part of the app.
+// URL: crt-preview.html?preset=tv-scart&strength=100&page=1977001a&w=1280
+import { createCrtView } from '../ui/crt/crt-view.js';
+import { PRESETS } from '../ui/crt/crt-math.js';
+import { decode } from '../core/decode.js';
+import { render } from '../core/render.js';
+
+const q = new URLSearchParams(location.search);
+const pages = ['1977001a', '1977002a', '1977003a', '1977039a', '1977102b'];
+let page = q.get('page') ?? pages[0];
+let preset = q.get('preset') ?? 'tv-scart';
+let strength = Number(q.get('strength') ?? 100);
+const canvas = document.getElementById('c');
+if (q.has('no-gl')) {
+  // Force the Canvas 2D path.
+  const orig = HTMLCanvasElement.prototype.getContext;
+  HTMLCanvasElement.prototype.getContext = function (type, ...rest) {
+    return type === 'webgl' ? null : orig.call(this, type, ...rest);
+  };
+}
+if (q.get('w')) {
+  document.getElementById('stage').style.width = `${q.get('w')}px`;
+}
+const view = createCrtView(canvas, { preset, strength: strength / 100 });
+window.crtView = view;
+
+async function load(name) {
+  const buf = new Uint8Array(await (await fetch(`../samples/btx-history/cept/${name}.cept`)).arrayBuffer());
+  view.setSource(render(decode(buf).state));
+  window.__ready = name;
+}
+const bar = document.getElementById('bar');
+const info = document.createElement('span');
+info.textContent = `backend ${view.backend}`;
+bar.append(info);
+for (const p of PRESETS) {
+  const b = document.createElement('button');
+  b.textContent = p.id;
+  b.onclick = () => view.setPreset(p.id, strength / 100);
+  bar.append(b);
+}
+const sl = document.createElement('input');
+sl.type = 'range'; sl.min = '0'; sl.max = '100'; sl.value = String(strength);
+sl.oninput = () => { strength = Number(sl.value); view.setPreset(preset, strength / 100); };
+bar.append(sl);
+for (const n of pages) {
+  const b = document.createElement('button');
+  b.textContent = n;
+  b.onclick = () => load(n);
+  bar.append(b);
+}
+bar.addEventListener('click', (e) => {
+  const t = e.target;
+  if (t instanceof HTMLButtonElement && PRESETS.some((p) => p.id === t.textContent)) {
+    preset = t.textContent;
+  }
+});
+load(page);
+</script>
+</body>
+</html>

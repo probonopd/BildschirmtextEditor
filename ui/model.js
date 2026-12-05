@@ -54,6 +54,8 @@ import { lookup } from '../core/catalog.js';
  * @property {number} projectRev bumped when anything in the project changed
  * @property {string | null} currentPage id of the page being edited in the project
  * @property {import('./page-links.js').Hotspot[]} hotspots clickable page numbers and menu entries of the shown page (Browse and View with a project)
+ * @property {string | null} display preset id of the CRT look the user chose, null for the default of the mode (ui/crt/display-choice.js)
+ * @property {number} displayStrength 0..100, how strongly the look is applied
  * @property {boolean} dragging a tool stroke is in progress (panels must not scroll around)
  */
 
@@ -80,6 +82,8 @@ export const INITIAL_STATE = {
   projectRev: 0,
   currentPage: null,
   hotspots: [],
+  display: null,
+  displayStrength: 100,
   dragging: false,
 };
 

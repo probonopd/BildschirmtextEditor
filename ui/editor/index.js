@@ -52,7 +52,7 @@ export function createEditor({ app, catalog, pageView, say, corpus }) {
   const importer = createImageImport(session);
   createToolbar($('#toolbar'), session, tools, () => drcs.open());
   createPagesPanel($('#pages-body'), app, session, projects, say);
-  const browse = createBrowse($('#browse-body'), app, () => session.refresh(), corpus);
+  const browse = createBrowse($('#browse-body'), app, pageView, () => session.refresh(), corpus);
   createPalette($('#palette-body'), session);
   createAttributes($('#attributes-body'), session);
   createCharPicker($('#chars-body'), session, () => ({ catalog }));

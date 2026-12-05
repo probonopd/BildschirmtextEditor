@@ -15,6 +15,8 @@ import { t } from './i18n.js';
 import { viewState, displayState } from './model.js';
 import { computeHighlight, cellKey } from './highlight.js';
 import { hotspotAt } from './page-links.js';
+import { createCrtView } from './crt/crt-view.js';
+import { effectivePreset } from './crt/display-choice.js';
 
 /** @typedef {import('./model.js').AppState} AppState */
 /** @typedef {ReturnType<typeof import('./store.js').createStore<AppState>>} Store */
@@ -37,6 +39,8 @@ import { hotspotAt } from './page-links.js';
  * @property {(fn: (g: CanvasRenderingContext2D, geo: OverlayGeometry) => void) => void} addOverlay
  *   draw on top of the page (selection, cursor, previews) after the highlights
  * @property {() => void} redrawOverlay
+ * @property {() => void} toggleFullscreen the page alone on the whole screen, 4:3 on black
+ * @property {() => boolean} isFullscreen
  */
 
 const MAX_WIDTH = 960;
@@ -58,6 +62,12 @@ export function createPageView(root, store) {
     'aria-label': t('viewer.page.aria'),
   }, canvas, overlay);
   root.append(stage);
+  /** The display with the CRT look; created when first needed, because a canvas cannot change its context type. */
+  /** @type {import('./crt/crt-view.js').CrtView | null} */
+  let crt = null;
+  let crtCanvas = /** @type {HTMLCanvasElement | null} */ (null);
+  let crtActive = false;
+  const hint = el('div', { class: 'fs-hint', text: t('display.fullscreen.hint') });
   const ctx2d = /** @type {CanvasRenderingContext2D} */ (canvas.getContext('2d'));
   const octx = /** @type {CanvasRenderingContext2D} */ (overlay.getContext('2d'));
 
@@ -69,6 +79,57 @@ export function createPageView(root, store) {
   let lastTick = -1;
   let hasFlash = false;
   let cssWidth = 0;
+
+  /** Show the plain canvas or the CRT look, whichever the state asks for. Fullscreen always uses the CRT canvas, which fits the 4:3 screen into any window. */
+  function applyDisplay() {
+    const app = store.get();
+    const preset = effectivePreset(app.mode, app.display);
+    const strength = app.displayStrength / 100;
+    const want = preset !== 'sharp' || document.fullscreenElement === stage;
+    if (want && !crt) {
+      crtCanvas = /** @type {HTMLCanvasElement} */ (el('canvas', { class: 'page-canvas page-crt' }));
+      stage.insertBefore(crtCanvas, overlay);
+      crt = createCrtView(crtCanvas, { preset, strength });
+    }
+    if (want && crt) {
+      crt.setPreset(preset, strength);
+    }
+    if (want !== crtActive) {
+      crtActive = want;
+      dirty = true;
+      canvas.style.display = want ? 'none' : '';
+      if (crtCanvas) {
+        crtCanvas.style.display = want ? '' : 'none';
+      }
+      // The overlay is flat; on the bent picture it would point at the wrong places.
+      overlay.style.display = want ? 'none' : '';
+    } else if (want) {
+      dirty = true;
+    }
+  }
+
+  function toggleFullscreen() {
+    if (document.fullscreenElement === stage) {
+      void document.exitFullscreen();
+    } else {
+      void stage.requestFullscreen();
+    }
+  }
+
+  document.addEventListener('fullscreenchange', () => {
+    const on = document.fullscreenElement === stage;
+    if (on) {
+      stage.append(hint);
+      // Restart the fade-out each time the page goes fullscreen.
+      hint.style.animation = 'none';
+      void hint.offsetWidth;
+      hint.style.animation = '';
+      stage.focus();
+    } else {
+      hint.remove();
+    }
+    applyDisplay();
+  });
 
   function layout() {
     const pad = parseFloat(getComputedStyle(root).paddingLeft) + parseFloat(getComputedStyle(root).paddingRight);
@@ -170,6 +231,9 @@ export function createPageView(root, store) {
     }
     rgba = render(s, { time: timeSeconds, reveal: app.reveal, cursor: app.cursor });
     ctx2d.putImageData(new ImageData(rgba, WIDTH, HEIGHT), 0, 0);
+    if (crtActive && crt) {
+      crt.setSource(rgba);
+    }
   }
 
   function refreshFlashFlag() {
@@ -195,9 +259,21 @@ export function createPageView(root, store) {
     if (!s) {
       return null;
     }
-    const box = stage.getBoundingClientRect();
-    const x = ((e.clientX - box.left) / box.width) * s.cols;
-    const y = ((e.clientY - box.top) / box.height) * s.rows;
+    let x;
+    let y;
+    if (crtActive && crt) {
+      // The picture is bent and letterboxed: ask the display which point of the page is there.
+      const at = crt.pointToPage(e.clientX, e.clientY);
+      if (!at) {
+        return null;
+      }
+      x = at.u * s.cols;
+      y = at.v * s.rows;
+    } else {
+      const box = stage.getBoundingClientRect();
+      x = ((e.clientX - box.left) / box.width) * s.cols;
+      y = ((e.clientY - box.top) / box.height) * s.rows;
+    }
     if (x < 0 || y < 0 || x >= s.cols || y >= s.rows) {
       return null;
     }
@@ -304,6 +380,9 @@ export function createPageView(root, store) {
     if (stateChanged) {
       refreshFlashFlag();
     }
+    if (app.mode !== prev.mode || app.display !== prev.display || app.displayStrength !== prev.displayStrength) {
+      applyDisplay();
+    }
     if (stateChanged || app.reveal !== prev.reveal || app.cursor !== prev.cursor || app.flash !== prev.flash) {
       dirty = true;
     }
@@ -312,6 +391,7 @@ export function createPageView(root, store) {
 
   new ResizeObserver(layout).observe(root);
   layout();
+  applyDisplay();
   requestAnimationFrame(frame);
 
   /** @param {MouseEvent} e */
@@ -335,5 +415,7 @@ export function createPageView(root, store) {
       overlays.push(fn);
     },
     redrawOverlay: drawOverlay,
+    toggleFullscreen,
+    isFullscreen: () => document.fullscreenElement === stage,
   };
 }

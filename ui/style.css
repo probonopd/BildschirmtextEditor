@@ -176,6 +176,37 @@ details[open] > summary.panel-head::before { content: "-"; }
   image-rendering: pixelated;
 }
 .page-overlay { pointer-events: none; }
+/* The CRT canvas is smooth by design; its own shader does the scaling. */
+.page-crt { image-rendering: auto; }
+/* Fullscreen: the stage fills the screen, the display fits the 4:3 picture into it on black. */
+.page-stage:fullscreen {
+  width: 100vw !important;
+  height: 100vh !important;
+  border-radius: 0;
+  box-shadow: none;
+  background: #000;
+  cursor: default;
+}
+.fs-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 3%;
+  transform: translateX(-50%);
+  padding: 4px 12px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.7);
+  color: #ddd;
+  font: 13px var(--ui);
+  pointer-events: none;
+  animation: fs-hint-fade 5s ease-in forwards;
+}
+@keyframes fs-hint-fade {
+  0%, 60% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.display-pick { font-size: 12px; display: inline-flex; align-items: center; gap: 4px; }
+.display-pick select { font-size: 12px; }
+.display-strength { width: 80px; vertical-align: middle; }
 
 .stepper {
   display: flex;

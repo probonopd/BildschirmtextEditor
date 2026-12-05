@@ -218,6 +218,8 @@ export default {
   'project.browse.hint': 'Wie am Btx-Terminal eingeben: eine Zahl für eine Menüauswahl, *Seitennummer# für eine beliebige Seite, # für die Folgeseite, *# zurück. Kopf- und Eingabezeile zeichnet das System, wie es der Server tat.',
   'project.browse.key': 'Taste {key}',
   'project.browse.back': '*#  zurück',
+  'project.browse.fullscreen': 'Vollbild',
+  'project.browse.fullscreen.title': 'Die Seite allein auf dem ganzen Bildschirm zeigen, wie ein Fernseher (Taste F)',
   'project.browse.back.title': 'Zurück zur vorigen Seite',
   'project.browse.page': 'Seite {id}',
   'project.browse.input': 'Eingabe: {input}',

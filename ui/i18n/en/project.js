@@ -218,6 +218,8 @@ export default {
   'project.browse.hint': 'Type like on a terminal: a number for a menu choice, *page number# for any page, # for the next page, *# to go back. The header and input line are drawn by the system, as the server did.',
   'project.browse.key': 'Key {key}',
   'project.browse.back': '*#  back',
+  'project.browse.fullscreen': 'Full screen',
+  'project.browse.fullscreen.title': 'Show the page alone on the whole screen, like a television (key F)',
   'project.browse.back.title': 'Back to the previous page',
   'project.browse.page': 'Page {id}',
   'project.browse.input': 'input: {input}',
