@@ -103,7 +103,7 @@ export function createBrowse(root, app, pageView, restoreEditor, corpus, openPag
     title: t('project.browse.fullscreen.title'), onclick: () => pageView.toggleFullscreen(),
   }, icon('fullscreen'), el('span', { text: t('project.browse.fullscreen') }));
   actions.append(
-    el('label', { class: 'btn check browse-only', title: t('project.browse.speed.title') }, icon('modem'), el('span', { text: t('project.browse.speed') }), speed),
+    el('label', { class: 'field browse-only', title: t('project.browse.speed.title') }, el('span', { text: t('project.browse.speed') }), speed),
     fullscreen);
   root.append(keypad, screen, links, el('p', { class: 'hint', text: t('project.browse.hint') }));
 

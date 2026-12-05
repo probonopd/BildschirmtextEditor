@@ -30,11 +30,6 @@ const ICONS = /** @type {const} */ ({
   fullscreen: [
     ['path', { d: 'M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4', fill: 'none', 'stroke-width': '1.5' }],
   ],
-  modem: [
-    ['rect', { x: '1.5', y: '8', width: '13', height: '5', rx: '1', fill: 'none', 'stroke-width': '1.3' }],
-    ['circle', { cx: '4.5', cy: '10.5', r: '1', fill: 'currentColor', stroke: 'none' }],
-    ['path', { d: 'M6 5.5a3 3 0 0 1 4 0M4.5 3.5a5.5 5.5 0 0 1 7 0', fill: 'none', 'stroke-width': '1.2' }],
-  ],
 });
 
 /** @typedef {keyof typeof ICONS} IconName */
