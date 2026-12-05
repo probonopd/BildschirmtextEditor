@@ -75,6 +75,7 @@ Prestel/teletext tools (telstar, vidtex, edit.tf) do not handle CEPT1.
 - Verified on 9 corpus pages, no crashes, renderings plausible (incl. DRCS photo, custom palette, double size).
 - TODO wrapper: blink phase flag, force cursor off, PNG output, quiet logging.
 - Second, visual-only cross-check: BTX/VTX Manager 1.2 (DOS, 1991) in DOSBox-X, see `tools/oracle-btxvtx/README.md`.
+- Third cross-check: T-Online Decoder 1.2 (Windows 3.11, 1996) in DOSBox-X, see `tools/oracle-tonline/README.md`.
 
 ### 2.1 bildschirmtext/bildschirmtext (detail)
 
