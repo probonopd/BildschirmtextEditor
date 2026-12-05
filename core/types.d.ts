@@ -402,6 +402,12 @@ export interface ProjectPage {
   /** Name shown in the editor, in link maps and in generated index pages. */
   title: string;
   doc: PageDocument;
+  /**
+   * Set on pages core/autostructure.js generated (menus, index): role and key say which
+   * generated page this is, sig the inputs it was built from, hash the document as built, so
+   * a later run can tell "outdated" from "edited by the user" and never overwrites the latter.
+   */
+  auto?: { role: 'start' | 'group' | 'index'; key: string; sig: string; hash: string };
 }
 
 /** A provider's offering ("Angebot"): pages that share the provider's page number. */

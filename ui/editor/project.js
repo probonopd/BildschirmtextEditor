@@ -14,6 +14,7 @@
 import {
   createProject, addPage, removePage, renamePage, projectToJson, projectFromJson, nextSubPage,
 } from '../../core/project.js';
+import { structureProject, previewStructure } from '../../core/autostructure.js';
 import { t } from '../i18n.js';
 import { findHotspots } from '../page-links.js';
 import { interpretKeys } from '../corpus-nav.js';
@@ -63,6 +64,9 @@ export function createProjectController(app, session) {
   let touchTimer = null;
   /** @type {ReturnType<typeof setTimeout> | null} */
   let saveTimer = null;
+  /** The project as it was before the last automatic structure, for one undo step. */
+  /** @type {string | null} */
+  let structureUndo = null;
 
   function touchNow() {
     touchTimer = null;
@@ -142,11 +146,24 @@ export function createProjectController(app, session) {
    */
   function load(next, autosave = true) {
     project = next;
+    structureUndo = null;
     app.set({ project: next, projectRev: app.get().projectRev + 1 });
     select(next.start);
     if (autosave) {
       scheduleSave();
     }
+  }
+
+  /**
+   * Show a page again after the structure changed the documents under it.
+   * @param {string | null} id
+   */
+  function reopen(id) {
+    if (!project) {
+      return;
+    }
+    select(id && project.pages[id] ? id : project.start);
+    touchNow();
   }
 
   const controller = {
@@ -227,9 +244,55 @@ export function createProjectController(app, session) {
       }
     },
 
+    /**
+     * What building the structure would do, without doing it.
+     * @param {import('../../core/autostructure.js').StructureOptions} opts
+     * @returns {import('../../core/autostructure.js').StructureChange[]}
+     */
+    previewStructure(opts) {
+      if (!project) {
+        throw new Error(t('project.error.noProject'));
+      }
+      return previewStructure(project, opts);
+    },
+
+    /**
+     * Build the structure as one step that undoStructure() takes back.
+     * @param {import('../../core/autostructure.js').StructureOptions} opts
+     * @returns {import('../../core/autostructure.js').StructureChange[]}
+     */
+    applyStructure(opts) {
+      if (!project) {
+        throw new Error(t('project.error.noProject'));
+      }
+      // Fail on a copy first: the real project must not be left half changed.
+      previewStructure(project, opts);
+      const before = projectToJson(project);
+      const { changes } = structureProject(project, opts);
+      structureUndo = before;
+      const current = app.get().currentPage;
+      const renamed = changes.find((c) => c.type === 'renumber' && c.page === current);
+      reopen(renamed?.to ?? current);
+      return changes;
+    },
+
+    get canUndoStructure() { return structureUndo !== null; },
+
+    undoStructure() {
+      if (!project || structureUndo === null) {
+        return;
+      }
+      const old = projectFromJson(structureUndo);
+      structureUndo = null;
+      // Keep the project object: other parts of the app hold it.
+      Object.assign(project, old);
+      reopen(app.get().currentPage);
+    },
+
     /** Leave the project; the page being edited stays as a single page. */
     close() {
       project = null;
+      structureUndo = null;
       app.set({ project: null, currentPage: null, projectRev: app.get().projectRev + 1 });
       try {
         localStorage.removeItem(KEY);

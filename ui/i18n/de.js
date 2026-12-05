@@ -10,6 +10,7 @@ import app from './de/app.js';
 import viewer from './de/viewer.js';
 import editor from './de/editor.js';
 import project from './de/project.js';
+import structure from './de/structure.js';
 
-export { app, viewer, editor, project };
-export default { ...app, ...viewer, ...editor, ...project };
+export { app, viewer, editor, project, structure };
+export default { ...app, ...viewer, ...editor, ...project, ...structure };

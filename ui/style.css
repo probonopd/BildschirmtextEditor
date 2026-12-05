@@ -533,3 +533,79 @@ details > summary { cursor: pointer; font-size: 13px; margin: 8px 0 4px; }
 .stream-title { margin: 0 0 4px; font-weight: 600; font-size: 12px; cursor: pointer; }
 .stream-details { margin-top: 8px; }
 .stream-edit .hex-area { min-height: 110px; }
+
+/* ---- large link map, offering structure ---------------------------------------------- */
+.structure-dialog form { display: flex; flex-direction: column; gap: 6px; width: min(560px, 90vw); }
+.check-row { flex-direction: row; align-items: center; gap: 8px; }
+.structure-changes { margin: 0; padding: 6px 6px 6px 22px; max-height: 140px; overflow: auto; border: 1px solid var(--line); border-radius: 6px; font-size: 13px; background: var(--panel-2); }
+.linkmap-dialog { width: 96vw; max-width: 96vw; height: 92vh; padding: 10px 12px; display: none; flex-direction: column; gap: 8px; }
+.linkmap-dialog[open] { display: flex; }
+.lm-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.lm-head h2 { margin: 0; font-size: 16px; text-transform: none; letter-spacing: 0; color: var(--text); }
+.lm-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-left: auto; }
+.lm-zoom { min-width: 48px; text-align: center; font: 12px var(--mono); color: var(--muted); }
+.lm-check { display: flex; align-items: center; gap: 4px; font-size: 13px; }
+.lm-body { flex: 1; min-height: 0; display: flex; gap: 10px; }
+.lm-stage { position: relative; flex: 1; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); cursor: grab; touch-action: none; }
+.lm-stage.panning { cursor: grabbing; }
+.lm-side { flex: 0 0 280px; overflow: auto; font-size: 13px; }
+.lm-side h3 { font-size: 13px; margin: 0 0 6px; }
+.lm-side .problems { margin: 0 0 10px; }
+.lm-legend { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.lm-legend li { padding-left: 10px; border-left: 4px solid var(--muted); }
+.lm-legend .lg-start { border-color: var(--accent); }
+.lm-legend .lg-bad { border-color: var(--error); }
+.lm-legend .lg-lost { border-color: var(--note-border); border-left-style: dashed; }
+.lm { width: 100%; height: 100%; display: block; }
+.lm text { font-family: var(--ui); fill: var(--text); pointer-events: none; }
+.lm .box { fill: var(--panel); stroke: var(--swatch-border); stroke-width: 1.5; }
+.lm .thumb-bg { fill: #000; }
+.lm .node { cursor: pointer; outline: none; }
+.lm .node.start .box { stroke: var(--accent); stroke-width: 3; }
+.lm .node.current .box { fill: var(--sel-bg); stroke: var(--accent-2); stroke-width: 3; }
+.lm .node.unreachable .box { stroke: var(--note-border); stroke-dasharray: 7 4; }
+.lm .node.missing .box { fill: none; stroke: var(--error); stroke-dasharray: 7 4; stroke-width: 2; }
+.lm .node.external { cursor: default; }
+.lm .node.external .box { fill: none; stroke-dasharray: 3 4; }
+.lm .node.missing .thumb-bg, .lm .node.external .thumb-bg { fill: none; }
+.lm .node:focus-visible .box, .lm .node.hl .box { stroke: var(--accent-2); stroke-width: 3.5; }
+.lm .nid { font: 700 16px var(--mono); }
+.lm .ttl { font-size: 13px; }
+.lm .tag { font-size: 11px; fill: var(--muted); }
+.lm .node.bad .nid { fill: var(--error); }
+.lm .ghost { font-size: 28px; fill: var(--muted); }
+.lm .node.missing .ghost { fill: var(--error); }
+.lm .flag { fill: var(--error); }
+.lm .node.warn .flag { fill: var(--note-border); }
+.lm .flag-t { font: 700 14px var(--ui); fill: #fff; }
+.lm .edge path { fill: none; stroke: var(--muted); stroke-width: 1.6; }
+.lm .edge.implicit path { stroke-dasharray: 6 4; }
+.lm .edge.broken path { stroke: var(--error); stroke-dasharray: 6 4; }
+.lm .edge.back { display: none; }
+.lm.show-back .edge.back, .lm .edge.back.hl { display: inline; }
+.lm .edge.back path { stroke-opacity: 0.55; }
+.lm .lm-key-bg { fill: var(--panel); stroke: var(--muted); stroke-width: 1; }
+.lm .lm-key { font: 600 12px var(--mono); }
+.lm .edge.broken .lm-key-bg { stroke: var(--error); }
+.lm .edge.broken .lm-key { fill: var(--error); }
+.lm .arrow { fill: var(--muted); }
+.lm .arrow.broken { fill: var(--error); }
+.lm .arrow.hl { fill: var(--accent-2); }
+.lm.hovering .edge { opacity: 0.18; }
+.lm.hovering .edge.hl { opacity: 1; }
+.lm.hovering .edge.hl path { stroke: var(--accent-2); stroke-width: 2.6; }
+.lm.hovering .edge.hl.broken path { stroke: var(--error); }
+.lm.hovering .node { opacity: 0.4; }
+.lm.hovering .node.hl { opacity: 1; }
+.lm .lm-band { font: 600 15px var(--ui); fill: var(--note-text); }
+.lm.compact .lm-band { font-size: min(calc(11px * var(--inv, 1)), 40px); }
+.lm .lm-band-line { stroke: var(--note-border); stroke-dasharray: 8 6; }
+/* Zoomed far out the pictures and titles are specks: keep only the page number, at a size
+   that stays readable (--inv is 1 / zoom). */
+.lm.compact .thumb, .lm.compact .thumb-bg, .lm.compact .ttl, .lm.compact .tag, .lm.compact .lm-key, .lm.compact .lm-key-bg, .lm.compact .ghost { display: none; }
+.lm.compact .nid { font-size: min(calc(11px * var(--inv, 1)), 26px); text-anchor: middle; transform: translate(65px, -28px); }
+.lm.compact .node .box { stroke-width: 3; }
+@media (max-width: 800px) {
+  .lm-body { flex-direction: column; }
+  .lm-side { flex: 0 0 30%; }
+}

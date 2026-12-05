@@ -19,6 +19,8 @@ import { formDialog, confirmDialog, showBanner } from './notices.js';
 import { suggestPageId } from './project.js';
 import { renderLinkEditor } from './links.js';
 import { drawLinkMap } from './linkmap.js';
+import { openLinkMap } from './linkmap-view.js';
+import { structureDialog } from './structure-dialog.js';
 import { newFromTemplate } from './templates-dialog.js';
 
 /** @typedef {import('./project.js').ProjectController} ProjectController */
@@ -74,6 +76,22 @@ export function createPagesPanel(root, app, session, projects, say) {
     ], t('project.new.create'), (v) => (/^[0-9]+$/.test(String(v.base)) ? (String(v.name).trim() ? null : t('project.new.error.name')) : t('project.new.error.base')));
     if (v) {
       projects.create({ name: String(v.name), base: String(v.base), publisherName: String(v.publisher), publisherColor: Number(v.color) }, fromCurrent === true);
+    }
+  });
+
+  /** The large link map; picking a page there edits it. */
+  const showLinkMap = guarded(async () => {
+    const project = app.get().project;
+    if (project) {
+      await openLinkMap({ project, current: app.get().currentPage, onSelect: (id) => projects.select(id) });
+    }
+  });
+
+  const buildStructure = guarded(async () => {
+    const changes = await structureDialog(projects);
+    if (changes) {
+      say(t('project.structure.done', { count: changes.length }));
+      await showLinkMap();
     }
   });
 
@@ -135,6 +153,11 @@ export function createPagesPanel(root, app, session, projects, say) {
       el('button', { class: 'btn small', type: 'button', text: t('project.btn.template'), onclick: guarded(async () => {
         await newFromTemplate(projects, current);
       }) }),
+      el('button', { class: 'btn small', type: 'button', text: t('project.structure.btn'), title: t('project.structure.btn.title'), onclick: buildStructure }),
+      projects.canUndoStructure ? el('button', { class: 'btn small', type: 'button', text: t('project.structure.undo'), title: t('project.structure.undo.title'), onclick: () => {
+        projects.undoStructure();
+        say(t('project.structure.undone'));
+      } }) : null,
       el('button', { class: 'btn small', type: 'button', text: t('project.btn.rename'), disabled: !current, onclick: guarded(async () => {
         if (!current) {
           return;
@@ -166,6 +189,7 @@ export function createPagesPanel(root, app, session, projects, say) {
       root.append(el('details', { open: true }, el('summary', {}, t('project.links.summary', { id: current })), linksBox));
       const graph = linkGraph(project);
       root.append(el('details', { open: true }, el('summary', {}, t('project.linkmap.summary')),
+        el('button', { class: 'btn small', type: 'button', text: t('project.linkmap.open'), title: t('project.linkmap.open.title'), onclick: showLinkMap }),
         drawLinkMap(graph, project.start, current, (id) => projects.select(id)),
         el('p', { class: 'hint', text: t('project.linkmap.hint') })));
     }

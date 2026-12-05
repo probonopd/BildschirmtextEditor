@@ -54,6 +54,29 @@ Functions: `createProject`, `addPage`, `removePage` (also removes the links to t
 
 German text goes through `core/text.js`: `textToGlyphs` writes umlauts as the G2 diaeresis 0x48 followed by the base letter, ß as G2 0x7B, other accents with the G2 marks (see [cept-reference.md 4.3](../cept-reference.md)), `$` as G2 0x24 (G0 2/4 is the currency sign). The Euro sign does not exist in Btx and becomes `EUR`; the tilde does not exist either and becomes `-`. `unmappedChars` lists what was replaced; `glyphsToText` is the reverse.
 
+## Building the structure automatically
+
+"Given a bunch of pages, build the Leitseite": `core/autostructure.js` (`structureProject`, `previewStructure`) does what a provider's editors did by hand. In the editor it is the **Build offering structure** button ("Angebot automatisch gliedern") in the Pages panel: a dialog with the options and the list of planned changes, which updates while you change the options and applies nothing until you press the button. The result is one step: **Undo structure** ("Gliederung rückgängig") in the panel takes all of it back, including renumbered pages. Then the large link map opens to show the result.
+
+What it does:
+
+- **Leitseite.** A menu of the top-level pages by title, keys 1-9. More than 9 entries (option "entries per menu page", 2-9) continue on a second menu page `<base>b` behind `#`; two-digit keys are avoided on purpose, because key 1 and key 10 could not be told apart on a terminal that ends the input at the first legal key. Only the first page of a text is listed, not its follow-up pages `b`, `c`; a page that one of your own menus already links to is not listed again; pages that only link to each other in a ring get an entry too, so everything ends up reachable.
+- **Inhaltsverzeichnis** (option): an index page chain with every page and its number, also listed in the Leitseite.
+- **Group menus**: pages whose titles share a start ("Kurs: Einleitung", "Kurs - Ende", "Kapitel 1") get a menu of their own, listed in the Leitseite under the common start; or give your own groups, one per line as `Title: 77771a 77772a`.
+- **Page numbers** (option): the entry n of the Leitseite becomes `<base>n`, entry m of a group at entry n becomes `<base>nm`, a follow-up page keeps its letter; with more than 9 top-level entries all numbers get the same width (`<base>01` ... `<base>12`), so no number is the beginning of another. Links to renamed pages are rewritten. If a wanted number is taken by a page that is not part of the plan, nothing is done and the dialog says why.
+- **Links**: `#` from every sub-page to the next, key 0 back to the Leitseite on every page (option), and `*#` works as always.
+
+It never overwrites a page's own content. It adds generated pages, which carry a marker (`page.auto`), and missing links. A Leitseite that already has content stays as it is (only its keys 1-9 are linked, it cannot show the entries). Running it again changes nothing; when pages were added or renamed it updates the generated pages, removes generated pages nobody needs any more, and leaves a generated page alone that you edited yourself (reported as "stays as it is"). The return value is the list of changes (`renumber`, `create`, `update`, `keep`, `remove`, `link`, `note`).
+
+## The link map
+
+The Pages panel shows a small overview; **Open large link map** ("Großen Verknüpfungsplan öffnen") opens a full-window view (`ui/editor/linkmap-view.js`, layout in `core/linklayout.js`):
+
+- The Leitseite is at the top, every menu level below it, and the sub-pages `a`, `b`, `c` of one page side by side, joined by `#` arrows. Each page is a box with its number, its title and a small picture of the page (rendered a few at a time, none above 250 pages). Arrows carry the key to press; several keys to the same page share one label.
+- Red dashed: a link to a page that does not exist (shown as a ghost box), and pages with errors. Dashed orange in a lower band: pages the start page cannot reach by links. A dashed arrow is the `#` the server adds by itself. The messages of `validateProject` are listed beside the map; a click on a page number there centers it.
+- Wheel or the buttons zoom, dragging moves, "Fit" shows everything, "100 %" and "Current page" help to read. Far zoomed out the boxes only show the page number, at a size that stays readable. Hovering or focusing a page highlights its links and dims the rest; the key 0 return links are hidden until you tick "Show return links" or hover a page, so they do not bury the map.
+- A click, or Enter on a focused page, closes the map and edits that page. Tab and the arrow keys move between pages, `+` `-` `0` `1` zoom, Esc closes.
+
 ## Export to the bildschirmtext server
 
 `exportProject` (`core/io/serverexport.js`) returns `{path, bytes}` for the data directory the server expects. The server takes the longest directory below `data/` that is a prefix of the page id; the rest of the id is the file name, so page `77771b` of provider 7777 is `data/7777/1b.*`.
