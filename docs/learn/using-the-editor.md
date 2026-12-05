@@ -40,8 +40,8 @@ The bytes are authoritative: a note says so once, after the first edit. The same
 
 ## Saving
 
-- **Save page** writes a `.btxpage.json` file; **Open files** (or drag and drop) reads it again. The current page is also saved to the browser's local storage while you edit; a banner offers to restore it next time.
-- **.cept** exports the encoded stream, **PNG** the picture. A `.cept` exported from the editor looks identical when opened in View mode.
+- **Save > Page** writes a `.btxpage.json` file; **Open > Open files** (or drag and drop) reads it again. The current page is also saved to the browser's local storage while you edit; a banner offers to restore it next time.
+- **Save > Byte stream (.cept)** exports the encoded stream, **Save > Picture (PNG)** the picture. A `.cept` exported from the editor looks identical when opened in View mode.
 
 ## Projects, Browse and images
 
@@ -49,7 +49,7 @@ Several linked pages form a project, the Btx equivalent of a website: the **Page
 
 The two generated **Btx offerings** (course and history, last group of the sample menu, or the keys 4 and 5 on the welcome page) open as projects straight in Browse mode; the address keeps `#offering=btx-docs` or `#offering=btx-history`. Edits to such a project are only autosaved once you make them.
 
-**Import image** turns a picture (file, drag and drop, or paste) into mosaics or custom characters, with before and after pictures, the cost in bytes and seconds, and one undo step for the whole import. The target is the current selection, or the whole page. The formats, the 94-code limit and the dithering methods are explained in [images](images.md).
+**Open > Import image** turns a picture (file, drag and drop, or paste) into mosaics or custom characters, with before and after pictures, the cost in bytes and seconds, and one undo step for the whole import. The target is the current selection, or the whole page. The formats, the 94-code limit and the dithering methods are explained in [images](images.md).
 
 ## Language / Sprache
 

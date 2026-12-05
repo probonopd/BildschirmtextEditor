@@ -79,7 +79,8 @@ async function main() {
    * @param {boolean} [isError]
    */
   function say(message, isError = false) {
-    status.textContent = message;
+    // Only errors take room in the top bar; the page and the panels already show what happened.
+    status.textContent = isError ? message : '';
     status.classList.toggle('error', isError);
   }
 
@@ -316,13 +317,13 @@ async function main() {
       return null;
     }
   }
-  $('#export-png').addEventListener('click', () => {
+  function exportPicture() {
     const app = store.get();
     if (app.doc) {
       exportPng(page.canvas, app.doc.name);
     }
-  });
-  $('#export-cept').addEventListener('click', () => {
+  }
+  function exportStream() {
     const app = store.get();
     // In edit mode the file must hold the current document, not the last debounced encoding.
     const bytes = app.mode === 'edit' ? editor.bytes() : app.doc?.bytes;
@@ -331,10 +332,26 @@ async function main() {
       return;
     }
     exportCept(bytes, app.mode === 'edit' ? editor.session.name : app.doc?.name ?? 'page');
-  });
-  $('#save-json').addEventListener('click', () => exportPageJson(editor.json(), editor.session.name));
-  $('#import-image').addEventListener('click', () => editor.importImage());
-  $('#new-page').addEventListener('click', () => editor.newPage());
+  }
+  /** @type {Record<string, () => void>} */
+  const menuActions = {
+    new: () => editor.newPage(),
+    files: () => $('#file').click(),
+    image: () => editor.importImage(),
+    json: () => exportPageJson(editor.json(), editor.session.name),
+    png: exportPicture,
+    cept: exportStream,
+  };
+  // The Open and Save lists are menus: choosing an entry runs it, and the list shows its
+  // title again.
+  for (const id of ['#menu-open', '#menu-save']) {
+    const menu = /** @type {HTMLSelectElement} */ ($(id));
+    menu.addEventListener('change', () => {
+      const action = menuActions[menu.value];
+      menu.value = '';
+      action?.();
+    });
+  }
 
   // Modes
   /** @type {[string, 'view' | 'edit' | 'browse'][]} */

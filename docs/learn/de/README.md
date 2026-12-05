@@ -23,4 +23,4 @@ Seite, Anbieter, Leitseite, Folgeseite, Zeichensatz (G0-G3), frei definierbare Z
 
 ## Dateien
 
-**Seite speichern** schreibt eine `.btxpage.json`, **.cept** den Datenstrom, **PNG** das Bild. **Bild importieren** wandelt ein Bild in Mosaike oder frei definierbare Zeichen um.
+Im Menü **Speichern** schreibt **Seite** eine `.btxpage.json`, **Datenstrom** die `.cept`-Datei und **Bild** ein PNG. **Öffnen > Bild importieren** wandelt ein Bild in Mosaike oder frei definierbare Zeichen um.

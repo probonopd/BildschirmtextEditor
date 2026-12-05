@@ -106,7 +106,9 @@ h4 { margin: 12px 0 6px; font-size: 12px; color: var(--muted); }
 }
 
 .field { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; }
-#sample { max-width: 240px; }
+#sample { max-width: 200px; }
+/* Open and Save are menus: their closed width is their title, not their longest entry. */
+.topbar .menu { width: 7.5em; }
 
 /* Raised controls with a soft gradient and a hairline edge, pressed ones dark: the calm,
    tactile look of desktop software, drawn crisply at any resolution. */
@@ -129,10 +131,9 @@ select { max-width: 340px; }
 .btn .icon { width: 15px; height: 15px; flex: none; }
 .btn.check input { margin: 0; }
 .btn:disabled { opacity: 0.4; cursor: default; }
-.file-btn input { position: absolute; width: 1px; height: 1px; opacity: 0; }
-.file-btn:focus-within { outline: 2px solid var(--accent-2); outline-offset: 2px; }
 
-#status { margin-left: auto; color: var(--muted); font-size: 13px; }
+#status { color: var(--error); font-size: 13px; }
+#status:empty { display: none; }
 #status.error { color: var(--error); }
 
 main {
@@ -528,7 +529,7 @@ body[data-mode="browse"] .viewer-only { display: none; }
 body[data-mode="browse"] main { grid-template-columns: minmax(0, 1fr); }
 body[data-mode="browse"] .col-left { display: grid; grid-template-columns: minmax(0, 1fr) 236px; align-items: start; overflow: visible; }
 body[data-mode="browse"] .browse-only.panel { display: block; }
-.topbar-actions { display: flex; align-items: center; gap: 8px; }
+.topbar-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 .topbar-actions .browse-only { display: none; }
 body[data-mode="browse"] .topbar-actions .browse-only { display: inline-flex; align-items: center; gap: 4px; }
 /* Full screen is for reading pages: Browse, and View with its byte tape. */
