@@ -94,7 +94,7 @@ for (const lang of LANGS) {
     }
   });
 
-  test(`${SITES[lang]}: the Leitseite leads through every question by # and ends at the Leitseite`, () => {
+  test(`${SITES[lang]}: the Leitseite leads through every question by # and the last group ends with 0 to the Leitseite`, () => {
     const project = projectOf(lang);
     const b = createBrowser(project);
     // Group menu: key 1 opens the first question; then answer the first key each time and go on with #.
@@ -104,8 +104,9 @@ for (const lang of LANGS) {
     for (let step = 0; step < 200 && b.id !== project.start; step++) {
       const id = b.id;
       if (/^1985\d99a$/.test(id)) {
-        // The end of a group; # goes to the next group.
-        pressKey(b, '#');
+        // The end of a group; # goes to the next group. After the last group there is no
+        // next page, as on Btx: 0 leads to the Leitseite.
+        pressKey(b, project.pages[id].doc.meta.links['#'] ? '#' : '0');
       } else if (/^1985\d\d\da$/.test(id)) {
         seen.push(id);
         pressKey(b, '1');
@@ -113,7 +114,7 @@ for (const lang of LANGS) {
         pressKey(b, '#');
       }
     }
-    assert.equal(b.id, project.start, 'the last # leads back to the Leitseite');
+    assert.equal(b.id, project.start, 'the last group leads back to the Leitseite');
     assert.equal(seen.length, 24, 'all questions were visited in one path');
     assert.equal(new Set(seen).size, 24);
   });

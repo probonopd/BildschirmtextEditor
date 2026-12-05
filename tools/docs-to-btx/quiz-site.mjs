@@ -29,7 +29,7 @@ import { textToGlyphs, unmappedChars } from '../../core/text.js';
 import { findHotspots } from '../../ui/page-links.js';
 import { TEXTS, COLORS, WIDTH, BODY_FIRST, BODY_LAST, shorten } from './style.mjs';
 import { toWords, wrapWords, substitute } from './wrap.mjs';
-import { frame, indexPageOf } from './build.mjs';
+import { frame, indexPageOf, chainLinks } from './build.mjs';
 import { LAYOUT } from '../../core/templates.js';
 
 /** @typedef {import('../../core/types').PageDocument} PageDocument */
@@ -192,7 +192,9 @@ const QUIZ_TEXTS = {
     nextGroup: 'Nächste Gruppe',
     home: 'Leitseite',
     homeHint: 'Leitseite: 0',
-    questionHint: 'Frage: *#',
+    questionHint: 'Zurück: *#',
+    // "weiter mit #" does not fit beside both hints on the answer pages.
+    resultNext: 'weiter: #',
     next: 'weiter mit #',
     contents: TEXTS.de.contents,
     pageTitle: (/** @type {string} */ group, /** @type {number} */ n) => `${group}: Frage ${n}`,
@@ -213,6 +215,7 @@ const QUIZ_TEXTS = {
     home: 'Home page',
     homeHint: 'Home: 0',
     questionHint: 'Back: *#',
+    resultNext: 'Continue: #',
     next: 'Continue with #',
     contents: TEXTS.en.contents,
     pageTitle: (/** @type {string} */ group, /** @type {number} */ n) => `${group}: Question ${n}`,
@@ -363,7 +366,7 @@ export function buildQuizSite(config, root) {
       // One result page per answer key.
       const rightKey = q.answers.findIndex((a) => a.right) + 1;
       q.answers.forEach((a, k) => {
-        const result = frame(texts, qt.title, group.title, counter, { left: qt.questionHint + '  ' + qt.homeHint, right: qt.next });
+        const result = frame(texts, qt.title, group.title, counter, { left: qt.questionHint + '  ' + qt.homeHint, right: qt.resultNext });
         result.put(BODY_FIRST, LEFT, textToGlyphs(a.right ? qt.right : qt.wrong), { fg: a.right ? GREEN : RED, size: 'dh' });
         let at = BODY_FIRST + 2;
         if (!a.right) {
@@ -389,12 +392,12 @@ export function buildQuizSite(config, root) {
     });
 
     // The end of the group.
-    const finale = frame(texts, qt.title, group.title, '', { left: texts.choose, right: qt.next });
+    const nextTarget = g < groups.length ? questionId(g + 1, 1) : home;
+    const finale = frame(texts, qt.title, group.title, '', { left: texts.choose, right: nextTarget === home ? '' : qt.next });
     finale.put(BODY_FIRST, LEFT, textToGlyphs(qt.done), { fg: GREEN, size: 'dh' });
     putLines(finale, BODY_FIRST + 3, LEFT, wrapped(qt.doneText(group.title), WIDTH, qt.hyphenate), WHITE);
-    const nextTarget = g < groups.length ? questionId(g + 1, 1) : home;
     /** @type {Record<string, string>} */
-    const finaleLinks = { '0': home, '#': nextTarget };
+    const finaleLinks = chainLinks(home, nextTarget);
     menuLine(finale, BODY_FIRST + 8, '1', qt.again);
     finaleLinks['1'] = questionId(g, 1);
     if (g < groups.length) {
@@ -421,7 +424,7 @@ export function buildQuizSite(config, root) {
   for (let i = 0; i < indexCount; i++) {
     const id = `${indexPrefix}${LETTERS[i]}`;
     const next = i < indexCount - 1 ? `${indexPrefix}${LETTERS[i + 1]}` : home;
-    add(id, `${qt.contents} ${i + 1}/${indexCount}`, indexPageOf(texts, texts.contents, entries.slice(i * perPage, (i + 1) * perPage), indexCount > 1 ? `${i + 1}/${indexCount}` : '', { '0': home, '#': next }));
+    add(id, `${qt.contents} ${i + 1}/${indexCount}`, indexPageOf(texts, texts.contents, entries.slice(i * perPage, (i + 1) * perPage), indexCount > 1 ? `${i + 1}/${indexCount}` : '', chainLinks(home, next)));
   }
 
   // The Leitseite: a short introduction and the groups.

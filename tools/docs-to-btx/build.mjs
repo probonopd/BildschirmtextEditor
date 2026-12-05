@@ -266,7 +266,7 @@ function buildChapters(config, root) {
         const next = pi < entry.pages.length - 1 ? `${entry.prefix}${LETTERS[pi + 1]}` : nextSection;
         const label = pi === 0 ? `${texts.chapter} ${number}` : shorten(entry.section.title, WIDTH - 8);
         const counter = entry.pages.length > 1 ? `${pi + 1}/${entry.pages.length}` : '';
-        const links = { '0': home, '#': next };
+        const links = chainLinks(home, next);
         const title = `${short}: ${entry.section.title}${counter ? ` ${counter}` : ''}`;
         if (page.graphic) {
           const g = graphicPage(config, texts, dir, short, counter, page.graphic, links, id, report);
@@ -288,7 +288,7 @@ function buildChapters(config, root) {
   // Extras: pictures such as a map or a timeline.
   const extras = (config.extras ?? []).map((extra, k) => ({ extra, id: `${indexPrefix}${k + 1}a` }));
   for (const { extra, id } of extras) {
-    const links = { '0': home, '#': home };
+    const links = { '0': home };
     extraCount++;
     add(id, extra.title, graphicPage(config, texts, root, shorten(extra.title, TITLE_MAX), '', { kind: 'graphic', alt: extra.caption ?? extra.title, src: extra.image }, links, id, report));
   }
@@ -319,7 +319,7 @@ function buildChapters(config, root) {
   for (let i = 0; i < indexCount; i++) {
     const id = `${indexPrefix}${LETTERS[i]}`;
     const next = i < indexCount - 1 ? `${indexPrefix}${LETTERS[i + 1]}` : home;
-    add(id, `${texts.contents} ${i + 1}/${indexCount}`, indexPageOf(texts, texts.contents, entries.slice(i * perPage, (i + 1) * perPage), indexCount > 1 ? `${i + 1}/${indexCount}` : '', { '0': home, '#': next }));
+    add(id, `${texts.contents} ${i + 1}/${indexCount}`, indexPageOf(texts, texts.contents, entries.slice(i * perPage, (i + 1) * perPage), indexCount > 1 ? `${i + 1}/${indexCount}` : '', chainLinks(home, next)));
   }
 
   project.name = config.title;
@@ -432,6 +432,19 @@ export function frame(texts, title, label, counter, hints) {
 }
 
 /**
+ * The links of a page in a chain: 0 to the Leitseite, # to the next page. At the end of a
+ * chain there is no next page; # then leads nowhere, as on Btx, and the page does not
+ * promise "weiter mit #" (the Leitseite is reached with 0).
+ *
+ * @param {string} home
+ * @param {string} next
+ * @returns {Record<string, string>}
+ */
+export function chainLinks(home, next) {
+  return next === home ? { '0': home } : { '0': home, '#': next };
+}
+
+/**
  * Back, index and next hints in one row: "Zurück: *#  Übersicht: 0  weiter mit #".
  *
  * @param {import('./style.mjs').Texts} texts
@@ -523,7 +536,7 @@ function menuPageOf(texts, title, subtitle, items, extraLinks, homeLabel) {
  * @returns {PageDocument}
  */
 export function indexPageOf(texts, title, entries, counter, links) {
-  const sheet = frame(texts, title, texts.choosePage, counter, navHints(texts, true));
+  const sheet = frame(texts, title, texts.choosePage, counter, navHints(texts, '#' in links));
   entries.forEach((e, i) => {
     const row = BODY_FIRST + i;
     const number = textToGlyphs(e.number);
@@ -577,7 +590,7 @@ function graphicPage(config, texts, baseDir, title, counter, graphic, links, id,
   if (graphic.native?.page) {
     return wholePage(graphic.native, links, id, report, graphic.src);
   }
-  const sheet = frame(texts, title, opts.label ?? texts.graphic, counter, navHints(texts, true));
+  const sheet = frame(texts, title, opts.label ?? texts.graphic, counter, navHints(texts, '#' in links));
   for (const l of opts.lines ?? []) {
     sheet.line(l.row, l.col, l.text, { fg: l.fg }, RIGHT - l.col + 1);
   }
