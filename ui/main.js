@@ -216,6 +216,10 @@ async function main() {
     try {
       const page = await fetchSamplePage(path);
       show(page.bytes, path, { links: page.meta.links ?? {}, source: corpusPage(path, page) });
+      if (store.get().mode === 'browse') {
+        // Browse was walking another page (the start page, another sample): walk this one.
+        await editor.setMode('browse');
+      }
       say('');
     } catch (e) {
       say(errorText(e), true);
@@ -658,6 +662,15 @@ async function main() {
       showWelcome();
     }
   }
+  editor.setBrowseHome({
+    doc: () => {
+      const app = store.get();
+      return app.doc?.name === WELCOME_NAME && !app.project
+        ? documentFromState(app.doc.finalState, { links: WELCOME_LINKS })
+        : null;
+    },
+    choose: welcomeChoice,
+  });
   corpusStatus.subscribe(applyCorpusStatus);
   // Brief wait at startup so that the first welcome page already knows; a page named by the
   // address does not depend on it.
@@ -682,6 +695,8 @@ async function main() {
     await editor.setMode(handoff.mode === 'bytes' ? 'view' : handoff.mode);
   } else if (!(await fromHash())) {
     showWelcome();
+    // A first visit starts like a terminal: on the start page, answering keys.
+    await editor.setMode('browse');
     editor.offerRestore();
   }
 }

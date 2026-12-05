@@ -65,6 +65,20 @@ function saveSpeedChoice(rate) {
 /** @typedef {ReturnType<typeof import('./store.js').createStore<import('./model.js').AppState>>} AppStore */
 
 /**
+ * The editor's start page as a place to browse from. Its menu entries are the editor's own
+ * choices (a new page, an offering), not pages of a project, so a key goes to `choose`.
+ *
+ * @typedef {object} BrowseHome
+ * @property {() => import('../core/types').PageDocument | null} doc the start page, or null
+ *   while another page is shown
+ * @property {(key: string) => boolean} choose carries out a menu entry; false when the key
+ *   chooses nothing
+ */
+
+/** Page number shown in the system line for the start page; it has none in the corpus. */
+const HOME_ID = 'a';
+
+/**
  * @param {HTMLElement} root
  * @param {AppStore} app
  * @param {{toggleFullscreen: () => void}} pageView shows the page; Browse and View can put it on the whole screen
@@ -79,6 +93,10 @@ function saveSpeedChoice(rate) {
 export function createBrowse(root, app, pageView, restoreEditor, corpus, openPage = () => {}, actions = root) {
   /** @type {import('./browse-model.js').Browser | null} */
   let browser = null;
+  /** @type {BrowseHome | null} */
+  let home = null;
+  /** @type {import('../core/types').Project | null} */
+  let homeProject = null;
   const screen = el('div', { class: 'browse-info' });
   const keypad = el('div', { class: 'keypad' });
   const links = el('div', { class: 'browse-links' });
@@ -165,8 +183,9 @@ export function createBrowse(root, app, pageView, restoreEditor, corpus, openPag
     screen.textContent = parts.join('   ');
     clear(links);
     const page = browser.project.pages[browser.id];
-    const entries = Object.entries(page.doc.meta.links);
-    if (entries.length === 0) {
+    // The start page names its choices on the page itself; its keys lead to no page ids.
+    const entries = browser.project === homeProject ? [] : Object.entries(page.doc.meta.links);
+    if (entries.length === 0 && browser.project !== homeProject) {
       links.append(el('p', { class: 'hint', text: t('project.browse.noLinks') }));
     }
     for (const [key, target] of entries) {
@@ -271,6 +290,13 @@ export function createBrowse(root, app, pageView, restoreEditor, corpus, openPag
         return;
       }
       try {
+        if (browser.project === homeProject && home && /^[0-9]$/.test(key)) {
+          if (!home.choose(key)) {
+            browser.message = 'Eingabe nicht möglich';
+            show();
+          }
+          return;
+        }
         if (corpus.owns(browser.project)) {
           const id = pageToFetch(browser, key);
           if (id) {
@@ -331,10 +357,28 @@ export function createBrowse(root, app, pageView, restoreEditor, corpus, openPag
     }
   });
 
+  /** @returns {import('../core/types').Project | null} the start page as a project of one page */
+  function homeProjectNow() {
+    const doc = home?.doc();
+    if (!doc) {
+      return null;
+    }
+    homeProject = {
+      format: 'btx-project',
+      version: 1,
+      name: 'start',
+      base: '',
+      publisher: { name: 'Bildschirmtext Editor', color: 7 }, // i18n-ok product name
+      start: HOME_ID,
+      pages: { [HOME_ID]: { title: '', doc } },
+    };
+    return homeProject;
+  }
+
   return {
     /** Start browsing at the current page of the project. */
     enter() {
-      const project = app.get().project ?? (corpus.canBrowse() ? corpus.browseProject() : null);
+      const project = app.get().project ?? (corpus.canBrowse() ? corpus.browseProject() : homeProjectNow());
       if (!project) {
         return false;
       }
@@ -342,6 +386,14 @@ export function createBrowse(root, app, pageView, restoreEditor, corpus, openPag
       browser = createBrowser(project, current && project.pages[current] ? current : project.start);
       show();
       return true;
+    },
+    /** @param {BrowseHome} h */
+    setHome(h) {
+      home = h;
+    },
+    /** @returns {boolean} whether there is something to browse */
+    canEnter() {
+      return Boolean(app.get().project || corpus.canBrowse() || home?.doc());
     },
     leave() {
       if (transfer) {

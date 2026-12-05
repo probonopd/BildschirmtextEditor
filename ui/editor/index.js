@@ -294,8 +294,8 @@ export function createEditor({ app, catalog, pageView, say, corpus, openOverview
       await adoptStream();
       return;
     }
-    if (mode === 'browse' && !projects.project && !corpus.canBrowse()) {
-      // Nothing to walk yet (the welcome page, a page of one's own): start where a Btx user
+    if (mode === 'browse' && !browse.canEnter()) {
+      // Nothing to walk yet (a page of one's own): start where a Btx user
       // would, at the overview of all offerings.
       await openOverview();
       if (!corpus.canBrowse()) {
@@ -370,6 +370,8 @@ export function createEditor({ app, catalog, pageView, say, corpus, openOverview
       setMode('edit').then(() => importer.open(file));
     },
     setMode,
+    /** @param {import('../browse.js').BrowseHome} home */
+    setBrowseHome: (home) => browse.setHome(home),
     /** What the byte view needs to edit bytes in place. */
     byteEdit: { apply: editBytes, undo: () => stream.undo(), redo: () => stream.redo() },
     offerRestore,
