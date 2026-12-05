@@ -5,7 +5,7 @@
  */
 
 // Builds data/corpus-index.json: what the three directories of core/directory.js list.
-// Reads the pinned clone of the corpus (tools/fetch-corpus.sh) and the gzipped projects of
+// Reads the pinned clones of the corpus and of the tape recoveries (tools/fetch-corpus.sh) and the gzipped projects of
 // our own offerings. The output is deterministic, so a changed corpus pin or a regenerated
 // offering shows up as a diff and tests/unit/directory.test.js can check it.
 //
@@ -22,6 +22,7 @@ import { glyphsToText } from '../core/text.js';
 import { parseMeta } from '../core/io/serverpage.js';
 import { indexFromTree, resolvePageId, pageIdOfPath } from '../ui/corpus-nav.js';
 import { OFFERINGS } from '../ui/offerings.js';
+import { buildTapePart } from './tape-index.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = join(root, '.cache/corpus/bildschirmtext/data');
@@ -254,10 +255,11 @@ export function buildIndex() {
     corpus: { repository: 'bildschirmtext/bildschirmtext', commit: pinnedCommit() },
     ...corpusPart(),
     offerings: offeringsPart(),
+    tapes: buildTapePart(),
   };
   // One line per provider, page and entry keeps the file small and a regenerated corpus readable in a diff.
   const lines = (/** @type {any[]} */ list) => `[\n${list.map((x) => `  ${JSON.stringify(x)}`).join(',\n')}\n ]`;
-  return `{\n "corpus": ${JSON.stringify(index.corpus)},\n "providers": ${lines(index.providers)},\n "pages": ${lines(index.pages)},\n "offerings": ${JSON.stringify(index.offerings)}\n}\n`;
+  return `{\n "corpus": ${JSON.stringify(index.corpus)},\n "providers": ${lines(index.providers)},\n "pages": ${lines(index.pages)},\n "offerings": ${JSON.stringify(index.offerings)},\n "tapes": {"repository": ${JSON.stringify(index.tapes.repository)}, "commit": ${JSON.stringify(index.tapes.commit)}, "pages": ${lines(index.tapes.pages)}}\n}\n`;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

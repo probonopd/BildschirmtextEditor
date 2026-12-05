@@ -66,6 +66,10 @@ for (const lang of /** @type {const} */ (['de', 'en'])) {
     // The subject menu lists only subjects that hold one of ours.
     assert.ok(!pages.has('033a'));
     assert.ok(buildDirectory(index, topics, lang).has('033a'));
+    // The archive of reconstructed pages is external too: no menu, no mention on the start pages.
+    assert.ok(![...pages.keys()].some((id) => id.startsWith('04')));
+    assert.ok(!pages.get('01a')?.targets.includes('04a'));
+    assert.ok(buildDirectory(index, topics, lang).has('04a'));
   });
 }
 

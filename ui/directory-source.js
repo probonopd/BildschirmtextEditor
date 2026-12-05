@@ -11,11 +11,14 @@
  * clicks, Browse mode, the back stack and the address (#sample=virt/dir/01a) need no special
  * case; ui/samples.js asks this module first.
  *
+ * The archive of reconstructed pages (virt/tape/<name>, core/directory.js) is the third kind:
+ * its pages are raw streams from another repository, fetched on demand like the corpus pages.
+ *
  * Why the offerings are loaded here: the directories link to *1983#, *1977# and *1985#, and
  * following such a link must open our course in the same session instead of leaving it.
  */
 
-import { getLang } from './i18n.js';
+import { getLang, t } from './i18n.js';
 import { corpusStatus } from './online.js';
 import { OFFERINGS, fetchOffering } from './offerings.js';
 import { buildDirectory, OVERVIEW_LINKS } from '../core/directory.js';
@@ -29,6 +32,7 @@ import { encode } from '../core/encoder.js';
 /** Path prefixes of the two kinds of virtual pages. */
 const DIR_PREFIX = 'virt/dir/';
 const OFFER_PREFIX = 'virt/offer/';
+const TAPE_PREFIX = 'virt/tape/';
 
 /** The corpus page whose keys 1 to 3 lead to the directories. */
 const OVERVIEW_PATH = '0/a';
@@ -57,6 +61,28 @@ function loadData() {
     dataPromise = null;
   });
   return dataPromise;
+}
+
+/**
+ * @param {{repository: string, commit: string}} tapes
+ * @param {string} name file name of an archived page, "01a-0004"
+ * @returns {string} where the raw stream is, at the pinned commit
+ */
+export function tapeUrl(tapes, name) {
+  return `https://raw.githubusercontent.com/${tapes.repository}/${tapes.commit}/good_decodes_first_pass/cept/${name}.cept`;
+}
+
+/**
+ * @param {string} id as typed or as a link gives it: a link value ending in a digit gets an "a" appended
+ *   (core/project.js resolveTarget), and the file names end in digits
+ * @returns {Promise<string | null>} the archived page's name, or null if the id names none (or the archive is hidden)
+ */
+async function tapeNameOf(id) {
+  if (!corpusStatus.online || !/^\d+[a-z]?-\d+a?$/.test(id)) {
+    return null;
+  }
+  const names = new Set(((await loadData()).index.tapes?.pages ?? []).map((/** @type {{id: string}} */ p) => p.id));
+  return [id, id.slice(0, -1)].find((n) => names.has(n)) ?? null;
 }
 
 /** @returns {'de' | 'en'} */
@@ -111,7 +137,11 @@ function offeringProject(offeringId) {
  */
 export async function findVirtualPage(pageId) {
   const id = resolveTarget(pageId);
-  if (/^0[1-3]/.test(id) && (await directory()).has(id)) {
+  const tape = await tapeNameOf(id);
+  if (tape) {
+    return `${TAPE_PREFIX}${tape}`;
+  }
+  if (/^0[1-4]/.test(id) && (await directory()).has(id)) {
     return `${DIR_PREFIX}${id}`;
   }
   const offering = offeringOf(id);
@@ -146,6 +176,25 @@ export async function fetchVirtualPage(path) {
     }
     // The server draws "Bildschirmtext" in the header of its own pages.
     return { bytes: encode(page.doc).bytes, meta: pageMeta(page.doc.meta.links, 'Bildschirmtext', 7) };
+  }
+  if (path.startsWith(TAPE_PREFIX)) {
+    const name = path.slice(TAPE_PREFIX.length);
+    const { tapes } = (await loadData()).index;
+    if (!tapes?.pages.some((/** @type {{id: string}} */ p) => p.id === name)) {
+      throw new Error(`No archived page ${name}`); // i18n-ok
+    }
+    const url = tapeUrl(tapes, name);
+    let response;
+    try {
+      response = await fetch(url);
+    } catch {
+      throw new Error(t('app.error.offline', { url }));
+    }
+    if (!response.ok) {
+      throw new Error(`${url}: HTTP ${response.status}`); // i18n-ok
+    }
+    // No .meta exists for these pages: no links, and the header line has no publisher to name.
+    return { bytes: new Uint8Array(await response.arrayBuffer()), meta: pageMeta({}, '', 7) };
   }
   if (path.startsWith(OFFER_PREFIX)) {
     const id = path.slice(OFFER_PREFIX.length);

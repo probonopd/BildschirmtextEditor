@@ -11,6 +11,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { buildIndex } from '../../tools/corpus-index.mjs';
+import { parseTapeMeta } from '../../tools/tape-index.mjs';
 import { buildDirectory, DIRECTORY_START, OVERVIEW_LINKS, sortKey } from '../../core/directory.js';
 import { encode } from '../../core/encoder.js';
 import { decodeWithSnapshots } from '../../core/decode.js';
@@ -18,7 +19,7 @@ import { documentFromState } from '../../core/document.js';
 import { findHotspots, rowText } from '../../ui/page-links.js';
 import { indexFromTree, resolvePageId, interpretKeys, pageIdOfPath } from '../../ui/corpus-nav.js';
 import { corpusStatus, useProbe } from '../../ui/online.js';
-import { findVirtualPage, fetchVirtualPage, withOverviewLinks } from '../../ui/directory-source.js';
+import { findVirtualPage, fetchVirtualPage, withOverviewLinks, tapeUrl } from '../../ui/directory-source.js';
 
 const root = new URL('../..', import.meta.url).pathname;
 /** @type {import('../../core/directory.js').CorpusIndex} */
@@ -80,10 +81,11 @@ for (const lang of LANGS) {
   const pages = buildDirectory(index, topics, lang);
   const ids = new Set(pages.keys());
   const corpusIds = new Set(index.pages.map((p) => p.id));
+  const tapeIds = new Set(index.tapes?.pages.map((p) => p.id));
   const ownIds = new Set(index.offerings.flatMap((o) => [`${o.page}a`, ...(o.entries[lang] ?? o.entries.de).map((e) => e.id)]));
 
   /** @param {string} id */
-  const resolves = (id) => id === '0a' || ids.has(id) || corpusIds.has(id) || ownIds.has(id) || index.providers.some((p) => p.start === id);
+  const resolves = (id) => id === '0a' || ids.has(id) || tapeIds.has(id) || tapeIds.has(id.slice(0, -1)) || corpusIds.has(id) || ownIds.has(id) || index.providers.some((p) => p.start === id);
 
   test(`${lang}: our offerings come first, highlighted, on the first provider page`, () => {
     const first = /** @type {NonNullable<ReturnType<typeof pages.get>>} */ (pages.get(DIRECTORY_START.providers));
@@ -101,7 +103,7 @@ for (const lang of LANGS) {
         listed.push(...page.targets);
       }
     }
-    const providers = listed.slice(3);
+    const providers = listed.slice(3).filter((id) => id !== '04a');
     assert.deepEqual(new Set(providers), new Set(index.providers.map((p) => p.start)));
     const names = providers.map((id) => /** @type {string} */ (index.providers.find((p) => p.start === id)?.name));
     assert.deepEqual(names.map(sortKey), [...names.map(sortKey)].sort());
@@ -173,16 +175,135 @@ for (const lang of LANGS) {
   });
 
   test(`${lang}: the keys 1 to 3 of *0# lead to the directories`, () => {
-    assert.deepEqual(OVERVIEW_LINKS, { 1: '01a', 2: '02a', 3: '03a' });
+    assert.deepEqual(OVERVIEW_LINKS, { 1: '01a', 2: '02a', 3: '03a', 4: '04a' });
     for (const id of Object.values(OVERVIEW_LINKS)) {
       assert.ok(ids.has(id));
     }
   });
 }
 
+test('the archive index lists all 958 reconstructed pages, with the meta where there is some', () => {
+  const tapes = /** @type {NonNullable<typeof index.tapes>} */ (index.tapes);
+  assert.equal(tapes.pages.length, 958);
+  assert.match(tapes.commit, /^[0-9a-f]{40}$/);
+  const pin = /fetch reconstructed_pages \S+ ([0-9a-f]{40})/.exec(readFileSync(join(root, 'tools/fetch-corpus.sh'), 'utf8'));
+  assert.equal(tapes.commit, pin?.[1]);
+  assert.deepEqual(tapes.pages.map((p) => p.id), tapes.pages.map((p) => p.id).sort(), 'sorted by name');
+  assert.deepEqual(tapes.pages.find((p) => p.id === '01a-0004'), { id: '01a-0004', org: 'Telecompass', tags: ['image', 'landscape', 'dog', 'gun', 'template'] });
+  assert.equal(tapes.pages.find((p) => p.pageno === '4400210a')?.org, 'Allianz Versicherungen');
+});
+
+test('the meta.yml reader keeps values as strings and drops what the directories do not use', () => {
+  const meta = parseTapeMeta('---\n\nx-1:\n  org: "a-b"\n  desc: 12:30\n  date: 2026\n  tags:\n    - one\n    - two words\n  links:\n    "1": y\n');
+  assert.deepEqual(meta.get('x-1'), { org: 'a-b', desc: '12:30', tags: ['one', 'two words'] });
+  assert.throws(() => parseTapeMeta('x:\n  org: a\n   stray'), SyntaxError);
+});
+
+for (const lang of LANGS) {
+  const pages = buildDirectory(index, topics, lang);
+  const tapes = /** @type {NonNullable<typeof index.tapes>} */ (index.tapes);
+
+  test(`${lang}: *04# is the archive menu and the directories name it`, () => {
+    const menu = /** @type {NonNullable<ReturnType<typeof pages.get>>} */ (pages.get('04a'));
+    assert.deepEqual(menu.targets, ['041a', '042a', '0431a']);
+    assert.deepEqual(menu.doc.meta.links, { 1: '041a', 2: '042a', 3: '0431a' });
+    for (const start of ['01a', '02a', '03a']) {
+      assert.ok(pages.get(start)?.targets.includes('04a'), `${start} names the archive`);
+    }
+    const text = Array.from({ length: menu.doc.rows }, (_, r) => rowText(menu.doc, r)).join('\n');
+    assert.match(text, lang === 'de' ? /nach Anbieter[^]*nach Schlagwort[^]*alle Seiten/ : /by provider[^]*by keyword[^]*all pages/);
+  });
+
+  test(`${lang}: "all pages" shows every archived page exactly once, nine to a screen`, () => {
+    /** @type {string[]} */
+    const listed = [];
+    for (let n = 1; pages.has(`043${n}a`); n++) {
+      const page = /** @type {NonNullable<ReturnType<typeof pages.get>>} */ (pages.get(`043${n}a`));
+      assert.ok(page.targets.length <= 9);
+      assert.equal(page.doc.meta.links['#'], pages.has(`043${n + 1}a`) ? `043${n + 1}a` : undefined);
+      listed.push(...page.targets);
+    }
+    assert.deepEqual(listed, tapes.pages.map((p) => p.id));
+  });
+
+  test(`${lang}: the provider and keyword lists lead to pages that carry them`, () => {
+    for (const [prefix, key] of /** @type {const} */ ([['041', 'org'], ['042', 'tags']])) {
+      /** @type {Set<string>} */
+      const covered = new Set();
+      let groups = 0;
+      // Walk the list screens (041a, 041b ...), then every group's screens (0411a, 0411b ...).
+      for (let screen = `${prefix}a`; pages.has(screen); screen = `${prefix}${String.fromCharCode(screen.charCodeAt(3) + 1)}`) {
+        for (const group of /** @type {NonNullable<ReturnType<typeof pages.get>>} */ (pages.get(screen)).targets) {
+          groups++;
+          for (let id = group; pages.has(id); id = `${id.slice(0, -1)}${String.fromCharCode(id.charCodeAt(id.length - 1) + 1)}`) {
+            /** @type {NonNullable<ReturnType<typeof pages.get>>} */ (pages.get(id)).targets.forEach((t) => covered.add(t));
+          }
+        }
+      }
+      assert.ok(groups > 0, prefix);
+      const expected = tapes.pages.filter((p) => (key === 'org' ? p.org : p.tags?.length)).map((p) => p.id);
+      assert.deepEqual([...covered].sort(), expected);
+    }
+  });
+
+  test(`${lang}: archive entries show the title or description, and the page number where there is one`, () => {
+    const shown = (/** @type {string} */ id) => {
+      const doc = /** @type {NonNullable<ReturnType<typeof pages.get>>} */ (pages.get('0431a')).doc;
+      return Array.from({ length: doc.rows }, (_, r) => rowText(doc, r)).find((row) => row.includes(id)) ?? '';
+    };
+    assert.match(shown('01a-0000'), /01a-0000 /);
+    const withPageno = tapes.pages.find((p) => p.pageno);
+    assert.ok(withPageno);
+    const all = [...pages].filter(([id]) => id.startsWith('043')).map(([, p]) => Array.from({ length: p.doc.rows }, (_, r) => rowText(p.doc, r)).join('\n')).join('\n');
+    assert.ok(all.includes(/** @type {string} */ (withPageno.pageno)));
+  });
+}
+
+test('an archived page id resolves to its raw file at the pinned commit', async () => {
+  const tapes = /** @type {NonNullable<typeof index.tapes>} */ (index.tapes);
+  assert.equal(
+    tapeUrl(tapes, '01a-0004'),
+    `https://raw.githubusercontent.com/bildschirmtext/reconstructed_pages/${tapes.commit}/good_decodes_first_pass/cept/01a-0004.cept`,
+  );
+  const original = globalThis.fetch;
+  /** @type {string[]} */
+  const asked = [];
+  globalThis.fetch = /** @type {typeof fetch} */ (async (url) => {
+    const s = String(url);
+    if (s.startsWith('https://raw.')) {
+      asked.push(s);
+      return new Response(new Uint8Array([0x0c, 0x41]));
+    }
+    return new Response(readFileSync(s.startsWith('file:') ? new URL(s) : join(root, s)));
+  });
+  useProbe(async () => true);
+  await corpusStatus.refresh();
+  try {
+    // A link value that ends in a digit gets an "a" appended on the way (resolveTarget).
+    assert.equal(await findVirtualPage('01a-0004a'), 'virt/tape/01a-0004');
+    assert.equal(await findVirtualPage('01a-0004'), 'virt/tape/01a-0004');
+    assert.equal(await findVirtualPage('99z-9999'), null);
+    assert.equal(await findVirtualPage('04'), 'virt/dir/04a');
+    assert.equal(await findVirtualPage('0431'), 'virt/dir/0431a');
+    const page = await fetchVirtualPage('virt/tape/01a-0004');
+    assert.deepEqual([...(page?.bytes ?? [])], [0x0c, 0x41]);
+    assert.deepEqual(page?.meta.links, {}, 'no .meta: no links');
+    assert.deepEqual(asked, [tapeUrl(tapes, '01a-0004')]);
+    await assert.rejects(() => fetchVirtualPage('virt/tape/99z-9999'));
+    assert.equal(pageIdOfPath('virt/tape/01a-0004'), '01a-0004');
+    // While the corpus host cannot be reached, the archive is not offered.
+    useProbe(async () => false);
+    await corpusStatus.refresh();
+    assert.equal(await findVirtualPage('01a-0004'), null);
+    assert.equal(await findVirtualPage('04'), null);
+  } finally {
+    globalThis.fetch = original;
+  }
+});
+
 test('the overview page gets its three links, other pages stay as they are', () => {
   const meta = withOverviewLinks('0/a', { links: { 6: '10401131' } });
-  assert.deepEqual(meta.links, { 1: '01a', 2: '02a', 3: '03a', 6: '10401131' });
+  assert.deepEqual(meta.links, { 1: '01a', 2: '02a', 3: '03a', 4: '04a', 6: '10401131' });
   const other = { links: { 1: 'x' } };
   assert.equal(withOverviewLinks('1049/0531a', other), other);
 });

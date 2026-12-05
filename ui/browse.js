@@ -225,7 +225,7 @@ export function createBrowse(root, app, pageView, restoreEditor, corpus, openPag
       ...b,
       history: [...b.history],
       project: { ...b.project, pages: new Proxy(pages, {
-        get: (target, id) => target[/** @type {string} */ (id)] ?? (typeof id === 'string' && /^[0-9]+[a-z]$/.test(id) ? stub : undefined),
+        get: (target, id) => target[/** @type {string} */ (id)] ?? (typeof id === 'string' && /^([0-9]+|[0-9]+[a-z]?-[0-9]+)[a-z]$/.test(id) ? stub : undefined),
       }) },
     };
     pressKey(/** @type {import('./browse-model.js').Browser} */ (probe), key);
