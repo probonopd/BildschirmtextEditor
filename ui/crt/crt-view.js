@@ -199,15 +199,21 @@ class ViewBase {
    */
   draw(_time, _dt) {}
 
-  /** @param {number} k */
-  pointWith(k, /** @type {number} */ clientX, /** @type {number} */ clientY) {
+  /**
+   * @param {number} k curvature the picture is drawn with
+   * @param {number} bezel frame the picture is drawn with; it must match the drawing, or
+   *   clicks land on the wrong line
+   * @param {number} clientX
+   * @param {number} clientY
+   */
+  pointWith(k, bezel, clientX, clientY) {
     const box = this.canvas.getBoundingClientRect();
     if (box.width === 0 || box.height === 0) {
       return null;
     }
     const x = ((clientX - box.left) / box.width) * this.canvas.width;
     const y = ((clientY - box.top) / box.height) * this.canvas.height;
-    return canvasToPage(x, y, layoutTube(this.canvas.width, this.canvas.height, this.params?.bezel ?? 0), k);
+    return canvasToPage(x, y, layoutTube(this.canvas.width, this.canvas.height, bezel), k);
   }
 
   destroy() {
@@ -460,7 +466,8 @@ class GlView extends ViewBase {
    * @param {number} clientY
    */
   pointToPage(clientX, clientY) {
-    return this.pointWith((this.params ?? NEUTRAL).curvature, clientX, clientY);
+    const p = this.params ?? NEUTRAL;
+    return this.pointWith(p.curvature, p.bezel, clientX, clientY);
   }
 
   destroy() {
@@ -539,7 +546,8 @@ class Context2dView extends ViewBase {
    * @param {number} clientY
    */
   pointToPage(clientX, clientY) {
-    return this.pointWith(0, clientX, clientY);
+    // draw() lays the picture out without a frame and without curvature.
+    return this.pointWith(0, 0, clientX, clientY);
   }
 }
 
