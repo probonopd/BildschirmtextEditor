@@ -39,8 +39,7 @@ const BUBBLE_UNITS = 4;
 export function createViewTape(pageView, store, togglePlay) {
   const stage = pageView.stage;
   const list = el('div', { class: 'tape-list', role: 'list' });
-  const tape = el('div', { class: 'view-tape', 'aria-label': t('viewer.tape.aria') },
-    el('div', { class: 'tape-head', text: t('viewer.tape.title') }), list);
+  const tape = el('div', { class: 'view-tape', 'aria-label': t('viewer.tape.aria') }, list);
   const bubble = el('div', { class: 'tape-bubble', hidden: true });
   stage.append(tape, bubble);
 

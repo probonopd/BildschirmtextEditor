@@ -31,7 +31,6 @@ export default {
   'viewer.stepper.rate.title': 'Play as fast as the bytes came over a {rate} bit/s line: {bytes} bytes per second',
   'viewer.stepper.speed': 'Playback speed',
   'viewer.tape.aria': 'The byte stream, unit by unit',
-  'viewer.tape.title': 'Byte stream',
   'viewer.tape.char': 'the character "{char}"',
   'viewer.tape.link': 'Click: types {keys}',
   'viewer.stepper.play': 'Play',

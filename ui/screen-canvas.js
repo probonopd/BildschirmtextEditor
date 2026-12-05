@@ -230,6 +230,54 @@ export function createPageView(root, store) {
     }
   }
 
+  /**
+   * The flat overlay is hidden on the bent CRT picture, so in full screen in View mode the
+   * hovered element is marked in the picture itself: brightened toward yellow with a frame.
+   *
+   * @param {Uint8ClampedArray} src
+   * @param {import('../core/types').TerminalState} s
+   * @param {import('./model.js').AppState} app
+   * @returns {Uint8ClampedArray}
+   */
+  function markHover(src, s, app) {
+    const vs = viewState(app);
+    if (app.mode !== 'view' || document.fullscreenElement !== stage || !vs || !app.doc || !app.hoverCell) {
+      return src;
+    }
+    const h = computeHighlight(app.doc, vs, app.hoverCell, app.hoverToken);
+    if (h.cells.size === 0) {
+      return src;
+    }
+    const out = new Uint8ClampedArray(src);
+    const cw = WIDTH / s.cols;
+    const ch = HEIGHT / s.rows;
+    for (let r = 0; r < s.rows; r++) {
+      for (let c = 0; c < s.cols; c++) {
+        if (!h.cells.has(cellKey(r, c))) {
+          continue;
+        }
+        const size = s.cells[r][c].attr.size;
+        const w = cw * ((size === 'dw' || size === 'ds') && c < s.cols - 1 ? 2 : 1);
+        const hh = ch * ((size === 'dh' || size === 'ds') && r < s.rows - 1 ? 2 : 1);
+        const x0 = Math.round(c * cw);
+        const y0 = Math.round(r * ch);
+        const x1 = Math.round(c * cw + w);
+        const y1 = Math.round(r * ch + hh);
+        for (let y = y0; y < y1; y++) {
+          for (let x = x0; x < x1; x++) {
+            const i = (y * WIDTH + x) * 4;
+            const edge = y === y0 || y === y1 - 1 || x === x0 || x === x1 - 1;
+            const k = edge ? 1 : 0.45;
+            out[i] = out[i] + (255 - out[i]) * k;
+            out[i + 1] = out[i + 1] + (210 - out[i + 1]) * k;
+            out[i + 2] = out[i + 2] * (1 - k);
+          }
+        }
+      }
+    }
+    return out;
+  }
+
   /** @param {number} timeSeconds */
   function draw(timeSeconds) {
     const app = store.get();
@@ -242,7 +290,7 @@ export function createPageView(root, store) {
     rgba = render(s, { time: timeSeconds, reveal: app.reveal, cursor: app.cursor });
     ctx2d.putImageData(new ImageData(rgba, WIDTH, HEIGHT), 0, 0);
     if (crtActive && crt) {
-      crt.setSource(rgba);
+      crt.setSource(markHover(rgba, s, app));
     }
   }
 
@@ -394,6 +442,10 @@ export function createPageView(root, store) {
       applyDisplay();
     }
     if (stateChanged || app.reveal !== prev.reveal || app.cursor !== prev.cursor || app.flash !== prev.flash) {
+      dirty = true;
+    }
+    if (crtActive && document.fullscreenElement === stage && (app.hoverCell !== prev.hoverCell || app.hoverToken !== prev.hoverToken)) {
+      // markHover draws the hover into the picture.
       dirty = true;
     }
     drawOverlay();

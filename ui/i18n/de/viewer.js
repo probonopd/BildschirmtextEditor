@@ -31,7 +31,6 @@ export default {
   'viewer.stepper.rate.title': 'So schnell abspielen, wie die Bytes über eine Leitung mit {rate} bit/s kamen: {bytes} Byte pro Sekunde',
   'viewer.stepper.speed': 'Wiedergabegeschwindigkeit',
   'viewer.tape.aria': 'Der Bytestrom, Einheit für Einheit',
-  'viewer.tape.title': 'Bytestrom',
   'viewer.tape.char': 'das Zeichen "{char}"',
   'viewer.tape.link': 'Klick: tippt {keys}',
   'viewer.stepper.play': 'Abspielen',
