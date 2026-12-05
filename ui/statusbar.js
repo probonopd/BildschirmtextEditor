@@ -27,6 +27,7 @@ const ERROR_MS = 8000;
  * @property {number | null} bytes size of the stream, null without a page
  * @property {number} bitRate line speed in bit/s; 0 for "at once" (Browse)
  * @property {number} zoom page view zoom, 1 is the fitted size
+ * @property {{received: number, total: number, bytesPerSecond: number} | null} [transfer] the page on its way in Browse mode
  */
 
 /**
@@ -50,6 +51,12 @@ export function statusFields(s) {
   if (s.bytes !== null && s.mode !== 'browse') {
     const seconds = formatNumber((s.bytes * 10) / s.bitRate, 1);
     fields.push({ id: 'size', text: t('app.statusbar.size', { bytes: t('viewer.bytes', { count: s.bytes }), seconds, rate: s.bitRate }) });
+  }
+  if (s.mode === 'browse' && s.transfer) {
+    const { received, total, bytesPerSecond } = s.transfer;
+    fields.push({ id: 'transfer', text: t('app.statusbar.transfer', {
+      percent: Math.floor((received / total) * 100), received, total, seconds: Math.ceil((total - received) / bytesPerSecond),
+    }) });
   }
   if (s.mode === 'browse') {
     fields.push({ id: 'speed', text: s.bitRate === 0 ? t('app.statusbar.speedInstant') : t('app.statusbar.speed', { rate: s.bitRate }) });

@@ -205,8 +205,15 @@ export function createBrowse(root, app, pageView, restoreEditor, corpus, openPag
       while (k < tokens.length && tokens[k].offset + tokens[k].length <= arrived) {
         k++;
       }
-      app.set({ page: documentFromState(stateAt(k)), pageRev: app.get().pageRev + 1 });
-      if (k >= tokens.length) {
+      const total = transfer.bytes.length;
+      const done = k >= tokens.length;
+      // A page that starts with its custom characters and colors stays dark for seconds; the
+      // status bar shows that it is on its way.
+      app.set({
+        page: documentFromState(stateAt(k)), pageRev: app.get().pageRev + 1,
+        transfer: done ? null : { received: Math.min(arrived, total), total, bytesPerSecond: bitRate / BITS_PER_BYTE },
+      });
+      if (done) {
         terminal = transfer.decoded.state;
         transfer = null;
         return;
@@ -225,7 +232,9 @@ export function createBrowse(root, app, pageView, restoreEditor, corpus, openPag
     const { decoded } = transfer;
     transfer = null;
     if (browser) {
-      app.set({ page: documentFromState(decoded.state), pageRev: app.get().pageRev + 1 });
+      app.set({ page: documentFromState(decoded.state), pageRev: app.get().pageRev + 1, transfer: null });
+    } else {
+      app.set({ transfer: null });
     }
   }
 

@@ -44,6 +44,7 @@ import { lookup } from '../core/catalog.js';
  * @property {'en' | 'de'} lang
  * @property {boolean} playing
  * @property {number} playBitRate line speed Abspielen plays at, in bit/s (ui/stepper.js)
+ * @property {{received: number, total: number, bytesPerSecond: number} | null} transfer the page on its way in Browse mode, null when none is
  * @property {'view' | 'edit' | 'browse'} mode view: the stream as loaded, its bytes editable in place; edit: the document is
  *   authoritative; browse: click through a project
  *   like on a terminal
@@ -74,6 +75,7 @@ export const INITIAL_STATE = {
   lang: 'en',
   playing: false,
   playBitRate: 1200,
+  transfer: null,
   mode: 'view',
   page: null,
   pageRev: 0,

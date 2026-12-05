@@ -34,6 +34,7 @@ import { effectivePreset } from './crt/display-choice.js';
  * @typedef {object} PageView
  * @property {() => Uint8ClampedArray | null} getRgba
  * @property {HTMLCanvasElement} canvas
+ * @property {() => HTMLCanvasElement} picture the page as shown: the CRT picture when a TV or monitor look is on, else the plain canvas
  * @property {HTMLElement} stage the element that receives pointer and keyboard input
  * @property {(e: MouseEvent) => {fx: number, fy: number, row: number, col: number} | null} locate
  *   position in cells (fractional) and the cell under a mouse event, clamped to the page
@@ -498,6 +499,8 @@ export function createPageView(root, store) {
   return {
     getRgba: () => rgba,
     canvas,
+    // With a TV or monitor look, saving and copying take the picture as it is seen.
+    picture: () => (crtActive && crt ? crt.snapshot() : null) ?? canvas,
     stage,
     locate,
     addOverlay: (fn) => {

@@ -289,11 +289,23 @@ export function createProjectController(app, session) {
       reopen(app.get().currentPage);
     },
 
-    /** Leave the project; the page being edited stays as a single page. */
-    close() {
+    /**
+     * Leave the project; the page being edited stays as a single page.
+     *
+     * @param {boolean} [keepAutosave] true when the project is only set aside (going to the
+     *   start page), so that its autosaved copy can still be restored
+     */
+    close(keepAutosave = false) {
+      if (saveTimer) {
+        clearTimeout(saveTimer);
+        saveTimer = null;
+      }
       project = null;
       structureUndo = null;
       app.set({ project: null, currentPage: null, projectRev: app.get().projectRev + 1 });
+      if (keepAutosave) {
+        return;
+      }
       try {
         localStorage.removeItem(KEY);
       } catch {

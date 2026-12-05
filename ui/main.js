@@ -54,6 +54,7 @@ const OVERVIEW_PAGE = '0/a';
 const OVERVIEW_OFFLINE = 'virt/dir/01a';
 const WELCOME_LINKS = { 1: 'samples', 2: 'new', 3: 'import', 4: 'course', 5: 'history', 6: 'quiz', 7: 'overview' };
 const DEMO_OPTION = '__demo__';
+const WELCOME_OPTION = '__welcome__';
 
 /**
  * Errors from core carry a code where they can reach the user; show those translated and
@@ -91,6 +92,7 @@ async function main() {
       bytes: app.doc ? app.doc.bytes.length : null,
       bitRate: app.mode === 'browse' ? browseRate() : app.playBitRate,
       zoom: page.getZoom(),
+      transfer: app.transfer,
     };
   });
 
@@ -176,6 +178,8 @@ async function main() {
 
   // Samples
   const select = /** @type {HTMLSelectElement} */ ($('#sample'));
+  // The editor's own start page, to get back to it from anywhere.
+  select.append(el('option', { value: WELCOME_OPTION, text: t('app.welcomeOption') }));
   select.append(el('option', { value: DEMO_OPTION, text: t('app.demoOption') }));
   const sampleOptions = SAMPLES.map((s) => /** @type {HTMLOptionElement} */ (el('option', { value: s.path, text: sampleLabel(s) })));
   select.append(...sampleOptions);
@@ -227,7 +231,22 @@ async function main() {
     await loadSample(path);
   }
   select.addEventListener('change', () => {
-    if (select.value === DEMO_OPTION) {
+    if (select.value === WELCOME_OPTION) {
+      history.replaceState(null, '', location.pathname + location.search);
+      // The start page belongs to no project: set the open one aside (its autosaved copy stays
+      // restorable) and show the page in View mode, where its menu answers keys as on first
+      // start. Mode first: entering View shows the project page, which the start page replaces.
+      if (editor.projects.project) {
+        editor.projects.close(true);
+      }
+      const welcome = () => showWelcome();
+      if (store.get().mode !== 'view') {
+        editor.setMode('view').then(welcome);
+      } else {
+        welcome();
+      }
+      select.value = '';
+    } else if (select.value === DEMO_OPTION) {
       history.replaceState(null, '', location.pathname + location.search);
       show(demoStream(), DEMO_NAME);
     } else if (select.value.startsWith(OFFERING_PREFIX)) {
@@ -347,7 +366,7 @@ async function main() {
   function exportPicture() {
     const app = store.get();
     if (app.doc) {
-      exportPng(page.canvas, app.doc.name);
+      exportPng(page.picture(), app.doc.name);
     }
   }
   function exportStream() {
@@ -461,7 +480,7 @@ async function main() {
       ];
     }
     if (!document.fullscreenElement && app.doc) {
-      items.push({ label: t('app.context.copyPng'), run: () => copyPng(page.canvas).catch(() => say(t('app.context.copyPngFailed'), true)) });
+      items.push({ label: t('app.context.copyPng'), run: () => copyPng(page.picture()).catch(() => say(t('app.context.copyPngFailed'), true)) });
     }
     items.push({ label: t('app.context.zoomReset'), hint: shortcutLabel('zoomReset', keyNames), disabled: page.getZoom() === 1, run: () => page.resetZoom() });
     contextMenu.open(e.clientX, e.clientY, items);

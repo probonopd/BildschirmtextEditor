@@ -32,6 +32,7 @@ const SRC_H = 240;
  * @property {(clientX: number, clientY: number) => {u: number, v: number} | null} pointToPage
  *   position on the page (0..1) under a mouse position, null outside the picture
  * @property {() => void} redraw
+ * @property {() => HTMLCanvasElement | null} snapshot the picture as it is shown now, as a 2D canvas
  * @property {() => void} destroy
  */
 
@@ -167,6 +168,25 @@ class ViewBase {
   redraw() {
     this.srcDirty = this.rgba !== null;
     this.wake();
+  }
+
+  /**
+   * Draw one frame now and copy it. A WebGL canvas without preserveDrawingBuffer is empty once
+   * the frame is presented, so the copy must be taken in the same task as the drawing.
+   *
+   * @returns {HTMLCanvasElement | null}
+   */
+  snapshot() {
+    this.syncSize();
+    if (!this.rgba || this.canvas.width === 0) {
+      return null;
+    }
+    this.draw(performance.now() / 1000, 1 / 60);
+    const copy = document.createElement('canvas');
+    copy.width = this.canvas.width;
+    copy.height = this.canvas.height;
+    /** @type {CanvasRenderingContext2D} */ (copy.getContext('2d')).drawImage(this.canvas, 0, 0);
+    return copy;
   }
 
   /** Make sure one more frame is drawn, and keep drawing while needed. */

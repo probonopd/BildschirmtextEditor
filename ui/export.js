@@ -27,13 +27,20 @@ function baseName(name) {
 }
 
 /**
- * The page at 4:3 (960 x 720): the dots of the real display were not square, so the native
- * 480 x 240 bitmap would look squashed.
+ * The page as a PNG. The plain page is saved at 4:3 (960 x 720): the dots of the real display
+ * were not square, so the native 480 x 240 bitmap would look squashed.
  *
  * @param {HTMLCanvasElement} source
  * @returns {Promise<Blob>}
  */
 function pagePng(source) {
+  // A CRT picture already has the screen's proportions and its own scaling; only the plain
+  // 480 x 240 bitmap needs stretching.
+  if (source.width !== 480 || source.height !== 240) {
+    return new Promise((resolve, reject) => {
+      source.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('PNG encoding failed'))), 'image/png'); // i18n-ok internal, callers show their own message
+    });
+  }
   const out = document.createElement('canvas');
   out.width = 960;
   out.height = 720;

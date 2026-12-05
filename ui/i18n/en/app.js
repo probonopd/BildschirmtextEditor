@@ -25,6 +25,7 @@ export default {
   'app.offering.btx-docs': 'Btx course ({page})',
   'app.offering.btx-history': 'The history of Bildschirmtext ({page})',
   'app.offering.btx-quiz': 'Btx quiz ({page})',
+  'app.welcomeOption': 'Start page of the editor',
   'app.demoOption': 'Demo page (offline) - every byte is traceable',
   'app.openFiles': 'Open files...',
   'app.savePage': 'Page (.btxpage.json)',
@@ -41,7 +42,6 @@ export default {
   // Panel headings
   'app.panel.pages': 'Pages',
   'app.panel.colors': 'Colors',
-  'app.panel.attributes': 'Attributes',
   'app.panel.characters': 'Characters',
   'app.panel.problems': 'Problems',
   'app.panel.page': 'Page',
@@ -139,6 +139,7 @@ export default {
   'error.serverpage.missingInclude': 'The page includes "{name}", but no .inc file was selected.',
   // Status bar, shortcuts, context menu, splitters
   'app.statusbar.size': '{bytes}, {seconds} s at {rate} bit/s',
+  'app.statusbar.transfer': 'Transfer {percent} % ({received} of {total} bytes, {seconds} s left)',
   'app.statusbar.speed': 'Line speed {rate} bit/s',
   'app.statusbar.speedInstant': 'Line speed: instant',
   'app.statusbar.zoom': 'Zoom {percent} %',

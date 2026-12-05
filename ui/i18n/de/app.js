@@ -25,6 +25,7 @@ export default {
   'app.offering.btx-docs': 'Btx-Lehrgang ({page})',
   'app.offering.btx-history': 'Die Geschichte von Bildschirmtext ({page})',
   'app.offering.btx-quiz': 'Btx-Quiz ({page})',
+  'app.welcomeOption': 'Startseite des Editors',
   'app.demoOption': 'Demoseite (offline) - jedes Byte nachvollziehbar',
   'app.openFiles': 'Dateien öffnen ...',
   'app.savePage': 'Seite (.btxpage.json)',
@@ -41,7 +42,6 @@ export default {
   // Panel headings
   'app.panel.pages': 'Seiten',
   'app.panel.colors': 'Farben',
-  'app.panel.attributes': 'Attribute',
   'app.panel.characters': 'Zeichen',
   'app.panel.problems': 'Probleme',
   'app.panel.page': 'Seite',
@@ -139,6 +139,7 @@ export default {
   'error.serverpage.missingInclude': 'Die Seite bindet "{name}" ein, aber es wurde keine .inc-Datei ausgewählt.',
   // Statusleiste, Tastenkürzel, Kontextmenü, Teiler
   'app.statusbar.size': '{bytes}, {seconds} s bei {rate} bit/s',
+  'app.statusbar.transfer': 'Übertragung {percent} % ({received} von {total} Bytes, noch {seconds} s)',
   'app.statusbar.speed': 'Leitungsgeschwindigkeit {rate} bit/s',
   'app.statusbar.speedInstant': 'Leitungsgeschwindigkeit: sofort',
   'app.statusbar.zoom': 'Zoom {percent} %',
