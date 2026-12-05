@@ -38,7 +38,7 @@ export function createDisplayControl(container, store) {
 
   function sync() {
     const app = store.get();
-    const editing = app.mode === 'edit' || app.mode === 'bytes';
+    const editing = app.mode === 'edit';
     select.value = effectivePreset(app.mode, app.display);
     slider.value = String(app.displayStrength);
     select.disabled = editing;

@@ -10,7 +10,6 @@ import { effectivePreset, loadDisplayChoice, saveDisplayChoice } from '../../ui/
 
 test('editing modes always show the exact pixels, whatever was chosen', () => {
   assert.equal(effectivePreset('edit', 'tv-antenna'), 'sharp');
-  assert.equal(effectivePreset('bytes', 'tv-scart'), 'sharp');
 });
 
 test('defaults: a television on the composite input in View and Browse, the choice wins in both', () => {

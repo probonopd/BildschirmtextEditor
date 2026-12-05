@@ -5,8 +5,8 @@
  */
 
 /**
- * @file Stream editing (docs/design/core.md, decision 8): the bytes are authoritative.
- * The user edits hex text, the stream is decoded after every change and the page shows the
+ * @file Stream editing in View mode (docs/design/core.md, decision 8): the bytes are
+ * authoritative. The user edits bytes in the byte list or as hex text, the stream is decoded after every change and the page shows the
  * result, with the bytes the decoder ignores flagged. Adopting the result as a document
  * hands control back to the encoder, which writes the bytes its own way.
  */
@@ -100,6 +100,7 @@ export function createStreamEdit(root, app, catalog, hooks) {
     placeholder: t('editor.stream.placeholder'),
   }));
   const status = el('div', { class: 'stream-status', role: 'status' });
+  // Outside the text editor on purpose: skipped bytes matter whether or not the text is open.
   const flags = el('div', { class: 'stream-flags' });
   const format = el('button', { class: 'btn small', type: 'button', text: t('editor.stream.format'), title: t('editor.stream.formatTitle'), onclick: () => {
     const doc = app.get().doc;
@@ -109,15 +110,25 @@ export function createStreamEdit(root, app, catalog, hooks) {
     }
   } });
   const adopt = el('button', { class: 'btn', type: 'button', text: t('editor.stream.adopt'), title: t('editor.stream.adoptTitle'), onclick: hooks.adopt });
-  // The text form is the alternative to editing in the byte view; folded away so the
-  // byte view keeps the room.
-  const details = /** @type {HTMLDetailsElement} */ (el('details', { class: 'stream-details' },
-    el('summary', { class: 'stream-title', text: t('editor.stream.allAsText') }),
+  const textEditor = el('div', { class: 'stream-text', hidden: true },
     el('p', { class: 'hint', text: t('editor.stream.hint') }),
     area,
-    el('div', { class: 'row-gap' }, format),
-    el('p', { class: 'hint', text: t('editor.stream.adoptHint') })));
-  root.append(status, flags, el('div', { class: 'row-gap' }, adopt), details);
+    status,
+    el('div', { class: 'row-gap' }, format, adopt),
+    el('p', { class: 'hint', text: t('editor.stream.adoptHint') }));
+  const toggle = el('button', { class: 'btn small', type: 'button', 'aria-expanded': 'false', text: t('editor.stream.allAsText'), onclick: () => openText(textEditor.hidden) });
+  root.append(el('div', { class: 'row-gap' }, toggle), textEditor, flags);
+
+  /** @param {boolean} open */
+  function openText(open) {
+    const opening = open && textEditor.hidden;
+    textEditor.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    if (opening) {
+      area.value = app.get().doc ? formatTokens(/** @type {import('../model.js').Doc} */ (app.get().doc)) : '';
+      decodeNow(false);
+    }
+  }
 
   /** @type {number[]} */
   let starts = [];
@@ -159,11 +170,35 @@ export function createStreamEdit(root, app, catalog, hooks) {
     const shown = app.get().doc;
     const doc = createDoc(bytes, shown?.name ?? 'stream', catalog);
     const token = select === null ? -1 : tokenIndexAt(doc.tokens, Math.min(select, Math.max(0, bytes.length - 1)));
-    app.set({ doc, step: doc.tokens.length, selToken: token >= 0 ? token : null, selCell: null, hoverToken: null });
+    // Before the store notifies: the subscriber takes any other doc for a stream loaded from outside.
     lastDoc = doc;
-    area.value = formatTokens(doc);
+    app.set({ doc, step: doc.tokens.length, selToken: token >= 0 ? token : null, selCell: null, hoverToken: null });
     dirty = true;
-    decodeNow(false);
+    refresh();
+  }
+
+  /**
+   * Flag the bytes the decoder skips, whether or not the text editor is open.
+   * @param {import('../model.js').Doc} doc
+   */
+  function showFlags(doc) {
+    clear(flags);
+    doc.tokens.forEach((tok, i) => {
+      if (tok.kind !== 'ignored') {
+        return;
+      }
+      const kind = /** @type {import('../../core/types').IgnoredToken} */ (tok);
+      flags.append(el('button', { class: 'chip flag', type: 'button', text: t('editor.stream.flag', { offset: tok.offset, reason: kind.reason }),
+        title: t('editor.stream.flagTitle'), onclick: () => {
+          app.set({ selToken: i, selCell: null });
+          // Opening fills the text and with it the offsets of the bytes in it.
+          openText(true);
+          const from = starts[tok.offset];
+          const to = (starts[tok.offset + tok.length - 1] ?? from) + 2;
+          area.focus();
+          area.setSelectionRange(from, to);
+        } }));
+    });
   }
 
   /** @param {boolean} [replace] false: only describe the stream that is already shown */
@@ -171,7 +206,6 @@ export function createStreamEdit(root, app, catalog, hooks) {
     timer = null;
     const parsed = parseHex(area.value);
     starts = parsed.starts;
-    clear(flags);
     if (parsed.error) {
       status.textContent = t('editor.stream.notHex', { line: parsed.error.line, text: parsed.error.text });
       status.classList.add('error');
@@ -184,25 +218,14 @@ export function createStreamEdit(root, app, catalog, hooks) {
       if (shown) {
         remember(shown.bytes, null);
       }
-      app.set({ doc, step: doc.tokens.length, selToken: null, hoverToken: null });
       lastDoc = doc;
+      app.set({ doc, step: doc.tokens.length, selToken: null, hoverToken: null });
     }
-    const ignored = doc.tokens.map((t, i) => ({ t, i })).filter(({ t }) => t.kind === 'ignored');
+    showFlags(doc);
+    const ignored = doc.tokens.filter((tok) => tok.kind === 'ignored');
     const noted = doc.traces.filter((tr) => tr.notes.length > 0).length;
     const counts = t('editor.stream.summary', { bytes: t('editor.stream.bytes', { count: parsed.bytes.length }), tokens: t('editor.stream.tokens', { count: doc.tokens.length }) });
     status.textContent = [counts, ignored.length ? t('editor.stream.ignoredCount', { count: ignored.length }) : '', noted ? t('editor.stream.notesCount', { count: noted }) : ''].filter(Boolean).join(' ');
-    for (const { t: tok, i } of ignored) {
-      const kind = /** @type {import('../../core/types').IgnoredToken} */ (tok);
-      flags.append(el('button', { class: 'chip flag', type: 'button', text: t('editor.stream.flag', { offset: tok.offset, reason: kind.reason }),
-        title: t('editor.stream.flagTitle'), onclick: () => {
-          app.set({ selToken: i, selCell: null });
-          const from = starts[tok.offset];
-          const to = (starts[tok.offset + tok.length - 1] ?? from) + 2;
-          details.open = true;
-          area.focus();
-          area.setSelectionRange(from, to);
-        } }));
-    }
   }
 
   area.addEventListener('input', () => {
@@ -235,19 +258,43 @@ export function createStreamEdit(root, app, catalog, hooks) {
     return true;
   }
 
+  /** Bring the flags and, when open, the text in line with the shown stream. */
+  function refresh() {
+    const doc = app.get().doc;
+    if (!textEditor.hidden) {
+      area.value = doc ? formatTokens(doc) : '';
+      decodeNow(false);
+    } else if (doc) {
+      showFlags(doc);
+    } else {
+      clear(flags);
+    }
+  }
+
+  // A stream loaded from outside (another page, a sample) replaces what the byte edits were about.
+  app.subscribe((state) => {
+    if (state.mode !== 'view' || state.doc === lastDoc) {
+      return;
+    }
+    dirty = false;
+    history.undo = [];
+    history.redo = [];
+    lastDoc = state.doc;
+    refresh();
+  });
+
   return {
-    /** Load the current stream into the text area (on entering the mode). */
+    /** Start from the stream that is shown (on entering View). */
     enter() {
       const doc = app.get().doc;
-      area.value = doc ? formatTokens(doc) : '';
       dirty = false;
       history.undo = [];
       history.redo = [];
       lastDoc = doc ?? null;
-      decodeNow(false);
+      refresh();
     },
     /**
-     * Replace, insert or delete bytes of the stream that is shown (Bytes mode only).
+     * Replace, insert or delete bytes of the stream that is shown (View mode only).
      * @param {{offset: number, remove: number, insert: Uint8Array}} edit
      */
     applyEdit(edit) {

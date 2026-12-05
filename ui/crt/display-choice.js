@@ -23,7 +23,7 @@ const KEY = 'btx.display';
  * @returns {string} preset id
  */
 export function effectivePreset(mode, choice) {
-  if (mode === 'edit' || mode === 'bytes') {
+  if (mode === 'edit') {
     return 'sharp';
   }
   if (choice && findPreset(choice)) {

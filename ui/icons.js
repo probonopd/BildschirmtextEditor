@@ -27,9 +27,6 @@ const ICONS = /** @type {const} */ ({
     ['rect', { x: '1.5', y: '2', width: '13', height: '9', rx: '1', fill: 'none', 'stroke-width': '1.3' }],
     ['path', { d: 'M5 14h6M8 11v3', fill: 'none', 'stroke-width': '1.3' }],
   ],
-  bytes: [
-    ['path', { d: 'M5 2.5C3 2.5 3.5 6 2 8c1.5 2 1 5.5 3 5.5M11 2.5c2 0 1.5 3.5 3 5.5-1.5 2-1 5.5-3 5.5', fill: 'none', 'stroke-width': '1.3' }],
-  ],
   fullscreen: [
     ['path', { d: 'M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4', fill: 'none', 'stroke-width': '1.5' }],
   ],
@@ -68,7 +65,7 @@ export function icon(name) {
  * @param {ParentNode} root
  */
 export function decorateModes(root) {
-  for (const name of /** @type {const} */ (['browse', 'view', 'edit', 'bytes'])) {
+  for (const name of /** @type {const} */ (['browse', 'view', 'edit'])) {
     root.querySelector(`#mode-${name}`)?.prepend(icon(name));
   }
 }

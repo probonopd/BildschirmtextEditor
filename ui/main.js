@@ -335,8 +335,8 @@ async function main() {
   $('#new-page').addEventListener('click', () => editor.newPage());
 
   // Modes
-  /** @type {[string, 'view' | 'edit' | 'bytes' | 'browse'][]} */
-  const modes = [['#mode-browse', 'browse'], ['#mode-view', 'view'], ['#mode-edit', 'edit'], ['#mode-bytes', 'bytes']];
+  /** @type {[string, 'view' | 'edit' | 'browse'][]} */
+  const modes = [['#mode-browse', 'browse'], ['#mode-view', 'view'], ['#mode-edit', 'edit']];
   for (const [selector, mode] of modes) {
     $(selector).addEventListener('click', () => editor.setMode(mode));
   }
@@ -499,7 +499,8 @@ async function main() {
     } else if (handoff.page) {
       editor.openJson(handoff.page, handoff.pageName);
     }
-    await editor.setMode(handoff.mode);
+    // Bytes was a mode of its own once; its byte editing lives in View now.
+    await editor.setMode(handoff.mode === 'bytes' ? 'view' : handoff.mode);
   } else if (!(await fromHash())) {
     showWelcome();
     editor.offerRestore();

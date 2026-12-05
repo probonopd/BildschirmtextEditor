@@ -70,13 +70,13 @@ export function createEditor({ app, catalog, pageView, say, corpus, openOverview
   // ---- keyboard ---------------------------------------------------------------------
   document.addEventListener('keydown', (e) => {
     const mode = app.get().mode;
-    if ((mode !== 'edit' && mode !== 'bytes') || e.defaultPrevented) {
+    if ((mode !== 'edit' && mode !== 'view') || e.defaultPrevented) {
       return;
     }
     const target = /** @type {HTMLElement} */ (e.target);
     const inField = !!target.closest('input[type=text], input[type=number], textarea, select, dialog');
     const mod = e.ctrlKey || e.metaKey;
-    if (mode === 'bytes') {
+    if (mode === 'view') {
       // Inside a text field the browser undoes the typing; elsewhere undo steps through the byte edits.
       const key = e.key.toLowerCase();
       if (mod && !e.altKey && !inField && (key === 'z' || key === 'y')) {
@@ -214,30 +214,18 @@ export function createEditor({ app, catalog, pageView, say, corpus, openOverview
   let byteEditNote = false;
 
   /**
-   * An edit made in the byte view. The edited bytes are authoritative (docs/design/core.md,
-   * decision 8), so it switches to Bytes mode first; going back to visual editing re-encodes.
+   * An edit made in the byte list. The edited bytes are authoritative (docs/design/core.md,
+   * decision 8), so the stream stays what View shows; going on to Edit re-encodes.
    * @param {{offset: number, remove: number, insert: Uint8Array}} edit
    * @returns {Promise<boolean>} whether the edit was applied
    */
   async function editBytes(edit) {
-    const before = app.get().doc?.bytes;
-    if (app.get().mode === 'edit') {
-      sync.flush();
-    }
-    // An encoding that finished just now changed the bytes under the edit's offsets.
-    const now = app.get().doc?.bytes;
-    if (before && now && (before.length !== now.length || before.some((b, i) => b !== now[i]))) {
+    if (app.get().mode !== 'view') {
       return false;
     }
-    if (app.get().mode !== 'bytes') {
-      await setMode('bytes');
-      if (app.get().mode !== 'bytes') {
-        return false;
-      }
-      if (!byteEditNote) {
-        byteEditNote = true;
-        showBanner(t('editor.bytes.editNote'));
-      }
+    if (!byteEditNote) {
+      byteEditNote = true;
+      showBanner(t('editor.bytes.editNote'));
     }
     stream.applyEdit(edit);
     return true;
@@ -262,7 +250,7 @@ export function createEditor({ app, catalog, pageView, say, corpus, openOverview
   /** @param {import('../model.js').AppState['mode']} mode */
   async function setMode(mode) {
     const from = app.get().mode;
-    if (from === 'bytes' && mode === 'edit' && stream.dirty) {
+    if (from === 'view' && mode === 'edit' && stream.dirty) {
       // Leaving stream editing for visual editing is an adoption; it must be a conscious one.
       await adoptStream();
       return;
@@ -282,16 +270,19 @@ export function createEditor({ app, catalog, pageView, say, corpus, openOverview
     app.set({ mode });
     if (mode === 'edit') {
       enterEdit();
-    } else if (mode === 'view' && projects.project) {
-      // View shows the project page as bytes, with its clickable spots; Browse drew its own
-      // frame and left neither.
-      const current = app.get().currentPage;
-      if (current) {
-        projects.select(current);
+    } else if (mode === 'view') {
+      if (projects.project) {
+        // View shows the project page as bytes, with its clickable spots; Browse drew its own
+        // frame and left neither.
+        const current = app.get().currentPage;
+        if (current) {
+          projects.select(current);
+        }
+        sync.flush();
       }
-      sync.flush();
-    } else if (mode === 'bytes') {
-      stream.enter();
+      if (from !== 'view') {
+        stream.enter();
+      }
     } else if (mode === 'browse') {
       browse.enter();
     }

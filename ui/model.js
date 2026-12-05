@@ -44,8 +44,8 @@ import { lookup } from '../core/catalog.js';
  * @property {'en' | 'de'} lang
  * @property {boolean} playing
  * @property {number} playBitRate line speed Abspielen plays at, in bit/s (ui/stepper.js)
- * @property {'view' | 'edit' | 'bytes' | 'browse'} mode view: the stream as loaded; edit: the document is
- *   authoritative; bytes: the stream is authoritative and editable; browse: click through a project
+ * @property {'view' | 'edit' | 'browse'} mode view: the stream as loaded, its bytes editable in place; edit: the document is
+ *   authoritative; browse: click through a project
  *   like on a terminal
  * @property {import('../core/types').PageDocument | null} page the document in edit mode
  * @property {number} pageRev bumped after every change of the document, which is mutated in place

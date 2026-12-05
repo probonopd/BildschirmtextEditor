@@ -251,12 +251,12 @@ export default {
   'editor.lint.dwLastCol': 'Doppelte Breite hat in der letzten Spalte keine Wirkung (rechts davon gibt es keine Zelle, die überdeckt werden könnte).',
   'editor.lint.hidden': 'Das Zeichen in Zeile {row}, Spalte {col} wird vom vergrößerten Zeichen in Zeile {byRow}, Spalte {byCol} verdeckt.',
 
-  // Stream editing (Bytes mode)
+  // Byte stream editing (View mode)
   'editor.stream.aria': 'Datenstrom als Hex',
-  'editor.bytes.editNote': 'Bearbeitete Bytes sind maßgeblich, daher ist die Seite jetzt im Bytes-Modus. Die Rückkehr zur visuellen Bearbeitung kodiert die Seite neu: Der Editor liest den Bildschirm, den diese Bytes erzeugen, und schreibt eigene Bytes dafür. Strg+Z macht Byte-Änderungen hier rückgängig.',
-  'editor.stream.allAsText': 'Alle Bytes als Text bearbeiten',
+  'editor.bytes.editNote': 'Bearbeitete Bytes sind maßgeblich, daher bleibt die Seite so, wie diese Bytes sie erzeugen. Der Wechsel zu Bearbeiten kodiert die Seite neu: Der Editor liest den Bildschirm, den diese Bytes erzeugen, und schreibt eigene Bytes dafür. Strg+Z macht Byte-Änderungen hier rückgängig.',
+  'editor.stream.allAsText': 'Als Hex-Text bearbeiten',
   'editor.stream.placeholder': '1F 2F 42   ; Zurücksetzen\n1F 41 41   ; Cursor auf Zeile 1, Spalte 1\n48 45 4C 4C 4F',
-  'editor.stream.hint': 'In diesem Modus sind die Bytes die Seite: Ändern Sie sie, und die Seite wird nach jeder Änderung neu decodiert. Bytes, die der Decoder überspringt, werden unten markiert. Hex-Paare werden durch Leerzeichen getrennt; ";" beginnt einen Kommentar.',
+  'editor.stream.hint': 'Die Bytes sind die Seite: Ändern Sie sie, und die Seite wird nach jeder Änderung neu decodiert. Bytes, die der Decoder überspringt, werden unten markiert. Hex-Paare werden durch Leerzeichen getrennt; ";" beginnt einen Kommentar.',
   'editor.stream.format': 'Ein Token pro Zeile',
   'editor.stream.formatTitle': 'Den Text mit einem Token pro Zeile neu schreiben',
   'editor.stream.adopt': 'Als Dokument übernehmen...',

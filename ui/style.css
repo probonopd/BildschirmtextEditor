@@ -418,10 +418,9 @@ body[data-mode="view"] .page-stage:fullscreen .tape-bubble:not([hidden]) {
 .modes .mode:last-child { border-radius: 0 7px 7px 0; }
 .btn.small { padding: 2px 8px; font-size: 12px; }
 
-.edit-only, .bytes-only { display: none; }
+.edit-only { display: none; }
 body[data-mode="edit"] .edit-only { display: block; }
 body[data-mode="edit"] .toolbar.edit-only { display: flex; }
-body[data-mode="bytes"] .bytes-only { display: block; }
 body[data-mode="edit"] main { grid-template-columns: minmax(300px, 340px) minmax(420px, 1.1fr) minmax(360px, 1fr); }
 
 .banners { display: flex; flex-direction: column; }
@@ -457,7 +456,7 @@ body[data-mode="edit"] .page-stage[data-tool="pencil"], body[data-mode="edit"] .
 body[data-mode="edit"] .page-stage[data-tool="stamp"] { cursor: cell; }
 body[data-mode="edit"] .page-stage[data-tool="brush"] { cursor: copy; }
 body[data-mode="edit"] .page-stage[data-tool="pick"] { cursor: help; }
-body[data-mode="view"] .page-stage, body[data-mode="bytes"] .page-stage { cursor: crosshair; }
+body[data-mode="view"] .page-stage { cursor: crosshair; }
 
 /* palette */
 .fgbg { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; font-size: 12px; color: var(--muted); }
@@ -489,7 +488,7 @@ body[data-mode="view"] .page-stage, body[data-mode="bytes"] .page-stage { cursor
 .problem.warning .sev { color: var(--note-text); }
 #problems-count.error { color: var(--error); }
 
-/* bytes mode */
+/* hex text editor and flags of the byte panel */
 .hex-area { width: 100%; min-height: 150px; resize: vertical; font: 12.5px/1.4 var(--mono); color: var(--text); background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; }
 .stream-status { margin: 6px 0; font-size: 13px; color: var(--muted); }
 .stream-status.error { color: var(--error); }
@@ -593,11 +592,11 @@ details > summary { cursor: pointer; font-size: 13px; margin: 8px 0 4px; }
 .boot-card pre { background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; font: 14px var(--mono); }
 .boot-card a { color: var(--link); }
 
-/* Bytes mode edits in the Bytes panel itself: the hex text sits above the annotated list. */
+/* Byte edits happen in the Bytes panel itself: the hex text sits above the annotated list. */
 .stream-edit { flex: none; max-height: 60%; overflow: auto; padding: 10px 12px; border-bottom: 1px solid var(--line); }
-.stream-title { margin: 0 0 4px; font-weight: 600; font-size: 12px; cursor: pointer; }
-.stream-details { margin-top: 8px; }
 .stream-edit .hex-area { min-height: 110px; }
+.stream-edit .stream-text { margin-top: 8px; }
+.stream-edit .stream-flags { margin: 6px 0 0; }
 
 /* ---- large link map, offering structure ---------------------------------------------- */
 .structure-dialog form { display: flex; flex-direction: column; gap: 6px; width: min(560px, 90vw); }
