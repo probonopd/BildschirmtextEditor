@@ -4,7 +4,7 @@
 
 ## IBM Builds the Network
 
-For the nationwide service the Post needed more than the English trial computers. In 1981 the US company IBM won the contract for network development, and the Bundespost decided to introduce Btx nationwide in autumn 1983.[^1] According to a contemporary guidebook, the concept of the German network comes from IBM and is based on a "hierarchy of computers and databases".[^2] The German specification was developed by a small British company, Systems Designers Ltd, on behalf of IBM Deutschland, following the Prestel specifications.[^3]
+For the nationwide service the Post needed more than the English trial computers. In 1981 the US company IBM won the contract for network development, and the Bundespost decided to introduce Btx nationwide in autumn 1983.[^1] According to a contemporary guidebook, the concept of the German network comes from IBM and is based on a "hierarchy of computers and databases".[^2] The German specification was developed by a small British company, Systems Designers Ltd, on behalf of IBM Deutschland, following the Prestel specifications.[^3] IBM received the order for the implementation on November 26, 1981.[^20]
 
 ## Ulm on the Danube
 
@@ -87,6 +87,8 @@ The modern open-source project "bildschirmtext" calls its server `neu-ulm.py`; i
 [^18]: Dieter Lazak, "Bildschirmtext - die neue Dimension der Datenfernverarbeitung" (Teil II), Computerwoche, 27.3.1981, https://www.computerwoche.de/article/2876032/bildschirmtext-die-neue-dimension-der-datenfernverarbeitung-teil-ii.html, accessed 2026-12.
 
 [^19]: "Danke, Danke!", Computerwoche, 1.4.1983, https://www.computerwoche.de/article/2847563/danke-danke.html, accessed 2026-12.
+
+[^20]: "Bildschirmtext (BTX)", Fernmeldeclub, https://www.fernmeldeclub.de/btx.html, accessed 2026-12.
 
 ---
 

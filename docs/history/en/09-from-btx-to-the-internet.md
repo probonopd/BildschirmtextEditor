@@ -36,7 +36,7 @@ From January 2000 T-Online was an independent stock corporation.[^23] In April 2
 
 ## The end of T-Online Classic
 
-At the turn of 2001/2002 T-Online discontinued classic Btx.[^27] Eric Danke, the outgoing chief technology officer, justified this by saying that the display elements were no longer up to date and almost all providers had moved their content to the Internet; at its peak the service had more than a million users under the names Datex-J and T-Online Classic.[^28] Danke, who had become Btx project manager in the early 1980s and had accompanied the launch of T-Online in 1995, handed his office over to Andreas Kindt at the turn of the year; Telekom chief Ron Sommer thanked him personally.[^29]
+At the turn of 2001/2002 T-Online discontinued classic Btx.[^27] Eric Danke, the outgoing chief technology officer, justified this by saying that the display elements were no longer up to date and almost all providers had moved their content to the Internet; at its peak the service had more than a million users under the names Datex-J and T-Online Classic.[^28] Danke, who had become Btx project manager in the early 1980s and had accompanied the launch of T-Online in 1995, handed his office over to Andreas Kindt at the turn of the year; Telekom chief Ron Sommer thanked him personally.[^29] Toward the end Btx counted about 850,000 participants.[^54]
 
 The technical platform remained in place for online banking.[^30] Many banks ran their offerings on the old Btx technology until May 2007.[^31]
 
@@ -171,6 +171,8 @@ Home banking had been the "killer application" of Btx.[^32] In 1996 the Zentrale
 [^52]: Atari Up-to-Date, author page "Drews EDV" and "Bank online", https://atariuptodate.de/en/authors/drews-edv-5165 and https://atariuptodate.de/en/9557/bank-online; "BTX/VTX Manager V1 für MS-DOS", disk images, Internet Archive, https://archive.org/details/BTXVTXManagerV1FrMS-DOS; both accessed 2026-12.
 
 [^53]: Anne Haeming, "25 Jahre BTX: Das Netz der Pixelklötze", Der Spiegel (Spiegel Online), 25 August 2008, https://www.spiegel.de/netzwelt/tech/25-jahre-btx-das-netz-der-pixelkloetze-a-573665.html, accessed 2026-12.
+
+[^54]: "Bildschirmtext (BTX)", Fernmeldeclub, https://www.fernmeldeclub.de/btx.html, accessed 2026-12.
 
 ---
 

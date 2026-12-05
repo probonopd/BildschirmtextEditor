@@ -28,7 +28,7 @@ Eric Danke (also spelled "Erik" at the time) was a trained communications engine
 
 ## A Variant of the British Standard
 
-Technically, Germany began as a Prestel country. According to Computerwoche, the field trial of 1980 ran in parallel with the first pilot run of the "modified British Prestel software".[^11] A small British company, Systems Designers Ltd, developed the system on behalf of IBM Deutschland to Prestel specifications; before the start it was enriched with functions, partly inspired by the French Minitel, and in 1981 designated as profile "CEPT1".[^12]
+Technically, Germany began as a Prestel country. According to Computerwoche, the field trial of 1980 ran in parallel with the first pilot run of the "modified British Prestel software".[^11] A small British company, Systems Designers Ltd, developed the system on behalf of IBM Deutschland to Prestel specifications; before the start it was enriched with functions, partly inspired by the French Minitel, and in 1981 designated as profile "CEPT1".[^12] At the 32nd Funkausstellung in August 1979 the Bundespost presented the service under the name "Bildschirmtext"; the Prestel profile (CEPT3) became the Btx profile (CEPT1) under standard T/CD06-01.[^14] A page showed 32 colors out of 4,096 possible at 480 by 250 pixels; it was transmitted only once, stored in the decoder's memory and read out from there 50 times a second as a television picture, and scrolling was not possible.[^15]
 
 ## People and Places
 
@@ -72,6 +72,10 @@ Technically, Germany began as a Prestel country. According to Computerwoche, the
 [^12]: Wikipedia (en), "Bildschirmtext", https://en.wikipedia.org/wiki/Bildschirmtext (cited there among others: ETSI ETS 300 072 and Der Spiegel vom 13.3.1983), retrieved 2026-12.
 
 [^13]: "Bildschrimtext-Premiere", Computerwoche, 13.5.1977, https://www.computerwoche.de/article/2856064/bildschrimtext-premiere.html, accessed 2026-12.
+
+[^14]: "Bildschirmtext (BTX)", Fernmeldeclub, https://www.fernmeldeclub.de/btx.html, accessed 2026-12.
+
+[^15]: "Bildschirmtext (BTX)", Fernmeldeclub, https://www.fernmeldeclub.de/btx.html, accessed 2026-12.
 
 ---
 

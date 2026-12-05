@@ -4,7 +4,7 @@
 
 ## IBM baut das Netz
 
-Für den bundesweiten Dienst brauchte die Post mehr als die englischen Versuchsrechner. 1981 erhielt der US-Konzern IBM den Zuschlag für die Netzentwicklung, und die Bundespost beschloss, Btx im Herbst 1983 bundesweit einzuführen.[^1] Das Konzept des deutschen Netzes stammt nach einem zeitgenössischen Ratgeber von IBM und beruht auf einer "Rechner- und Datenbankhierarchie".[^2] Die deutsche Spezifikation wurde von einer kleinen britischen Firma, Systems Designers Ltd, im Auftrag von IBM Deutschland nach den Prestel-Vorgaben entwickelt.[^3]
+Für den bundesweiten Dienst brauchte die Post mehr als die englischen Versuchsrechner. 1981 erhielt der US-Konzern IBM den Zuschlag für die Netzentwicklung, und die Bundespost beschloss, Btx im Herbst 1983 bundesweit einzuführen.[^1] Das Konzept des deutschen Netzes stammt nach einem zeitgenössischen Ratgeber von IBM und beruht auf einer "Rechner- und Datenbankhierarchie".[^2] Die deutsche Spezifikation wurde von einer kleinen britischen Firma, Systems Designers Ltd, im Auftrag von IBM Deutschland nach den Prestel-Vorgaben entwickelt.[^3] Den Auftrag zur Umsetzung erhielt IBM am 26. November 1981.[^20]
 
 ## Ulm an der Donau
 
@@ -87,6 +87,8 @@ Das moderne Open-Source-Projekt "bildschirmtext" nennt seinen Server `neu-ulm.py
 [^18]: Dieter Lazak, "Bildschirmtext - die neue Dimension der Datenfernverarbeitung" (Teil II), Computerwoche, 27.3.1981, https://www.computerwoche.de/article/2876032/bildschirmtext-die-neue-dimension-der-datenfernverarbeitung-teil-ii.html, abgerufen 2026-12.
 
 [^19]: "Danke, Danke!", Computerwoche, 1.4.1983, https://www.computerwoche.de/article/2847563/danke-danke.html, abgerufen 2026-12.
+
+[^20]: "Bildschirmtext (BTX)", Fernmeldeclub, https://www.fernmeldeclub.de/btx.html, abgerufen 2026-12.
 
 ---
 

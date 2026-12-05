@@ -16,7 +16,7 @@ Die Versuchsteilnehmer waren Privatleute: je 2.000 durften in Berlin und Düssel
 
 Berlin und Düsseldorf unterschieden sich auffällig. In Berlin war das Kontingent von 2.000 Testhaushalten sehr schnell gefüllt, auf dem Schwarzmarkt wurden für Btx-Anschlüsse bald Preise gezahlt; in Düsseldorf wurde es nicht ausgeschöpft, vergebens wartete man dort etwa auf Anmeldungen von Arbeiterhaushalten.[^8] Kritiker bezweifelten, ob Erfahrungen aus Berlin auf die Bundesrepublik übertragbar seien: Berlin sei "aufgeschlossener für jedwelche Verrücktheit".[^8] Rund 4.000 Testnutzer wurden im Auftrag von Senat, Land und Bundespost regelmäßig befragt.[^9] In Berlin und Düsseldorf organisierten sich außerdem Anbieter-Clubs, die Fragen von Rechtsform, Technik, Information und wissenschaftlicher Begleitung diskutierten.[^1]
 
-Wie viele Teilnehmer der Versuch haben sollte, wird je nach Zeitpunkt unterschiedlich angegeben: 1977 plante die Post einen größeren Feldversuch mit rund 2.000 Teilnehmern,[^16] im April 1981 war von höchstens 6.000 Testteilnehmern die Rede,[^17] und im August 1981 nahmen nur etwa 3.000 Testteilnehmer teil.[^18]
+Wie viele Teilnehmer der Versuch haben sollte, wird je nach Zeitpunkt unterschiedlich angegeben: 1977 plante die Post einen größeren Feldversuch mit rund 2.000 Teilnehmern,[^16] im April 1981 war von höchstens 6.000 Testteilnehmern die Rede,[^17] und im August 1981 nahmen nur etwa 3.000 Testteilnehmer teil.[^18] Am Ende des Versuchs 1983 zählte man dann rund 5.000 Teilnehmer in Berlin und 4.600 im Raum Düsseldorf einschließlich Neuss, die mehr als 300.000 Seiten abrufen konnten.[^23]
 
 ## Die Technik und ihre Macken
 
@@ -99,6 +99,8 @@ Der Versuch endete nicht mit einem Knall, sondern fließend. Nach einem Ratgeber
 [^21]: "Begleituntersuchung zur Bekämpfung des unlauteren Wettbewerbs: Einzelhandel für baldigen Bildschimtext", Computerwoche, 29.5.1981, https://www.computerwoche.de/article/2879171/einzelhandel-fuer-baldigen-bildschimtext.html, abgerufen 2026-12.
 
 [^22]: "Kammerer-Untersuchung: Btx repräsentativ", Computerwoche, 26.11.1982, https://www.computerwoche.de/article/2871615/kammerer-untersuchung-btx-repraesentativ.html, abgerufen 2026-12.
+
+[^23]: "Bildschirmtext (BTX)", Fernmeldeclub, https://www.fernmeldeclub.de/btx.html, abgerufen 2026-12.
 
 ---
 

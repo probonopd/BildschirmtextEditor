@@ -28,7 +28,7 @@ Eric Danke (zeitgenössisch auch "Erik" geschrieben) war gelernter Nachrichtente
 
 ## Eine Variante des britischen Standards
 
-Technisch begann Deutschland als Prestel-Land. Der Feldversuch von 1980 lief laut Computerwoche parallel zum ersten Pilotlauf der "modifizierten britischen Prestel-Software".[^11] Eine kleine britische Firma, Systems Designers Ltd, entwickelte das System im Auftrag von IBM Deutschland nach den Prestel-Vorgaben; vor dem Start sei es mit Funktionen angereichert worden, teils inspiriert vom französischen Minitel, und 1981 als Profil "CEPT1" bezeichnet worden.[^12]
+Technisch begann Deutschland als Prestel-Land. Der Feldversuch von 1980 lief laut Computerwoche parallel zum ersten Pilotlauf der "modifizierten britischen Prestel-Software".[^11] Eine kleine britische Firma, Systems Designers Ltd, entwickelte das System im Auftrag von IBM Deutschland nach den Prestel-Vorgaben; vor dem Start sei es mit Funktionen angereichert worden, teils inspiriert vom französischen Minitel, und 1981 als Profil "CEPT1" bezeichnet worden.[^12] Auf der 32. Funkausstellung im August 1979 stellte die Bundespost den Dienst unter dem Namen "Bildschirmtext" vor; aus dem Prestel-Profil (CEPT3) wurde dabei das Btx-Profil (CEPT1) nach der Norm T/CD06-01.[^14] Eine Seite zeigte 32 Farben aus 4.096 möglichen bei 480 mal 250 Bildpunkten; sie wurde nur einmal übertragen, im Speicher des Decoders abgelegt und von dort 50-mal pro Sekunde als Fernsehbild ausgelesen, ein Blättern gab es nicht.[^15]
 
 ## Personen und Orte
 
@@ -72,6 +72,10 @@ Technisch begann Deutschland als Prestel-Land. Der Feldversuch von 1980 lief lau
 [^12]: Wikipedia (en), "Bildschirmtext", https://en.wikipedia.org/wiki/Bildschirmtext (dort zitiert u. a. ETSI ETS 300 072 und Der Spiegel vom 13.3.1983), abgerufen 2026-12.
 
 [^13]: "Bildschrimtext-Premiere", Computerwoche, 13.5.1977, https://www.computerwoche.de/article/2856064/bildschrimtext-premiere.html, abgerufen 2026-12.
+
+[^14]: "Bildschirmtext (BTX)", Fernmeldeclub, https://www.fernmeldeclub.de/btx.html, abgerufen 2026-12.
+
+[^15]: "Bildschirmtext (BTX)", Fernmeldeclub, https://www.fernmeldeclub.de/btx.html, abgerufen 2026-12.
 
 ---
 

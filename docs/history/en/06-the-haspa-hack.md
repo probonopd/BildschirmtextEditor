@@ -20,7 +20,7 @@ The story of the hack can be told in three parts, even though the reports differ
 
 *The effect.* On November 19, 1984, the CCC sent out its first press release; in the English version it is titled "Bank robbery" and demands a ban on financial transactions via Btx.[^4] The ZDF "heute journal" brought the story to television.[^1] At a demonstration that Computerwoche places in Hamburg, the hackers showed how the page overflow revealed other users' data; the Hamburg data protection commissioner was present, and a spokesman for the Hamburger Sparkasse declared that nobody had broken into the computer or into a customer account, but that they were horrified that the system was less secure than the Post claimed.[^5]
 
-The sum varies only little from source to source: 135,000 marks in 1984,[^5] just under 134,000 D-Mark in 2013,[^9] 134,634.88 DM by the counted retrievals.[^4]
+The sum varies only little from source to source: 135,000 marks in 1984,[^5] just under 134,000 D-Mark in 2013,[^9] 134,634.88 DM by the counted retrievals.[^4] Another figure is 134,694.70 DM.[^10]
 
 ## What those involved said
 
@@ -69,6 +69,8 @@ The hack made the CCC famous in a single night; the experts, however, argued abo
 [^8]: Article on the Datex-J launch (headline as retrieved: "Zum Datex-J-Start erhebt die Telekom eine Nutzungsgebühr"; URL title: "Comeback für Btx im Datex-J mit überarbeiteter Konzeption"), Computerwoche, 20.11.1992, https://www.computerwoche.de/article/2828641/comeback-fuer-btx-im-datex-j-mit-ueberarbeiteter-konzeption.html, retrieved 2026-12.
 
 [^9]: "Pixel-Grafiken und tröpfelnde Daten: Btx startete vor 30 Jahren", Computerwoche, 27.8.2013, https://www.computerwoche.de/article/2742137/btx-startete-vor-30-jahren.html, accessed 2026-12.
+
+[^10]: "Bildschirmtext (BTX)", Fernmeldeclub, https://www.fernmeldeclub.de/btx.html, accessed 2026-12.
 
 ---
 

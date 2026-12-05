@@ -25,6 +25,7 @@
 | 1978-12-06 | Interministerieller Rat macht Telematik zum nationalen Thema | Frankreich | 8 | [^9] |
 | 1979-02-26 | Théry kündigt in Dallas das Videotex für alle an | Dallas | 8 | [^9] |
 | 1979-03 | Prestel London Residential Service | London | 1 | [^3] |
+| 1979-08 | Bundespost stellt "Bildschirmtext" auf der 32. IFA vor (Profilwechsel von CEPT3 zu CEPT1) | Berlin | 2 | [^59] |
 | 1979-09 | Prestel kommerziell (130.000 Seiten, 1.363 Geräte) | GB | 1 | [^3] |
 | 1980-03-18 | NRW-Bildschirmtextversuchsgesetz | Nordrhein-Westfalen | 3 | [^10] |
 | 1980-05-29 | Berliner Bildschirmtexterprobungsgesetz | Berlin | 3 | [^10] |
@@ -33,6 +34,7 @@
 | 1980-12-01 | Btx-Kongress von Diebold in Düsseldorf (bis 2.12.), rund 600 Teilnehmer | Düsseldorf | 3 | [^48][^49] |
 | 1981 | CEPT-Profil "CEPT1"; IBM erhält Zuschlag für das Netz | Europa / Deutschland | 2, 4 | [^14][^15] |
 | 1981-03-20 | Netzkonzept: Btx-Zentren über Datex-P verbunden, externe Rechner anschließbar | DE | 4 | [^50] |
+| 1981-11-26 | IBM erhält den Auftrag zur Umsetzung des Systems | DE | 4 | [^60] |
 | 1981-04 | Post will die Leitseiten von 1.000 auf 1.500 erhöhen; Diebold erwartet bis Ende 1985 250.000 private Anschlüsse | DE | 4, 5 | [^51] |
 | 1981-05-29 | HDE-Arbeitskreis fordert baldiges Ende der Feldversuche | Berlin | 3 | [^52] |
 | 1981-07-09 | Vélizy offiziell eröffnet | Vélizy-Villacoublay | 8 | [^9] |
@@ -48,6 +50,7 @@
 | 1983-04 | Siemens zeigt das Bildschirmtelefon "Bitel" auf der Hannover Messe | Hannover | 7 | [^42] |
 | 1983-08 | RAFI stellt einen integrierten CEPT-Decoder auf der Funkausstellung vor | Berlin | 7 | [^43] |
 | 1983-09-01 | Btx-Start auf der IFA | Berlin | 5 | [^15] |
+| 1984-03 | System für alle Anbieter geöffnet | DE | 5 | [^61] |
 | 1984-02 | Nixdorf stellt auf dem Online-Kongress sein Btx-System mit NBTX und XTAM vor | - | - | [^44] |
 | 1984-11-16/17 | Haspa-Hack (andere Quelle: Sa. 17.11., 18 Uhr bis So. 13 Uhr) | Hamburg (CCC, Haspa) | 6 | [^20][^21] |
 | 1984-11-19 | Pressemitteilung "Bank robbery" des CCC | - | 6 | [^20] |
@@ -209,3 +212,9 @@
 [^57]: "Ab 1993 auch in den neuen Bundesländern: Telekom startet mit neuem Btx und dem Mehrwertdienst Datex-J", Computerwoche, 16.10.1992, https://www.computerwoche.de/article/2825595/telekom-startet-mit-neuem-btx-und-dem-mehrwertdienst-datex-j.html, abgerufen 2026-12.
 
 [^58]: Versions- und Copyright-Angaben in den Programmdateien des T-Online-Decoders 1.2 (ONLINETO.DLL, DBSERVER.DLL, CAPI.DLL u. a.), CD PC Journal 1/1999, https://discmaster.textfiles.com/browse/21706/PCJ0199CD2.iso/T-ONLINE/DECODER.Z, abgerufen 2026-12.
+
+[^59]: "Bildschirmtext (BTX)", Fernmeldeclub, https://www.fernmeldeclub.de/btx.html, abgerufen 2026-12.
+
+[^60]: "Bildschirmtext (BTX)", Fernmeldeclub, https://www.fernmeldeclub.de/btx.html, abgerufen 2026-12.
+
+[^61]: "Bildschirmtext (BTX)", Fernmeldeclub, https://www.fernmeldeclub.de/btx.html, abgerufen 2026-12.

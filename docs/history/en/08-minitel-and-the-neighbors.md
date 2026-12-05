@@ -14,7 +14,7 @@ The Télétel 3V trial (for Vélizy, Versailles, Val-de-Bièvre) received its fi
 
 ## Comparison with Germany
 
-The numbers speak: according to the chronological overview, 11,000 Minitels were installed at the end of 1982, 110,000 at the end of 1983 and 530,000 at the end of 1984.[^1] In the Federal Republic there were a good 21,000 connections at the end of 1984.[^3] By the end of 1990, 5.6 million French people had a Minitel at home, against roughly 260,000 connections in Germany.[^4] IEEE Spectrum names architecture as a further difference: Btx and Prestel, like the British model, stored all content centrally, whereas Minitel let service providers run their own servers; before the Web prevailed, Minitel had grown to more than 20,000 services, in 1993 over 90 million hours were recorded, and the gateways were not shut down until 2012.[^2] The Museum für Kommunikation sums it up: the French "Téletel" was successful because the Post gave the devices away.[^5]
+The numbers speak: according to the chronological overview, 11,000 Minitels were installed at the end of 1982, 110,000 at the end of 1983 and 530,000 at the end of 1984.[^1] In the Federal Republic there were a good 21,000 connections at the end of 1984.[^3] By the end of 1990, 5.6 million French people had a Minitel at home, against roughly 260,000 connections in Germany.[^4] IEEE Spectrum names architecture as a further difference: Btx and Prestel, like the British model, stored all content centrally, whereas Minitel let service providers run their own servers; before the Web prevailed, Minitel had grown to more than 20,000 services, in 1993 over 90 million hours were recorded, and the gateways were not shut down until 2012.[^2] The Museum für Kommunikation sums it up: the French "Téletel" was successful because the Post gave the devices away.[^5] British Prestel reached fewer than 100,000 connections over its whole lifetime,[^10] and between 1994 (Prestel) and 2001 seventeen comparable services in Europe were shut down.[^11]
 
 ## Austria: Graz builds the MUPID
 
@@ -62,6 +62,10 @@ The British example also served as a yardstick. A German guidebook of 1984 expla
 [^8]: Hermann Maurer, "BTX und MUPID" (and section "Videotex" by Luca Thanei), Austria-Forum (AEIOU), https://austria-forum.org/af/AEIOU/BTX_und_MUPID, retrieved 2026-12.
 
 [^9]: Klaus Peter Ziegler, "Bildschirmtext. Ihr Fernsehgerät wird zum Computer" (Ravensburger Freizeit-Taschenbücher 174), Otto Maier Verlag, Ravensburg 1984 (ISBN 3-473-43174-5; digitized: https://www.pagetable.com/docs/btx/books/Bildschirmtext.%20Ihr%20Fernsehgeraet%20wird%20zum%20Computer.pdf), p. 43.
+
+[^10]: "Bildschirmtext (BTX)", Fernmeldeclub, https://www.fernmeldeclub.de/btx.html, accessed 2026-12.
+
+[^11]: "Bildschirmtext (BTX)", Fernmeldeclub, https://www.fernmeldeclub.de/btx.html, accessed 2026-12.
 
 ---
 
