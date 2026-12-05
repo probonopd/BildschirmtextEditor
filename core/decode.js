@@ -57,10 +57,12 @@ export function decode(bytes, opts = {}) {
  * @param {Uint8Array | number[]} bytes
  * @param {number} [every]
  * @param {TerminalOptions} [options]
+ * @param {TerminalState} [initial] start from this state, e.g. the screen of the previous page,
+ *   as a real decoder did between pages
  */
-export function decodeWithSnapshots(bytes, every = 64, options = DEFAULT_OPTIONS) {
+export function decodeWithSnapshots(bytes, every = 64, options = DEFAULT_OPTIONS, initial = undefined) {
   const tokens = tokenize(bytes);
-  const state = createState();
+  const state = initial ? cloneState(initial) : createState();
   /** @type {TerminalState[]} snapshots[k] = state before token k * every */
   const snapshots = [cloneState(state)];
   /** @type {TraceEntry[]} */

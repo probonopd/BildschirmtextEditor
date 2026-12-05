@@ -14,7 +14,8 @@
 import { el, clear } from './dom.js';
 import { t } from './i18n.js';
 import { createBrowser, pressKey, browseFrame } from './browse-model.js';
-import { encode } from '../core/encoder.js';
+import { encode, to4 } from '../core/encoder.js';
+import { TRANSPARENT } from '../core/terminal.js';
 import { decodeWithSnapshots } from '../core/decode.js';
 import { documentFromState } from '../core/document.js';
 import { findHotspots } from './page-links.js';
@@ -85,9 +86,17 @@ export function createBrowse(root, app, pageView, restoreEditor, corpus) {
    * The page being transmitted: its bytes, when the transfer started, and the decoder with
    * snapshots so that each animation frame only decodes the bytes that arrived.
    *
-   * @type {{pageId: string, bytes: Uint8Array, start: number, decoded: ReturnType<typeof decodeWithSnapshots>, raf: number} | null}
+   * @type {{pageId: string, bytes: Uint8Array, start: number, decoded: ReturnType<typeof decodeWithSnapshots>, raf: number, prev: import('../core/types').TerminalState | null} | null}
    */
   let transfer = null;
+  /**
+   * The decoder's state after the last page, kept from page to page as a real decoder kept
+   * its screen memory: the next page arrives on top of it.
+   *
+   * @type {import('../core/types').TerminalState | null}
+   */
+  let terminal = null;
+
   /** The page shown last, so that typing on a page does not transmit it again. */
   let shownPageId = '';
 
@@ -110,8 +119,8 @@ export function createBrowse(root, app, pageView, restoreEditor, corpus) {
     } else if (transfer) {
       // Typing during a transfer changes only the input line; keep the transfer running on
       // the new bytes from where it is.
-      transfer.bytes = encode(doc).bytes;
-      transfer.decoded = decodeWithSnapshots(transfer.bytes);
+      transfer.bytes = pageStream(doc, transfer.prev);
+      transfer.decoded = decodeWithSnapshots(transfer.bytes, 64, undefined, transfer.prev ?? undefined);
     } else {
       app.set({ page: doc, pageRev: app.get().pageRev + 1 });
     }
@@ -155,8 +164,11 @@ export function createBrowse(root, app, pageView, restoreEditor, corpus) {
     if (transfer) {
       cancelAnimationFrame(transfer.raf);
     }
-    const bytes = encode(doc).bytes;
-    transfer = { pageId, bytes, start: performance.now(), decoded: decodeWithSnapshots(bytes), raf: 0 };
+    const prev = terminal;
+    const bytes = pageStream(doc, prev);
+    const decoded = decodeWithSnapshots(bytes, 64, undefined, prev ?? undefined);
+    terminal = decoded.state;
+    transfer = { pageId, bytes, start: performance.now(), decoded, raf: 0, prev };
     const frame = () => {
       if (!transfer) {
         return;
@@ -170,6 +182,7 @@ export function createBrowse(root, app, pageView, restoreEditor, corpus) {
       }
       app.set({ page: documentFromState(stateAt(k)), pageRev: app.get().pageRev + 1 });
       if (k >= tokens.length) {
+        terminal = transfer.decoded.state;
         transfer = null;
         return;
       }
@@ -287,6 +300,7 @@ export function createBrowse(root, app, pageView, restoreEditor, corpus) {
       }
       browser = null;
       shownPageId = '';
+      terminal = null;
       if (corpus.current) {
         history.replaceState(null, '', `#sample=${corpus.current.path}`);
       }
@@ -295,3 +309,85 @@ export function createBrowse(root, app, pageView, restoreEditor, corpus) {
     },
   };
 }
+
+/**
+ * The bytes a decoder received for a page during browsing.
+ *
+ * Between pages the bildschirmtext server sent the cursor off and, for pages that ask for a
+ * clear screen, "reset sets" and CS (US 2/15 4/3, 0C); it never sent a general display reset.
+ * CS blanks the characters but keeps the full-screen and full-row backgrounds (ETS 300 072
+ * Table 2; XCept and the server behave the same), so the old background stayed and the new
+ * page built up on top of it. Our pages are encoded for a fresh terminal, so the stream first
+ * corrects what the previous page left that the new page would not overwrite: backgrounds and
+ * redefined colors.
+ *
+ * @param {import('../core/types').PageDocument} doc
+ * @param {import('../core/types').TerminalState | null} prev the decoder after the previous page
+ * @returns {Uint8Array}
+ */
+export function pageStream(doc, prev) {
+  const { parts } = encode(doc);
+  /** @type {number[]} */
+  const out = [0x14];
+  if (doc.meta?.clearScreen !== false) {
+    out.push(0x1f, 0x2f, 0x43, 0x0c);
+  }
+  if (prev) {
+    out.push(...leftovers(doc, prev));
+  }
+  out.push(...parts.colors, ...parts.drcs, ...parts.content);
+  return Uint8Array.from(out);
+}
+
+/**
+ * Bytes that undo what the previous page left and the new page's own bytes assume to be at
+ * their defaults.
+ *
+ * @param {import('../core/types').PageDocument} doc
+ * @param {import('../core/types').TerminalState} prev
+ * @returns {number[]}
+ */
+function leftovers(doc, prev) {
+  /** @type {number[]} */
+  const out = [];
+  /**
+   * @param {number} color
+   * @param {number} scope 0x20 screen, 0x21 row
+   */
+  const background = (color, scope) => {
+    if (color === TRANSPARENT) {
+      out.push(0x1b, 0x23, scope, 0x5e);
+    } else {
+      out.push(0x9b, 0x30 + (color >> 3), 0x40, 0x1b, 0x23, scope, 0x50 + (color & 7));
+    }
+  };
+  let changed = false;
+  if (prev.screenBg !== doc.screenBg) {
+    background(doc.screenBg, 0x20);
+    changed = true;
+  }
+  for (let r = 0; r < doc.rows; r++) {
+    const want = doc.rowBg[r] ?? doc.screenBg;
+    const have = prev.rowBg[r] ?? doc.screenBg;
+    if (want !== have) {
+      out.push(0x1f, 0x41 + r, 0x41);
+      background(want, 0x21);
+      changed = true;
+    }
+  }
+  if (changed) {
+    // The page's bytes assume the first color table, as after a reset.
+    out.push(0x9b, 0x30, 0x40);
+  }
+  // Last, because decoders ignore everything after a unit until the next US, and the page's
+  // own parts all start with US.
+  for (let i = 16; i < 32; i++) {
+    if (to4(prev.colorMap[i]).join() !== to4(doc.colorMap[i]).join()) {
+      // Back to the default colors; the page's own color definitions follow.
+      out.push(0x1f, 0x26, 0x21);
+      break;
+    }
+  }
+  return out;
+}
+
