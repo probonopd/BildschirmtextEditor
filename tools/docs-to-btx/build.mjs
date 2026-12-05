@@ -33,6 +33,7 @@ import { unmappedChars, textToGlyphs } from '../../core/text.js';
 import { decodePng } from '../lib/png.mjs';
 import { exampleParts, groupParts, placeParts } from './pictures.mjs';
 import { parseChapter, plain } from './markdown.mjs';
+import { periodBlocks } from './period-filter.mjs';
 import { layoutBlock, paginate, textLines } from './layout.mjs';
 import { substitute, cellsOf, wrapWords, toWords } from './wrap.mjs';
 import { COLORS, TEXTS, WIDTH, BODY_FIRST, BODY_LAST, TITLE_MAX, shorten, fitLabel, colorOfStyle } from './style.mjs';
@@ -143,7 +144,9 @@ export function buildSite(config, root) {
   if (files.length === 0) {
     throw new Error(`No chapters (NN-name.md) in ${config.input}.`);
   }
-  const chapters = files.map((f) => parseChapter(config.transform ? config.transform(f, readFileSync(join(dir, f), 'utf8')) : readFileSync(join(dir, f), 'utf8'), f));
+  const chapters = files.map((f) => parseChapter(config.transform ? config.transform(f, readFileSync(join(dir, f), 'utf8')) : readFileSync(join(dir, f), 'utf8'), f))
+    // Command lines of today's tools do not belong on a 1980s Btx page (period-filter.mjs).
+    .map((c) => ({ ...c, blocks: periodBlocks(c.blocks) }));
   const cd = String(chapters.length).length;
   const prefixOf = (/** @type {number} */ c) => `${config.base}${pad(c, cd)}`;
   const indexPrefix = `${config.base}${'0'.repeat(cd)}`;
