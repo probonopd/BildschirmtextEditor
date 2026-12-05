@@ -40,8 +40,10 @@ import { createBrowse } from '../browse.js';
  * @param {import('../screen-canvas.js').PageView} deps.pageView
  * @param {(message: string, isError?: boolean) => void} deps.say
  * @param {import('../corpus-source.js').CorpusSource} deps.corpus the corpus page shown, which Browse can walk
+ * @param {() => Promise<void>} deps.openOverview shows the overview of all pages (*0#), where
+ *   Browse starts when nothing browsable is open
  */
-export function createEditor({ app, catalog, pageView, say, corpus }) {
+export function createEditor({ app, catalog, pageView, say, corpus, openOverview }) {
   const session = createSession(app);
   const tools = createTools(session, pageView, app);
   const sync = createEncodeSync(app, session, catalog);
@@ -264,8 +266,12 @@ export function createEditor({ app, catalog, pageView, say, corpus }) {
       return;
     }
     if (mode === 'browse' && !projects.project && !corpus.canBrowse()) {
-      showBanner(t('editor.browse.needsProject'));
-      return;
+      // Nothing to walk yet (the welcome page, a page of one's own): start where a Btx user
+      // would, at the overview of all offerings.
+      await openOverview();
+      if (!corpus.canBrowse()) {
+        return;
+      }
     }
     if (from === 'browse' && mode !== 'browse') {
       browse.leave();

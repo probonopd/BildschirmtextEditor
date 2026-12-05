@@ -118,7 +118,7 @@ async function main() {
   });
 
   const page = createPageView($('#page'), store);
-  const editor = createEditor({ app: store, catalog, pageView: page, say, corpus });
+  const editor = createEditor({ app: store, catalog, pageView: page, say, corpus, openOverview });
   createByteView($('#bytes'), store, editor.byteEdit);
   createInspector($('#inspector'), store);
   createExplain($('#explain'), store);
@@ -184,6 +184,15 @@ async function main() {
     } catch (e) {
       say(errorText(e), true);
     }
+  }
+  /** The overview *0#, or our own directories while the corpus cannot be reached. */
+  async function openOverview() {
+    const path = corpusStatus.online ? OVERVIEW_PAGE : OVERVIEW_OFFLINE;
+    corpus.clear();
+    select.value = '';
+    // replaceState: setting the hash would load the page a second time via hashchange.
+    history.replaceState(null, '', `${location.pathname}${location.search}#${HASH_KEY}=${path}`);
+    await loadSample(path);
   }
   select.addEventListener('change', () => {
     if (select.value === DEMO_OPTION) {

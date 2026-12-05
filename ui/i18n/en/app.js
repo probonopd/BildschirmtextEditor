@@ -14,7 +14,7 @@ export default {
   'app.mode.edit': 'Edit',
   'app.mode.edit.title': 'Edit: change the page visually; the bytes are generated for you',
   'app.mode.browse': 'Browse',
-  'app.mode.browse.title': 'Browse: click through a project like on a terminal in 1985 (needs a project)',
+  'app.mode.browse.title': 'Browse: click through pages like on a terminal in 1985; without an open project it starts at the overview *0#',
   'app.mode.bytes': 'Bytes',
   'app.mode.bytes.title': 'Bytes: change the byte stream itself and watch the page follow',
   'app.newPage': 'New page',

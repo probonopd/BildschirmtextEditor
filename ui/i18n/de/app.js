@@ -14,7 +14,7 @@ export default {
   'app.mode.edit': 'Bearbeiten',
   'app.mode.edit.title': 'Bearbeiten: die Seite visuell ändern; die Bytes werden für Sie erzeugt',
   'app.mode.browse': 'Blättern',
-  'app.mode.browse.title': 'Blättern: durch ein Projekt klicken wie an einem Terminal 1985 (braucht ein Projekt)',
+  'app.mode.browse.title': 'Blättern: durch Seiten klicken wie an einem Terminal 1985; ohne offenes Projekt beginnt es bei der Gesamtübersicht *0#',
   'app.mode.bytes': 'Bytes',
   'app.mode.bytes.title': 'Bytes: den Datenstrom selbst ändern und die Seite mitverfolgen',
   'app.newPage': 'Neue Seite',
