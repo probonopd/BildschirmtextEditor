@@ -197,6 +197,12 @@ function main() {
   }
   html = html.replace(link, () => `<style>\n${css.replaceAll('</', '<\\/')}\n</style>`);
   html = html.replace(script, () => bootstrap(modules, data, binary, entry));
+  // One file has no manifest, icons or service worker to point at; these tags would only fail.
+  const appLinks = /<link rel="(?:manifest|apple-touch-icon|icon)"[^>]*>\n?/g;
+  if (!appLinks.test(html)) {
+    throw new Error('index.html changed: manifest and icon links not found; update tools/build-standalone.mjs.');
+  }
+  html = html.replace(appLinks, '').replace('</head>', () => '<link rel="icon" href="data:,">\n</head>');
   // The boot notice in index.html runs before the bootstrap script and must already know
   // that file:// is fine for this build.
   html = html.replace('</head>', () => '<script>window.__btxStandalone = true;</script>\n</head>');

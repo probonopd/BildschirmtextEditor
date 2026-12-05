@@ -38,6 +38,11 @@ import { documentFromState } from '../core/document.js';
 import { OFFERINGS, isOffering, offeringLabel, fetchOffering } from './offerings.js';
 import { encode } from '../core/encoder.js';
 import { decorateModes } from './icons.js';
+import { createStatusBar } from './statusbar.js';
+import { createContextMenu } from './context-menu.js';
+import { createLayoutMemory } from './splitter.js';
+import { shortcutFor, shortcutLabel } from './shortcuts.js';
+import { registerServiceWorker } from './pwa.js';
 
 const HASH_KEY = 'sample';
 const OFFERING_KEY = 'offering';
@@ -72,17 +77,33 @@ async function main() {
   decorateModes(document);
   const catalog = await loadCatalog();
   const store = createStore({ ...INITIAL_STATE, lang: getLang() });
-  const status = $('#status');
+  // The speed select of Browse mode lives in the top bar, made by ui/browse.js.
+  const browseRate = () => Number(/** @type {HTMLSelectElement | null} */ (document.querySelector('#topbar-actions select.speed'))?.value ?? 1200);
+  const statusBar = createStatusBar($('#statusbar'), () => {
+    const app = store.get();
+    const edit = app.mode === 'edit';
+    return {
+      mode: app.mode,
+      name: edit ? editor.session.name : app.doc?.name ?? '',
+      pageId: app.project ? app.currentPage : null,
+      cursor: edit ? editor.session.ed.get().cursor : null,
+      hover: app.hoverCell,
+      bytes: app.doc ? app.doc.bytes.length : null,
+      bitRate: app.mode === 'browse' ? browseRate() : app.playBitRate,
+      zoom: page.getZoom(),
+    };
+  });
 
   /**
    * @param {string} message
    * @param {boolean} [isError]
    */
   function say(message, isError = false) {
-    // Only errors take room in the top bar; the page and the panels already show what happened.
-    status.textContent = isError ? message : '';
-    status.classList.toggle('error', isError);
+    // Only errors take room in the status bar; the page and the panels already show what happened.
+    statusBar.message(message, isError);
   }
+  // An error belongs to the action that caused it: the next click or key clears it.
+  document.addEventListener('pointerdown', () => statusBar.message('', false), true);
 
   // Which corpus page is shown, so that clicks on it can be followed (ui/corpus-source.js).
   const corpus = createCorpusSource();
@@ -129,6 +150,12 @@ async function main() {
   createViewTape(page, store, () => stepper.togglePlay());
   createViewKeys(page, store);
   createStatePanel($('#state'), store);
+  createLayoutMemory($('main'), store);
+  store.subscribe(statusBar.refresh);
+  editor.session.ed.subscribe(statusBar.refresh);
+  page.onZoom(statusBar.refresh);
+  $('#topbar-actions').addEventListener('change', statusBar.refresh);
+  statusBar.refresh();
 
   // Toggles above the page.
   const toggles = $('#toggles');
@@ -342,6 +369,17 @@ async function main() {
     png: exportPicture,
     cept: exportStream,
   };
+  // The shortcut is part of the entry, as in a desktop menu; the menus and their titles name it.
+  const keyNames = { ctrl: t('editor.toolbar.mod'), shift: t('app.key.shift') };
+  /** @type {[string, string, import('./shortcuts.js').ActionId][]} */
+  const menuShortcuts = [['#menu-open', 'new', 'new'], ['#menu-open', 'files', 'open'], ['#menu-save', 'json', 'save'], ['#menu-save', 'cept', 'saveBytes']];
+  for (const [menuId, value, action] of menuShortcuts) {
+    const option = $(`${menuId} option[value="${value}"]`);
+    option.textContent = `${option.textContent}  ${shortcutLabel(action, keyNames)}`;
+  }
+  $('#menu-open').title = `${t('app.menu.open')} (${shortcutLabel('open', keyNames)})`;
+  $('#menu-save').title = `${t('app.menu.save')} (${shortcutLabel('save', keyNames)})`;
+
   // The Open and Save lists are menus: choosing an entry runs it, and the list shows its
   // title again.
   for (const id of ['#menu-open', '#menu-save']) {
@@ -352,6 +390,94 @@ async function main() {
       action?.();
     });
   }
+
+  // Application shortcuts. Typing on the page (digits, * and # in Browse and View) is not
+  // touched: the table only holds keys with Ctrl or function keys.
+  const contextMenu = createContextMenu();
+  /** @type {Partial<Record<import('./shortcuts.js').ActionId, () => void>>} */
+  const shortcutActions = {
+    open: menuActions.files,
+    save: menuActions.json,
+    saveBytes: menuActions.cept,
+    new: menuActions.new,
+    docs: () => window.open(t('app.docs.url'), '_blank', 'noopener'),
+    fullscreen: () => page.toggleFullscreen(),
+    zoomReset: () => page.resetZoom(),
+  };
+  document.addEventListener('keydown', (e) => {
+    if (e.defaultPrevented) {
+      return;
+    }
+    const target = /** @type {HTMLElement} */ (e.target);
+    const inField = !!target.closest('textarea, [contenteditable="true"], input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]):not([type="file"])');
+    const shortcut = shortcutFor(e, { mode: store.get().mode, inField });
+    const run = shortcut && shortcutActions[shortcut.id];
+    // A dialog owns the keyboard; only the help stays reachable.
+    if (!run || (shortcut.id !== 'docs' && document.querySelector('dialog[open]'))) {
+      return;
+    }
+    e.preventDefault();
+    run();
+  });
+
+  // Right click on the page: the browser's own menu has nothing to offer there.
+  page.stage.addEventListener('contextmenu', (e) => {
+    const app = store.get();
+    // The pencil draws with the right button; Shift brings the menu back.
+    if (app.mode === 'edit' && editor.session.ed.get().tool === 'pencil' && !e.shiftKey) {
+      return;
+    }
+    e.preventDefault();
+    const mod = t('editor.toolbar.mod');
+    /** @type {import('./context-menu.js').MenuItem[]} */
+    let items = [];
+    if (app.mode === 'edit') {
+      const select = editor.tools.select;
+      const doc = editor.session.doc;
+      items = [
+        { label: t('app.context.copy'), hint: `${mod}+C`, run: () => select.copy() },
+        { label: t('app.context.paste'), hint: `${mod}+V`, run: () => select.paste() },
+        { label: t('app.context.selectAll'), hint: `${mod}+A`, run: () => select.select({ r0: 0, c0: 0, r1: doc.rows - 1, c1: doc.cols - 1 }) },
+      ];
+    } else if (app.mode === 'view') {
+      const cell = page.cellAt(e);
+      items = [
+        {
+          label: t('app.context.explain'),
+          disabled: !cell,
+          run: () => {
+            if (cell) {
+              page.selectCell(cell);
+            }
+            $('#explain').scrollIntoView({ block: 'nearest' });
+          },
+        },
+        { label: t('app.context.savePng'), run: exportPicture },
+      ];
+    } else {
+      items = [
+        { label: t('app.context.back'), run: () => document.dispatchEvent(new CustomEvent('btx-hotspot', { detail: { keys: ['*', '#'], mode: 'browse' } })) },
+        { label: t('app.context.savePng'), run: exportPicture },
+      ];
+    }
+    items.push({ label: t('app.context.zoomReset'), hint: shortcutLabel('zoomReset', keyNames), disabled: page.getZoom() === 1, run: () => page.resetZoom() });
+    contextMenu.open(e.clientX, e.clientY, items);
+  });
+
+  // Ctrl and the mouse wheel zoom the page view alone, not the whole window as in a browser.
+  $('#page').addEventListener('wheel', (e) => {
+    if ((e.ctrlKey || e.metaKey) && !page.isFullscreen()) {
+      e.preventDefault();
+      page.zoomWheel(e.deltaY);
+    }
+  }, { passive: false });
+
+  // Pictures and the page are not things to drag away, as they would be on a website.
+  document.addEventListener('dragstart', (e) => {
+    if (e.target instanceof Element && e.target.closest('img, canvas, a, svg')) {
+      e.preventDefault();
+    }
+  });
 
   // Modes
   /** @type {[string, 'view' | 'edit' | 'browse'][]} */
@@ -515,6 +641,7 @@ async function main() {
   }
 }
 
+registerServiceWorker();
 main().catch((e) => {
   console.error(e);
   const status = document.getElementById('status');

@@ -4,7 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bildschirmtext Editor</title>
-  <link rel="icon" href="data:,">
+  <meta name="theme-color" content="#fafaf8">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="stylesheet" href="ui/style.css">
 </head>
 <body data-mode="view">
@@ -29,7 +32,6 @@
     </select>
     <select id="sample" data-i18n-aria-label="app.sample.label" aria-label="Sample"><option value="" data-i18n="app.sample.placeholder">Load sample...</option></select>
     <select id="lang" data-i18n-aria-label="app.language" aria-label="Language"></select>
-    <span id="status" role="status" aria-live="polite"></span>
     <div class="topbar-actions" id="topbar-actions"></div>
   </header>
   <div id="banners" class="banners"></div>
@@ -91,6 +93,9 @@
       </div>
     </section>
   </main>
+  <footer class="statusbar" id="statusbar">
+    <span id="status" role="status" aria-live="polite"></span>
+  </footer>
   <div id="boot-notice" class="boot-notice" role="alert" hidden></div>
   <script>
     // Classic script on purpose: it runs where ES modules do not (file:// in Chrome).

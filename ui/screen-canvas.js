@@ -15,6 +15,7 @@ import { t } from './i18n.js';
 import { viewState, displayState } from './model.js';
 import { computeHighlight, cellKey, originCell } from './highlight.js';
 import { hotspotAt } from './page-links.js';
+import { zoomByWheel } from './layout-math.js';
 import { createCrtView } from './crt/crt-view.js';
 import { effectivePreset } from './crt/display-choice.js';
 
@@ -41,6 +42,12 @@ import { effectivePreset } from './crt/display-choice.js';
  * @property {() => void} redrawOverlay
  * @property {() => void} toggleFullscreen the page alone on the whole screen, 4:3 on black
  * @property {() => boolean} isFullscreen
+ * @property {(deltaY: number) => void} zoomWheel zoom the page view by one wheel notch; negative zooms in
+ * @property {() => void} resetZoom back to the size that fits the window
+ * @property {() => number} getZoom 1 is the size that fits the window
+ * @property {(listener: () => void) => void} onZoom
+ * @property {(e: MouseEvent) => [number, number] | null} cellAt origin cell under a mouse event, or null
+ * @property {(cell: [number, number]) => void} selectCell make a cell the selected one, as a click does
  */
 
 const MAX_WIDTH = 960;
@@ -147,6 +154,20 @@ export function createPageView(root, store) {
     applyDisplay();
   });
 
+  // The page view has a zoom of its own (Ctrl and mouse wheel), apart from the browser's.
+  let zoom = 1;
+  /** @type {(() => void)[]} */
+  const zoomListeners = [];
+
+  /** @param {number} value */
+  function setZoom(value) {
+    if (value !== zoom) {
+      zoom = value;
+      layout();
+      zoomListeners.forEach((fn) => fn());
+    }
+  }
+
   function layout() {
     const pad = parseFloat(getComputedStyle(root).paddingLeft) + parseFloat(getComputedStyle(root).paddingRight);
     // The whole page should be visible without scrolling: below the canvas come the stepper
@@ -156,9 +177,13 @@ export function createPageView(root, store) {
       below += n instanceof HTMLElement ? n.offsetHeight : 0;
     }
     const padY = parseFloat(getComputedStyle(root).paddingTop) + parseFloat(getComputedStyle(root).paddingBottom);
-    const heightLeft = window.innerHeight - root.getBoundingClientRect().top - padY - below - 20;
+    // The status bar sits below the main area and takes room from the page as well.
+    const main = root.closest('main');
+    const outside = main ? Math.max(0, window.innerHeight - main.getBoundingClientRect().bottom) : 0;
+    const heightLeft = window.innerHeight - root.getBoundingClientRect().top - padY - below - 20 - outside;
     const byHeight = Math.floor((heightLeft * 4) / 3);
-    const available = Math.max(240, Math.min(MAX_WIDTH, Math.floor(root.clientWidth - pad), byHeight));
+    const fitted = Math.max(240, Math.min(MAX_WIDTH, Math.floor(root.clientWidth - pad), byHeight));
+    const available = Math.round(fitted * zoom);
     cssWidth = available;
     const cssHeight = Math.round((available * 3) / 4);
     stage.style.width = `${available}px`;
@@ -481,5 +506,16 @@ export function createPageView(root, store) {
     redrawOverlay: drawOverlay,
     toggleFullscreen,
     isFullscreen: () => document.fullscreenElement === stage,
+    zoomWheel: (deltaY) => setZoom(zoomByWheel(zoom, deltaY)),
+    resetZoom: () => setZoom(1),
+    getZoom: () => zoom,
+    onZoom: (fn) => {
+      zoomListeners.push(fn);
+    },
+    cellAt: (e) => {
+      const cell = cellAt(e);
+      return cell ? toOrigin(cell) : null;
+    },
+    selectCell,
   };
 }

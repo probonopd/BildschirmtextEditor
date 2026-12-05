@@ -19,6 +19,29 @@ Die Auswahl **Anzeige** neben Raster, Aufdecken, Cursor und Blinken zeichnet die
 
 In der Ansicht (auch im Vollbild) lässt sich wie an einem Decoder tippen: eine Ziffer wählt sofort einen Menüpunkt, `*` beginnt eine Seitennummer, die `#` abschließt (die Eingabe erscheint unten auf der Seite), `#` allein blättert weiter und `*#` zurück; Rücktaste und Esc korrigieren die Eingabe.
 
+## Fenster, Statusleiste und Tastenkürzel
+
+Der Editor verhält sich wie ein Desktop-Programm: Das Fenster selbst scrollt nicht (auf schmalen Bildschirmen unter 900 px schon), die Kopfleiste oben und die **Statusleiste** unten bleiben stehen, jede Spalte scrollt für sich. Die Statusleiste zeigt in einer Zeile den Modus, den Namen der Seite (im Projekt die Seitennummer), Zeile und Spalte der Zelle unter dem Mauszeiger in der Ansicht (beim Editieren den Textcursor), die Größe des Datenstroms mit der Übertragungszeit bei der gewählten Leitungsgeschwindigkeit, die Leitungsgeschwindigkeit im Blättern-Modus und den Zoom der Seite. Fehlermeldungen erscheinen rechts in Rot und verschwinden nach einigen Sekunden oder beim nächsten Klick.
+
+| Tasten | Aktion |
+|---|---|
+| Strg+O | Dateien öffnen |
+| Strg+S | Seite speichern (`.btxpage.json`) |
+| Strg+Umschalt+S | Datenstrom speichern (`.cept`) |
+| Strg+N | Neue Seite |
+| Strg+Z, Strg+Y, Strg+Umschalt+Z | Rückgängig und Wiederholen (Ansicht: Byte-Änderungen; Editieren: die Seite) |
+| F11 oder F | Vollbild (Blättern und Ansicht) |
+| Strg+0 | Seitenzoom zurück auf die passende Größe |
+| F1 | Diese Dokumentation |
+
+Die Kürzel stehen in den Menüs Öffnen und Speichern. Sie gelten nicht, solange ein Textfeld den Fokus hat; Ziffern, `*` und `#` gehören immer der Seite. **Strg und Mausrad** über der Seite zoomen nur die Seite (nicht das Browserfenster). Ein **Rechtsklick** auf die Seite öffnet ein kleines Menü: Kopieren, Einfügen und Alles auswählen beim Editieren (mit dem Stift zeichnet die rechte Taste; mit Umschalt erscheint das Menü), Zelle erklären und Als PNG speichern in der Ansicht, Zurück `*#` beim Blättern. **Esc** schließt es.
+
+Die Spalten sind durch Teiler getrennt, die sich ziehen lassen (oder per Tastatur: Teiler fokussieren, Pfeiltasten, Umschalt für größere Schritte, Pos1 und Ende für die Grenzen; Doppelklick setzt zurück). Bereiche klappen per Klick auf ihre Überschrift auf und zu. Breiten und aufgeklappte Bereiche merkt sich der Browser getrennt für Blättern, Ansicht und Editieren.
+
+## Installieren und offline
+
+Auf der gehosteten Seite lässt sich der Editor als App installieren (Installieren-Symbol in der Adressleiste oder im Browsermenü) und öffnet dann in einem eigenen Fenster. Ein Service Worker (`sw.js`) behält die Programmdateien und die mitgelieferten Btx-Angebote, damit der Editor auch ohne Netz startet. Er fragt immer zuerst das Netz, Aktualisierungen erscheinen online also sofort; Seiten des Online-Korpus bleiben höchstens eine Woche erhalten und täuschen nie eine Verbindung vor. Die Einzeldatei-Version hat keinen Service Worker und braucht keinen.
+
 ## Begriffe
 
 Seite, Anbieter, Leitseite, Folgeseite, Zeichensatz (G0-G3), frei definierbare Zeichen (DRCS), Farbtafel (32 Einträge), Mosaik, Attribut (seriell oder parallel). Die Hintergründe stehen im [Lehrgang](../format/de/README.md).
@@ -26,3 +49,5 @@ Seite, Anbieter, Leitseite, Folgeseite, Zeichensatz (G0-G3), frei definierbare Z
 ## Dateien
 
 Im Menü **Speichern** schreibt **Seite** eine `.btxpage.json`, **Datenstrom** die `.cept`-Datei und **Bild** ein PNG. **Öffnen > Bild importieren** wandelt ein Bild in Mosaike oder frei definierbare Zeichen um.
+
+Im Editor für **frei definierbare Zeichen** sind bei 4 und 16 Farben die Farbfelder unter dem Raster die Werte: Anklicken wählt den Malwert (linke Taste; rechte Taste oder Alt malt Wert 0), Doppelklick oder der Pfeil darunter ändert die Farbe dieses Werts in der Umsetztabelle der Seite, und damit alle Zeichen dieser Farbtiefe auf einmal (ein Schritt zum Rückgängigmachen). Stift, Füllen und Aufnehmen arbeiten auf dem Raster; die Tasten 0-9 und A-F wählen den Wert. **Format umwandeln** tastet das Zeichen (oder den ganzen Satz) auf andere Punkte und Farben um; reichen die Codepositionen nicht, wird mit einer Meldung abgelehnt und nichts geändert.

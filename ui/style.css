@@ -132,15 +132,36 @@ select { max-width: 340px; }
 .btn.check input { margin: 0; }
 .btn:disabled { opacity: 0.4; cursor: default; }
 
-#status { color: var(--error); font-size: 13px; }
-#status:empty { display: none; }
-#status.error { color: var(--error); }
+/* The bar at the bottom of the window; the message of #status sits at its right end. */
+.statusbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 26px;
+  padding: 3px 14px;
+  background: linear-gradient(var(--bar-bottom), var(--bar-top));
+  border-top: 1px solid var(--frame);
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.statusbar-fields { display: flex; min-width: 0; }
+.statusbar-field { overflow: hidden; text-overflow: ellipsis; }
+.statusbar-field + .statusbar-field::before { content: "|"; margin: 0 10px; color: var(--frame); }
+.statusbar .sb-mode { color: var(--text); font-weight: 600; }
+#status { margin-left: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--error); font-size: 12px; }
+#status.error { color: var(--error); font-weight: 600; }
 
 main {
   flex: 1;
   min-height: 0;
+  /* The dividers (ui/splitter.js) are placed against the grid. */
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(440px, 1.15fr) minmax(400px, 1fr);
+  /* --w-right is the width the user dragged the byte column to; unset: the default share. */
+  grid-template-columns: minmax(440px, 1.15fr) var(--w-right, minmax(400px, 1fr));
   gap: 12px;
   padding: 12px;
 }
@@ -403,6 +424,17 @@ body[data-mode="view"] .page-stage:fullscreen .tape-bubble:not([hidden]) {
 .drcs-set .k { color: var(--muted); font-size: 12px; margin-bottom: 3px; }
 .drcs-canvas { max-width: 100%; image-rendering: pixelated; background: #222; border: 1px solid var(--line); }
 
+/* The window is the application: the page itself never scrolls, each column does. */
+@media (min-width: 901px) {
+  html, body { overflow: hidden; }
+  .col-right { overflow: hidden; }
+  body[data-mode="browse"] .col-left { overflow-y: auto; }
+}
+@media (max-width: 899px) {
+  .splitter { display: none; }
+  .statusbar { position: sticky; bottom: 0; }
+}
+
 @media (max-width: 900px) {
   body { display: block; height: auto; }
   main { display: flex; flex-direction: column; }
@@ -415,6 +447,64 @@ body[data-mode="view"] .page-stage:fullscreen .tape-bubble:not([hidden]) {
   .tok { transition: background 60ms; }
 }
 
+/* ---- desktop feel ---------------------------------------------------------------- */
+/* Chrome is not text: dragging over it must not select labels and buttons as on a web page.
+   Text that is read, copied or edited stays selectable. */
+body { user-select: none; -webkit-user-select: none; }
+input, textarea, [contenteditable="true"], #explain, #bytes, #stream-body, #inspector, #state, #problems-body, .boot-notice, dialog p, dialog pre {
+  user-select: text;
+  -webkit-user-select: text;
+}
+img, canvas, svg, a { -webkit-user-drag: none; user-drag: none; }
+a.btn, .btn, button, summary { text-decoration: none; }
+
+.splitter {
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  width: 8px;
+  z-index: 5;
+  cursor: col-resize;
+  border-radius: 3px;
+  touch-action: none;
+}
+.splitter:hover, .splitter.active, .splitter:focus-visible { background: var(--accent-2); opacity: 0.45; }
+.splitter[hidden] { display: none; }
+body.resizing { cursor: col-resize; }
+body.resizing * { cursor: col-resize !important; }
+body.resizing .page-stage { pointer-events: none; }
+
+.context-menu {
+  position: fixed;
+  z-index: 60;
+  min-width: 190px;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border: 1px solid var(--btn-line);
+  border-radius: 7px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+}
+.context-menu[hidden] { display: none; }
+.context-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 5px 10px;
+  font: inherit;
+  color: var(--text);
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  cursor: default;
+}
+.context-item:hover:not(:disabled), .context-item:focus-visible { background: var(--primary-bottom); color: #fff; outline: none; }
+.context-item:disabled { opacity: 0.4; }
+.context-hint { color: var(--muted); }
+.context-item:hover:not(:disabled) .context-hint, .context-item:focus-visible .context-hint { color: #fff; }
+
 /* ---- editor ---------------------------------------------------------------------- */
 .modes { display: inline-flex; border-radius: 7px; box-shadow: 0 1px 1px rgba(0, 0, 0, 0.06); }
 .modes .mode { border-radius: 0; margin-left: -1px; box-shadow: none; }
@@ -425,7 +515,7 @@ body[data-mode="view"] .page-stage:fullscreen .tape-bubble:not([hidden]) {
 .edit-only { display: none; }
 body[data-mode="edit"] .edit-only { display: block; }
 body[data-mode="edit"] .toolbar.edit-only { display: flex; }
-body[data-mode="edit"] main { grid-template-columns: minmax(300px, 340px) minmax(420px, 1.1fr) minmax(360px, 1fr); }
+body[data-mode="edit"] main { grid-template-columns: var(--w-edit, minmax(300px, 340px)) minmax(420px, 1.1fr) var(--w-right, minmax(360px, 1fr)); }
 
 .banners { display: flex; flex-direction: column; }
 .banner {
@@ -527,7 +617,7 @@ body[data-mode="browse"] .browse-only { display: block; }
 body[data-mode="browse"] .viewer-only { display: none; }
 /* Browse: the keypad beside the screen, as on a terminal, so nothing needs scrolling. */
 body[data-mode="browse"] main { grid-template-columns: minmax(0, 1fr); }
-body[data-mode="browse"] .col-left { display: grid; grid-template-columns: minmax(0, 1fr) 236px; align-items: start; overflow: visible; }
+body[data-mode="browse"] .col-left { display: grid; grid-template-columns: minmax(0, 1fr) 236px; align-items: start; align-content: start; overflow: visible; }
 body[data-mode="browse"] .browse-only.panel { display: block; }
 .topbar-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 .topbar-actions .browse-only { display: none; }

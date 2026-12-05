@@ -67,11 +67,36 @@ What it teaches: stepping a page that starts with a palette and DRCS download sh
 
 ## Full screen
 
-In Browse mode the **Full screen** button (or the key **F**) shows the page alone on the whole screen, 4:3 on black like a television, with the chosen display look. The keyboard keeps working as on a decoder (digits, `*`, `#`), clicks on page numbers still hit the right spot although the picture is curved, and **Esc** or **F** leaves full screen. A short hint fades out after the switch.
+In Browse mode the **Full screen** button (or the key **F**) shows the page alone on the whole screen, 4:3 on black like a television, with the chosen display look. The keyboard keeps working as on a decoder (digits, `*`, `#`), clicks on page numbers still hit the right spot although the picture is curved, and **Esc**, **F** or **F11** leaves full screen. A short hint fades out after the switch.
 
 ## Keyboard
 
 The page area takes focus; arrow keys move the selected cell there. Everywhere else the arrow keys step the decoder, except in fields that use them themselves (sliders, selects). All controls have text labels and a visible focus outline.
+
+## The window, status bar and shortcuts
+
+The editor behaves like a desktop program: the window itself does not scroll (on narrow screens below 900 px it does), the top bar and the **status bar** at the bottom stay in place and each column scrolls on its own. The status bar shows, in one line, the mode, the name of the page (in a project its page number), the row and column of the cell under the pointer in View (the text cursor in Edit), the size of the stream with the time it takes at the chosen line speed, the line speed in Browse, and the zoom of the page. Error messages appear at its right end in red and vanish after a few seconds or at the next click.
+
+| Keys | Action |
+|---|---|
+| Ctrl+O | Open files |
+| Ctrl+S | Save the page (`.btxpage.json`) |
+| Ctrl+Shift+S | Save the byte stream (`.cept`) |
+| Ctrl+N | New page |
+| Ctrl+Z, Ctrl+Y, Ctrl+Shift+Z | Undo and redo (View: byte edits; Edit: the page) |
+| F11 or F | Full screen (Browse and View) |
+| Ctrl+0 | Page zoom back to the size that fits |
+| F1 | This documentation |
+
+The shortcuts are named in the Open and Save menus. They do not apply while a text field has the focus, and digits, `*` and `#` always belong to the page. **Ctrl and the mouse wheel** over the page zoom the page alone (not the browser window). A **right click** on the page opens a small menu: Copy, Paste and Select all in Edit (with the pencil tool the right button draws; hold Shift for the menu), Explain cell and Save as PNG in View, Back `*#` in Browse. **Esc** closes it.
+
+The columns are separated by dividers that can be dragged (or focused and moved with the arrow keys, Shift for bigger steps, Home and End for the limits; a double click resets). Panels fold and unfold with a click on their title. Both, the widths and which panels are open, are remembered in the browser separately for Browse, View and Edit.
+
+## Install and offline use
+
+On the hosted site the editor can be installed as an app (the install button of the browser's address bar, or "Install" in its menu) and then opens in a window of its own. A service worker (`sw.js`) keeps the program files and the bundled Btx offerings, so the editor also starts without a network. It always asks the network first, so updates show at once while online; pages of the online corpus are kept for at most a week and never make the editor believe it is online. The single-file build (`npm run standalone`) has no service worker and needs none.
+
+Before each deploy run `npm run stamp`: it writes a version (a hash over all files the worker keeps) and the file list into `sw.js`, so browsers install the new worker and drop the old cache. `npm run icons` redraws the app icons from the Btx logo.
 
 ## For developers
 
