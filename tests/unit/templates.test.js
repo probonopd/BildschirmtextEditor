@@ -36,8 +36,13 @@ const items = [
 test('menuPage: title bar, numbered choices, hints, links', () => {
   const doc = menuPage({ title: 'Stadtwerke Ulm', subtitle: 'Willkommen', logo: '*7777#', items });
   roundtrips(doc);
-  assert.equal(rowText(doc, 3).startsWith(' Stadtwerke Ulm'), true);
-  assert.equal(doc.cells[2][1].attr.size, 'dh');
+  // Telephone icon in the two rows of the title bar, a blank, then the title in white double height.
+  assert.equal(doc.cells[2][0].glyph.set, 'drcs');
+  assert.equal(doc.cells[3][2].glyph.set, 'drcs');
+  assert.equal(rowText(doc, 3).slice(3).startsWith(' Stadtwerke Ulm'), true);
+  assert.equal(doc.cells[2][4].attr.size, 'dh');
+  assert.equal(doc.cells[2][4].attr.fg, 7);
+  assert.equal(Object.keys(doc.drcs['1/40'].glyphs).length <= 6, true);
   assert.equal(rowText(doc, 5), ' Willkommen');
   assert.equal(rowText(doc, 8), '  1  Nachrichten');
   assert.equal(rowText(doc, 10), '  2  Veranstaltungen');

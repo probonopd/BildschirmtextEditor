@@ -35,6 +35,8 @@ export const COLORS = {
 
 /** Page width available for text, between the margins of the templates. */
 export const WIDTH = LAYOUT.right - LAYOUT.left + 1;
+/** Longest title: the title bar holds the icon (3 columns), a blank, the title and the price (7 characters and a blank). */
+export const TITLE_MAX = LAYOUT.right - 4 - 1 - 8;
 /** First and last row of the body; row 7 stays blank below the hairline like on corpus pages. */
 export const BODY_FIRST = LAYOUT.firstBodyRow + 1;
 export const BODY_LAST = LAYOUT.lastBodyRow;

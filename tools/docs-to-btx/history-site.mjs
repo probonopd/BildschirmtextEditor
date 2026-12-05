@@ -6,7 +6,7 @@
 
 /**
  * @file The pages of "Die Geschichte von Bildschirmtext" that are not Markdown chapters:
- * the Leitseite in the style of the Bundespost start page, the chapter menu, the map with its legend, the
+ * the Leitseite with the logo, the chapter menu, the map with its legend, the
  * timeline graphic, the photos with their credits. The pictures themselves come from
  * docs/images/history/ (made by tools/history-graphics/), the logo is drawn in custom characters
  * (tools/history-graphics/btx-logo.mjs), the timeline here directly in mosaic cells.
@@ -17,11 +17,12 @@ import { join } from 'node:path';
 import { applyOp } from '../../core/edit.js';
 import { textToGlyphs } from '../../core/text.js';
 import { MosaicCanvas } from '../history-graphics/cells.mjs';
+import { placeBtxIcon } from '../../core/btx-icon.js';
 import { placeBtxLogo } from '../history-graphics/btx-logo.mjs';
 import { createDocument } from '../../core/document.js';
 import { MAP, cellOf } from '../history-graphics/projection.mjs';
 import { toWords, wrapWords } from './wrap.mjs';
-import { COLORS, WIDTH, BODY_FIRST, BODY_LAST, shorten } from './style.mjs';
+import { COLORS, WIDTH, BODY_FIRST, BODY_LAST, TITLE_MAX, shorten } from './style.mjs';
 import { LAYOUT } from '../../core/templates.js';
 
 /** @typedef {import('./build.mjs').SiteApi} SiteApi */
@@ -35,7 +36,6 @@ const YELLOW = 3;
 const MAGENTA = 5;
 const CYAN = 6;
 const WHITE = 7;
-const OPERATOR_ROW = 4;
 const MENU_FIRST_ROW = 15;
 const HINT_ROW = LAYOUT.hintRow;
 
@@ -82,13 +82,112 @@ function timelineBar(cols) {
 
 /** Phases of the story; the dates are those of docs/history/zeitleiste.md. */
 const PHASES = [
-  { from: 1970, color: CYAN, years: '1970-76', text: 'Viewdata in England' },
-  { from: 1977, color: MAGENTA, years: '1977-79', text: 'Vorstellung (IFA 1977)' },
-  { from: 1980, color: GREEN, years: '1980-83', text: 'Feldversuche Berlin/Neuss' },
-  { from: 1983.67, color: YELLOW, years: '1983-92', text: 'Btx in der Bundesrepublik' },
-  { from: 1993, color: RED, years: '1993-94', text: 'Datex-J' },
-  { from: 1995, color: BLUE, years: '1995-01', text: 'T-Online, Btx-Ende 2001' },
+  { from: 1970, color: CYAN, years: '1970-76' },
+  { from: 1977, color: MAGENTA, years: '1977-79' },
+  { from: 1980, color: GREEN, years: '1980-83' },
+  { from: 1983.67, color: YELLOW, years: '1983-92' },
+  { from: 1993, color: RED, years: '1993-94' },
+  { from: 1995, color: BLUE, years: '1995-01' },
 ];
+
+/**
+ * Everything the history pages say themselves, per language; the file names are those of
+ * docs/history (German) and docs/history/en. The name "Bildschirmtext" stays as it is.
+ */
+const LANGS = {
+  de: {
+    files: { timeline: 'zeitleiste.md', people: 'personen.md', places: 'orte.md' },
+    chapterLinks: /\s*(Kapitel-Links|Rückverweise auf Kapitel|Kapitel):[^\n]*$/gm,
+    periods: /** @type {[number, string][]} */ ([[1980, 'Bis 1979'], [1990, '1980 bis 1989'], [2002, '1990 bis 2001'], [9999, 'Nach dem Ende']]),
+    dateHead: 'Datum',
+    date: (/** @type {string} */ d) => d.replace(/^(\d{4})-(\d\d)-(\d\d)/, '$3.$2.$1').replace(/^(\d{4})-(\d\d)/, '$2.$1'),
+    placeHead: '| Ort ',
+    placeTables: { places: '## Die Orte', roles: '| Ort | Bedeutung |', coords: '## Koordinaten', coordHead: '| Ort | Breite | Länge |' },
+    degrees: { decimal: ',', south: 'S', west: 'W', north: 'N', east: 'O' },
+    phases: ['Viewdata in England', 'Vorstellung (IFA 1977)', 'Feldversuche Berlin/Neuss', 'Btx in der Bundesrepublik', 'Datex-J', 'T-Online, Btx-Ende 2001'],
+    chapters: 'Die Kapitel',
+    chaptersSub: 'Die Geschichte in zehn Kapiteln',
+    map: 'Landkarte der Orte',
+    mapLabel: 'Orte der Geschichte',
+    legend: 'Landkarte: Legende',
+    legendSub: 'Taste = Kapitel dieses Ortes',
+    legendNote: 'Ziffern wie auf der Karte.',
+    timelineGraphic: 'Zeitleiste (Grafik)',
+    timelineTable: 'Zeitleiste (Tabelle)',
+    timelineTitle: 'Zeitleiste 1970-2001',
+    timelineSub: 'Grafik',
+    marks: ['Weiße Marken: 1977 IFA, 1983 Start,', '1984 Haspa-Hack, 2001 Ende'],
+    people: 'Personen',
+    places: 'Orte',
+    pictures: 'Bilder',
+    picturesSub: 'Fotos, als Btx-Grafik umgewandelt',
+    credits: 'Bildnachweis',
+    creditsSub: 'Fotos und Karte',
+    picture: (/** @type {number} */ i, /** @type {number} */ n) => `Bild ${i} von ${n}`,
+    photoBy: 'Foto:',
+    converted: 'Umgewandelt, Nachweis:',
+    license: 'Lizenz:',
+    source: 'Quelle:',
+    imageTitle: 'title',
+    imageCaption: 'caption',
+    creditsIntro: 'Die Bilder stehen unter Creative-Commons-Lizenzen. Sie wurden beschnitten und in Btx-Grafiken umgewandelt; diese Bearbeitung steht unter derselben Lizenz wie das Original.',
+    mapData: 'Kartendaten: Natural Earth, gemeinfrei (naturalearthdata.com).',
+    imageNo: (/** @type {number} */ i, /** @type {string} */ title) => `Bild ${i}: ${title}`,
+    story: 'Die Geschichte von Bildschirmtext',
+    hint: 'Weiter mit #  oder  *Seitennummer#',
+    placeNames: /** @type {Record<string, string>} */ ({}),
+    indexMenu: 'Die Kapitel (Menü)',
+    indexMap: 'Landkarte der Orte',
+    indexLegend: 'Karte: Legende',
+    indexTimeline: 'Zeitleiste (Grafik)',
+  },
+  en: {
+    files: { timeline: 'timeline.md', people: 'people.md', places: 'places.md' },
+    chapterLinks: /\s*(Chapter links|Back-references to chapters|Chapters):[^\n]*$/gm,
+    periods: /** @type {[number, string][]} */ ([[1980, 'Until 1979'], [1990, '1980 to 1989'], [2002, '1990 to 2001'], [9999, 'After the end']]),
+    dateHead: 'Date',
+    date: (/** @type {string} */ d) => d,
+    placeHead: '| Place ',
+    placeTables: { places: '## The places', roles: '| Place | Significance |', coords: '## Coordinates', coordHead: '| Place | Latitude | Longitude |' },
+    degrees: { decimal: '.', south: 'S', west: 'W', north: 'N', east: 'E' },
+    phases: ['Viewdata in England', 'Presentation (IFA 1977)', 'Field trials Berlin/Neuss', 'Btx in West Germany', 'Datex-J', 'T-Online, Btx ends 2001'],
+    chapters: 'The chapters',
+    chaptersSub: 'The story in ten chapters',
+    map: 'Map of places',
+    mapLabel: 'Places of the story',
+    legend: 'Map: legend',
+    legendSub: 'Key = chapter of this place',
+    legendNote: 'Digits as on the map.',
+    timelineGraphic: 'Timeline (graphic)',
+    timelineTable: 'Timeline (table)',
+    timelineTitle: 'Timeline 1970-2001',
+    timelineSub: 'Graphic',
+    marks: ['White marks: 1977 IFA, 1983 launch,', '1984 Haspa hack, 2001 end'],
+    people: 'People',
+    places: 'Places',
+    pictures: 'Pictures',
+    picturesSub: 'Photos, converted to Btx graphics',
+    credits: 'Picture credits',
+    creditsSub: 'Photos and map',
+    picture: (/** @type {number} */ i, /** @type {number} */ n) => `Picture ${i} of ${n}`,
+    photoBy: 'Photo:',
+    converted: 'Converted, credits:',
+    license: 'License:',
+    source: 'Source:',
+    imageTitle: 'titleEn',
+    imageCaption: 'captionEn',
+    creditsIntro: 'The pictures are under Creative Commons licenses. They were cropped and converted to Btx graphics; this adaptation is under the same license as the original.',
+    mapData: 'Map data: Natural Earth, public domain (naturalearthdata.com).',
+    imageNo: (/** @type {number} */ i, /** @type {string} */ title) => `Picture ${i}: ${title}`,
+    story: 'The story of Bildschirmtext',
+    hint: 'Continue with #  or  *page number#',
+    placeNames: /** @type {Record<string, string>} */ ({ Wien: 'Vienna' }),
+    indexMenu: 'The chapters (menu)',
+    indexMap: 'Map of places',
+    indexLegend: 'Map: legend',
+    indexTimeline: 'Timeline (graphic)',
+  },
+};
 
 /**
  * Text lines with a title and wrapped paragraphs, as cells, for the credit pages.
@@ -108,21 +207,22 @@ function wrapped(text, color, hyphenate) {
  *
  * @param {string} file
  * @param {string} markdown
+ * @param {keyof typeof LANGS} [lang]
  * @returns {string}
  */
-export function transformHistory(file, markdown) {
-  if (!['zeitleiste.md', 'orte.md', 'personen.md'].includes(file)) {
+export function transformHistory(file, markdown, lang = 'de') {
+  const L = LANGS[lang];
+  if (!Object.values(L.files).includes(file)) {
     return markdown;
   }
   // The introduction is one italic paragraph; the converter does not read links inside it.
   let text = markdown.replace(/^\*([^*\n]+)\*$/gm, '$1');
   // The back references to the chapters are in the chapter menu already.
-  text = text.replace(/\s*(Kapitel-Links|Rückverweise auf Kapitel|Kapitel):[^\n]*$/gm, '');
-  if (file === 'zeitleiste.md') {
+  text = text.replace(L.chapterLinks, '');
+  if (file === L.files.timeline) {
     // A table of five columns is hopeless on 40 characters; a list of dated lines reads well,
     // in sections by period so the menu can jump there.
-    /** @type {[number, string][]} */
-    const periods = [[1980, 'Bis 1979'], [1990, '1980 bis 1989'], [2002, '1990 bis 2001'], [9999, 'Nach dem Ende']];
+    const periods = L.periods;
     const out = [];
     let period = -1;
     for (const line of text.split('\n')) {
@@ -131,7 +231,7 @@ export function transformHistory(file, markdown) {
         out.push(line);
         continue;
       }
-      if (cells[0] === 'Datum' || /^-+$/.test(cells[0])) {
+      if (cells[0] === L.dateHead || /^-+$/.test(cells[0])) {
         continue;
       }
       const at = periods.findIndex(([end]) => Number(cells[0].slice(0, 4)) < end);
@@ -139,22 +239,22 @@ export function transformHistory(file, markdown) {
         period = at;
         out.push(`## ${periods[at][1]}`, '');
       }
-      const date = cells[0].replace(/^(\d{4})-(\d\d)-(\d\d)/, '$3.$2.$1').replace(/^(\d{4})-(\d\d)/, '$2.$1');
+      const date = L.date(cells[0]);
       out.push(`- **${date}** ${cells[1]}${cells[4]}`);
     }
     text = out.join('\n');
-  } else if (file === 'orte.md') {
+  } else if (file === L.files.places) {
     // Seven columns become two small tables: what the place was, and where it is.
-    const rows = text.split('\n').filter((l) => l.startsWith('|') && !l.startsWith('| Ort ') && !l.startsWith('|---')).map((l) => l.split('|').slice(1, -1).map((c) => c.trim()));
-    const deg = (/** @type {string} */ v, /** @type {string} */ pos, /** @type {string} */ neg) => `${Math.abs(Number(v)).toFixed(2).replace('.', ',')} ${Number(v) < 0 ? neg : pos}`;
-    const roles = ['| Ort | Bedeutung |', '|---|---|', ...rows.map((r) => `| ${r[0]} | ${r[5]} |`)];
-    const coords = ['| Ort | Breite | Länge |', '|---|---|---|', ...rows.map((r) => `| ${r[0].replace(/ \(.*\)$/, '')} | ${deg(r[2], 'N', 'S')} | ${deg(r[3], 'O', 'W')} |`)];
+    const rows = text.split('\n').filter((l) => l.startsWith('|') && !l.startsWith(L.placeHead) && !l.startsWith('|---')).map((l) => l.split('|').slice(1, -1).map((c) => c.trim()));
+    const deg = (/** @type {string} */ v, /** @type {string} */ pos, /** @type {string} */ neg) => `${Math.abs(Number(v)).toFixed(2).replace('.', L.degrees.decimal)} ${Number(v) < 0 ? neg : pos}`;
+    const roles = [L.placeTables.roles, '|---|---|', ...rows.map((r) => `| ${r[0]} | ${r[5]} |`)];
+    const coords = [L.placeTables.coordHead, '|---|---|---|', ...rows.map((r) => `| ${r[0].replace(/ \(.*\)$/, '')} | ${deg(r[2], L.degrees.north, L.degrees.south)} | ${deg(r[3], L.degrees.east, L.degrees.west)} |`)];
     const out = [];
     let tableDone = false;
     for (const line of text.split('\n')) {
       if (line.startsWith('|')) {
         if (!tableDone) {
-          out.push('## Die Orte', '', ...roles, '', '## Koordinaten', '', ...coords);
+          out.push(L.placeTables.places, '', ...roles, '', L.placeTables.coords, '', ...coords);
           tableDone = true;
         }
       } else {
@@ -168,9 +268,12 @@ export function transformHistory(file, markdown) {
 
 /**
  * @param {string} root repository root
+ * @param {keyof typeof LANGS} [lang]
  * @returns {{appendix: string[], transform: (file: string, markdown: string) => string, extend: (api: SiteApi) => void, homePage: (api: SiteApi) => import('../../core/types').PageDocument}}
  */
-export function historySite(root) {
+export function historySite(root, lang = 'de') {
+  const L = LANGS[lang];
+  const hyphenate = lang === 'de';
   const config = JSON.parse(readFileSync(join(root, 'tools/history-graphics/images.json'), 'utf8'));
   /** @type {{n: number, name: string, lat: number, lon: number, chapter: number}[]} */
   const places = JSON.parse(readFileSync(join(root, 'tools/history-graphics/places.json'), 'utf8'));
@@ -193,15 +296,15 @@ export function historySite(root) {
     const photoIds = config.images.map((/** @type {any} */ _img) => api.nextExtraId());
     // The number of credit pages is known only after the layout; the others follow the first.
     const creditIds = [api.nextExtraId()];
-    api.add(ids.chapters, 'Die Kapitel', api.menuPageOf(texts, 'Die Kapitel', 'Die Geschichte in zehn Kapiteln',
+    api.add(ids.chapters, L.chapters, api.menuPageOf(texts, L.chapters, L.chaptersSub,
       chapters.map((c) => ({ key: String(c.number), label: c.short, target: `${c.prefix}a` })),
       { '0': home, '#': `${chapters[0].prefix}a` }, texts.home));
 
     // Map: the converted picture, the numbers of the places as text over it.
     const placeLinks = Object.fromEntries(places.map((p) => [String(p.n), chapterId(p.chapter)]));
-    const mapDoc = api.graphicPage(api.config, texts, root, 'Landkarte der Orte', '',
+    const mapDoc = api.graphicPage(api.config, texts, root, L.map, '',
       { kind: 'graphic', alt: '', src: 'docs/images/history/map.png' }, links({ '#': ids.legend, ...placeLinks }), ids.map, api.report, {
-        rows: MAP.rows, cols: MAP.cols, captionLines: 0, label: 'Orte der Geschichte', modes: ['mosaic', '12x10x1', '6x10x16'], dither: 'none',
+        rows: MAP.rows, cols: MAP.cols, captionLines: 0, label: L.mapLabel, modes: ['mosaic', '12x10x1', '6x10x16'], dither: 'none',
         overlay: (doc, rect) => {
           /** @type {Set<string>} */
           const used = new Set();
@@ -221,22 +324,22 @@ export function historySite(root) {
           applyOp(doc, { type: 'cells', changes });
         },
       });
-    api.add(ids.map, 'Landkarte der Orte', mapDoc);
+    api.add(ids.map, L.map, mapDoc);
 
     // Legend: number, place, the chapter and its page number.
-    const legend = api.frame(texts, 'Landkarte: Legende', 'Taste = Kapitel dieses Ortes', '', api.navHints(texts, true));
+    const legend = api.frame(texts, L.legend, L.legendSub, '', api.navHints(texts, true));
     places.forEach((p, i) => {
       const row = BODY_FIRST + i;
       const page = textToGlyphs(`*${toc[p.chapter - 1].prefix}#`);
       legend.put(row, LEFT, textToGlyphs(String(p.n).padStart(2)), { fg: COLORS.heading });
-      legend.put(row, LEFT + 3, textToGlyphs(p.name), { fg: COLORS.text });
+      legend.put(row, LEFT + 3, textToGlyphs(L.placeNames[p.name] ?? p.name), { fg: COLORS.text });
       legend.put(row, RIGHT - page.length + 1, page, { fg: COLORS.code });
     });
-    legend.line(BODY_FIRST + places.length + 1, LEFT, 'Ziffern wie auf der Karte.', { fg: COLORS.code }, WIDTH);
-    api.add(ids.legend, 'Landkarte: Legende', legend.finish(links({ '#': home, ...placeLinks })));
+    legend.line(BODY_FIRST + places.length + 1, LEFT, L.legendNote, { fg: COLORS.code }, WIDTH);
+    api.add(ids.legend, L.legend, legend.finish(links({ '#': home, ...placeLinks })));
 
     // Timeline.
-    const tl = api.frame(texts, 'Zeitleiste 1970-2001', 'Grafik', '', api.navHints(texts, true));
+    const tl = api.frame(texts, L.timelineTitle, L.timelineSub, '', api.navHints(texts, true));
     const { canvas, x } = timelineBar(36);
     tl.changes.push(...canvas.cells(BODY_FIRST - 1, LEFT - 1).map((c) => ({ ...c, row: c.row, col: c.col })));
     for (const [year, align] of /** @type {[number, number][]} */ ([[1970, 0], [1977, 2], [1983, 2], [1993, 2], [2001, 4]])) {
@@ -247,45 +350,46 @@ export function historySite(root) {
       const row = BODY_FIRST + 6 + i;
       tl.put(row, LEFT, [{ set: 'mosaic2', code: 0x5f }, { set: 'mosaic2', code: 0x5f }], { fg: p.color });
       tl.line(row, LEFT + 3, p.years, { fg: COLORS.heading }, 7);
-      tl.line(row, LEFT + 11, p.text, { fg: COLORS.text }, WIDTH - 11);
+      tl.line(row, LEFT + 11, L.phases[i], { fg: COLORS.text }, WIDTH - 11);
     });
-    tl.line(BODY_FIRST + 13, LEFT, 'Weiße Marken: 1977 IFA, 1983 Start,', { fg: COLORS.code }, WIDTH);
-    tl.line(BODY_FIRST + 14, LEFT, '1984 Haspa-Hack, 2001 Ende', { fg: COLORS.code }, WIDTH);
-    api.add(ids.timeline, 'Zeitleiste 1970-2001', tl.finish(links({ '#': home })));
+    tl.line(BODY_FIRST + 13, LEFT, L.marks[0], { fg: COLORS.code }, WIDTH);
+    tl.line(BODY_FIRST + 14, LEFT, L.marks[1], { fg: COLORS.code }, WIDTH);
+    api.add(ids.timeline, L.timelineTitle, tl.finish(links({ '#': home })));
 
     // Photos.
-    const photoItems = config.images.map((/** @type {any} */ img, /** @type {number} */ i) => ({ key: String(i + 1), label: img.title, target: photoIds[i] }));
-    api.add(ids.photos, 'Bilder', api.menuPageOf(texts, 'Bilder', 'Fotos, als Btx-Grafik umgewandelt',
-      [...photoItems, { key: String(photoItems.length + 1), label: 'Bildnachweis', target: creditIds[0] }],
+    const photoItems = config.images.map((/** @type {any} */ img, /** @type {number} */ i) => ({ key: String(i + 1), label: img[L.imageTitle] ?? img.title, target: photoIds[i] }));
+    api.add(ids.photos, L.pictures, api.menuPageOf(texts, L.pictures, L.picturesSub,
+      [...photoItems, { key: String(photoItems.length + 1), label: L.credits, target: creditIds[0] }],
       { '0': home, '#': photoIds[0] }, texts.home));
     config.images.forEach((/** @type {any} */ img, /** @type {number} */ i) => {
       const next = i < photoIds.length - 1 ? photoIds[i + 1] : creditIds[0];
-      const credit = `Foto: ${img.author}, ${img.license}`;
-      const doc = api.graphicPage(api.config, texts, root, shorten(img.title, 28), '',
-        { kind: 'graphic', alt: img.caption, src: `docs/images/history/photo-${img.id}.png` }, links({ '#': next, [String(i + 1)]: photoIds[i] }), photoIds[i], api.report, {
-          first: 7, rows: 11, cols: 22, captionLines: 2, label: `Bild ${i + 1} von ${config.images.length}`,
+      const credit = `${L.photoBy} ${img.author}, ${img.license}`;
+      const title = img[L.imageTitle] ?? img.title;
+      const doc = api.graphicPage(api.config, texts, root, shorten(title, TITLE_MAX), '',
+        { kind: 'graphic', alt: img[L.imageCaption] ?? img.caption, src: `docs/images/history/photo-${img.id}.png` }, links({ '#': next, [String(i + 1)]: photoIds[i] }), photoIds[i], api.report, {
+          first: 7, rows: 11, cols: 22, captionLines: 2, label: L.picture(i + 1, config.images.length),
           lines: [
             { row: 21, col: LEFT, text: credit, fg: COLORS.text },
-            { row: 22, col: LEFT, text: `Umgewandelt, Nachweis: *${numberOf(creditIds[0])}#`, fg: COLORS.hint },
+            { row: 22, col: LEFT, text: `${L.converted} *${numberOf(creditIds[0])}#`, fg: COLORS.hint },
           ],
         });
-      api.add(photoIds[i], img.title, doc);
+      api.add(photoIds[i], title, doc);
     });
 
     // Credits: author, license with its address, source, and the note on the conversion.
     /** @type {import('./wrap.mjs').Cell[][][]} */
     const blocks = [];
     blocks.push([
-      ...wrapped('Die Bilder stehen unter Creative-Commons-Lizenzen. Sie wurden beschnitten und in Btx-Grafiken umgewandelt; diese Bearbeitung steht unter derselben Lizenz wie das Original.', COLORS.text, true),
+      ...wrapped(L.creditsIntro, COLORS.text, hyphenate),
     ]);
-    blocks.push(wrapped('Kartendaten: Natural Earth, gemeinfrei (naturalearthdata.com).', COLORS.text, true));
+    blocks.push(wrapped(L.mapData, COLORS.text, hyphenate));
     config.images.forEach((/** @type {any} */ img, /** @type {number} */ i) => {
       blocks.push([
-        ...wrapped(`Bild ${i + 1}: ${img.title}`, COLORS.heading, false),
-        ...wrapped(`Foto: ${img.author}`, COLORS.text, false),
-        ...wrapped(`Lizenz: ${img.license}`, COLORS.text, false),
+        ...wrapped(L.imageNo(i + 1, img[L.imageTitle] ?? img.title), COLORS.heading, false),
+        ...wrapped(`${L.photoBy} ${img.author}`, COLORS.text, false),
+        ...wrapped(`${L.license} ${img.license}`, COLORS.text, false),
         ...wrapped(img.licenseUrl.replace(/^https?:\/\//, ''), COLORS.code, false),
-        ...wrapped(`Quelle: ${img.source}`, COLORS.text, false),
+        ...wrapped(`${L.source} ${img.source}`, COLORS.text, false),
         ...wrapped(img.pageUrl.replace(/^https?:\/\//, '').replace(/%[0-9A-F]{2}/g, (/** @type {string} */ m) => decodeURIComponent(m)), COLORS.code, false),
       ]);
     });
@@ -308,7 +412,7 @@ export function historySite(root) {
       creditIds.push(api.nextExtraId());
     }
     pages.forEach((lines, i) => {
-      const sheet = api.frame(texts, 'Bildnachweis', 'Fotos und Karte', pages.length > 1 ? `${i + 1}/${pages.length}` : '', api.navHints(texts, true));
+      const sheet = api.frame(texts, L.credits, L.creditsSub, pages.length > 1 ? `${i + 1}/${pages.length}` : '', api.navHints(texts, true));
       lines.forEach((cells, r) => {
         let at = 0;
         while (at < cells.length) {
@@ -320,27 +424,28 @@ export function historySite(root) {
           at = end;
         }
       });
-      api.add(creditIds[i], `Bildnachweis ${i + 1}/${pages.length}`, sheet.finish(links({ '#': i < pages.length - 1 ? creditIds[i + 1] : home })));
+      api.add(creditIds[i], `${L.credits} ${i + 1}/${pages.length}`, sheet.finish(links({ '#': i < pages.length - 1 ? creditIds[i + 1] : home })));
     });
 
     // The Inhaltsverzeichnis lists the extras behind the chapters.
-    for (const [key, label] of /** @type {[string, string][]} */ ([['chapters', 'Die Kapitel (Menü)'], ['map', 'Landkarte der Orte'], ['legend', 'Karte: Legende'], ['timeline', 'Zeitleiste (Grafik)'], ['photos', 'Bilder']])) {
+    for (const [key, label] of /** @type {[string, string][]} */ ([['chapters', L.indexMenu], ['map', L.indexMap], ['legend', L.indexLegend], ['timeline', L.indexTimeline], ['photos', L.pictures]])) {
       api.indexEntries.push({ label, number: numberOf(ids[key]), head: true });
     }
-    api.indexEntries.push({ label: 'Bildnachweis', number: numberOf(creditIds[0]), head: true });
+    api.indexEntries.push({ label: L.credits, number: numberOf(creditIds[0]), head: true });
   }
 
   /** @param {SiteApi} api */
   function homePage(api) {
     const { toc, texts } = api;
-    // The layout of the Bundespost start page: logo and name, the operator bar, the date.
+    // Title bar, the Btx logo and the menu.
     const doc = createDocument();
     /** @type {import('../../core/types').EditOp[]} */
     const ops = [];
     for (let r = 2; r <= 23; r++) {
       ops.push({ type: 'rowBg', row: r - 1, color: 12 });
     }
-    for (const r of [OPERATOR_ROW, HINT_ROW]) {
+    // Title bar as on page *1909# of the RetroText offering: icon, blank, title in double height.
+    for (const r of [2, 3, HINT_ROW]) {
       ops.push({ type: 'rowBg', row: r - 1, color: BLUE });
     }
     applyOp(doc, { type: 'batch', ops });
@@ -351,21 +456,20 @@ export function historySite(root) {
       glyphs.forEach((glyph, i) => changes.push({ row: row - 1, col: col - 1 + i, glyph, attr: { bg: 8, ...attr } }));
     };
     const put = (/** @type {number} */ row, /** @type {number} */ col, /** @type {string} */ text, /** @type {Partial<import('../../core/types').Attributes>} */ attr) => putGlyphs(row, col, textToGlyphs(text), attr);
-    put(2, 2, 'Bildschirmtext', { fg: WHITE, size: 'dh' });
-    put(OPERATOR_ROW, LEFT, 'Deutsche Bundespost', { fg: WHITE });
-    put(5, LEFT, '01.09.1983 10:00', { fg: YELLOW });
-    placeBtxLogo(doc, { row: 7, col: 14 });
-    put(14, LEFT, 'Die Geschichte von Bildschirmtext', { fg: CYAN });
-    put(HINT_ROW, LEFT, 'Weiter mit #  oder  *Seitennummer#', { fg: YELLOW });
+    placeBtxIcon(doc, { row: 2, col: 1 });
+    put(2, 5, 'Bildschirmtext', { fg: WHITE, size: 'dh' });
+    placeBtxLogo(doc, { row: 5, col: 14 });
+    put(13, LEFT, L.story, { fg: CYAN });
+    put(HINT_ROW, LEFT, L.hint, { fg: YELLOW });
     const byFile = (/** @type {string} */ f) => toc.find((c) => c.file === f);
     const items = [
-      ['1', 'Die Kapitel', ids.chapters],
-      ['2', 'Landkarte der Orte', ids.map],
-      ['3', 'Zeitleiste (Grafik)', ids.timeline],
-      ['4', 'Zeitleiste (Tabelle)', `${byFile('zeitleiste.md')?.prefix}a`],
-      ['5', 'Personen', `${byFile('personen.md')?.prefix}a`],
-      ['6', 'Orte', `${byFile('orte.md')?.prefix}a`],
-      ['7', 'Bilder', ids.photos],
+      ['1', L.chapters, ids.chapters],
+      ['2', L.map, ids.map],
+      ['3', L.timelineGraphic, ids.timeline],
+      ['4', L.timelineTable, `${byFile(L.files.timeline)?.prefix}a`],
+      ['5', L.people, `${byFile(L.files.people)?.prefix}a`],
+      ['6', L.places, `${byFile(L.files.places)?.prefix}a`],
+      ['7', L.pictures, ids.photos],
       ['0', texts.contents, `${api.indexPrefix}a`],
     ];
     /** @type {Record<string, string>} */
@@ -378,5 +482,5 @@ export function historySite(root) {
     return doc;
   }
 
-  return { appendix: ['personen.md', 'orte.md', 'zeitleiste.md'], transform: transformHistory, extend, homePage };
+  return { appendix: [L.files.people, L.files.places, L.files.timeline], transform: (/** @type {string} */ file, /** @type {string} */ markdown) => transformHistory(file, markdown, lang), extend, homePage };
 }

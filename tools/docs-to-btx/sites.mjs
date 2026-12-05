@@ -91,16 +91,13 @@ export function sites(root) {
         contactSheet: 'docs/images/btx-history-overview.png',
         lang: 'de',
         hyphenate: true,
-        chapterTitle: (title) => title.replace(/^Kapitel \d+:\s*/, '').split(': ')[0].replace(/ in Berlin.*$/, '').replace(/ \(.*\)$/, ''),
+        chapterTitle: (title) => title.replace(/^Kapitel \d+:\s*/, '').split(': ')[0].replace(/ in Berlin.*$/, '').replace(/ im September 1983$/, ' 1983').replace(/ Heath$/, '').replace(/ \(.*\)$/, ''),
         ...historySite(root),
       },
       enabled: existsSync(join(root, 'docs/history/README.md')),
     },
     {
-      // The English history. NOT built yet: the lead switches it on after the logo work in
-      // history-site.mjs is finished. historySite() still carries German texts and the German
-      // file names (zeitleiste.md, personen.md, orte.md, "Bis 1979"); they have to learn the
-      // English ones (docs/history/en/timeline.md, people.md, places.md) first.
+      // The English history: the same pages as the German offering, in English.
       config: {
         name: 'btx-history-en',
         title: 'Btx History',
@@ -113,10 +110,10 @@ export function sites(root) {
         contactSheet: 'docs/images/btx-history-en-overview.png',
         lang: 'en',
         hyphenate: false,
-        chapterTitle: (title) => title.replace(/^Chapter \d+:\s*/, '').split(': ')[0].replace(/ \(.*\)$/, ''),
-        ...historySite(root),
+        chapterTitle: (title) => title.replace(/^Chapter \d+:\s*/, '').split(': ')[0].replace(/ in Berlin.*$/, '').replace(/ in September 1983$/, ' 1983').replace(/ Heath$/, '').replace(/ \(.*\)$/, ''),
+        ...historySite(root, 'en'),
       },
-      enabled: false,
+      enabled: existsSync(join(root, 'docs/history/en/README.md')),
     },
   ];
 }

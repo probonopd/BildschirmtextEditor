@@ -12,7 +12,7 @@
  * the user counts them):
  *
  *   1        free: the server draws the publisher name here
- *   3-4      title bar, double height, yellow on a lighter bar
+ *   3-4      title bar, a telephone icon and the title in white double height on a lighter bar
  *   5        subtitle (cyan), right: page counter
  *   6        hairline separator
  *   7-21     content
@@ -31,6 +31,7 @@ import { createDocument } from './document.js';
 import { applyOp } from './edit.js';
 import { textToGlyphs, wrapGlyphs } from './text.js';
 import { to4 } from './encoder.js';
+import { placeBtxIcon } from './btx-icon.js';
 
 /** @typedef {import('./types').PageDocument} PageDocument */
 /** @typedef {import('./types').Glyph} Glyph */
@@ -45,6 +46,8 @@ const SEPARATOR_ROW = 6;
 const FIRST_BODY_ROW = 7;
 const LAST_BODY_ROW = 21;
 const HINT_ROW = 23;
+/** Columns of the telephone icon at the left of the title bar. */
+const ICON_COLS = 3;
 /** Columns where text may start and end (1-based); column 1 and 40 stay empty like in the originals. */
 const LEFT = 3;
 const RIGHT = 38;
@@ -57,13 +60,14 @@ const RIGHT = 38;
 export const LAYOUT = { cols: COLS, titleRow: TITLE_ROW, subtitleRow: SUBTITLE_ROW, separatorRow: SEPARATOR_ROW, firstBodyRow: FIRST_BODY_ROW, lastBodyRow: LAST_BODY_ROW, hintRow: HINT_ROW, left: LEFT, right: RIGHT };
 
 /** Color map entries used when no palette is given, and the palette slots otherwise. */
-const THEME_DEFAULT = { bg: 12, bar: 4, title: 3, subtitle: 6, text: 7, key: 3, hint: 3, line: 6 };
+const THEME_DEFAULT = { bg: 12, bar: 4, title: 7, subtitle: 6, text: 7, key: 3, hint: 3, line: 6 };
 const THEME_PALETTE = { ...THEME_DEFAULT, bg: 16, bar: 17 };
 
 /**
  * @typedef {object} PageStyle
  * @property {string[]} [palette] "#rrggbb" entries for color map 16-31; the first becomes the page
  *   background and the second the title bar, so a provider can have its own colors
+ * @property {boolean} [icon] false leaves out the small telephone icon at the left of the title bar (default: shown)
  * @property {string} [logo] short emblem, drawn at the right of the title bar (up to 8 characters)
  * @property {string} [subtitle] cyan line below the title bar
  * @property {string} [hint] left text of the hint bar
@@ -109,11 +113,17 @@ export class Sheet {
     if (logo.length > 8) {
       throw new RangeError('The logo is too long; use at most 8 characters.');
     }
-    const room = RIGHT - 2 - (logo.length > 0 ? logo.length + 1 : 0);
+    // Like page *1909# of the RetroText offering: the icon in the two rows of the title bar,
+    // one blank column, then the title in double height.
+    const titleCol = style.icon === false ? 2 : ICON_COLS + 2;
+    const room = RIGHT - titleCol - (logo.length > 0 ? logo.length + 1 : 0);
     if (titleGlyphs.length > room) {
       throw new RangeError(`The title "${title}" needs ${titleGlyphs.length} columns in double height; at most ${room} fit.`);
     }
-    this.put(TITLE_ROW, 2, titleGlyphs, { fg: this.theme.title, size: 'dh' });
+    if (style.icon !== false) {
+      placeBtxIcon(this.doc, { row: TITLE_ROW, col: 1 });
+    }
+    this.put(TITLE_ROW, titleCol, titleGlyphs, { fg: this.theme.title, size: 'dh' });
     if (logo.length > 0) {
       this.put(TITLE_ROW, RIGHT - logo.length + 1, logo, { fg: 7 });
     }

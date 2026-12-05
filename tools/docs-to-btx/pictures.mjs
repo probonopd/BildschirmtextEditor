@@ -20,6 +20,8 @@
 import { decode } from '../../core/decode.js';
 import { documentFromState, cloneDocument } from '../../core/document.js';
 import { applyOp } from '../../core/edit.js';
+import { removeBtxIcon } from '../../core/btx-icon.js';
+import { LAYOUT } from '../../core/templates.js';
 import { spaceGlyph } from '../../core/terminal.js';
 import { parseHex, parseRange } from '../render-example.mjs';
 
@@ -151,6 +153,29 @@ export function groupParts(parts) {
  * @returns {{ok: true, regions: Placement[]} | {ok: false, reason: string}}
  */
 export function placeParts(doc, parts, group, area) {
+  const first = placePartsOn(doc, parts, group, area);
+  if (first.ok || !/already defined|changes dclut/.test(first.reason)) {
+    return first;
+  }
+  // The example brings its own custom characters, which want the code positions of the icon
+  // in the title bar: such a page goes without the icon.
+  const bare = cloneDocument(doc);
+  removeBtxIcon(bare, { row: LAYOUT.titleRow, col: 1 });
+  const second = placePartsOn(bare, parts, group, area);
+  if (second.ok) {
+    applyOp(doc, { type: 'replace', doc: bare });
+  }
+  return second.ok ? second : first;
+}
+
+/**
+ * @param {PageDocument} doc
+ * @param {Part[]} parts
+ * @param {number[]} group
+ * @param {{first: number, rows: number}} area
+ * @returns {{ok: true, regions: Placement[]} | {ok: false, reason: string}}
+ */
+function placePartsOn(doc, parts, group, area) {
   const chosen = group.map((i) => parts[i]);
   const height = Math.max(...chosen.map((p) => p.r1 - p.r0));
   const width = chosen.reduce((s, p) => s + p.c1 - p.c0, 0) + GAP * (chosen.length - 1);

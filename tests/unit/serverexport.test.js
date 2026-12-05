@@ -58,11 +58,12 @@ function sampleProject(base = '3333') {
     title: 'Hauptmenü',
     doc: menuPage({
       title: 'Hauptmenü',
+      icon: false, // the icon would add an include of its own; this test counts them
       items: [{ key: '1', label: 'Nachrichten', target: `${base}1` }, { key: '2', label: 'Kunst', target: `${base}2a` }],
     }),
   };
-  addPage(p, `${base}1a`, { title: 'Nachrichten', doc: textPage({ title: 'Nachrichten', text: 'Seite eins: äöüß', next: `${base}1b` }) });
-  addPage(p, `${base}1b`, { title: 'Nachrichten 2', doc: textPage({ title: 'Nachrichten 2', text: 'Seite zwei' }) });
+  addPage(p, `${base}1a`, { title: 'Nachrichten', doc: textPage({ title: 'Nachrichten', icon: false, text: 'Seite eins: äöüß', next: `${base}1b` }) });
+  addPage(p, `${base}1b`, { title: 'Nachrichten 2', doc: textPage({ title: 'Nachrichten 2', icon: false, text: 'Seite zwei' }) });
   addPage(p, `${base}2a`, { title: 'Kunst', doc: artPage() });
   return p;
 }

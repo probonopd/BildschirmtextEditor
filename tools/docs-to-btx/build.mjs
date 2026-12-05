@@ -35,7 +35,7 @@ import { exampleParts, groupParts, placeParts } from './pictures.mjs';
 import { parseChapter, plain } from './markdown.mjs';
 import { layoutBlock, paginate, textLines } from './layout.mjs';
 import { substitute, cellsOf, wrapWords, toWords } from './wrap.mjs';
-import { COLORS, TEXTS, WIDTH, BODY_FIRST, BODY_LAST, shorten, fitLabel, colorOfStyle } from './style.mjs';
+import { COLORS, TEXTS, WIDTH, BODY_FIRST, BODY_LAST, TITLE_MAX, shorten, fitLabel, colorOfStyle } from './style.mjs';
 
 /** @typedef {import('../../core/types').Project} Project */
 /** @typedef {import('../../core/types').PageDocument} PageDocument */
@@ -54,7 +54,7 @@ import { COLORS, TEXTS, WIDTH, BODY_FIRST, BODY_LAST, shorten, fitLabel, colorOf
  *
  * @typedef {object} SiteConfig
  * @property {string} name file name stem of the outputs
- * @property {string} title title bar of the Leitseite (up to 28 characters)
+ * @property {string} title title bar of the Leitseite (up to TITLE_MAX characters)
  * @property {string} [subtitle] cyan line of the Leitseite
  * @property {string} publisherName header line the server draws (up to 30 characters)
  * @property {number} publisherColor 0-7
@@ -165,7 +165,7 @@ export function buildSite(config, root) {
   chapters.forEach((chapter, ci) => {
     const number = ci + 1;
     const prefix = prefixOf(number);
-    const short = config.chapterTitle ? shorten(config.chapterTitle(chapter.title), 28) : chapterShort(chapter.title);
+    const short = config.chapterTitle ? shorten(config.chapterTitle(chapter.title), TITLE_MAX) : chapterShort(chapter.title);
     /** @type {Context} */
     const ctx = {
       hyphenate: config.hyphenate,
@@ -272,7 +272,7 @@ export function buildSite(config, root) {
   for (const { extra, id } of extras) {
     const links = { '0': home, '#': home };
     extraCount++;
-    add(id, extra.title, graphicPage(config, texts, root, shorten(extra.title, 28), '', { kind: 'graphic', alt: extra.caption ?? extra.title, src: extra.image }, links, id, report));
+    add(id, extra.title, graphicPage(config, texts, root, shorten(extra.title, TITLE_MAX), '', { kind: 'graphic', alt: extra.caption ?? extra.title, src: extra.image }, links, id, report));
   }
   config.extend?.(api);
 
@@ -320,7 +320,7 @@ export function buildSite(config, root) {
  * @returns {string}
  */
 function chapterShort(title) {
-  return shorten(stripNumber(title).split(/:\s/)[0], 28);
+  return shorten(stripNumber(title).split(/:\s/)[0], TITLE_MAX);
 }
 
 /** @param {string} t */
@@ -459,7 +459,7 @@ function placeLines(sheet, page) {
 }
 
 /**
- * A menu with the keys at the right behind a row of dots, as on the Bundespost pages.
+ * A menu with the keys at the right behind a row of dots,.
  *
  * @param {import('./style.mjs').Texts} texts
  * @param {string} title

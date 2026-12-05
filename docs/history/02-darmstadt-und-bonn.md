@@ -4,7 +4,7 @@
 
 ## Fedida in Darmstadt (1976)
 
-Im Jahr 1976, so berichtet die Computerwoche in einer Rückschau von 2002, lud die Deutsche Bundespost den britischen Postingenieur Sam Fedida nach Darmstadt ein, damit er sein Viewdata vorführte.[^1] Darmstadt war der richtige Ort für eine solche Vorführung. Im Westen der Stadt, auf dem Gelände einer ehemaligen Wehrmachts-Kavalleriekaserne von rund 20 Hektar, saß das Fernmeldetechnische Zentralamt (FTZ), 1949 gegründet.[^2] Das FTZ prüfte und "zuließ" Telekommunikationsgeräte, erprobte neue Dienste der Post, koordinierte Netzstrukturen und Normen und vertrat die Bundespost in internationalen Gremien wie CCITT und CEPT.[^2] Präsident des Amtes war von 1973 bis 1991 Ronald Dingeldey.[^2] Dass gerade dort später auch der Btx-Probebetrieb von 1980 bis 1983 lief, passt ins Bild.[^2]
+Im Jahr 1976, so berichtet die Computerwoche in einer Rückschau von 2002, lud die Deutsche Bundespost den britischen Postingenieur Sam Fedida nach Darmstadt ein, damit er sein Viewdata vorführte.[^1] Darmstadt war der richtige Ort für eine solche Vorführung. Im Westen der Stadt, auf dem Gelände einer ehemaligen Wehrmachts-Kavalleriekaserne von rund 20 Hektar, saß das Fernmeldetechnische Zentralamt (FTZ), 1949 gegründet.[^2] Das FTZ prüfte und ließ Telekommunikationsgeräte zu, erprobte neue Dienste der Post, koordinierte Netzstrukturen und Normen und vertrat die Bundespost in internationalen Gremien wie CCITT und CEPT.[^2] Präsident des Amtes war von 1973 bis 1991 Ronald Dingeldey.[^2] Dass gerade dort später auch der Btx-Probebetrieb von 1980 bis 1983 lief, passt ins Bild.[^2]
 
 Wer den Briten in Darmstadt konkret empfing und was im Raum besprochen wurde, geben die gelesenen Quellen nicht her; das bleibt unbelegt.[^1]
 

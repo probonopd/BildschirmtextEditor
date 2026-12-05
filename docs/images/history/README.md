@@ -70,3 +70,14 @@ with a box filter to the dot grid (13 x 7 cells; a dot is 1.5 times as high as w
 
 The resulting `#`/`.` grids are committed in `tools/history-graphics/btx-logo.mjs`, so building
 the site needs no network.
+
+## Btx telephone icon
+
+The small telephone icon at the left of every title bar is taken from the corpus page `*1909#`
+("Testbilder", `data/1909/a.cept` of https://github.com/bildschirmtext/bildschirmtext at the commit
+pinned in `tools/fetch-corpus.sh`), made by RetroText for the RetroPulsiv 2016 event, presumably
+after the icon of the Deutsche Bundespost. The rights to this drawing are unclear. It is six custom
+characters (12 x 10 dots, 1 bit, 3 x 2 cells); `tools/history-graphics/icon.mjs` extracts them from
+the corpus and writes them as `#`/`.` rows into `core/btx-icon.js`, so building needs no network.
+Pages whose own custom characters need the code positions (the examples of the course that teach
+custom characters) go without the icon.

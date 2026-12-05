@@ -145,7 +145,8 @@ test('history site: Leitseite, map, timeline, photos and credits are all there a
   assert.ok(Object.keys(logoSet.glyphs).length > 10 && Object.keys(logoSet.glyphs).length <= 94);
   assert.ok(home.cells.some((row) => row.some((c) => c.glyph.set === 'drcs')));
   assert.ok(!home.cells.some((row) => row.some((c) => c.glyph.set === 'mosaic2')), 'no mosaic title graphic any more');
-  assert.equal(rowsOf(home)[3].slice(2, 21), 'Deutsche Bundespost');
+  // No made-up operator line or date on the Leitseite.
+  assert.doesNotMatch(rowsOf(home).join('\n'), /Bundespost|\d\d\.\d\d\.\d{4}/);
   // Map and photos were converted from the committed pictures, nothing was missing.
   assert.deepEqual(report.warnings, []);
   // Only photos that stay recognizable at Btx resolution are kept (docs/images/history/README.md).
@@ -376,12 +377,25 @@ test('btx-docs-en is English: English chapters and examples, period hints, same 
   assert.ok(report.graphics.filter((g) => g.mode === 'native').length >= 20);
 });
 
-test('btx-history-en is prepared but stays off until the history builder is finished', () => {
+test('btx-history-en is the English history: same page numbers as the German one, English texts', () => {
   const found = sites(ROOT).find((s) => s.config.name === 'btx-history-en');
-  assert.equal(found?.enabled, false);
+  assert.equal(found?.enabled, true);
   assert.equal(found?.config.out, 'samples/btx-history-en');
   assert.equal(found?.config.input, 'docs/history/en');
   assert.equal(found?.config.lang, 'en');
+  const en = buildSite(found.config, ROOT);
+  checkProject(en.project);
+  const de = buildSite(/** @type {NonNullable<ReturnType<typeof sites>[number]['config']>} */ (sites(ROOT).find((s) => s.config.name === 'btx-history')?.config), ROOT).project;
+  assert.deepEqual(Object.keys(en.project.pages).filter((id) => /^1977\d{0,3}a$/.test(id)).slice(0, 12), Object.keys(de.pages).filter((id) => /^1977\d{0,3}a$/.test(id)).slice(0, 12), 'the first pages have the same numbers');
+  const home = rowsOf(en.project.pages[en.project.start].doc).join('\n');
+  assert.doesNotMatch(home, /Bundespost|\d\d\.\d\d\.\d{4}/);
+  assert.match(home, /Map of places/);
+  assert.match(home, /Continue with #\s+or\s+\*page number#/);
+  assert.doesNotMatch(home, /Landkarte|Weiter mit|Bilder/);
+  const titles = Object.values(en.project.pages).map((p) => p.title).join('\n');
+  assert.match(titles, /Picture credits/);
+  assert.doesNotMatch(titles, /Bildnachweis|Zeitleiste/);
+  assert.deepEqual(en.report.warnings.filter((w) => !/not reviewed|shortened/.test(w)), []);
 });
 
 test('docs/history/en translates every German history file with the same footnotes and no dashes', () => {
