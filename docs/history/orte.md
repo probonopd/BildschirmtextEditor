@@ -31,8 +31,6 @@ Alle Orte der Geschichte, mit WGS84-Koordinaten (Dezimalgrad, Breite/Länge) fü
 
 ## Nicht belegte Orte
 
-Nicht aufgenommen sind Versailles, das nur als Ort des G7-Gipfels 1982 vorkommt,[^23] sowie die Anschrift des CCC 1984 und die Ulmer Adresse der Leitzentrale, die nicht überliefert sind.[^12]
-
 ## Quellen
 
 [^1]: Wikipedia (en), Koordinaten per MediaWiki-API-Abfrage (https://en.wikipedia.org/w/api.php?action=query&prop=coordinates ...) zu Bonn, Darmstadt, Dollis Hill, Düsseldorf, Erlangen, Graz, Hamburg, Kronach, Neuss, Ulm, Berlin, Berlin Radio Tower, Messe Berlin, Martlesham Heath, Vienna, Hildesheim, Cologne, Frankfurt, Munich, Stuttgart, Offenbach am Main, Brussels, London, Neu-Ulm; abgerufen 2026-12.

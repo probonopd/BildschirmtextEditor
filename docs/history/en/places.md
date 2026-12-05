@@ -31,8 +31,6 @@ All places in the story, with WGS84 coordinates (decimal degrees, latitude/longi
 
 ## Places not documented
 
-Not included are Versailles, which appears only as the venue of the 1982 G7 summit,[^23] and the CCC's address in 1984 and the Ulm address of the control center, which are not on record.[^12]
-
 ## Sources
 
 [^1]: Wikipedia (en), Koordinaten per MediaWiki-API-Abfrage (https://en.wikipedia.org/w/api.php?action=query&prop=coordinates ...) zu Bonn, Darmstadt, Dollis Hill, Düsseldorf, Erlangen, Graz, Hamburg, Kronach, Neuss, Ulm, Berlin, Berlin Radio Tower, Messe Berlin, Martlesham Heath, Vienna, Hildesheim, Cologne, Frankfurt, Munich, Stuttgart, Offenbach am Main, Brussels, London, Neu-Ulm; abgerufen 2026-12.

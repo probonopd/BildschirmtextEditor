@@ -6,8 +6,6 @@
 
 In 1976, according to a Computerwoche retrospective from 2002, the Deutsche Bundespost invited the British Post Office engineer Sam Fedida to Darmstadt to demonstrate his Viewdata.[^1] Darmstadt was the right place for such a demonstration. In the west of the city, on the grounds of a former Wehrmacht cavalry barracks of about 20 hectares, stood the Fernmeldetechnisches Zentralamt (FTZ, central telecommunications engineering office), founded in 1949.[^2] The FTZ tested and "approved" telecommunications equipment, trialed new Post Office services, coordinated network structures and standards and represented the Bundespost in international bodies such as CCITT and CEPT.[^2] The office's president from 1973 to 1991 was Ronald Dingeldey.[^2] That the Btx trial operation from 1980 to 1983 also ran there fits the picture.[^2]
 
-Who received the Briton in Darmstadt is not recorded.[^1]
-
 ## Politics Invents a New Medium
 
 The ground was prepared. The Kommission für den Ausbau des technischen Kommunikationssystems (KtK, commission for the expansion of the technical communication system) had presented its report on January 27, 1976, and recommended pilot projects with scientific monitoring.[^3] According to Hagen Schönrich's dissertation, the KtK's 1976 "Telekommunikationsbericht" even expressly commissioned the Bundespost to design a system of this kind.[^4]

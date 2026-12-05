@@ -14,7 +14,7 @@ More details are given only by one source, based on a special volume by Matthias
 
 On November 11, 1988, Computerwoche reported from Frankfurt, in the context of a trade exhibition of the Verkehrsforum and the Bundesbahn: In the new ICE, the passenger was to be able to do "office communication", not only with portables. The hardware and software for the cars would come from Unisys; word processing, spreadsheet, scheduling, graphics, dictionary, timetable information, telex and telefax are mentioned, on Unisys Office Designer and System 28.[^7] The article explicitly presents this as a plan. The same report says that the Bundesbahn, together with the Bundespost, was putting Bildschirmtext for customer service more in the foreground and wanted to set up public Btx devices at 50 Intercity stations; train Btx is not mentioned there.[^7]
 
-Whether the Unisys office equipment was ever built is unclear. For the ICE 1 series, only a conference compartment in car 9 with a table, electronic typewriter, fax machine, telephone and power outlets.[^8] A Computerwoche article on the start of the ICE of August 2, 1991 mentions neither Unisys, Btx nor on-board systems; it deals only with ticket sales and the pricing system "ICE-PS '91" of the Bonn software house Gikom.[^9]
+For the ICE 1 series, only a conference compartment in car 9 with a table, electronic typewriter, fax machine, telephone and power outlets.[^8] A Computerwoche article on the start of the ICE of August 2, 1991 mentions neither Unisys, Btx nor on-board systems; it deals only with ticket sales and the pricing system "ICE-PS '91" of the Bonn software house Gikom.[^9]
 
 ## The Terminal in the Aisle, 1991
 

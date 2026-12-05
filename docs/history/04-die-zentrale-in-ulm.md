@@ -10,7 +10,7 @@ Für den bundesweiten Dienst brauchte die Post mehr als die englischen Versuchsr
 
 Im Zentrum dieser Hierarchie stand die Btx-Leitzentrale in Ulm an der Donau. Sie brauchte, so Klaus Peter Ziegler 1984, einen Raum, in dem man bequem eine Turnhalle einrichten könnte; sie war das Kontrollzentrum des Dienstes und führte alle Btx-Seiten in einer zentralen Original-Datenbank, damit keine Seite verloren gehen konnte.[^4] Das "Große Buch zu Btx" von 1987 beschreibt es ähnlich: Die Leitzentrale in Ulm verwaltet den Datenbestand sämtlicher von den Anbietern eingegebenen Seiten; um sie herum sind an rund 50 Orten der Bundesrepublik örtliche Vermittlungsstellen aufgebaut, über die die Teilnehmer einer Region über das gewöhnliche Telefonnetz auf den Datenbestand zugreifen.[^5]
 
-Warum ausgerechnet Ulm zum Standort wurde, ist nicht überliefert. 1983 bestanden die Leitzentrale in Ulm und Vermittlungsstellen in Düsseldorf, Hamburg, Frankfurt am Main, München und Stuttgart; geplant gewesen seien 150 Vermittlungsstellen.[^6] Ziegler nennt als Standorte regionaler Vermittlungsstellen "z. B." Frankfurt, Hamburg, Stuttgart und München.[^7]
+1983 bestanden die Leitzentrale in Ulm und Vermittlungsstellen in Düsseldorf, Hamburg, Frankfurt am Main, München und Stuttgart; geplant gewesen seien 150 Vermittlungsstellen.[^6] Ziegler nennt als Standorte regionaler Vermittlungsstellen "z. B." Frankfurt, Hamburg, Stuttgart und München.[^7]
 
 ## Zwei Welten in einer Software
 

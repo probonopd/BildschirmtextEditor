@@ -10,7 +10,7 @@ For the nationwide service the Post needed more than the English trial computers
 
 At the center of this hierarchy stood the Btx control center (Leitzentrale) in Ulm on the Danube. According to Klaus Peter Ziegler in 1984, it needed a room in which one could comfortably set up a gymnasium; it was the control center of the service and kept all Btx pages in a central original database so that no page could get lost.[^4] The "Große Buch zu Btx" of 1987 describes it similarly: the Leitzentrale in Ulm manages the data holdings of all pages entered by the providers; around it, local switching centers are set up at about 50 places in the Federal Republic, through which the participants of a region access the data holdings over the ordinary telephone network.[^5]
 
-Why Ulm of all places became the site is not known. In 1983 there were the Leitzentrale in Ulm and switching centers in Düsseldorf, Hamburg, Frankfurt am Main, Munich and Stuttgart; 150 switching centers had been planned.[^6] Ziegler names as locations of regional switching centers, "e.g.", Frankfurt, Hamburg, Stuttgart and Munich.[^7]
+In 1983 there were the Leitzentrale in Ulm and switching centers in Düsseldorf, Hamburg, Frankfurt am Main, Munich and Stuttgart; 150 switching centers had been planned.[^6] Ziegler names as locations of regional switching centers, "e.g.", Frankfurt, Hamburg, Stuttgart and Munich.[^7]
 
 ## Two Worlds in One Piece of Software
 

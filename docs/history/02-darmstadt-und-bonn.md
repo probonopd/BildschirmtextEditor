@@ -6,8 +6,6 @@
 
 Im Jahr 1976, so berichtet die Computerwoche in einer Rückschau von 2002, lud die Deutsche Bundespost den britischen Postingenieur Sam Fedida nach Darmstadt ein, damit er sein Viewdata vorführte.[^1] Darmstadt war der richtige Ort für eine solche Vorführung. Im Westen der Stadt, auf dem Gelände einer ehemaligen Wehrmachts-Kavalleriekaserne von rund 20 Hektar, saß das Fernmeldetechnische Zentralamt (FTZ), 1949 gegründet.[^2] Das FTZ prüfte und ließ Telekommunikationsgeräte zu, erprobte neue Dienste der Post, koordinierte Netzstrukturen und Normen und vertrat die Bundespost in internationalen Gremien wie CCITT und CEPT.[^2] Präsident des Amtes war von 1973 bis 1991 Ronald Dingeldey.[^2] Dass gerade dort später auch der Btx-Probebetrieb von 1980 bis 1983 lief, passt ins Bild.[^2]
 
-Wer den Briten in Darmstadt empfing, ist nicht überliefert.[^1]
-
 ## Die Politik erfindet ein neues Medium
 
 Der Boden war bereitet. Die Kommission für den Ausbau des technischen Kommunikationssystems (KtK) hatte am 27. Januar 1976 ihren Bericht vorgelegt und Pilotprojekte mit wissenschaftlicher Begleitung empfohlen.[^3] Nach Hagen Schönrichs Dissertation beauftragte der "Telekommunikationsbericht" der KtK von 1976 die Bundespost sogar ausdrücklich, ein System dieser Art zu konzipieren.[^4]

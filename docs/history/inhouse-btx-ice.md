@@ -14,7 +14,7 @@ Mehr Einzelheiten nennt nur eine Quelle, gestützt auf einen Sonderband von Matt
 
 Am 11. November 1988 meldete die Computerwoche aus Frankfurt, im Umfeld einer Fachausstellung des Verkehrsforums und der Bundesbahn: In den neuen ICE solle der Fahrgast "Bürokommunikation" betreiben können, nicht nur mit Portables. Die Hard- und Software für die Waggons werde von Unisys stammen; genannt werden Textverarbeitung, Tabellenkalkulation, Terminplanung, Grafik, Wörterbuch, Fahrplanauskunft, Telex und Telefax, auf Unisys-Office-Designer und System 28.[^7] Der Artikel stellt das ausdrücklich als Plan dar. In der gleichen Meldung heißt es, die Bundesbahn rücke zusammen mit der Bundespost Bildschirmtext für den Kundenservice stärker in den Vordergrund und wolle an 50 Intercity-Bahnhöfen öffentliche Btx-Geräte aufstellen; vom Zug-Btx ist dort keine Rede.[^7]
 
-Ob die Unisys-Büroausstattung je gebaut wurde, ist unklar. Beschrieben ist für die ICE-1-Serie nur ein Konferenzabteil in Wagen 9 mit Tisch, elektronischer Schreibmaschine, Faxgerät, Telefon und Steckdosen.[^8] Ein Artikel der Computerwoche zum Start des ICE vom 2. August 1991 erwähnt Unisys, Btx oder Bordsysteme nicht; er handelt nur vom Fahrkartenverkauf und dem Preissystem "ICE-PS '91" des Bonner Softwarehauses Gikom.[^9]
+Beschrieben ist für die ICE-1-Serie nur ein Konferenzabteil in Wagen 9 mit Tisch, elektronischer Schreibmaschine, Faxgerät, Telefon und Steckdosen.[^8] Ein Artikel der Computerwoche zum Start des ICE vom 2. August 1991 erwähnt Unisys, Btx oder Bordsysteme nicht; er handelt nur vom Fahrkartenverkauf und dem Preissystem "ICE-PS '91" des Bonner Softwarehauses Gikom.[^9]
 
 ## Das Terminal im Gang, 1991
 
