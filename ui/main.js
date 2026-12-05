@@ -16,6 +16,7 @@ import { INITIAL_STATE, createDoc } from './model.js';
 import { $, el } from './dom.js';
 import { t, hasKey, getLang, setLang, initI18n, LANGUAGES } from './i18n.js';
 import { createPageView } from './screen-canvas.js';
+import { createViewTape } from './view-tape.js';
 import { createByteView } from './byteview.js';
 import { createInspector } from './inspector.js';
 import { createExplain } from './explain.js';
@@ -123,6 +124,7 @@ async function main() {
   createInspector($('#inspector'), store);
   createExplain($('#explain'), store);
   const stepper = createStepper($('#stepper'), store);
+  createViewTape(page, store, () => stepper.togglePlay());
   createStatePanel($('#state'), store);
 
   // Toggles above the page.

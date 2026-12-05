@@ -55,7 +55,7 @@ function saveSpeedChoice(on) {
 /**
  * @param {HTMLElement} root
  * @param {AppStore} app
- * @param {{toggleFullscreen: () => void}} pageView shows the page; Browse can put it on the whole screen
+ * @param {{toggleFullscreen: () => void}} pageView shows the page; Browse and View can put it on the whole screen
  * @param {() => void} restoreEditor draws the edited document on the canvas again
  * @param {import('./corpus-source.js').CorpusSource} corpus lets Browse walk the corpus page
  *   that is shown in View mode when no project is open
@@ -79,7 +79,7 @@ export function createBrowse(root, app, pageView, restoreEditor, corpus, openPag
     }
   });
   const fullscreen = el('button', {
-    class: 'btn primary browse-only', type: 'button',
+    class: 'btn primary browse-only fs-btn', type: 'button',
     title: t('project.browse.fullscreen.title'), onclick: () => pageView.toggleFullscreen(),
   }, icon('fullscreen'), el('span', { text: t('project.browse.fullscreen') }));
   actions.append(
@@ -278,7 +278,8 @@ export function createBrowse(root, app, pageView, restoreEditor, corpus, openPag
   });
 
   document.addEventListener('keydown', (e) => {
-    if (app.get().mode !== 'browse' || e.ctrlKey || e.metaKey || e.altKey) {
+    const mode = app.get().mode;
+    if ((mode !== 'browse' && mode !== 'view') || e.ctrlKey || e.metaKey || e.altKey) {
       return;
     }
     const target = /** @type {HTMLElement} */ (e.target);
@@ -287,8 +288,12 @@ export function createBrowse(root, app, pageView, restoreEditor, corpus, openPag
     }
     if (e.key === 'f' || e.key === 'F') {
       // F is the one letter Browse keeps for itself; the decoder keys are digits, * and #.
+      // View mode has full screen too, with the byte tape (ui/view-tape.js).
       e.preventDefault();
       pageView.toggleFullscreen();
+      return;
+    }
+    if (mode !== 'browse') {
       return;
     }
     if (/^[0-9*#a-z]$/.test(e.key) || e.key === 'Backspace' || e.key === 'Escape') {
