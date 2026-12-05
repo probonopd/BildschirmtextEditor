@@ -36,13 +36,17 @@
 | 1982-12 | End of the Télétel 3V trial; 11,000 Minitel installed | France | 8 | [^9] |
 | 1983-02-11 | Loewe presents CEPT decoder | Kronach / Düsseldorf | 7 | [^19] |
 | 1983-03-18 | Bildschirmtext state treaty (Staatsvertrag) | Länder | 2, 5 | [^11] |
+| 1983-04 | Siemens shows the "Bitel" videophone at the Hannover Messe | Hannover | 7 | [^42] |
+| 1983-08 | RAFI presents an integrated CEPT decoder at the radio exhibition | Berlin | 7 | [^43] |
 | 1983-09-01 | Btx launch at the IFA | Berlin | 5 | [^15] |
+| 1984-02 | Nixdorf presents its Btx system with NBTX and XTAM at the Online congress | - | - | [^44] |
 | 1984-11-16/17 | Haspa hack (other source: Sat. 17.11., 6 p.m. to Sun. 1 p.m.) | Hamburg (CCC, Haspa) | 6 | [^20][^21] |
 | 1984-11-19 | CCC press release "Bank robbery" | - | 6 | [^20] |
 | 1984-11-30 | Zeit article by von Randow | Hamburg | 6 | [^21] |
 | 1984 (year end) | About 21,000 Btx connections; 530,000 Minitel | DE / FR | 5, 8 | [^12][^9] |
 | 1985 | Regular operation in Switzerland | CH | 8 | [^17] |
 | 1986-02-16 | 42,005 Btx connections | DE | 9 | [^22] |
+| 1986-07 | RAFI releases a Btx adapter for IBM-compatible PCs for 1,000 marks | Ravensburg | 7 | [^45] |
 | 1988 (early) | 100,000th connection | DE | 9 | [^23] |
 | 1990 | Software decoder permitted (if printable) | DE | 7 | [^24] |
 | 1990 (end) | 5.6 million Minitel, around 260,000 Btx connections | FR / DE | 8, 9 | [^23] |
@@ -160,3 +164,11 @@
 [^40]: Deutsche Telekom, press release "Telekom schließt Transformation zur Umstellung auf Cloud-basierte Sprachtelefonie ab", 16.2.2024, https://www.telekom.com/de/newsroom/aktuelles/medieninformationen/2024/02/telekom-schliesst-transformation-zur-umstellung-auf-cloud-basier, retrieved 2026-12.
 
 [^41]: FOSDEM 2025, Retrocomputing track, "Bildschirmtext - Reeenacting an ancient communication system using Javascript and Common Lisp" (Hans Hübner, 2.2.2025, room UB4.136), https://archive.fosdem.org/2025/schedule/event/fosdem-2025-4783-bildschirmtext-reeenacting-an-ancient-communication-system-using-javascript-and-common-lisp/, retrieved 2026-12.
+
+[^42]: "Siemens zeigt handliches Btx-Terminal mit integriertem Telefon und Kartenleser: 'Bitel': Das Bildschirmtext-Telefon ist da", Computerwoche, 8.4.1983, https://www.computerwoche.de/article/2847787/bitel-das-bildschirmtext-telefon-ist-da.html, retrieved 2026-12.
+
+[^43]: "Rafi macht Loewe Konkurrenz: Weiterer CEPT-Decoder", Computerwoche, 26.8.1983, https://www.computerwoche.de/a/weiterer-cept-decoder,1179929, retrieved 2026-12.
+
+[^44]: "Online '84: Reges Interesse und abwartende Haltung schließen sich nicht aus: Btx-Akzeptanz Abfallprodukt des PC-Einsatzes", Computerwoche, 24.2.1984, https://www.computerwoche.de/a/btx-akzeptanz-abfallprodukt-des-pc-einsatzes,1172854, retrieved 2026-12.
+
+[^45]: "Mit 1000 Mark ist der Anwender dabei: Rafi-Adapter ermöglicht Btx auf dem PC", Computerwoche, 11.7.1986, https://www.computerwoche.de/a/mit-1000-mark-ist-der-anwender-dabei-rafi-adapter-ermoeglicht-btx-auf-dem-pc,1165114, retrieved 2026-12.

@@ -12,6 +12,14 @@ The role of pioneer fell to one of the smaller companies in the industry: Loewe 
 
 The assessment of the time: in September 1983 there was practically only one supplier of user devices, namely Loewe; from spring 1984 the others followed, after Valvo, a Philips subsidiary, developed the Europe-wide CEPT decoder in highly integrated technology.[^5] Computerwoche of September 16, 1983, reports that the FTZ in Darmstadt had granted two approvals for Loewe decoders (built-in and non-built-in decoder), and one for the "Jumbo" decoder from Blaupunkt of Hildesheim; a consumer decoder from Blaupunkt for about 3,000 marks had been announced but not yet approved.[^8] Schönrich names Loewe as one of the few exceptions among otherwise reserved consumer electronics manufacturers; a diverse device market emerged only from 1985.[^9]
 
+## Siemens, RAFI and the second-tier decoders
+
+Siemens appeared early as a device manufacturer. At the Hannover Messe in April 1983, the company showed the "Bitel", by its own account the first German videophone: a telephone with a Btx terminal, card reader, keyboard and 7-inch black-and-white screen, conceived along the lines of the French Minitel. The Bundespost had ordered several hundred units, and delivery was planned for early 1984, as soon as a CEPT-capable decoder was available as a highly integrated chip.[^17] The Austrian MUPID already belonged to the Siemens device family by then; Siemens offered it as the decoder T3100 together with telesoftware for under 6,000 marks.[^17] In early 1984, Siemens, together with Dornier and Blaupunkt, was among the companies selling Btx editing systems to providers; Ziegler counts them among the pioneers of provider devices.[^18] For user devices, Siemens, like ITT, Blaupunkt and Grundig, relied on the Valvo decoder; these companies had already built devices in the old Prestel standard for the field trial.[^19] In February 1984, Helmut Kalt, head of the Btx department in the communications technology division of Siemens, outlined the path into the office at the Online congress: first a standalone inquiry terminal, then a comfort telephone with Btx functions, finally PCs loadable over the network at many workplaces.[^20] Siemens and Loewe also brought the first MultiTels onto the market, multifunctional telephones with a screen; the Post bought 50,000 of them and rented them out from early 1987.[^21] The Post's approval list from early 1986 includes from Siemens the terminal T 3220 and the combinations PC-D with T 3310-2 and PC 16 with a Btx decoder.[^22]
+
+Loewe decoder monitors also served personal computers as a Btx screen. The TA PC 8 from Triumph-Adler and the IBM PC each worked together with a Loewe decoder monitor and served as an "intelligent keyboard" for Btx.[^22] For Switzerland, Loewe of Kronach manufactured the local Multitel.[^23]
+
+RAFI, the Ravensburg Elektrotechnische Spezialfabrik, challenged Loewe with a device of its own: at the radio exhibition in August 1983, the company presented an integrated CEPT decoder with a 14-inch color monitor, expected to cost about 4,000 marks without a keyboard; a terminal variant with a second V.24 interface for connecting a personal computer was planned, and a second version was based on the Valvo chip.[^24] In an advertisement of 1987, RAFI offered alpha and editing keyboards, decoder keyboards (DT-01 to DT-05), the Btx terminal C14 and the stand-alone decoders BD01 and BD02.[^25] In July 1986, an adapter for IBM-compatible PCs followed: a plug-in card with its own processor and 128 KB of memory for 1,000 marks, which showed the Btx picture on the PC monitor and, via an RGB output, on any television with a Scart input, and worked with the modems DBT-03, D-1200S and their variants.[^26] The Post's approval list of January 31, 1986 contains several RAFI decoders (CD01, CD02, DT01); Nixdorf is represented there with PCs of the 8810 series including a Btx decoder (for Nixdorf as a maker of Btx computers and software, see the chapter on inhouse systems).[^22]
+
 ## Design as art: MOSAIK 2
 
 The design of pages also became a field of research. The program "MOSAIK 2", reachable at *199999#, was developed by Professor Manfred Eisenbeis of the media research group at the Hochschule für Gestaltung Offenbach on behalf of the Bundespost and in cooperation with the Fernmeldetechnisches Zentralamt in Darmstadt, and shows the design possibilities of the CEPT standard.[^10] In the 40-character format, CEPT allowed 32 simultaneously displayed colors from a palette of 4,096, as well as 94 freely definable graphic characters.[^7][^11]
@@ -31,6 +39,8 @@ The Austrians built their own, more intelligent decoder, the MUPID (Chapter 8). 
 | Name / Place | Role | Chapter |
 |---|---|---|
 | Loewe Opta, Kronach | Pioneer of CEPT decoders[^6] | 5, 7 |
+| Siemens | Bitel videophone (1983), distribution of the MUPID as T3100, MultiTel, C64 module[^17] | 7 |
+| RAFI, Ravensburg | Integrated CEPT decoder (1983), decoder keyboards, PC adapter (1986)[^24] | 7 |
 | Blaupunkt, Hildesheim | Manufacturer of the "Jumbo" decoder[^8] | 7 |
 | Valvo (Philips subsidiary) | Developed the CEPT decoder chip Europe-wide[^5] | 7 |
 | SEL / Luigi Colani | Public Btx terminals, 1986[^12] | 7 |
@@ -73,6 +83,26 @@ The Austrians built their own, more intelligent decoder, the MUPID (Chapter 8). 
 [^15]: Hermann Maurer, "BTX und MUPID" (and section "Videotex" by Luca Thanei), Austria-Forum (AEIOU), https://austria-forum.org/af/AEIOU/BTX_und_MUPID, retrieved 2026-12.
 
 [^16]: Wikipedia (de), coordinates via MediaWiki API query (https://de.wikipedia.org/w/api.php?action=query&prop=coordinates ...) for Hamburger Sparkasse, Hildesheim, Kronach, Neuss; retrieved 2026-12.
+
+[^17]: "Siemens zeigt handliches Btx-Terminal mit integriertem Telefon und Kartenleser: 'Bitel': Das Bildschirmtext-Telefon ist da", Computerwoche, 8.4.1983, https://www.computerwoche.de/article/2847787/bitel-das-bildschirmtext-telefon-ist-da.html, retrieved 2026-12.
+
+[^18]: Ziegler, Bildschirmtext (1984), p. 31.
+
+[^19]: Ziegler, Bildschirmtext (1984), p. 32.
+
+[^20]: "Online '84: Reges Interesse und abwartende Haltung schließen sich nicht aus: Btx-Akzeptanz Abfallprodukt des PC-Einsatzes", Computerwoche, 24.2.1984, https://www.computerwoche.de/a/btx-akzeptanz-abfallprodukt-des-pc-einsatzes,1172854, retrieved 2026-12.
+
+[^21]: Baums, Das große Buch zu Btx (1987), p. 16.
+
+[^22]: Martin Milwich and Albert Ruff, "Bildschirmtext erfolgreich einsetzen. Einsatzmöglichkeiten in Klein- und Mittelbetrieben", Kiehl Verlag, Ludwigshafen 1986 (ISBN 3-470-56741-3; digitized: https://www.pagetable.com/docs/btx/books/Bildschirmtext%20erfolgreich%20einsetzen.pdf), section 2.3.5.1 (microcomputers as intelligent keyboard) and section 9 (approved Btx decoders, as of 31.1.1986).
+
+[^23]: Winkler, Amiga & BTX (1991), p. 92.
+
+[^24]: "Rafi macht Loewe Konkurrenz: Weiterer CEPT-Decoder", Computerwoche, 26.8.1983, https://www.computerwoche.de/a/weiterer-cept-decoder,1179929, retrieved 2026-12.
+
+[^25]: Baums, Das große Buch zu Btx (1987), p. 110 (advertisement of RAFI GmbH & Co).
+
+[^26]: "Mit 1000 Mark ist der Anwender dabei: Rafi-Adapter ermöglicht Btx auf dem PC", Computerwoche, 11.7.1986, https://www.computerwoche.de/a/mit-1000-mark-ist-der-anwender-dabei-rafi-adapter-ermoeglicht-btx-auf-dem-pc,1165114, retrieved 2026-12.
 
 ---
 

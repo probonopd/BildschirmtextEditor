@@ -34,6 +34,8 @@ Das öffentliche Btx der Bahn gab es dagegen sicher. In der Sammlung des Projekt
 - Im Dezember 1982 beschrieb die Hamburger Tele-Dataservice mit "Btx-KOS" auf einer Digital VAX 11/730 die Wahl zwischen "outhouse" (Rechenzentrum stellt den externen Rechner) und "inhouse" (eigener Rechner, direkter Zugriff auch über die Nebenstellenanlage).[^19]
 - Dornier (Friedrichshafen) bot im September 1983 CEPT-fähige Btx-Zentralen für Inhouse-Systeme oder als externen Rechner an: bis zu 96 gleichzeitige Anschlüsse, X.25-Anbindung, Anschluss über Standleitung oder Nebenstellenanlage.[^20]
 - Siemens stellte im April 1984 seine BS2000-Btx-Software vor; Inhouse-Systeme liefen mit Btx-Terminals unabhängig von Btx-Zentralen, auch kombiniert mit externen Rechnern.[^21]
+- Nixdorf stellte im Februar 1984 auf dem Online-Kongress sein Btx-System vor: Btx-Funktionen sind von den Monitorfunktionen getrennt, Anwendungen lassen sich in Assembler, Cobol, CPG oder PL/I schreiben, das System XTAM läuft entkoppelt vom Betriebssystem Nidos/VSE und beherrscht Vollduplex-Protokolle über HDLC; das Paket NBTX übernimmt Btx-Seiten per BSC- oder RJE-Prozedur in eine VSAM-Übergabedatei.[^24]
+- Im Juni 1989 entwickelte Nixdorf gemeinsam mit der Pharmacia Arzneimittel GmbH (Ratingen) eine Lösung, Daten zwischen Rechnern zum Ortstarif über Btx zu übertragen: Für ein Außendienst-Informationssystem verband ein Server das Nixdorf-Quattro-System der Pharmacia mit dem externen Btx-Rechner, der keine Btx-Seiten speicherte; die Post lieferte nur den Übertragungsweg, übertragen wurden nur Nettodaten, die Antwortzeit lag bei 11 bis 17 Sekunden pro Seite.[^25]
 
 Eine eigene Monografie dazu nennt der hbz-Verbund: "Bildschirmtext-Inhouse-Systeme. Nutzungsmöglichkeiten u. Wirtschaftlichkeit" (Sachon, Bad Wörishofen 1985, 135 S.).[^22] Der ICE-Fall passt in dieses Muster nur als Analogie: ein geschlossener Speicher mit Btx-Seiten und Terminal. Ein Hersteller (Siemens, AEG, SEL, Philips, Loewe) ist für das Terminal nicht bekannt.
 
@@ -51,6 +53,7 @@ Das Kapitel endet daher mit mehr Fragen als Antworten (Liste unten). Sicher ist:
 | Siemens, AEG, BBC | Elektrik des ICE/V[^2] | [^2] |
 | Tandem, Siemens PC-D 2 | Rechner und Terminals des Vertriebssystems Kurs '90[^16] | Computerwoche |
 | Gikom (Bonn) | Preissystem ICE-PS '91[^9] | Computerwoche |
+| Nixdorf (Paderborn) | Btx-Systempaket NBTX/XTAM (1984), Btx-Rechnerkopplung mit Pharmacia (1989)[^24][^25] | Computerwoche |
 | Tele-Dataservice (Hamburg), IBM, Dornier, Siemens | Anbieter von Inhouse-Btx-Systemen 1981-1984[^18][^19][^20][^21] | Computerwoche |
 
 ## Offene Fragen
@@ -110,6 +113,10 @@ Das Kapitel endet daher mit mehr Fragen als Antworten (Liste unten). Sicher ist:
 [^22]: lobid.org (hbz-Verbunddaten), "Bildschirmtext-Inhouse-Systeme. Nutzungsmöglichkeiten u. Wirtschaftlichkeit", Sachon, Bad Wörishofen 1985, 135 S., ISBN 3-923493-21-5, hbz HT002133793, OCLC 74684445, https://lobid.org/resources/990007955330206441, abgerufen 2026-12-05.
 
 [^23]: ICE-Fansite, "ICE 1 - das Fahrgastinformationssystem", https://www.ice-fansite.com/index.php/ice-baureihen/ice-1/23-ice-1-das-fahrgastinformationssystem; nur als Suchtreffer mit Inhaltszusammenfassung gesehen, Seite bei Abruf nicht erreichbar; Angaben ungeprüft.
+
+[^24]: "Online '84: Reges Interesse und abwartende Haltung schließen sich nicht aus: Btx-Akzeptanz Abfallprodukt des PC-Einsatzes", Computerwoche, 24.2.1984, https://www.computerwoche.de/a/btx-akzeptanz-abfallprodukt-des-pc-einsatzes,1172854, abgerufen 2026-12.
+
+[^25]: "Nixdorf macht Btx Beine", Computerwoche, 30.6.1989, https://www.computerwoche.de/article/2772623/nixdorf-macht-btx-beine.html, abgerufen 2026-12.
 
 ---
 
