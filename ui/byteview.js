@@ -18,6 +18,7 @@ import { computeHighlight } from './highlight.js';
 import { intentText, intentFinder } from './intent.js';
 import { BYTES_PER_LINE, parseHexInput, splitLines, hexText, tokenRange } from './editor/byteedit.js';
 import { ARRIVED_EVENT } from './stepper.js';
+import { isTextToken, runEnd, tokenText } from './text-run.js';
 
 /** @typedef {import('./model.js').AppState} AppState */
 /** @typedef {ReturnType<typeof import('./store.js').createStore<AppState>>} Store */
@@ -81,11 +82,8 @@ export function createByteView(root, store, actions) {
     let i = 0;
     while (i < doc.tokens.length) {
       const tok = doc.tokens[i];
-      if (isTextChar(tok)) {
-        let j = i;
-        while (j < doc.tokens.length && isTextChar(doc.tokens[j])) {
-          j++;
-        }
+      if (isTextToken(doc, i)) {
+        const j = runEnd(doc, i);
         frag.append(buildRun(doc, i, j, why));
         i = j;
         continue;
@@ -180,10 +178,10 @@ export function createByteView(root, store, actions) {
     const raw = doc.bytes.subarray(first.offset, last.offset + last.length);
     const text = el('span', { class: 'run' });
     for (let k = from; k < to; k++) {
-      const tok = /** @type {import('../core/types').CharToken} */ (doc.tokens[k]);
+      const tok = doc.tokens[k];
       const note = glyphNote(doc, k);
       // A character that landed in another set (mosaic, DRCS, G2) is not the letter it looks like.
-      const span = el('span', { class: `ch${note && !note.startsWith('primary') ? ' ch-other' : ''}`, 'data-t': k, text: String.fromCharCode(tok.byte), title: [note, charWhy(why(tok.offset))].filter(Boolean).join(' - ') || null });
+      const span = el('span', { class: `ch${note && !note.startsWith('primary') ? ' ch-other' : ''}`, 'data-t': k, text: tokenText(doc, k), title: [note, charWhy(why(tok.offset))].filter(Boolean).join(' - ') || null });
       tokenEls.set(k, span);
       text.append(span);
     }
@@ -220,11 +218,6 @@ export function createByteView(root, store, actions) {
       return '';
     }
     return `${glyph.glyph.set} 0x${hex2(glyph.glyph.code)}`;
-  }
-
-  /** @param {import('../core/types').Token} tok */
-  function isTextChar(tok) {
-    return tok.kind === 'char' && tok.byte >= 0x20 && tok.byte < 0x7f;
   }
 
   /**

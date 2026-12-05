@@ -20,6 +20,7 @@ import { viewState } from './model.js';
 import { computeHighlight } from './highlight.js';
 import { hotspotAt } from './page-links.js';
 import { ARRIVED_EVENT } from './stepper.js';
+import { isTextToken, runEnd, runText, tokenText, composingTokens } from './text-run.js';
 
 /** Bytes shown on a chip before it is cut off; the bubble and the byte list have the rest. */
 const CHIP_BYTES = 12;
@@ -28,11 +29,6 @@ const BUBBLE_UNITS = 4;
 
 /** @typedef {import('./model.js').AppState} AppState */
 /** @typedef {ReturnType<typeof import('./store.js').createStore<AppState>>} Store */
-
-/** @param {import('../core/types').Token} tok */
-function isTextChar(tok) {
-  return tok.kind === 'char' && tok.byte >= 0x20 && tok.byte < 0x7f;
-}
 
 /**
  * @param {import('./screen-canvas.js').PageView} pageView
@@ -72,21 +68,15 @@ export function createViewTape(pageView, store, togglePlay) {
     let i = 0;
     while (i < doc.tokens.length) {
       const tok = doc.tokens[i];
-      let j = i + 1;
-      if (isTextChar(tok)) {
-        while (j < doc.tokens.length && isTextChar(doc.tokens[j])) {
-          j++;
-        }
-      }
+      const isText = isTextToken(doc, i);
+      const j = isText ? runEnd(doc, i) : i + 1;
       const last = doc.tokens[j - 1];
       const bytes = doc.bytes.subarray(tok.offset, last.offset + last.length);
-      const text = j > i + 1 || isTextChar(tok)
-        ? `"${String.fromCharCode(...doc.tokens.slice(i, j).map((k) => /** @type {import('../core/types').CharToken} */ (k).byte))}"`
-        : '';
+      const text = isText ? `"${runText(doc, i, j)}"` : '';
       const entry = doc.entries[i];
-      const chip = el('div', { class: `chip-unit cat-${isTextChar(tok) ? 'text' : entry.category}`, role: 'listitem' },
+      const chip = el('div', { class: `chip-unit cat-${isText ? 'text' : entry.category}`, role: 'listitem' },
         el('span', { class: 'cu-head' },
-          el('span', { class: 'cu-mn', text: isTextChar(tok) ? 'TEXT' : (entry.mnemonic || '?') }), // i18n-ok mnemonic
+          el('span', { class: 'cu-mn', text: isText ? 'TEXT' : (entry.mnemonic || '?') }), // i18n-ok mnemonic
           el('span', { class: 'cu-off', text: String(tok.offset) })),
         el('span', { class: 'cu-hex', text: hexBytes(bytes, CHIP_BYTES) }),
         text ? el('span', { class: 'cu-text', text }) : el('span', { class: 'cu-name', text: pick(entry.name) }));
@@ -115,7 +105,16 @@ export function createViewTape(pageView, store, togglePlay) {
       bubble.hidden = true;
       return;
     }
-    const tokens = [...computeHighlight(app.doc, s, app.hoverCell, null).tokens.keys()].sort((a, b) => a - b);
+    const found = computeHighlight(app.doc, s, app.hoverCell, null).tokens;
+    /** @type {Set<number>} */
+    const all = new Set();
+    for (const [k, role] of found) {
+      // A letter with an accent was made by the shift and the mark before it, too.
+      for (const c of role === 'glyph' ? composingTokens(app.doc, k) : [k]) {
+        all.add(c);
+      }
+    }
+    const tokens = [...all].sort((a, b) => a - b);
     for (const k of tokens) {
       const chip = chips.get(k);
       if (chip && !lit.includes(chip)) {
@@ -143,8 +142,9 @@ export function createViewTape(pageView, store, togglePlay) {
     for (const k of tokens.slice(-BUBBLE_UNITS)) {
       const tok = doc.tokens[k];
       const entry = doc.entries[k];
-      const name = isTextChar(tok)
-        ? t('viewer.tape.char', { char: String.fromCharCode(/** @type {import('../core/types').CharToken} */ (tok).byte) })
+      const char = tokenText(doc, k);
+      const name = char
+        ? t('viewer.tape.char', { char })
         : [pick(entry.name), detail(tok)].filter(Boolean).join(': ');
       bubble.append(el('div', { class: 'tb-line' },
         el('b', { text: hexBytes(doc.bytes.subarray(tok.offset, tok.offset + tok.length), CHIP_BYTES) }),
