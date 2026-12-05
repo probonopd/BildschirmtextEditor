@@ -252,6 +252,8 @@ export function createEditor({ app, catalog, pageView, say, corpus, openOverview
     if (ok) {
       placeDocument(documentFromState(doc.finalState), doc.name, true);
       adoptedNote = false;
+      // Otherwise setMode would see the byte edits as not adopted and ask again.
+      stream.adopted();
       setMode('edit');
     }
   }

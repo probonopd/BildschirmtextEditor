@@ -262,6 +262,10 @@ export function createStreamEdit(root, app, catalog, hooks) {
       remember(doc.bytes, edit.offset);
       show(bytes, edit.offset);
     },
+    /** The edited stream became the document (adoption); there is nothing left to adopt. */
+    adopted() {
+      dirty = false;
+    },
     undo: () => step('undo'),
     redo: () => step('redo'),
     get dirty() {
