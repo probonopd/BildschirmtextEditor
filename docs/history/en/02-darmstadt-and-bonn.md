@@ -12,6 +12,8 @@ The ground was prepared. The Kommission für den Ausbau des technischen Kommunik
 
 The stage for the first big appearance was the Internationale Funkausstellung (IFA) 1977 in Berlin. There the then Federal Postal Minister Kurt Gscheidle personally presented Bildschirmtext in practice to an interested public for the first time.[^4] Gscheidle, born in Stuttgart in 1924 and a member of the SPD, was Federal Minister for Post and Telecommunications from May 16, 1974, to April 28, 1982.[^5] The response, according to Schönrich, was overwhelming: 98 percent of the surveyed fair visitors said they wanted to use the system later.[^4] The Museum für Kommunikation in Nuremberg dates the introduction of the "interactive online service" overall to 1977.[^6]
 
+As early as May 5, 1977, Dietrich Elias, state secretary in the Federal Postal Ministry, had presented the Btx technology. The public premiere was planned for the IFA in Berlin from August 28 to September 4, 1977; the Post wanted to develop the technology further and prepare a larger field trial with about 2,000 participants to measure demand.[^13]
+
 ## Who Owns the New Medium?
 
 Behind the scenes, a dispute over jurisdiction began. In 1977 an interministerial working group "Bildschirmgebundene Textinformation" (screen-based text information) was convened. Was Bildschirmtext a mass medium like broadcasting, an information medium like the press, a telecommunications service or something entirely new? The divides ran between the federal government and the states, between SPD and CDU/CSU and even between the federal ministries; no joint final report materialized.[^4] The Bundespost took refuge in the formula of a "medial phenomenon sui generis" and thereby rose to become the prototype of the much-discussed "new media" of the time.[^4]
@@ -41,6 +43,7 @@ Technically, Germany began as a Prestel country. According to Computerwoche, the
 | Darmstadt (FTZ) | Central technical office of the Bundespost[^2] | 2, 3 |
 | Bonn (Adenauerallee 81) | Bildschirmtext unit in the postal ministry[^9] | 2 |
 | Berlin (Funkausstellung) | First presentation 1977[^4] | 2, 5 |
+| Dietrich Elias | State secretary in the Federal Postal Ministry, presented the Btx technology on 5.5.1977[^13] | 2 |
 
 ## Sources
 
@@ -67,6 +70,8 @@ Technically, Germany began as a Prestel country. According to Computerwoche, the
 [^11]: "Feeling für den Bildschirmtext", Computerwoche, 25.1.1980, https://www.computerwoche.de/article/2886070/feeling-fuer-den-bildschirmtext.html, retrieved 2026-12.
 
 [^12]: Wikipedia (en), "Bildschirmtext", https://en.wikipedia.org/wiki/Bildschirmtext (cited there among others: ETSI ETS 300 072 and Der Spiegel vom 13.3.1983), retrieved 2026-12.
+
+[^13]: "Bildschrimtext-Premiere", Computerwoche, 13.5.1977, https://www.computerwoche.de/article/2856064/bildschrimtext-premiere.html, accessed 2026-12.
 
 ---
 

@@ -12,6 +12,8 @@ Der Boden war bereitet. Die Kommission für den Ausbau des technischen Kommunika
 
 Die Bühne für den ersten großen Auftritt war die Internationale Funkausstellung 1977 in Berlin. Dort stellte der damalige Bundespostminister Kurt Gscheidle den Bildschirmtext persönlich erstmals einer interessierten Öffentlichkeit praktisch vor.[^4] Gscheidle, 1924 in Stuttgart geboren und SPD-Mitglied, war vom 16. Mai 1974 bis zum 28. April 1982 Bundesminister für das Post- und Fernmeldewesen.[^5] Die Resonanz, so Schönrich, war überwältigend: 98 Prozent der befragten Messebesucher gaben an, das System später nutzen zu wollen.[^4] Das Museum für Kommunikation in Nürnberg datiert die Einführung des "interaktiven Online-Dienstes" insgesamt auf 1977.[^6]
 
+Schon am 5. Mai 1977 hatte Dietrich Elias, Staatssekretär im Bundespostministerium, die Btx-Technik vorgestellt. Die öffentliche Premiere war für die IFA in Berlin vom 28. August bis 4. September 1977 geplant; die Post wollte die Technik weiterentwickeln und einen größeren Feldversuch mit rund 2.000 Teilnehmern vorbereiten, um die Nachfrage zu messen.[^13]
+
 ## Wem gehört das neue Medium?
 
 Hinter den Kulissen begann ein Zuständigkeitsstreit. Noch 1977 wurde eine interministerielle Arbeitsgruppe "Bildschirmgebundene Textinformation" einberufen. War Bildschirmtext ein Massenmedium wie der Rundfunk, ein Informationsmedium wie die Presse, ein Fernmeldedienst oder etwas völlig Neues? Die Gräben verliefen zwischen Bund und Ländern, zwischen SPD und CDU/CSU und selbst zwischen den Bundesministerien; ein gemeinsamer Abschlussbericht kam nicht zustande.[^4] Die Bundespost rettete sich in die Formel einer "medialen Erscheinung sui generis" und stieg damit zum Prototyp der damals viel diskutierten "Neuen Medien" auf.[^4]
@@ -41,6 +43,7 @@ Technisch begann Deutschland als Prestel-Land. Der Feldversuch von 1980 lief lau
 | Darmstadt (FTZ) | Technisches Zentralamt der Bundespost[^2] | 2, 3 |
 | Bonn (Adenauerallee 81) | Referat Bildschirmtext im Postministerium[^9] | 2 |
 | Berlin (Funkausstellung) | Erstpräsentation 1977[^4] | 2, 5 |
+| Dietrich Elias | Staatssekretär im Bundespostministerium, stellte die Btx-Technik am 5.5.1977 vor[^13] | 2 |
 
 ## Quellen
 
@@ -67,6 +70,8 @@ Technisch begann Deutschland als Prestel-Land. Der Feldversuch von 1980 lief lau
 [^11]: "Feeling für den Bildschirmtext", Computerwoche, 25.1.1980, https://www.computerwoche.de/article/2886070/feeling-fuer-den-bildschirmtext.html, abgerufen 2026-12.
 
 [^12]: Wikipedia (en), "Bildschirmtext", https://en.wikipedia.org/wiki/Bildschirmtext (dort zitiert u. a. ETSI ETS 300 072 und Der Spiegel vom 13.3.1983), abgerufen 2026-12.
+
+[^13]: "Bildschrimtext-Premiere", Computerwoche, 13.5.1977, https://www.computerwoche.de/article/2856064/bildschrimtext-premiere.html, abgerufen 2026-12.
 
 ---
 

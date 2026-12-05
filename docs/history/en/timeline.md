@@ -18,6 +18,7 @@
 | 1976-01-27 | KtK report recommends pilot projects | - | 2 | [^6] |
 | 1976 | Bundespost invites Fedida to Darmstadt | Darmstadt | 2 | [^7] |
 | 1977 | Gscheidle presents Btx at the IFA; working group "Bildschirmgebundene Textinformation" | Berlin | 2 | [^8] |
+| 1977-05-05 | Elias presents the Btx technology; IFA premiere (28.8.-4.9.1977) and larger field trial with about 2,000 participants planned | - | 2 | [^46] |
 | 1978-06-01 | Théry commissions the Vélizy trial | Vélizy | 8 | [^9] |
 | 1978-10 | Prestel test service | GB | 1 | [^3] |
 | 1978-11 | Name "Télétel" fixed | France | 8 | [^9] |
@@ -28,12 +29,20 @@
 | 1980-03-18 | North Rhine-Westphalia Bildschirmtext trial act | North Rhine-Westphalia | 3 | [^10] |
 | 1980-05-29 | Berlin Bildschirmtext trial act | Berlin | 3 | [^10] |
 | 1980-06 | Start of the field trials (sources differ, among them the Amiga book); 1984 guide says "from 1981" | Berlin, Düsseldorf/Neuss | 3 | [^11][^12][^13] |
+| 1980-07 | Datex-P has 17 nodes; network control center in Düsseldorf | Düsseldorf | 3 | [^47] |
+| 1980-12-01 | Btx congress of Diebold in Düsseldorf (until 2.12.), about 600 participants | Düsseldorf | 3 | [^48][^49] |
 | 1981 | CEPT profile "CEPT1"; IBM wins the contract for the network | Europe / Germany | 2, 4 | [^14][^15] |
+| 1981-03-20 | Network concept: Btx centers linked by Datex-P, external computers can be attached | DE | 4 | [^50] |
+| 1981-04 | Post wants to raise the index pages from 1,000 to 1,500; Diebold expects 250,000 private connections by the end of 1985 | DE | 4, 5 | [^51] |
+| 1981-05-29 | HDE working group demands an early end of the field trials | Berlin | 3 | [^52] |
 | 1981-07-09 | Vélizy officially opened | Vélizy-Villacoublay | 8 | [^9] |
+| 1982-03-04 | Second Btx congress of Diebold at the Alte Oper (until 5.3.), about 700 participants | Frankfurt am Main | 5 | [^53][^54] |
 | 1982-04-28 | Gscheidle leaves office | - | 2 | [^16] |
 | 1982-06 | Btx in Austria; MUPID 1 presented at the Vienna Arsenal | Vienna | 8 | [^11][^17] |
+| 1982-08 | Tenth interim report of the Forschungsgruppe Kammerer on the Berlin trial | Berlin | 3 | [^55] |
 | 1982-10-04 | Schwarz-Schilling becomes postal minister | - | 2 | [^18] |
 | 1982-12 | End of the Télétel 3V trial; 11,000 Minitel installed | France | 8 | [^9] |
+| 1983-01-28 | Diebold presents the Post's plan: 40,000 (1983) to 1,000,000 (1986) participants; ministry expects 3.5 million for 1990 | DE | 5, 9 | [^56] |
 | 1983-02-11 | Loewe presents CEPT decoder | Kronach / Düsseldorf | 7 | [^19] |
 | 1983-03-18 | Bildschirmtext state treaty (Staatsvertrag) | Länder | 2, 5 | [^11] |
 | 1983-04 | Siemens shows the "Bitel" videophone at the Hannover Messe | Hannover | 7 | [^42] |
@@ -50,6 +59,7 @@
 | 1988 (early) | 100,000th connection | DE | 9 | [^23] |
 | 1990 | Software decoder permitted (if printable) | DE | 7 | [^24] |
 | 1990 (end) | 5.6 million Minitel, around 260,000 Btx connections | FR / DE | 8, 9 | [^23] |
+| 1992-10-16 | Datex-J presented at telematica '92 | Stuttgart | 9 | [^57] |
 | 1992-11-20 | Telekom announces usage fee for the Datex-J launch | DE | 9 | [^25] |
 | 1993-01-01 | Datex-J starts | DE | 9 | [^25] |
 | 1994 (spring) | BT closes Prestel | GB | 1 | [^3][^5] |
@@ -172,3 +182,27 @@
 [^44]: "Online '84: Reges Interesse und abwartende Haltung schließen sich nicht aus: Btx-Akzeptanz Abfallprodukt des PC-Einsatzes", Computerwoche, 24.2.1984, https://www.computerwoche.de/a/btx-akzeptanz-abfallprodukt-des-pc-einsatzes,1172854, retrieved 2026-12.
 
 [^45]: "Mit 1000 Mark ist der Anwender dabei: Rafi-Adapter ermöglicht Btx auf dem PC", Computerwoche, 11.7.1986, https://www.computerwoche.de/a/mit-1000-mark-ist-der-anwender-dabei-rafi-adapter-ermoeglicht-btx-auf-dem-pc,1165114, retrieved 2026-12.
+
+[^46]: "Bildschrimtext-Premiere", Computerwoche, 13.5.1977, https://www.computerwoche.de/article/2856064/bildschrimtext-premiere.html, accessed 2026-12.
+
+[^47]: Dieter Lazak, "Bildschirmtext - die neue Dimension der Datenfernverarbeitung" (Teil II), Computerwoche, 27.3.1981, https://www.computerwoche.de/article/2876032/bildschirmtext-die-neue-dimension-der-datenfernverarbeitung-teil-ii.html, accessed 2026-12.
+
+[^48]: "Diebold erwartet 700 Besucher: Bildschirmtext kongreßreif", Computerwoche, 4.7.1980, https://www.computerwoche.de/article/2862006/bildschirmtext-kongressreif.html, accessed 2026-12.
+
+[^49]: "Erster Kongreß über das 'Medium der Zukunft' mit 600 Teilnehmern in Düsseldorf: Diebold: Bildschirmtext nicht zu Tode testen", Computerwoche, 5.12.1980, https://www.computerwoche.de/article/2868205/diebold-bildschirmtext-nicht-zu-tode-testen.html, accessed 2026-12.
+
+[^50]: Dieter Lazak, "Bildschirmtext - die neue Dimension der Datenfernverarbeitung" (Teil I), Computerwoche, 20.3.1981, https://www.computerwoche.de/article/2875635/bildschirmtext-die-neue-dimension-der-datenfernverarbeitung.html, accessed 2026-12.
+
+[^51]: "Leitlinien vom Top-Management selbst gesetzt: BTX bricht unaufhaltsam durch", Computerwoche, 3.4.1981, https://www.computerwoche.de/article/2876674/btx-bricht-unaufhaltsam-durch.html, accessed 2026-12.
+
+[^52]: "Begleituntersuchung zur Bekämpfung des unlauteren Wettbewerbs: Einzelhandel für baldigen Bildschimtext", Computerwoche, 29.5.1981, https://www.computerwoche.de/article/2879171/einzelhandel-fuer-baldigen-bildschimtext.html, accessed 2026-12.
+
+[^53]: "Diebold setzt Schwerpunkt auf Anwendungen: Bildschirmtext-Kongreß in der Alten Oper", Computerwoche, 5.2.1982, https://www.computerwoche.de/article/2859350/bildschirmtext-kongress-in-der-alten-oper.html, accessed 2026-12.
+
+[^54]: "Neuer Postdienst als Schrittmacher für Verkabelung und Computerisierung: An Mut zu Bildschirmtext fehlt es nicht", Computerwoche, 12.3.1982, https://www.computerwoche.de/article/2861012/an-mut-zu-bildschirmtext-fehlt-es-nicht.html, accessed 2026-12.
+
+[^55]: "Kammerer-Untersuchung: Btx repräsentativ", Computerwoche, 26.11.1982, https://www.computerwoche.de/article/2871615/kammerer-untersuchung-btx-repraesentativ.html, accessed 2026-12.
+
+[^56]: "Kriterien für Erfolg von Bildschirmtext (Btx): Diebold: Btx bis 1986 ein Milliardending", Computerwoche, 28.1.1983, https://www.computerwoche.de/article/2845654/diebold-btx-bis-1986-ein-milliardending.html, accessed 2026-12.
+
+[^57]: "Ab 1993 auch in den neuen Bundesländern: Telekom startet mit neuem Btx und dem Mehrwertdienst Datex-J", Computerwoche, 16.10.1992, https://www.computerwoche.de/article/2825595/telekom-startet-mit-neuem-btx-und-dem-mehrwertdienst-datex-j.html, accessed 2026-12.

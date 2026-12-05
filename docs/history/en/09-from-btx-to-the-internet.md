@@ -8,11 +8,15 @@ In 1983 the Bundespost had counted on a mass market: its forecast foresaw one mi
 
 The broad breakthrough came at the end of the 1980s with the dissolution of the fixed link between television set and telephone: home computers took the place of the television.[^4] In the early 1990s the first Btx decoders for Windows 3.0 appeared and replaced expensive hardware decoders, and Telekom, together with 1&1, offered free plug-and-play sets for PC users.[^5]
 
+In 1992 Eric Danke counted about 320,000 participants, far fewer than the millions originally forecast.[^49] The graphic "Forecast and Reality" in the chapter menu sets forecasts and counts side by side.
+
 ## Datex-J: Turning a deficit into a business
 
 Because Btx had not paid off so far, those responsible considered shutting the service down or making it much more expensive, and chose the latter.[^6] The overhauled service was called Datex-J, "Datendienst für Jedermann" (data service for everyone), and billed by the minute; critics called it "Datex-Jammer" (Datex lament).[^7] It started in January 1993.[^8] On top of the telephone charges, use cost 6 pfennigs per minute, 2 pfennigs at off-peak times.[^9] The switching nodes were to grow to 64 and later 150, and a nationwide access at local rate with 2,400 bit/s was to replace the previous 1,200/75 bit/s.[^10]
 
 The big application remained home banking: banks and savings banks were among the most important providers.[^11] Companies such as Osram, NUR-Touristic, BP and Iduna/Nova used Btx in 1993 for data transmission.[^12]
+
+Datex-J was presented on October 16, 1992, at telematica '92 in Stuttgart by Telekom board member Carl-Friedrich Meißner and Hans Huber, head of the business unit for application-oriented value-added services. The old network consisted of one control center and 37 regional switching centers with 8,000 direct accesses from the telephone network; it was replaced by small, decentralized access computers, which were to replace the old technology step by step by the end of 1993. From 1993 use cost 6 pfennigs per minute from 8 a.m. to 6 p.m. and 2 pfennigs per minute in the evening, at night and on weekends. In the new federal states the new technology was available from spring 1993 wherever the local exchange had been converted, on the same terms as in the old federal states.[^50]
 
 ## T-Online: The Internet arrives through Btx
 
@@ -55,6 +59,9 @@ Home banking had been the "killer application" of Btx.[^32] In 1996 the Zentrale
 | Kai-Uwe Ricke | Telekom chief, justified taking T-Online back in 2004[^46] | 9 |
 | Berlin | Funkausstellung 1995, naming of T-Online[^47] | 9 |
 | Cologne, Düsseldorf, Bonn | Places of the T-DSL pilot in 1998[^48] | 9 |
+| Carl-Friedrich Meißner | Telekom board member, presented Datex-J on 16.10.1992[^50] | 9 |
+| Hans Huber | Head of the business unit for application-oriented value-added services, Telekom[^50] | 9 |
+| Stuttgart | Trade fair telematica '92, presentation of Datex-J[^50] | 9 |
 
 ## Sources
 
@@ -153,6 +160,10 @@ Home banking had been the "killer application" of Btx.[^32] In 1996 the Zentrale
 [^47]: Hill, Als Content noch Geld kostete (2002).
 
 [^48]: md, "Telekom startet ADSL in Nordrhein-Westfalen", Computerwoche (1998).
+
+[^49]: "Pixel-Grafiken und tröpfelnde Daten: Btx startete vor 30 Jahren", Computerwoche, 27.8.2013, https://www.computerwoche.de/article/2742137/btx-startete-vor-30-jahren.html, accessed 2026-12.
+
+[^50]: "Ab 1993 auch in den neuen Bundesländern: Telekom startet mit neuem Btx und dem Mehrwertdienst Datex-J", Computerwoche, 16.10.1992, https://www.computerwoche.de/article/2825595/telekom-startet-mit-neuem-btx-und-dem-mehrwertdienst-datex-j.html, accessed 2026-12.
 
 ---
 

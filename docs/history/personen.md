@@ -26,6 +26,11 @@
 | Guido Weishaupt | Telekom-Mitarbeiter, entwarf Ende 1994 den Vorstandsvorschlag für den Internetzugang[^12] | - | 9 |
 | Kai-Uwe Ricke | Telekom-Chef, begründete 2004 die Rücknahme von T-Online[^13] | - | 9 |
 | Gerhart Baum | Bundesinnenminister 1978 bis 1982, zitiert 1980 zur Btx-Debatte[^14][^15] | - | 3 |
+| Dietrich Elias | Staatssekretär im Bundespostministerium, stellte die Btx-Technik am 5.5.1977 vor[^36] | Bonn | 2 |
+| Johannes Rau | Ministerpräsident von Nordrhein-Westfalen, Schirmherr des Diebold-Kongresses 1980[^37] | Düsseldorf | 3 |
+| Hans Friderichs | Sprecher des Vorstands der Dresdner Bank, früherer Bundeswirtschaftsminister, Diebold-Kongress 1982[^38] | Frankfurt am Main | 5 |
+| Carl-Friedrich Meißner | Telekom-Vorstand, stellte Datex-J am 16.10.1992 vor[^39] | Stuttgart | 9 |
+| Hans Huber | Geschäftsbereichsleiter anwendungsorientierte Mehrwertdienste, Telekom[^39] | Stuttgart | 9 |
 
 ## Wirtschaft, Hersteller, Anbieter
 
@@ -36,6 +41,13 @@
 | Manfred Eisenbeis | Professor, Hochschule für Gestaltung Offenbach, MOSAIK 2[^17] | Offenbach | 7 |
 | Luigi Colani | Designer der SEL-Btx-Terminals[^7] | - | 7 |
 | Reinhard Vossbein | GDD-Vorstand, Aussage zur Btx-Sicherheit 1984[^18] | - | 6 |
+| Hans-Jürgen Schwab | Geschäftsführer Diebold Deutschland[^40] | Frankfurt am Main | 3 |
+| Don Diebold | Chef der Diebold-Muttergesellschaft[^40] | New York | 3 |
+| Berthold Stukenbroeker | Diebold, zum Btx-Zugriff für Verlage[^38] | Frankfurt am Main | 5 |
+| Winfried Schmitz-Esser | Gruner + Jahr[^38] | Hamburg | 5 |
+| Klaus Anzinger | Deutsche Krankenversicherung, verglich Btx 1983 mit dem ITS-Projekt der Bundesbahn[^41] | Köln | 5 |
+| Dieter Lazak | Siemens, Sonderprojekte Bildschirmtext-Systeme, Autor zum Netzkonzept 1981[^42] | - | 3, 4 |
+| Franz Brunner | Siemens, Kommunikations-Endgeräte, Anforderungen an Btx-Endgeräte 1982[^43] | München | 7 |
 
 ## Chaos Computer Club und Btx-Hack
 
@@ -45,6 +57,7 @@
 | Steffen Wernéry | CCC, führte die Aktion mit aus[^9] | - | 6 |
 | Klaus Schleisiek | CCC-Mitgründer[^19] | Hamburg | 6 |
 | Hans Scheicher | ZDF-heute-journal-Moderator, nach dpa 2014 im Hack-Bericht genannt[^20] | - | 6 |
+| Ulrich Kranz | SCS, nannte Datex-P 1984 "das Medium für den fortgeschrittenen Hacker"[^44] | Essen | 6 |
 
 ## Frankreich, Österreich, Schweiz
 
@@ -77,6 +90,7 @@
 | Philipp Maier, Norbert Kehrer, Anna Christina Naß, Christian Berger | Verwandte Projekte (Bildschirmtrix, Javascript BTX Server, Retrotext, btx_modem)[^31] | - | 10 |
 | Casandro | Btx-Angebot beim 36C3 (2019)[^34] | - | 10 |
 | Hans Hübner | FOSDEM-Vortrag, 2.2.2025[^35] | - | 10 |
+| Reinhard Bechmann, Brigitte Kammerer-Jöbges | Forschungsgruppe Kammerer, Begleituntersuchung zum Berliner Versuch[^45] | München, Berlin | 3 |
 
 ## Quellen
 
@@ -149,3 +163,23 @@
 [^34]: 36C3 Wiki, "Projects:Bildschirmtext" (archiviert, letzte Änderung 28.12.2019), https://events.ccc.de/congress/2019/wiki/index.php/Projects:Bildschirmtext, abgerufen 2026-12.
 
 [^35]: FOSDEM 2025, Retrocomputing-Track, "Bildschirmtext - Reeenacting an ancient communication system using Javascript and Common Lisp" (Hans Hübner, 2.2.2025, Raum UB4.136), https://archive.fosdem.org/2025/schedule/event/fosdem-2025-4783-bildschirmtext-reeenacting-an-ancient-communication-system-using-javascript-and-common-lisp/, abgerufen 2026-12.
+
+[^36]: "Bildschrimtext-Premiere", Computerwoche, 13.5.1977, https://www.computerwoche.de/article/2856064/bildschrimtext-premiere.html, abgerufen 2026-12.
+
+[^37]: "Diebold erwartet 700 Besucher: Bildschirmtext kongreßreif", Computerwoche, 4.7.1980, https://www.computerwoche.de/article/2862006/bildschirmtext-kongressreif.html, abgerufen 2026-12.
+
+[^38]: "Neuer Postdienst als Schrittmacher für Verkabelung und Computerisierung: An Mut zu Bildschirmtext fehlt es nicht", Computerwoche, 12.3.1982, https://www.computerwoche.de/article/2861012/an-mut-zu-bildschirmtext-fehlt-es-nicht.html, abgerufen 2026-12.
+
+[^39]: "Ab 1993 auch in den neuen Bundesländern: Telekom startet mit neuem Btx und dem Mehrwertdienst Datex-J", Computerwoche, 16.10.1992, https://www.computerwoche.de/article/2825595/telekom-startet-mit-neuem-btx-und-dem-mehrwertdienst-datex-j.html, abgerufen 2026-12.
+
+[^40]: "Erster Kongreß über das 'Medium der Zukunft' mit 600 Teilnehmern in Düsseldorf: Diebold: Bildschirmtext nicht zu Tode testen", Computerwoche, 5.12.1980, https://www.computerwoche.de/article/2868205/diebold-bildschirmtext-nicht-zu-tode-testen.html, abgerufen 2026-12.
+
+[^41]: Dieter Eckbauer, "Klartext bei Btx?", Computerwoche, 2.9.1983, https://www.computerwoche.de/article/2854364/klartext-bei-btx.html, abgerufen 2026-12.
+
+[^42]: Dieter Lazak, "Bildschirmtext - die neue Dimension der Datenfernverarbeitung" (Teil I), Computerwoche, 20.3.1981, https://www.computerwoche.de/article/2875635/bildschirmtext-die-neue-dimension-der-datenfernverarbeitung.html, abgerufen 2026-12.
+
+[^43]: Franz Brunner, "Anforderungen an kommerzielle Bildschirmtext-Endgeräte im europäischen Standard: Die 'welcome page' begrüßt Btx-Teilnehmer", Computerwoche, 28.5.1982, https://www.computerwoche.de/article/2864298/die-welcome-page-begruesst-btx-teilnehmer.html, abgerufen 2026-12.
+
+[^44]: "Praktiker demonstrieren Schwachstellen bei Postnetzen: Dafta mit Lifetest: Hacker knacken Btx-System", Computerwoche, 23.11.1984, https://www.computerwoche.de/article/2843663/dafta-mit-lifetest-hacker-knacken-btx-system.html, abgerufen 2026-12.
+
+[^45]: "Kammerer-Untersuchung: Btx repräsentativ", Computerwoche, 26.11.1982, https://www.computerwoche.de/article/2871615/kammerer-untersuchung-btx-repraesentativ.html, abgerufen 2026-12.

@@ -8,11 +8,15 @@ Die Bundespost hatte 1983 mit einem Massenmarkt gerechnet: Ihre Prognose sah fü
 
 Den Durchbruch auf breiter Basis brachte Ende der 1980er Jahre die Auflösung der festen Verbindung von Fernseher und Telefon: An die Stelle des Fernsehers traten Heimcomputer.[^4] Anfang der 1990er Jahre erschienen die ersten Btx-Decoder für Windows 3.0, die teure Hardware-Decoder ersetzten, und die Telekom bot zusammen mit 1&1 kostenlose Plug-and-play-Sets für PC-Nutzer an.[^5]
 
+1992 zählte Eric Danke rund 320.000 Teilnehmer, weit weniger als die ursprünglich prognostizierten Millionen.[^49] Die Grafik "Prognose und Wirklichkeit" im Kapitelmenü stellt Prognosen und Zählungen nebeneinander.
+
 ## Datex-J: Aus dem Defizit ein Geschäft
 
 Weil sich Btx bislang nicht gerechnet hatte, erwogen die Verantwortlichen, den Dienst abzuschalten oder erheblich zu verteuern, und entschieden sich für das Verteuern.[^6] Der überarbeitete Dienst hieß Datex-J, "Datendienst für Jedermann", und rechnete nach Minuten ab; Kritiker nannten ihn "Datex-Jammer".[^7] Er startete im Januar 1993.[^8] Zusätzlich zu den Telefongebühren kostete die Nutzung 6 Pfennig je Minute, zu Nebenzeiten 2 Pfennig.[^9] Die Vermittlungsknoten sollten auf 64 und später 150 wachsen, und bundesweit sollte ein Zugang zum Ortstarif mit 2.400 Bit/s die bisherigen 1.200/75 Bit/s ablösen.[^10]
 
 Die große Anwendung blieb das Homebanking: Banken und Sparkassen gehörten zu den wichtigsten Anbietern.[^11] Unternehmen wie Osram, NUR-Touristic, BP und Iduna/Nova nutzten Btx 1993 für die Datenübertragung.[^12]
+
+Vorgestellt wurde Datex-J am 16. Oktober 1992 auf der telematica '92 in Stuttgart, von Telekom-Vorstand Carl-Friedrich Meißner und Hans Huber, dem Geschäftsbereichsleiter für anwendungsorientierte Mehrwertdienste. Das alte Netz bestand aus einer Leitzentrale und 37 regionalen Vermittlungsstellen mit 8.000 Direktzugängen vom Telefonnetz; es wurde durch kleine, dezentrale Zugangsrechner ersetzt, die die bisherige Technik bis Ende 1993 nach und nach ablösen sollten. Ab 1993 kostete die Nutzung 6 Pfennig je Minute von 8 bis 18 Uhr und 2 Pfennig je Minute abends, nachts und am Wochenende. In den neuen Bundesländern stand die neue Technik ab Frühjahr 1993 dort zur Verfügung, wo die Ortsvermittlung umgestellt war, zu denselben Bedingungen wie in den alten Bundesländern.[^50]
 
 ## T-Online: Das Internet kommt über Btx ins Haus
 
@@ -55,6 +59,9 @@ Homebanking war die "Killer-Applikation" des Btx gewesen.[^32] 1996 veröffentli
 | Kai-Uwe Ricke | Telekom-Chef, begründete 2004 die Rücknahme von T-Online[^46] | 9 |
 | Berlin | Funkausstellung 1995, Namensgebung T-Online[^47] | 9 |
 | Köln, Düsseldorf, Bonn | Orte des T-DSL-Pilotversuchs 1998[^48] | 9 |
+| Carl-Friedrich Meißner | Telekom-Vorstand, stellte Datex-J am 16.10.1992 vor[^50] | 9 |
+| Hans Huber | Geschäftsbereichsleiter anwendungsorientierte Mehrwertdienste, Telekom[^50] | 9 |
+| Stuttgart | Messe telematica '92, Vorstellung von Datex-J[^50] | 9 |
 
 ## Quellen
 
@@ -153,6 +160,10 @@ Homebanking war die "Killer-Applikation" des Btx gewesen.[^32] 1996 veröffentli
 [^47]: Hill, Als Content noch Geld kostete (2002).
 
 [^48]: md, "Telekom startet ADSL in Nordrhein-Westfalen", Computerwoche (1998).
+
+[^49]: "Pixel-Grafiken und tröpfelnde Daten: Btx startete vor 30 Jahren", Computerwoche, 27.8.2013, https://www.computerwoche.de/article/2742137/btx-startete-vor-30-jahren.html, abgerufen 2026-12.
+
+[^50]: "Ab 1993 auch in den neuen Bundesländern: Telekom startet mit neuem Btx und dem Mehrwertdienst Datex-J", Computerwoche, 16.10.1992, https://www.computerwoche.de/article/2825595/telekom-startet-mit-neuem-btx-und-dem-mehrwertdienst-datex-j.html, abgerufen 2026-12.
 
 ---
 

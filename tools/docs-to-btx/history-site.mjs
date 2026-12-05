@@ -91,6 +91,34 @@ const PHASES = [
 ];
 
 /**
+ * Btx participants in thousands, forecast against count, for the chart page. The forecasts
+ * are the Post's plan of 1983 (150,000 for 1984, 1,000,000 for 1986) and the ministry's
+ * 3.5 million for 1990 (chapter 5); the counts are those of chapters 5 and 9: end of 1984,
+ * end of 1990, 1992 (Eric Danke) and the millionth participant in February 1996.
+ */
+export const CHART = {
+  years: [1984, 1986, 1990, 1992, 1996],
+  forecast: /** @type {(number | null)[]} */ ([150, 1000, 3500, null, null]),
+  actual: /** @type {(number | null)[]} */ ([21, null, 260, 320, 1000]),
+  /** Chart height in rows, and the width of a bar and of a group in cells. */
+  rows: 9,
+  barCols: 2,
+  groupCols: 7,
+};
+
+/**
+ * Height of a bar in mosaic pixels (3 per row): proportional to the value, but at least one
+ * pixel so that a small count stays visible.
+ *
+ * @param {number} value
+ * @param {number} max the value that fills the whole chart
+ * @param {number} pixels the height of the chart in pixels
+ */
+export function barHeight(value, max, pixels) {
+  return Math.max(1, Math.round((value / max) * pixels));
+}
+
+/**
  * Everything the history pages say themselves, per language; the file names are those of
  * docs/history (German) and docs/history/en. The name "Bildschirmtext" stays as it is.
  */
@@ -140,6 +168,15 @@ const LANGS = {
     indexMap: 'Landkarte der Orte',
     indexLegend: 'Karte: Legende',
     indexTimeline: 'Zeitleiste (Grafik)',
+    chartTitle: 'Prognose und Wirklichkeit',
+    chartSub: 'Btx-Teilnehmer in Tausend',
+    chartForecast: 'Prognose',
+    chartActual: 'Gezählt',
+    chartNote: 'Prognose 1990: ab 1984 nur 3.000',
+    chartSources: 'Quellen: Kapitel 5 und 9',
+    chartMenu: 'Grafik: Prognose und Wirklichkeit',
+    thousands: '.',
+    indexChart: 'Prognose und Wirklichkeit (Grafik)',
   },
   en: {
     files: { timeline: 'timeline.md', people: 'people.md', places: 'places.md' },
@@ -186,6 +223,15 @@ const LANGS = {
     indexMap: 'Map of places',
     indexLegend: 'Map: legend',
     indexTimeline: 'Timeline (graphic)',
+    chartTitle: 'Forecast and Reality',
+    chartSub: 'Btx users in thousands',
+    chartForecast: 'Forecast',
+    chartActual: 'Counted',
+    chartNote: 'Forecast for 1990: 3,000 from 1984',
+    chartSources: 'Sources: chapters 5 and 9',
+    chartMenu: 'Graphic: Forecast and Reality',
+    thousands: ',',
+    indexChart: 'Forecast and Reality (graphic)',
   },
 };
 
@@ -327,7 +373,7 @@ export function historySite(root, lang = 'de') {
     api.add(ids.map, L.map, mapDoc);
 
     // Legend: number, place, the chapter and its page number.
-    const legend = api.frame(texts, L.legend, L.legendSub, '', api.navHints(texts, true));
+    const legend = api.frame(texts, L.legend, L.legendSub, '', api.navHints(texts, false));
     places.forEach((p, i) => {
       const row = BODY_FIRST + i;
       const page = textToGlyphs(`*${toc[p.chapter - 1].prefix}#`);
@@ -336,10 +382,10 @@ export function historySite(root, lang = 'de') {
       legend.put(row, RIGHT - page.length + 1, page, { fg: COLORS.code });
     });
     legend.line(BODY_FIRST + places.length + 1, LEFT, L.legendNote, { fg: COLORS.code }, WIDTH);
-    api.add(ids.legend, L.legend, legend.finish(links({ '#': home, ...placeLinks })));
+    api.add(ids.legend, L.legend, legend.finish(links({ ...placeLinks })));
 
     // Timeline.
-    const tl = api.frame(texts, L.timelineTitle, L.timelineSub, '', api.navHints(texts, true));
+    const tl = api.frame(texts, L.timelineTitle, L.timelineSub, '', api.navHints(texts, false));
     const { canvas, x } = timelineBar(36);
     tl.changes.push(...canvas.cells(BODY_FIRST - 1, LEFT - 1).map((c) => ({ ...c, row: c.row, col: c.col })));
     for (const [year, align] of /** @type {[number, number][]} */ ([[1970, 0], [1977, 2], [1983, 2], [1993, 2], [2001, 4]])) {
@@ -354,7 +400,7 @@ export function historySite(root, lang = 'de') {
     });
     tl.line(BODY_FIRST + 13, LEFT, L.marks[0], { fg: COLORS.code }, WIDTH);
     tl.line(BODY_FIRST + 14, LEFT, L.marks[1], { fg: COLORS.code }, WIDTH);
-    api.add(ids.timeline, L.timelineTitle, tl.finish(links({ '#': home })));
+    api.add(ids.timeline, L.timelineTitle, tl.finish(links({})));
 
     // Photos.
     const photoItems = config.images.map((/** @type {any} */ img, /** @type {number} */ i) => ({ key: String(i + 1), label: img[L.imageTitle] ?? img.title, target: photoIds[i] }));
@@ -412,7 +458,7 @@ export function historySite(root, lang = 'de') {
       creditIds.push(api.nextExtraId());
     }
     pages.forEach((lines, i) => {
-      const sheet = api.frame(texts, L.credits, L.creditsSub, pages.length > 1 ? `${i + 1}/${pages.length}` : '', api.navHints(texts, true));
+      const sheet = api.frame(texts, L.credits, L.creditsSub, pages.length > 1 ? `${i + 1}/${pages.length}` : '', api.navHints(texts, i < pages.length - 1));
       lines.forEach((cells, r) => {
         let at = 0;
         while (at < cells.length) {
@@ -424,14 +470,54 @@ export function historySite(root, lang = 'de') {
           at = end;
         }
       });
-      api.add(creditIds[i], `${L.credits} ${i + 1}/${pages.length}`, sheet.finish(links({ '#': i < pages.length - 1 ? creditIds[i + 1] : home })));
+      api.add(creditIds[i], `${L.credits} ${i + 1}/${pages.length}`, sheet.finish(links(i < pages.length - 1 ? { '#': creditIds[i + 1] } : {})));
     });
+
+    // Chart: forecast against count, two bars per year, drawn in mosaic cells.
+    ids.chart = api.nextExtraId();
+    const chart = api.frame(texts, L.chartTitle, L.chartSub, '', api.navHints(texts, false));
+    const bars = new MosaicCanvas(CHART.groupCols * CHART.years.length - (CHART.groupCols - 2 * CHART.barCols), CHART.rows);
+    const top = Math.max(...CHART.forecast.filter((v) => v !== null), ...CHART.actual.filter((v) => v !== null));
+    const pixels = CHART.rows * 3;
+    const number = (/** @type {number | null} */ v) => (v === null ? '-' : String(v).replace(/\B(?=(\d{3})+$)/g, L.thousands));
+    const swatch = (/** @type {number} */ col, /** @type {number} */ color, /** @type {string} */ label) => {
+      chart.put(BODY_FIRST, col, [{ set: 'mosaic2', code: 0x5f }, { set: 'mosaic2', code: 0x5f }], { fg: color });
+      chart.line(BODY_FIRST, col + 3, label, { fg: COLORS.text }, label.length);
+    };
+    swatch(LEFT, RED, L.chartForecast);
+    swatch(LEFT + 3 + L.chartForecast.length + 2, GREEN, L.chartActual);
+    CHART.years.forEach((year, g) => {
+      const col = LEFT + g * CHART.groupCols;
+      /** @type {[(number | null)[], number, number][]} */
+      const series = [[CHART.forecast, RED, 0], [CHART.actual, GREEN, 1]];
+      for (const [values, color, k] of series) {
+        const v = values[g];
+        if (v !== null) {
+          const h = barHeight(v, top, pixels);
+          bars.rect((g * CHART.groupCols + k * CHART.barCols) * 2, pixels - h, CHART.barCols * 2, h, color);
+        }
+      }
+      chart.line(BODY_FIRST + CHART.rows + 1, col, String(year), { fg: COLORS.heading }, 4);
+      chart.line(BODY_FIRST + CHART.rows + 2, col, number(CHART.forecast[g]), { fg: RED }, CHART.groupCols);
+      chart.line(BODY_FIRST + CHART.rows + 3, col, number(CHART.actual[g]), { fg: GREEN }, CHART.groupCols);
+    });
+    chart.changes.push(...bars.cells(BODY_FIRST, LEFT - 1));
+    chart.line(BODY_FIRST + CHART.rows + 4, LEFT, L.chartNote, { fg: COLORS.code }, WIDTH);
+    chart.line(BODY_FIRST + CHART.rows + 5, LEFT, L.chartSources, { fg: COLORS.code }, WIDTH);
+    api.add(ids.chart, L.chartTitle, chart.finish(links({})));
+    // The chart hangs off the menus of the chapters that give its numbers.
+    for (const n of [5, 9]) {
+      const c = toc[n - 1];
+      const items = [...c.sections.map((sec, i) => ({ key: String(i + 1), label: sec.title, target: sec.first })), { key: String(c.sections.length + 1), label: L.chartMenu, target: ids.chart }];
+      api.add(`${c.prefix}a`, c.short, api.menuPageOf(texts, c.short, `${texts.chapter} ${c.number}`, items, { '0': home, '#': items[0].target }, texts.home));
+    }
 
     // The Inhaltsverzeichnis lists the extras behind the chapters.
     for (const [key, label] of /** @type {[string, string][]} */ ([['chapters', L.indexMenu], ['map', L.indexMap], ['legend', L.indexLegend], ['timeline', L.indexTimeline], ['photos', L.pictures]])) {
       api.indexEntries.push({ label, number: numberOf(ids[key]), head: true });
     }
     api.indexEntries.push({ label: L.credits, number: numberOf(creditIds[0]), head: true });
+    api.indexEntries.push({ label: L.indexChart, number: numberOf(ids.chart), head: true });
   }
 
   /** @param {SiteApi} api */

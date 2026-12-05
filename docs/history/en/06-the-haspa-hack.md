@@ -20,9 +20,13 @@ The story of the hack can be told in three parts, even though the reports differ
 
 *The effect.* On November 19, 1984, the CCC sent out its first press release; in the English version it is titled "Bank robbery" and demands a ban on financial transactions via Btx.[^4] The ZDF "heute journal" brought the story to television.[^1] At a demonstration that Computerwoche places in Hamburg, the hackers showed how the page overflow revealed other users' data; the Hamburg data protection commissioner was present, and a spokesman for the Hamburger Sparkasse declared that nobody had broken into the computer or into a customer account, but that they were horrified that the system was less secure than the Post claimed.[^5]
 
+The sum varies only little from source to source: 135,000 marks in 1984,[^5] just under 134,000 D-Mark in 2013,[^9] 134,634.88 DM by the counted retrievals.[^4]
+
 ## What those involved said
 
 Not everyone saw a hack. Eric Danke, at the time project manager at the Bundespost, holds that the CCC never hacked Btx; a password had merely been spied out at an information event of the Haspa.[^2][^4] In 2014 Computerwoche quoted Wernéry as saying that they had been at war with the Post; unauthorized modems were a criminal offense at the time.[^2] A data protection expert, Reinhard Vossbein of the GDD, said that anyone who got into Btx in the next two to three years "deserves to be punished for stupidity".[^5] The Post tried to plug the overflow with a stopgap rule: a page was to contain one character fewer, but the flaw remained.[^5] According to a later interrogation note cited by heise, there was no "hacker paragraph" at the time under which the action could have been prosecuted.[^4]
+
+Vossbein estimated that it would take two to three years to fix the weaknesses of Btx thoroughly. Ulrich Kranz of SCS in Essen criticized users who kept the default passwords from manufacturer brochures and called Datex-P "the medium for the advanced hacker".[^5]
 
 ## Hamburg places
 
@@ -44,6 +48,7 @@ The hack made the CCC famous in a single night; the experts, however, argued abo
 | Hamburg (Haspa, CCC) | Location of the savings bank and the club[^1][^5] | 6 |
 | Köln | Dafta, 8th data protection conference[^3] | 6 |
 | Berlin (taz) | Founding place of the CCC[^1] | 6 |
+| Ulrich Kranz | SCS, Essen, called Datex-P "the medium for the advanced hacker"[^5] | 6 |
 
 ## Sources
 
@@ -62,6 +67,8 @@ The hack made the CCC famous in a single night; the experts, however, argued abo
 [^7]: Wikipedia (de), coordinates via MediaWiki API query (https://de.wikipedia.org/w/api.php?action=query&prop=coordinates ...) for Hamburger Sparkasse, Hildesheim, Kronach, Neuss; retrieved 2026-12.
 
 [^8]: Article on the Datex-J launch (headline as retrieved: "Zum Datex-J-Start erhebt die Telekom eine Nutzungsgebühr"; URL title: "Comeback für Btx im Datex-J mit überarbeiteter Konzeption"), Computerwoche, 20.11.1992, https://www.computerwoche.de/article/2828641/comeback-fuer-btx-im-datex-j-mit-ueberarbeiteter-konzeption.html, retrieved 2026-12.
+
+[^9]: "Pixel-Grafiken und tröpfelnde Daten: Btx startete vor 30 Jahren", Computerwoche, 27.8.2013, https://www.computerwoche.de/article/2742137/btx-startete-vor-30-jahren.html, accessed 2026-12.
 
 ---
 

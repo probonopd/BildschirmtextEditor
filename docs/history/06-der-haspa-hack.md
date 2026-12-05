@@ -20,9 +20,13 @@ Die Geschichte des Hacks lässt sich in drei Teilen erzählen, auch wenn die Ber
 
 *Die Wirkung.* Am 19. November 1984 verschickte der CCC seine erste Pressemitteilung; in der englischen Fassung trägt sie den Titel "Bank robbery" und fordert ein Verbot von Finanztransaktionen über Btx.[^4] Das ZDF-"heute journal" brachte die Geschichte im Fernsehen.[^1] Bei einer Vorführung, die die Computerwoche nach Hamburg verortet, zeigten die Hacker, wie der Seitenüberlauf Daten anderer Nutzer verriet; der Hamburger Datenschutzbeauftragte war dabei, und ein Sprecher der Hamburger Sparkasse erklärte, niemand sei in den Rechner oder in ein Kundenkonto eingedrungen, man sei aber entsetzt, dass das System unsicherer sei als von der Post behauptet.[^5]
 
+Die Summe schwankt je nach Quelle nur wenig: 135.000 Mark im Jahr 1984,[^5] knapp 134.000 D-Mark im Jahr 2013,[^9] 134.634,88 DM nach den gezählten Abrufen.[^4]
+
 ## Was die Beteiligten sagten
 
 Nicht alle sahen einen Hack. Eric Danke, damals Projektleiter bei der Bundespost, meint, der CCC habe Btx nie gehackt; man habe nur auf einer Informationsveranstaltung der Haspa ein Passwort ausgespäht.[^2][^4] Die Computerwoche zitierte 2014 Wernéry, man habe sich im Krieg mit der Post befunden; unautorisierte Modems seien damals eine Straftat gewesen.[^2] Ein Datenschutz-Fachmann, Reinhard Vossbein von der GDD, sagte, wer in den nächsten zwei bis drei Jahren in Btx einsteige, "gehört wegen Dummheit bestraft".[^5] Die Post versuchte, den Überlauf mit einer Behelfsregel zu stopfen: eine Seite durfte ein Zeichen weniger enthalten, doch der Fehler blieb.[^5] Nach einem von heise zitierten späteren Vernehmungsvermerk gab es damals keinen "Hackerparagraphen", nach dem man die Aktion hätte verfolgen können.[^4]
+
+Vossbein schätzte, dass es zwei bis drei Jahre dauern würde, die Schwächen von Btx gründlich zu beheben. Ulrich Kranz von der SCS in Essen kritisierte Nutzer, die die Standardpasswörter aus Herstellerprospekten behielten, und nannte Datex-P "das Medium für den fortgeschrittenen Hacker".[^5]
 
 ## Hamburger Orte
 
@@ -44,6 +48,7 @@ Der Hack machte den CCC in einer Nacht berühmt; die Fachleute stritten allerdin
 | Hamburg (Haspa, CCC) | Ort der Sparkasse und des Clubs[^1][^5] | 6 |
 | Köln | Dafta, 8. Datenschutz-Fachtagung[^3] | 6 |
 | Berlin (taz) | Gründungsort des CCC[^1] | 6 |
+| Ulrich Kranz | SCS, Essen, nannte Datex-P "das Medium für den fortgeschrittenen Hacker"[^5] | 6 |
 
 ## Quellen
 
@@ -62,6 +67,8 @@ Der Hack machte den CCC in einer Nacht berühmt; die Fachleute stritten allerdin
 [^7]: Wikipedia (de), Koordinaten per MediaWiki-API-Abfrage (https://de.wikipedia.org/w/api.php?action=query&prop=coordinates ...) zu Hamburger Sparkasse, Hildesheim, Kronach, Neuss; abgerufen 2026-12.
 
 [^8]: Artikel zum Datex-J-Start (Überschrift laut Abruf: "Zum Datex-J-Start erhebt die Telekom eine Nutzungsgebühr"; URL-Titel: "Comeback für Btx im Datex-J mit überarbeiteter Konzeption"), Computerwoche, 20.11.1992, https://www.computerwoche.de/article/2828641/comeback-fuer-btx-im-datex-j-mit-ueberarbeiteter-konzeption.html, abgerufen 2026-12.
+
+[^9]: "Pixel-Grafiken und tröpfelnde Daten: Btx startete vor 30 Jahren", Computerwoche, 27.8.2013, https://www.computerwoche.de/article/2742137/btx-startete-vor-30-jahren.html, abgerufen 2026-12.
 
 ---
 

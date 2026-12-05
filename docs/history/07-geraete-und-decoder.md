@@ -20,6 +20,8 @@ Loewe-Decodermonitore dienten außerdem Personalcomputern als Btx-Bildschirm. De
 
 RAFI, die Ravensburger Elektrotechnische Spezialfabrik, machte Loewe mit einem eigenen Gerät Konkurrenz: Auf der Funkausstellung im August 1983 stellte das Unternehmen einen integrierten CEPT-Decoder mit 14-Zoll-Farbmonitor vor, der ohne Tastatur etwa 4.000 Mark kosten sollte; eine Terminalvariante mit zweiter V.24-Schnittstelle für den Anschluss eines Personal Computers war geplant, eine zweite Ausführung beruhte auf dem Valvo-Chip.[^24] In einer Anzeige von 1987 bot RAFI Alpha- und Editiertastaturen, Decoder-Tastaturen (DT-01 bis DT-05), das Btx-Terminal C14 und die Beistelldecoder BD01 und BD02 an.[^25] Im Juli 1986 kam ein Adapter für IBM-kompatible PCs hinzu: eine Steckkarte mit eigenem Prozessor und 128 KB Speicher für 1.000 Mark, die das Btx-Bild auf dem PC-Monitor und über einen RGB-Ausgang auf jedem Fernseher mit Scart-Eingang zeigte und mit den Modems DBT-03, D-1200S und deren Varianten zusammenarbeitete.[^26] In der Zulassungsliste der Post vom 31. Januar 1986 stehen mehrere RAFI-Decoder (CD01, CD02, DT01); Nixdorf ist dort mit PCs der Reihe 8810 samt Btx-Decoder vertreten (zu Nixdorf als Hersteller von Btx-Rechnern und -Software siehe das Kapitel zu Inhouse-Systemen).[^22]
 
+Franz Brunner von der Siemens AG in München (Kommunikations-Endgeräte) beschrieb im Mai 1982, was kommerzielle Btx-Endgeräte nach dem europäischen Standard CEPT T/CD 6-1 leisten müssen. Er rechnete mit dem Btx-Start im Herbst 1983; nach dem Standard kann eine Seite 31 Farben verwenden, und Anbieter am Datex-P-Netz zahlen je nach Seitengröße etwa ein bis zwölf Pfennig je Seite.[^27]
+
 ## Gestaltung als Kunst: MOSAIK 2
 
 Auch die Gestaltung der Seiten wurde zum Forschungsfeld. Das Programm "MOSAIK 2", abrufbar unter *199999#, wurde von Professor Manfred Eisenbeis von der Arbeitsgruppe Medienforschung der Hochschule für Gestaltung Offenbach im Auftrag der Bundespost und in Zusammenarbeit mit dem Fernmeldetechnischen Zentralamt in Darmstadt entwickelt und zeigt die Gestaltungsmöglichkeiten des CEPT-Standards.[^10] CEPT erlaubte im 40-Zeichen-Format 32 gleichzeitig dargestellte Farben aus einer Palette von 4.096 sowie 94 frei definierbare Grafikzeichen.[^7][^11]
@@ -49,6 +51,7 @@ Die Österreicher bauten sich einen eigenen, intelligenteren Decoder, den MUPID 
 | Michael Steil | Analyse des Commodore/Siemens-Decodermoduls (2019)[^2] | 7, 10 |
 | Offenbach (HfG) | Gestaltungsforschung für CEPT[^10] | 7 |
 | Hildesheim, Kronach | Hersteller-Standorte[^16] | 7 |
+| Franz Brunner | Siemens AG, München, Kommunikations-Endgeräte, Anforderungen an kommerzielle Btx-Endgeräte 1982[^27] | 7 |
 
 ## Quellen
 
@@ -103,6 +106,8 @@ Die Österreicher bauten sich einen eigenen, intelligenteren Decoder, den MUPID 
 [^25]: Baums, Das große Buch zu Btx (1987), S. 110 (Anzeige der RAFI GmbH & Co).
 
 [^26]: "Mit 1000 Mark ist der Anwender dabei: Rafi-Adapter ermöglicht Btx auf dem PC", Computerwoche, 11.7.1986, https://www.computerwoche.de/a/mit-1000-mark-ist-der-anwender-dabei-rafi-adapter-ermoeglicht-btx-auf-dem-pc,1165114, abgerufen 2026-12.
+
+[^27]: Franz Brunner, "Anforderungen an kommerzielle Bildschirmtext-Endgeräte im europäischen Standard: Die 'welcome page' begrüßt Btx-Teilnehmer", Computerwoche, 28.5.1982, https://www.computerwoche.de/article/2864298/die-welcome-page-begruesst-btx-teilnehmer.html, abgerufen 2026-12.
 
 ---
 

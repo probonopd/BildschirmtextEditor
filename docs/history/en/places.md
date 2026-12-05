@@ -11,15 +11,15 @@ All places in the story, with WGS84 coordinates (decimal degrees, latitude/longi
 | Darmstadt (FTZ) | DE | 49.86883 | 8.62686 | FTZ grounds (49°52'7.8" N, 8°37'36.7" E)[^5] | Fernmeldetechnisches Zentralamt (Central Telecommunications Technology Office) of the Bundespost[^5] | 2, 3, 7 |
 | Bonn | DE | 50.7353 | 7.1022 | City; Adenauerallee 81 has no coordinate of its own[^1] | Federal Ministry of Posts, Bildschirmtext unit[^6]; T-DSL pilot 1998[^7] | 2, 9 |
 | Berlin | DE | 52.52 | 13.405 | City[^1] | IFA 1977 and 1983, field trial[^8][^9]; Funkausstellung 1995, naming of T-Online[^10] | 2, 3, 5, 9 |
-| Düsseldorf | DE | 51.2256 | 6.7767 | City[^1] | Field trial, trial computer[^11]; T-DSL pilot 1998[^7] | 3, 9 |
+| Düsseldorf | DE | 51.2256 | 6.7767 | City[^1] | Field trial, trial computer[^11]; T-DSL pilot 1998[^7]; Diebold congress 1980; network control center and international exchange of Datex-P[^28][^29] | 3, 9 |
 | Neuss | DE | 51.19861 | 6.69139 | City[^12] | Field trial area[^13] | 3 |
 | Ulm (Donau) | DE | 48.39861 | 9.99111 | City[^1] | Btx central control center[^14] | 4 |
 | Neu-Ulm | DE | 48.38333 | 10.0 | City[^1] | Part of the name of the modern server neu-ulm.py[^15] | 4, 10 |
-| Frankfurt am Main | DE | 50.11056 | 8.68222 | City[^1] | Switching center[^16] | 4 |
+| Frankfurt am Main | DE | 50.11056 | 8.68222 | City[^1] | Switching center[^16]; Diebold congress in the Alte Oper 1982[^30] | 4, 5 |
 | Hamburg | DE | 53.55 | 10.0 | City[^1] | Haspa hack, CCC, switching center[^17][^16] | 4, 6 |
 | Hamburger Sparkasse (Haspa) | DE | 53.54897 | 9.99101 | Institution per the source coordinate[^12] | Victim of the 1984 hack; historical headquarters at Adolphsplatz[^18] | 6 |
-| München | DE | 48.1375 | 11.575 | City[^1] | Switching center[^16] | 4 |
-| Stuttgart | DE | 48.7775 | 9.18 | City[^1] | Switching center[^16] | 4 |
+| München | DE | 48.1375 | 11.575 | City[^1] | Switching center[^16]; Siemens communication terminals[^31]; Forschungsgruppe Kammerer[^32] | 3, 4, 7 |
+| Stuttgart | DE | 48.7775 | 9.18 | City[^1] | Switching center[^16]; telematica '92, presentation of Datex-J[^33] | 4, 9 |
 | Köln | DE | 50.93639 | 6.95278 | City[^1] | Dafta 1984 (8th data protection conference)[^19]; T-DSL pilot 1998[^7] | 6, 9 |
 | Kronach | DE | 50.24111 | 11.32806 | City[^12] | Headquarters of Loewe Opta[^20] | 5, 7 |
 | Hildesheim | DE | 52.15 | 9.95 | City[^12] | Headquarters of Blaupunkt[^21] | 7 |
@@ -86,3 +86,15 @@ All places in the story, with WGS84 coordinates (decimal degrees, latitude/longi
 [^26]: Wikipedia (en), "Hermann Maurer", https://en.wikipedia.org/wiki/Hermann_Maurer, abgerufen 2026-12.
 
 [^27]: Hermann Maurer, "BTX und MUPID" (und Abschnitt "Videotex" von Luca Thanei), Austria-Forum (AEIOU), https://austria-forum.org/af/AEIOU/BTX_und_MUPID, abgerufen 2026-12.
+
+[^28]: "Diebold erwartet 700 Besucher: Bildschirmtext kongreßreif", Computerwoche, 4.7.1980, https://www.computerwoche.de/article/2862006/bildschirmtext-kongressreif.html, accessed 2026-12.
+
+[^29]: Dieter Lazak, "Bildschirmtext - die neue Dimension der Datenfernverarbeitung" (Teil II), Computerwoche, 27.3.1981, https://www.computerwoche.de/article/2876032/bildschirmtext-die-neue-dimension-der-datenfernverarbeitung-teil-ii.html, accessed 2026-12.
+
+[^30]: "Diebold setzt Schwerpunkt auf Anwendungen: Bildschirmtext-Kongreß in der Alten Oper", Computerwoche, 5.2.1982, https://www.computerwoche.de/article/2859350/bildschirmtext-kongress-in-der-alten-oper.html, accessed 2026-12.
+
+[^31]: Franz Brunner, "Anforderungen an kommerzielle Bildschirmtext-Endgeräte im europäischen Standard: Die 'welcome page' begrüßt Btx-Teilnehmer", Computerwoche, 28.5.1982, https://www.computerwoche.de/article/2864298/die-welcome-page-begruesst-btx-teilnehmer.html, accessed 2026-12.
+
+[^32]: "Kammerer-Untersuchung: Btx repräsentativ", Computerwoche, 26.11.1982, https://www.computerwoche.de/article/2871615/kammerer-untersuchung-btx-repraesentativ.html, accessed 2026-12.
+
+[^33]: "Ab 1993 auch in den neuen Bundesländern: Telekom startet mit neuem Btx und dem Mehrwertdienst Datex-J", Computerwoche, 16.10.1992, https://www.computerwoche.de/article/2825595/telekom-startet-mit-neuem-btx-und-dem-mehrwertdienst-datex-j.html, accessed 2026-12.

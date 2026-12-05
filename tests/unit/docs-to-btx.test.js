@@ -168,6 +168,59 @@ test('history site: Leitseite, map, timeline, photos and credits are all there a
   assert.ok(existsSync(join(ROOT, 'docs/images/history/map.png')));
 });
 
+test('history site: the chart page is linked from chapters 5 and 9 and the index, and its bars are proportional', async () => {
+  const { CHART, barHeight } = await import('../../tools/docs-to-btx/history-site.mjs');
+  const { sextants } = await import('../../core/render.js');
+  for (const [name, title] of [['btx-history', 'Prognose und Wirklichkeit'], ['btx-history-en', 'Forecast and Reality']]) {
+    const found = sites(ROOT).find((s) => s.config.name === name);
+    assert.ok(found?.enabled);
+    const { project } = buildSite(found.config, ROOT);
+    checkProject(project);
+    const id = Object.keys(project.pages).find((k) => project.pages[k].title === title);
+    assert.ok(id, `${name}: chart page exists`);
+    const doc = project.pages[id].doc;
+    // Linked from the menus of chapters 5 and 9 and listed in the Inhaltsverzeichnis.
+    const linking = Object.values(project.pages).filter((p) => Object.values(p.doc.meta.links).includes(id));
+    assert.equal(linking.length, 2, `${name}: the menus of chapters 5 and 9 link to the chart`);
+    assert.equal(doc.meta.links['0'], project.start, 'back to the Leitseite');
+    const indexText = Object.values(project.pages).filter((p) => p.title.startsWith(name === 'btx-history' ? 'Inhaltsverzeichnis' : 'Contents')).map((p) => rowsOf(p.doc).join('\n')).join('\n');
+    assert.ok(indexText.includes(id.slice(0, -1)), `${name}: the index lists the chart number`);
+    // Bar heights in mosaic pixels (3 per row) come straight from the data.
+    const top = Math.max(...CHART.forecast.filter((v) => v !== null), ...CHART.actual.filter((v) => v !== null));
+    const pixels = CHART.rows * 3;
+    const lit = (/** @type {number} */ col, /** @type {number} */ color) => {
+      let n = 0;
+      // The chart rows only: the legend above has swatches in the same colors.
+      for (const row of doc.cells.slice(8, 8 + CHART.rows)) {
+        const c = row[col];
+        if (c.glyph.set === 'mosaic2' && c.attr.fg === color) {
+          n += [0, 2, 4].filter((i) => sextants(c.glyph.code)[i]).length;
+        }
+      }
+      return n;
+    };
+    // The tall forecast bar of 1990 fills the chart; every other bar is proportional to it.
+    const g90 = CHART.years.indexOf(1990);
+    assert.equal(lit(2 + g90 * CHART.groupCols, 1), pixels);
+    for (const [values, color, k] of /** @type {[(number | null)[], number, number][]} */ ([[CHART.forecast, 1, 0], [CHART.actual, 2, 1]])) {
+      values.forEach((v, g) => {
+        const col = 2 + g * CHART.groupCols + k * CHART.barCols;
+        // Cells of a bar are drawn in its color; the neighbor of the other series may share a cell column only at 1984.
+        const expected = v === null ? 0 : barHeight(v, top, pixels);
+        const own = lit(col, color);
+        assert.equal(own, expected, `${name}: ${color === 1 ? 'forecast' : 'count'} ${CHART.years[g]}`);
+        if (v !== null) {
+          assert.ok(Math.abs(own - (v / top) * pixels) <= 1, 'proportional to the data within one pixel');
+        }
+      });
+    }
+    // The numbers are printed under the bars.
+    const text = rowsOf(doc).join('\n');
+    assert.match(text, /3[.,]500/);
+    assert.match(text, /320/);
+  }
+});
+
 test('btx logo: cut into 12 x 10 cells, identical cells share a character', async () => {
   const { LOGO_LARGE, cutLogo, placeBtxLogo } = await import('../../tools/history-graphics/btx-logo.mjs');
   assert.deepEqual([cutLogo(LOGO_LARGE).cols, cutLogo(LOGO_LARGE).rows], [13, 7]);
