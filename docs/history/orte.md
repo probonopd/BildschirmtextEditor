@@ -20,6 +20,8 @@ Alle Orte der Geschichte, mit WGS84-Koordinaten (Dezimalgrad, Breite/Länge) fü
 | Hamburger Sparkasse (Haspa) | DE | 53.54897 | 9.99101 | Institution laut Koordinate der Quelle[^12] | Opfer des Hacks 1984; historische Zentrale am Adolphsplatz[^18] | 6 |
 | München | DE | 48.1375 | 11.575 | Stadt[^1] | Vermittlungsstelle[^16]; Siemens Kommunikations-Endgeräte[^31]; Forschungsgruppe Kammerer[^32] | 3, 4, 7 |
 | Stuttgart | DE | 48.7775 | 9.18 | Stadt[^1] | Vermittlungsstelle[^16]; telematica '92, Vorstellung von Datex-J[^33] | 4, 9 |
+| Karlsruhe | DE | 49.0092 | 8.40395 | Stadt[^1] | FUN Kommunikationssysteme, Autoren des T-Online-Decoders 1.2[^34] | 9 |
+| Heidelberg | DE | 49.41667 | 8.71667 | Stadt[^1] | Drews EDV+Btx, Server-Kern des T-Online-Decoders[^34] | 9 |
 | Köln | DE | 50.93639 | 6.95278 | Stadt[^1] | Dafta 1984 (8. Datenschutz-Fachtagung)[^19]; T-DSL-Pilotversuch 1998[^7] | 6, 9 |
 | Kronach | DE | 50.24111 | 11.32806 | Stadt[^12] | Sitz von Loewe Opta[^20] | 5, 7 |
 | Hildesheim | DE | 52.15 | 9.95 | Stadt[^12] | Sitz von Blaupunkt[^21] | 7 |
@@ -33,7 +35,7 @@ Alle Orte der Geschichte, mit WGS84-Koordinaten (Dezimalgrad, Breite/Länge) fü
 
 ## Quellen
 
-[^1]: Wikipedia (en), Koordinaten per MediaWiki-API-Abfrage (https://en.wikipedia.org/w/api.php?action=query&prop=coordinates ...) zu Bonn, Darmstadt, Dollis Hill, Düsseldorf, Erlangen, Graz, Hamburg, Kronach, Neuss, Ulm, Berlin, Berlin Radio Tower, Messe Berlin, Martlesham Heath, Vienna, Hildesheim, Cologne, Frankfurt, Munich, Stuttgart, Offenbach am Main, Brussels, London, Neu-Ulm; abgerufen 2026-12.
+[^1]: Wikipedia (en), Koordinaten per MediaWiki-API-Abfrage (https://en.wikipedia.org/w/api.php?action=query&prop=coordinates ...) zu Bonn, Darmstadt, Dollis Hill, Düsseldorf, Erlangen, Graz, Hamburg, Kronach, Neuss, Ulm, Berlin, Berlin Radio Tower, Messe Berlin, Martlesham Heath, Vienna, Hildesheim, Cologne, Frankfurt, Munich, Stuttgart, Offenbach am Main, Brussels, London, Neu-Ulm, Karlsruhe, Heidelberg; abgerufen 2026-12.
 
 [^2]: Wikipedia (en), "Post Office Research Station", https://en.wikipedia.org/wiki/Post_Office_Research_Station (dort zitiert u. a. Science Museum Group, "Post Office Engineering Research Station 1909-1975"), abgerufen 2026-12.
 
@@ -98,3 +100,5 @@ Alle Orte der Geschichte, mit WGS84-Koordinaten (Dezimalgrad, Breite/Länge) fü
 [^32]: "Kammerer-Untersuchung: Btx repräsentativ", Computerwoche, 26.11.1982, https://www.computerwoche.de/article/2871615/kammerer-untersuchung-btx-repraesentativ.html, abgerufen 2026-12.
 
 [^33]: "Ab 1993 auch in den neuen Bundesländern: Telekom startet mit neuem Btx und dem Mehrwertdienst Datex-J", Computerwoche, 16.10.1992, https://www.computerwoche.de/article/2825595/telekom-startet-mit-neuem-btx-und-dem-mehrwertdienst-datex-j.html, abgerufen 2026-12.
+
+[^34]: Versions- und Copyright-Angaben in den Programmdateien des T-Online-Decoders 1.2 (ONLINETO.DLL, DBSERVER.DLL, CAPI.DLL u. a.), CD PC Journal 1/1999, https://discmaster.textfiles.com/browse/21706/PCJ0199CD2.iso/T-ONLINE/DECODER.Z, abgerufen 2026-12.

@@ -68,6 +68,7 @@
 | 1995 | T-Online launches at the IFA | Berlin | 9 | [^28] |
 | 1996 | ZKA publishes the home banking standard HBCI | DE | 9 | [^29] |
 | 1996-02 | One millionth subscriber | DE | 9 | [^7] |
+| 1996-04 | T-Online Decoder 1.2 (FUN, Karlsruhe) | DE | 9 | [^58] |
 | 1997 (end) | T-Online with more than 1.6 million subscribers | DE | 9 | [^27] |
 | 1998-03 | T-Online with more than 2 million subscribers | DE | 9 | [^27] |
 | 1998-07 | T-DSL ADSL pilot in North Rhine-Westphalia, up to 8 Mbit/s | Cologne, Düsseldorf, Bonn | 9 | [^30] |
@@ -206,3 +207,5 @@
 [^56]: "Kriterien für Erfolg von Bildschirmtext (Btx): Diebold: Btx bis 1986 ein Milliardending", Computerwoche, 28.1.1983, https://www.computerwoche.de/article/2845654/diebold-btx-bis-1986-ein-milliardending.html, accessed 2026-12.
 
 [^57]: "Ab 1993 auch in den neuen Bundesländern: Telekom startet mit neuem Btx und dem Mehrwertdienst Datex-J", Computerwoche, 16.10.1992, https://www.computerwoche.de/article/2825595/telekom-startet-mit-neuem-btx-und-dem-mehrwertdienst-datex-j.html, accessed 2026-12.
+
+[^58]: Version and copyright notices in the program files of T-Online Decoder 1.2 (ONLINETO.DLL, DBSERVER.DLL, CAPI.DLL and others), CD PC Journal 1/1999, https://discmaster.textfiles.com/browse/21706/PCJ0199CD2.iso/T-ONLINE/DECODER.Z, accessed 2026-12.

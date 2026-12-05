@@ -68,6 +68,7 @@
 | 1995 | T-Online startet auf der IFA | Berlin | 9 | [^28] |
 | 1996 | ZKA veröffentlicht den Homebanking-Standard HBCI | DE | 9 | [^29] |
 | 1996-02 | Millionster Teilnehmer | DE | 9 | [^7] |
+| 1996-04 | T-Online-Decoder 1.2 (FUN, Karlsruhe) | DE | 9 | [^58] |
 | 1997 (Ende) | T-Online mit mehr als 1,6 Mio. Teilnehmern | DE | 9 | [^27] |
 | 1998-03 | T-Online mit mehr als 2 Mio. Teilnehmern | DE | 9 | [^27] |
 | 1998-07 | ADSL-Pilotversuch T-DSL in Nordrhein-Westfalen, mit bis zu 8 Mbit/s | Köln, Düsseldorf, Bonn | 9 | [^30] |
@@ -206,3 +207,5 @@
 [^56]: "Kriterien für Erfolg von Bildschirmtext (Btx): Diebold: Btx bis 1986 ein Milliardending", Computerwoche, 28.1.1983, https://www.computerwoche.de/article/2845654/diebold-btx-bis-1986-ein-milliardending.html, abgerufen 2026-12.
 
 [^57]: "Ab 1993 auch in den neuen Bundesländern: Telekom startet mit neuem Btx und dem Mehrwertdienst Datex-J", Computerwoche, 16.10.1992, https://www.computerwoche.de/article/2825595/telekom-startet-mit-neuem-btx-und-dem-mehrwertdienst-datex-j.html, abgerufen 2026-12.
+
+[^58]: Versions- und Copyright-Angaben in den Programmdateien des T-Online-Decoders 1.2 (ONLINETO.DLL, DBSERVER.DLL, CAPI.DLL u. a.), CD PC Journal 1/1999, https://discmaster.textfiles.com/browse/21706/PCJ0199CD2.iso/T-ONLINE/DECODER.Z, abgerufen 2026-12.

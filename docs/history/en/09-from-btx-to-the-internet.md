@@ -24,6 +24,8 @@ At the end of 1994 a Telekom employee, Guido Weishaupt, was given the task of dr
 
 The cleverest move was to give the access software to all Btx users; three days after the launch T-Online counted 500,000 users, and in the end there were seven million instead of the expected 70,000.[^17] Alongside the familiar Btx and KIT decoders, a browser, at that time still from Netscape, won its place on PCs.[^18] At the end of 1997 T-Online had more than 1.6 million subscribers, in March 1998 over 2 million, and at the end of 2000 more than 4.5 million.[^19]
 
+Telekom's decoder software came from two small firms. FUN Kommunikationssysteme GmbH in Karlsruhe, which began as a partnership (GbR) of J. Feulner and Klaus Nahr, wrote the front end of T-Online Decoder 1.2 of April 1996; its author was Klaus Nahr. FUN also wrote the starter program for the Internet and e-mail access.[^51] Drews EDV+Btx GmbH in Heidelberg supplied the server kernel and the protocol layer as well as libraries for setting up the connection and for Z-Modem; Drews also made the BTX/VTX-Manager for Atari computers and for MS-DOS (version 1.2 of July 1991) and the program "Bank online".[^52] The ISDN interface (CAPI.DLL) was written by Tobias Erichsen.[^51]
+
 The focus shifted completely in the process: development concentrated on the Internet, and the original Btx, or Datex-J, played only a minor role as "T-Online Classic."[^20]
 
 Access also became faster. In July 1998 Telekom opened an ADSL pilot in North Rhine-Westphalia under the name T-DSL, with up to 8 Mbit/s for 48 marks a month plus 10 pfennigs per minute for the T-Online access; about 300 private and 100 business T-Online customers in Cologne, Düsseldorf and Bonn could take part.[^21] From April 1999 Telekom sold DSL connections in Germany, at first to companies; private customers followed in July 1999.[^22]
@@ -164,6 +166,9 @@ Home banking had been the "killer application" of Btx.[^32] In 1996 the Zentrale
 [^49]: "Pixel-Grafiken und tröpfelnde Daten: Btx startete vor 30 Jahren", Computerwoche, 27.8.2013, https://www.computerwoche.de/article/2742137/btx-startete-vor-30-jahren.html, accessed 2026-12.
 
 [^50]: "Ab 1993 auch in den neuen Bundesländern: Telekom startet mit neuem Btx und dem Mehrwertdienst Datex-J", Computerwoche, 16.10.1992, https://www.computerwoche.de/article/2825595/telekom-startet-mit-neuem-btx-und-dem-mehrwertdienst-datex-j.html, accessed 2026-12.
+[^51]: Version and copyright notices in the program files of T-Online Decoder 1.2 (ONLINETO.DLL, DBSERVER.DLL, DAPI.DLL, FS32SRV.DLL, CAPI.DLL and others), CD PC Journal 1/1999, https://discmaster.textfiles.com/browse/21706/PCJ0199CD2.iso/T-ONLINE/DECODER.Z, accessed 2026-12.
+
+[^52]: Atari Up-to-Date, author page "Drews EDV" and "Bank online", https://atariuptodate.de/en/authors/drews-edv-5165 and https://atariuptodate.de/en/9557/bank-online; "BTX/VTX Manager V1 für MS-DOS", disk images, Internet Archive, https://archive.org/details/BTXVTXManagerV1FrMS-DOS; both accessed 2026-12.
 
 ---
 

@@ -48,6 +48,9 @@
 | Klaus Anzinger | Deutsche Krankenversicherung, verglich Btx 1983 mit dem ITS-Projekt der Bundesbahn[^41] | Köln | 5 |
 | Dieter Lazak | Siemens, Sonderprojekte Bildschirmtext-Systeme, Autor zum Netzkonzept 1981[^42] | - | 3, 4 |
 | Franz Brunner | Siemens, Kommunikations-Endgeräte, Anforderungen an Btx-Endgeräte 1982[^43] | München | 7 |
+| Klaus Nahr | Autor des T-Online-Decoders 1.2 (April 1996), FUN Kommunikationssysteme[^46] | Karlsruhe | 9 |
+| J. Feulner | Mit Nahr Gründer der GbR, aus der FUN hervorging (Vorname nicht ermittelt)[^46] | Karlsruhe | 9 |
+| Tobias Erichsen | Schrieb die ISDN-Schnittstelle CAPI.DLL des Decoders[^46] | - | 9 |
 
 ## Chaos Computer Club und Btx-Hack
 
@@ -183,3 +186,5 @@
 [^44]: "Praktiker demonstrieren Schwachstellen bei Postnetzen: Dafta mit Lifetest: Hacker knacken Btx-System", Computerwoche, 23.11.1984, https://www.computerwoche.de/article/2843663/dafta-mit-lifetest-hacker-knacken-btx-system.html, abgerufen 2026-12.
 
 [^45]: "Kammerer-Untersuchung: Btx repräsentativ", Computerwoche, 26.11.1982, https://www.computerwoche.de/article/2871615/kammerer-untersuchung-btx-repraesentativ.html, abgerufen 2026-12.
+
+[^46]: Versions- und Copyright-Angaben in den Programmdateien des T-Online-Decoders 1.2 (ONLINETO.DLL, DBSERVER.DLL, CAPI.DLL u. a.), CD PC Journal 1/1999, https://discmaster.textfiles.com/browse/21706/PCJ0199CD2.iso/T-ONLINE/DECODER.Z, abgerufen 2026-12.

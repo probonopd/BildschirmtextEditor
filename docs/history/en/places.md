@@ -20,6 +20,8 @@ All places in the story, with WGS84 coordinates (decimal degrees, latitude/longi
 | Hamburger Sparkasse (Haspa) | DE | 53.54897 | 9.99101 | Institution per the source coordinate[^12] | Victim of the 1984 hack; historical headquarters at Adolphsplatz[^18] | 6 |
 | München | DE | 48.1375 | 11.575 | City[^1] | Switching center[^16]; Siemens communication terminals[^31]; Forschungsgruppe Kammerer[^32] | 3, 4, 7 |
 | Stuttgart | DE | 48.7775 | 9.18 | City[^1] | Switching center[^16]; telematica '92, presentation of Datex-J[^33] | 4, 9 |
+| Karlsruhe | DE | 49.0092 | 8.40395 | City[^1] | FUN Kommunikationssysteme, authors of T-Online Decoder 1.2[^34] | 9 |
+| Heidelberg | DE | 49.41667 | 8.71667 | City[^1] | Drews EDV+Btx, server kernel of the T-Online Decoder[^34] | 9 |
 | Köln | DE | 50.93639 | 6.95278 | City[^1] | Dafta 1984 (8th data protection conference)[^19]; T-DSL pilot 1998[^7] | 6, 9 |
 | Kronach | DE | 50.24111 | 11.32806 | City[^12] | Headquarters of Loewe Opta[^20] | 5, 7 |
 | Hildesheim | DE | 52.15 | 9.95 | City[^12] | Headquarters of Blaupunkt[^21] | 7 |
@@ -98,3 +100,5 @@ All places in the story, with WGS84 coordinates (decimal degrees, latitude/longi
 [^32]: "Kammerer-Untersuchung: Btx repräsentativ", Computerwoche, 26.11.1982, https://www.computerwoche.de/article/2871615/kammerer-untersuchung-btx-repraesentativ.html, accessed 2026-12.
 
 [^33]: "Ab 1993 auch in den neuen Bundesländern: Telekom startet mit neuem Btx und dem Mehrwertdienst Datex-J", Computerwoche, 16.10.1992, https://www.computerwoche.de/article/2825595/telekom-startet-mit-neuem-btx-und-dem-mehrwertdienst-datex-j.html, accessed 2026-12.
+
+[^34]: Version and copyright notices in the program files of T-Online Decoder 1.2 (ONLINETO.DLL, DBSERVER.DLL, CAPI.DLL and others), CD PC Journal 1/1999, https://discmaster.textfiles.com/browse/21706/PCJ0199CD2.iso/T-ONLINE/DECODER.Z, accessed 2026-12.
