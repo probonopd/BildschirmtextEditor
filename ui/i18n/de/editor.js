@@ -71,8 +71,8 @@ export default {
   // Color panel
   'editor.palette.group1': 'Farbtafel 1: die 8 Grundfarben (0-7)',
   'editor.palette.group2': 'Farbtafel 2: halbe Helligkeit (9-15); 8 ist transparent: Bildschirm oder Video scheint durch',
-  'editor.palette.group3': 'Farbtafel 3: umdefinierbar (16-23); zum Bearbeiten doppelklicken',
-  'editor.palette.group4': 'Farbtafel 4: umdefinierbar (24-31); zum Bearbeiten doppelklicken',
+  'editor.palette.group3': 'Farbtafel 3: umdefinierbar (16-23); zum Editieren doppelklicken',
+  'editor.palette.group4': 'Farbtafel 4: umdefinierbar (24-31); zum Editieren doppelklicken',
   'editor.palette.colorAria': 'Farbe {i}',
   'editor.palette.fixed': 'Farbe {i} ist fest: Btx-Seiten können nur die Einträge 16-31 umdefinieren.',
   'editor.palette.readout': '{hex} (4 Bit: {bits})',
@@ -80,7 +80,7 @@ export default {
   'editor.palette.colorHeading': 'Farbe {i}',
   'editor.palette.close': 'Schließen',
   'editor.palette.depthHint': 'Btx-Farbdefinitionen haben 4 Bit pro Kanal (0-15), es gibt also 4096 Farben; eine Seite kann nur diese 16 Einträge umdefinieren.',
-  'editor.palette.editColor': 'Farbe bearbeiten...',
+  'editor.palette.editColor': 'Farbe editieren...',
   'editor.palette.setScreen': 'Bildschirm = Hintergrundfarbe',
   'editor.palette.setScreenTitle': 'Setzt den Hintergrund des ganzen Bildschirms auf die gewählte Hintergrundfarbe (Attribut für den ganzen Bildschirm: ESC 23 20 + Farbe)',
   'editor.palette.setRow': 'Zeile = Hintergrundfarbe',
@@ -97,7 +97,7 @@ export default {
   'editor.palette.rowNScreen': 'Zeile {n} (nimmt den Bildschirm)',
   'editor.palette.transparent': 'transparent',
   'editor.palette.swTitle.fixed': '{i}: {value}\nLinksklick: Vordergrund. Rechtsklick: Hintergrund.',
-  'editor.palette.swTitle.redefinable': '{i}: {value} (umdefinierbar)\nLinksklick: Vordergrund. Rechtsklick: Hintergrund. Doppelklick: bearbeiten.',
+  'editor.palette.swTitle.redefinable': '{i}: {value} (umdefinierbar)\nLinksklick: Vordergrund. Rechtsklick: Hintergrund. Doppelklick: editieren.',
 
   // Attribute panel
   'editor.attr.size.normal': 'Normal',
@@ -219,9 +219,9 @@ export default {
   // Banners and dialogs
   'editor.banner.dismiss': 'Ausblenden',
   'editor.banner.cancel': 'Abbrechen',
-  'editor.adopted.note': 'Beim visuellen Bearbeiten wird diese Seite neu codiert. Der Editor liest den Bildschirm, den die Bytes erzeugen, und schreibt dafür eigene Bytes; der Datenstrom kann daher von der geöffneten Datei abweichen, während das Bild gleich bleibt.',
+  'editor.adopted.note': 'Beim visuellen Editieren wird diese Seite neu codiert. Der Editor liest den Bildschirm, den die Bytes erzeugen, und schreibt dafür eigene Bytes; der Datenstrom kann daher von der geöffneten Datei abweichen, während das Bild gleich bleibt.',
   'editor.adopt.title': 'Datenstrom als Dokument übernehmen?',
-  'editor.adopt.message': 'Die Seite wird so gelesen, wie sie auf dem Bildschirm erscheint, und visuell bearbeitet. Der Codierer schreibt dafür eigene Bytes: Ihre Entscheidungen auf Byte-Ebene (Reihenfolge, Attributstil, Zeichensatzumschaltung) werden vereinheitlicht. Der Rückgängig-Verlauf beginnt neu.',
+  'editor.adopt.message': 'Die Seite wird so gelesen, wie sie auf dem Bildschirm erscheint, und visuell editiert. Der Codierer schreibt dafür eigene Bytes: Ihre Entscheidungen auf Byte-Ebene (Reihenfolge, Attributstil, Zeichensatzumschaltung) werden vereinheitlicht. Der Rückgängig-Verlauf beginnt neu.',
   'editor.adopt.ok': 'Übernehmen',
   'editor.restore.project': 'Ein Projekt "{name}" aus Ihrer letzten Sitzung wurde in diesem Browser gespeichert ({date}).',
   'editor.restore.page': 'Eine Seite "{name}" aus Ihrer letzten Sitzung wurde in diesem Browser gespeichert ({date}).',
@@ -253,14 +253,14 @@ export default {
 
   // Byte stream editing (View mode)
   'editor.stream.aria': 'Datenstrom als Hex',
-  'editor.bytes.editNote': 'Bearbeitete Bytes sind maßgeblich, daher bleibt die Seite so, wie diese Bytes sie erzeugen. Der Wechsel zu Bearbeiten kodiert die Seite neu: Der Editor liest den Bildschirm, den diese Bytes erzeugen, und schreibt eigene Bytes dafür. Strg+Z macht Byte-Änderungen hier rückgängig.',
-  'editor.stream.allAsText': 'Als Hex-Text bearbeiten',
+  'editor.bytes.editNote': 'Editierte Bytes sind maßgeblich, daher bleibt die Seite so, wie diese Bytes sie erzeugen. Der Wechsel zu Editieren kodiert die Seite neu: Der Editor liest den Bildschirm, den diese Bytes erzeugen, und schreibt eigene Bytes dafür. Strg+Z macht Byte-Änderungen hier rückgängig.',
+  'editor.stream.allAsText': 'Als Hex-Text editieren',
   'editor.stream.placeholder': '1F 2F 42   ; Zurücksetzen\n1F 41 41   ; Cursor auf Zeile 1, Spalte 1\n48 45 4C 4C 4F',
   'editor.stream.hint': 'Die Bytes sind die Seite: Ändern Sie sie, und die Seite wird nach jeder Änderung neu decodiert. Bytes, die der Decoder überspringt, werden unten markiert. Hex-Paare werden durch Leerzeichen getrennt; ";" beginnt einen Kommentar.',
   'editor.stream.format': 'Ein Token pro Zeile',
   'editor.stream.formatTitle': 'Den Text mit einem Token pro Zeile neu schreiben',
   'editor.stream.adopt': 'Als Dokument übernehmen...',
-  'editor.stream.adoptTitle': 'Zum visuellen Bearbeiten mit der Seite wechseln, die dieser Datenstrom zeigt',
+  'editor.stream.adoptTitle': 'Zum visuellen Editieren mit der Seite wechseln, die dieser Datenstrom zeigt',
   'editor.stream.adoptHint': 'Beim Übernehmen wird die Seite so gelesen, wie sie auf dem Bildschirm erscheint. Der Codierer schreibt dann eigene, vereinheitlichte Bytes: Viele Datenströme zeigen denselben Bildschirm, und nur der Bildschirm bleibt erhalten.',
   'editor.stream.notHex': 'Zeile {line}: "{text}" ist kein Hex. Die Seite zeigt den zuletzt gültigen Text.',
   'editor.stream.bytes.one': '{count} Byte',
