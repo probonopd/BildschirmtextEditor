@@ -12,6 +12,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { historySite } from './history-site.mjs';
+import { buildQuizSite } from './quiz-site.mjs';
 import { EXAMPLES, germanExamples } from '../../docs/images/format/examples.mjs';
 
 /** @typedef {import('./build.mjs').SiteConfig} SiteConfig */
@@ -114,6 +115,43 @@ export function sites(root) {
         ...historySite(root, 'en'),
       },
       enabled: existsSync(join(root, 'docs/history/en/README.md')),
+    },
+    {
+      // 1985: after the course (1983) and the history (1977), the questions on both.
+      config: {
+        name: 'btx-quiz',
+        title: 'Btx-Quiz',
+        subtitle: 'Testen Sie Ihr Wissen',
+        publisherName: 'Btx-Quiz',
+        publisherColor: 7,
+        base: '1985',
+        input: 'docs/quiz',
+        questions: 'fragen.md',
+        out: 'samples/btx-quiz',
+        contactSheet: 'docs/images/btx-quiz-overview.png',
+        lang: 'de',
+        hyphenate: true,
+        build: buildQuizSite,
+      },
+      enabled: true,
+    },
+    {
+      config: {
+        name: 'btx-quiz-en',
+        title: 'Btx Quiz',
+        subtitle: 'Test your knowledge',
+        publisherName: 'Btx Quiz',
+        publisherColor: 7,
+        base: '1985',
+        input: 'docs/quiz',
+        questions: 'questions.md',
+        out: 'samples/btx-quiz-en',
+        contactSheet: 'docs/images/btx-quiz-en-overview.png',
+        lang: 'en',
+        hyphenate: false,
+        build: buildQuizSite,
+      },
+      enabled: true,
     },
   ];
 }

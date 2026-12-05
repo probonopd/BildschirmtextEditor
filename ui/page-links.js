@@ -62,7 +62,7 @@ export function findHotspots(doc, links) {
     }
 
     // "weiter mit #": the follow-up page.
-    const next = text.search(/weiter mit #|weiter #/);
+    const next = text.search(/weiter mit #|weiter #|Continue with #/);
     if (next >= 0 && !taken.some(([a, b]) => next >= a && next <= b)) {
       const to = text.indexOf('#', next);
       spots.push({ row, from: next, to, keys: ['#'] });

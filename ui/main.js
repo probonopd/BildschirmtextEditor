@@ -39,7 +39,7 @@ const HASH_KEY = 'sample';
 const OFFERING_KEY = 'offering';
 const WELCOME_NAME = 'welcome.cept';
 /** The welcome page's choices, as links so that ui/page-links.js finds them on the page. */
-const WELCOME_LINKS = { 1: 'samples', 2: 'new', 3: 'import', 4: 'course', 5: 'history' };
+const WELCOME_LINKS = { 1: 'samples', 2: 'new', 3: 'import', 4: 'course', 5: 'history', 6: 'quiz' };
 const DEMO_OPTION = '__demo__';
 
 /**
@@ -363,6 +363,7 @@ async function main() {
       case '3': editor.importImage(); break;
       case '4': location.hash = `${OFFERING_KEY}=${OFFERINGS[0].id}`; break;
       case '5': location.hash = `${OFFERING_KEY}=${OFFERINGS[1].id}`; break;
+      case '6': location.hash = `${OFFERING_KEY}=${OFFERINGS[2].id}`; break;
       default: return false;
     }
     return true;

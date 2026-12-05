@@ -63,3 +63,9 @@ test('numbers after dot leaders are menu keys, decimals are not', () => {
   assert.deepEqual(hotspotAt(spots, 0, 3)?.keys, ['1']);
   assert.equal(hotspotAt(spots, 1, 3), null);
 });
+
+test('"Continue with #" leads to the follow-up page like its German form', () => {
+  const doc = page(['', '', ' Continue with #']);
+  const spot = hotspotAt(findHotspots(doc, {}), 2, 5);
+  assert.deepEqual(spot?.keys, ['#']);
+});

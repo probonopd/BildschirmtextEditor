@@ -30,6 +30,7 @@ export function welcomeDocument() {
       { key: '3', label: pageText('app.welcome.import'), target: '3a' },
       { key: '4', label: pageText('app.welcome.tutorial'), target: '4a' },
       { key: '5', label: pageText('app.welcome.history'), target: '5a' },
+      { key: '6', label: pageText('app.welcome.quiz'), target: '6a' },
     ],
     leaders: true,
     hint: pageText('app.welcome.hint'),

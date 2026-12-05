@@ -24,6 +24,7 @@ export default {
   'app.offeringGroup': 'Btx-Angebote',
   'app.offering.btx-docs': 'Btx-Lehrgang ({page})',
   'app.offering.btx-history': 'Die Geschichte von Bildschirmtext ({page})',
+  'app.offering.btx-quiz': 'Btx-Quiz ({page})',
   'app.demoOption': 'Demoseite (offline) - jedes Byte nachvollziehbar',
   'app.openFiles': 'Dateien öffnen ...',
   'app.savePage': 'Seite speichern',
@@ -107,6 +108,7 @@ export default {
   'app.welcome.import': 'Bild importieren',
   'app.welcome.tutorial': 'Lehrgang',
   'app.welcome.history': 'Geschichte',
+  'app.welcome.quiz': 'Quiz',
   'app.welcome.hint': 'Ihre Wahl',
 
   // Beispiele

@@ -72,6 +72,8 @@ import { COLORS, TEXTS, WIDTH, BODY_FIRST, BODY_LAST, TITLE_MAX, shorten, fitLab
  * @property {(api: SiteApi) => void} [extend] adds site specific pages (maps, photos, a timeline) after the chapters
  * @property {(api: SiteApi) => PageDocument} [homePage] builds the Leitseite instead of the generic chapter menu
  * @property {Extra[]} [extras]
+ * @property {string} [questions] the quiz Markdown file in `input` (sites built by quiz-site.mjs)
+ * @property {(config: SiteConfig, root: string) => {project: Project, report: Report}} [build] builds the whole project instead of the chapter pipeline (a site that is not made of chapters)
  * @property {PicturePolicy} [pictures] which pictures of the Markdown get a page; without it every picture is converted
  */
 
@@ -136,6 +138,9 @@ const pad = (n, width) => String(n).padStart(width, '0');
  * @returns {{project: Project, report: Report}}
  */
 export function buildSite(config, root) {
+  if (config.build) {
+    return config.build(config, root);
+  }
   const texts = TEXTS[config.lang];
   /** @type {Report} */
   const report = { warnings: [], unmapped: new Map(), graphics: [], dropped: [] };
@@ -506,7 +511,7 @@ function menuPageOf(texts, title, subtitle, items, extraLinks, homeLabel) {
  * @param {Record<string, string>} links
  * @returns {PageDocument}
  */
-function indexPageOf(texts, title, entries, counter, links) {
+export function indexPageOf(texts, title, entries, counter, links) {
   const sheet = frame(texts, title, texts.choosePage, counter, navHints(texts, true));
   entries.forEach((e, i) => {
     const row = BODY_FIRST + i;

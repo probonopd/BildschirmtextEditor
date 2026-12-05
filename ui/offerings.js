@@ -41,6 +41,11 @@ export const OFFERINGS = [
     files: { de: 'samples/btx-history/btx-history.project.json.gz', en: 'samples/btx-history-en/btx-history-en.project.json.gz' },
     page: '*1977#',
   },
+  {
+    id: 'btx-quiz',
+    files: { de: 'samples/btx-quiz/btx-quiz.project.json.gz', en: 'samples/btx-quiz-en/btx-quiz-en.project.json.gz' },
+    page: '*1985#',
+  },
 ];
 
 /**
