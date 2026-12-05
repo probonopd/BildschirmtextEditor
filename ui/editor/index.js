@@ -66,17 +66,10 @@ export function createEditor({ app, catalog, pageView, say, corpus, openOverview
     toggleCharacters: (anchor) => charsPopover.toggle(anchor),
     togglePages: (anchor) => pagesDrawer.toggle(anchor),
   });
-  createPagesPanel(pagesDrawer.body, app, session, projects, say);
-  // The list belongs to the project: without one there is nothing to show.
-  app.subscribe((now, prev) => {
-    if (now.project !== prev.project) {
-      toolbar.pagesButton.hidden = !now.project;
-      if (!now.project) {
-        pagesDrawer.close(false);
-      }
-    }
+  createPagesPanel(pagesDrawer.body, app, session, projects, say, () => {
+    pagesDrawer.close(false);
+    newProject(true);
   });
-  toolbar.pagesButton.hidden = !app.get().project;
   const browse = createBrowse($('#browse-body'), app, pageView, () => session.refresh(), corpus, (id) => projects.select(id), $('#topbar-actions'));
   createPalette(colorsPopover.body, session);
   createCharPicker(charsPopover.body, session, () => ({ catalog }), drcs);

@@ -6,7 +6,7 @@
 
 /**
  * @file The edit toolbar: tools, clipboard buttons, the formatting bar, undo and redo, and the
- * button of the page list drawer while a project is open.
+ * button of the page list drawer.
  */
 
 import { el } from '../dom.js';
@@ -52,8 +52,7 @@ export function createToolbar(root, session, tools, panels) {
   // Undo and redo sit at the right end of the formatting row, where the room is.
   const formatBar = createFormatBar(session, panels);
   formatBar.append(message, el('div', { class: 'tool-group' }, undo, redo));
-  // Only a project has a list of pages; the button appears with it (ui/editor/index.js).
-  const pagesButton = /** @type {HTMLButtonElement} */ (el('button', { class: 'btn', type: 'button', hidden: true, text: t('app.panel.pages'), title: t('editor.toolbar.pagesTitle'), 'aria-haspopup': 'dialog', 'aria-expanded': 'false' }));
+  const pagesButton = /** @type {HTMLButtonElement} */ (el('button', { class: 'btn', type: 'button', text: t('app.panel.pages'), title: t('editor.toolbar.pagesTitle'), 'aria-haspopup': 'dialog', 'aria-expanded': 'false' }));
   pagesButton.addEventListener('click', () => panels.togglePages(pagesButton));
   root.append(pagesButton, group,
     clip,

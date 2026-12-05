@@ -32,8 +32,9 @@ import { newFromTemplate } from './templates-dialog.js';
  * @param {Session} session
  * @param {ProjectController} projects
  * @param {(message: string, isError?: boolean) => void} say
+ * @param {() => void} makeProject turns the single page into the start page of a new project
  */
-export function createPagesPanel(root, app, session, projects, say) {
+export function createPagesPanel(root, app, session, projects, say, makeProject) {
   /** @param {(...args: any[]) => void | Promise<void>} fn */
   function guarded(fn) {
     return async (/** @type {any[]} */ ...args) => {
@@ -65,6 +66,11 @@ export function createPagesPanel(root, app, session, projects, say) {
     const project = app.get().project;
     clear(root);
     if (!project) {
+      // A single page grows into an offering from here: the way to more pages is where the
+      // pages would be listed.
+      root.append(el('p', { class: 'hint', text: t('project.single.hint') }),
+        el('div', { class: 'row-gap' },
+          el('button', { class: 'btn small primary', type: 'button', text: t('project.single.make'), onclick: makeProject })));
       return;
     }
 

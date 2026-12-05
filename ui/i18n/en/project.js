@@ -77,6 +77,8 @@ export default {
   'project.problems.summary.none': 'Project problems (none)',
   'project.problems.none': 'No problems found.',
 
+  'project.single.hint': 'This is a single page. To add more pages and link them, make it the start page of a project.',
+  'project.single.make': 'Make a project from this page...',
   'project.btn.close': 'Close project',
   'project.btn.close.title': 'Keep editing the current page as a single page',
 
