@@ -241,6 +241,9 @@ body[data-mode="view"] .page-stage:fullscreen .tape-bubble:not([hidden]) {
 }
 .tape-bubble .tb-line b { font: 600 15px var(--mono); color: var(--hex); }
 .tape-bubble .tb-link { margin-top: 4px; color: var(--accent-2); }
+.view-input[hidden] { display: none; }
+/* What is typed after "*" in View mode, like the input line of a decoder. */
+.view-input { position: absolute; left: 2%; bottom: 3%; padding: 3px 10px; border-radius: 4px; background: rgba(0, 0, 0, 0.75); color: #fff; font: 600 18px var(--mono); pointer-events: none; z-index: 3; }
 .fs-hint {
   position: absolute;
   left: 50%;

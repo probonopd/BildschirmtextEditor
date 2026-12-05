@@ -15,6 +15,8 @@ Der Editor zeigt Bildschirmtext-Seiten (Btx) so, wie ein Decoder der Zeit sie au
 
 Die Auswahl **Anzeige** neben Raster, Aufdecken, Cursor und Blinken zeichnet die Seite scharf (exakte Pixel) oder wie einen RGB-Monitor, einen Fernseher (SCART, Composite, Antenne) oder einen Röhrenmonitor der Zeit: gewölbte Scheibe, Zeilenstruktur, Maske, Glühen, Nachleuchten, Rauschen, Rahmen. Der Regler daneben stellt die Stärke ein. Ansicht und Blättern beginnen mit "Fernseher (Composite)"; die Wahl bleibt im Browser gespeichert. Beim Bearbeiten werden immer die exakten Pixel gezeigt. Im Blättern-Modus zeigt **Vollbild** (oder die Taste **F**) die Seite allein auf dem ganzen Bildschirm im Format 4:3; Ziffern, `*` und `#` funktionieren weiter, Klicks auf Seitennummern treffen auch auf dem gewölbten Bild, **Esc** beendet den Vollbildmodus.
 
+In der Ansicht (auch im Vollbild) lässt sich wie an einem Decoder tippen: eine Ziffer wählt sofort einen Menüpunkt, `*` beginnt eine Seitennummer, die `#` abschließt (die Eingabe erscheint unten auf der Seite), `#` allein blättert weiter und `*#` zurück; Rücktaste und Esc korrigieren die Eingabe.
+
 ## Begriffe
 
 Seite, Anbieter, Leitseite, Folgeseite, Zeichensatz (G0-G3), frei definierbare Zeichen (DRCS), Farbtafel (32 Einträge), Mosaik, Attribut (seriell oder parallel). Die Hintergründe stehen im [Lehrgang](../format/de/README.md).

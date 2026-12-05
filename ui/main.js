@@ -17,6 +17,7 @@ import { $, el } from './dom.js';
 import { t, hasKey, getLang, setLang, initI18n, LANGUAGES } from './i18n.js';
 import { createPageView } from './screen-canvas.js';
 import { createViewTape } from './view-tape.js';
+import { createViewKeys } from './view-keys.js';
 import { createByteView } from './byteview.js';
 import { createInspector } from './inspector.js';
 import { createExplain } from './explain.js';
@@ -125,6 +126,7 @@ async function main() {
   createExplain($('#explain'), store);
   const stepper = createStepper($('#stepper'), store);
   createViewTape(page, store, () => stepper.togglePlay());
+  createViewKeys(page, store);
   createStatePanel($('#state'), store);
 
   // Toggles above the page.
@@ -395,19 +397,8 @@ async function main() {
     return true;
   }
 
-  // The welcome page is a menu of this editor: its choices work from the keyboard like on a
-  // terminal. They only apply while that page is shown (not while a project is browsed, where
-  // the digits belong to the project's own menus) and no control has the keyboard.
-  document.addEventListener('keydown', (e) => {
-    const target = /** @type {HTMLElement} */ (e.target);
-    const app = store.get();
-    if (e.ctrlKey || e.metaKey || e.altKey || target.closest('input, select, textarea, dialog') || app.doc?.name !== WELCOME_NAME || app.project || app.mode !== 'view') {
-      return;
-    }
-    if (welcomeChoice(e.key)) {
-      e.preventDefault();
-    }
-  });
+  // The welcome page's choices also work from the keyboard: typing in View mode goes through
+  // the same path as a click (ui/view-keys.js and the btx-hotspot handler below).
 
   /**
    * Follow the keys of a click on a page of the corpus, as the server would have for the
