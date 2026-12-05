@@ -7,7 +7,7 @@
 | 1909 | Gründung der Post-Forschungsstation als Abteilung des General Post Office | London | 1 | [^1] |
 | 1921 | Umzug der Forschungsstation nach Dollis Hill | London | 1 | [^1] |
 | 1943 | Colossus entsteht in Dollis Hill | London | 1 | [^1] |
-| 1968 | Ankündigung des Umzugs nach Martlesham Heath; Fedida soll laut Wikipedia die Viewdata-Idee gehabt haben | Suffolk / London | 1 | [^1][^2] |
+| 1968 | Ankündigung des Umzugs nach Martlesham Heath; Fedida soll nach einer Darstellung die Viewdata-Idee gehabt haben | Suffolk / London | 1 | [^1][^2] |
 | 1970 | Fedida kommt zur Post | London | 1 | [^3] |
 | 1973 (früh) | Post beschließt Versuchssystem; Zusammenarbeit mit BBC und IBA bei Standards | London | 1 | [^3] |
 | 1974-09-23 | Ceefax-Start der BBC mit 30 Seiten | London | 1 | [^4] |
@@ -27,7 +27,7 @@
 | 1979-09 | Prestel kommerziell (130.000 Seiten, 1.363 Geräte) | GB | 1 | [^3] |
 | 1980-03-18 | NRW-Bildschirmtextversuchsgesetz | Nordrhein-Westfalen | 3 | [^10] |
 | 1980-05-29 | Berliner Bildschirmtexterprobungsgesetz | Berlin | 3 | [^10] |
-| 1980-06 | Beginn der Feldversuche (Wikipedia, Amiga-Buch); Ratgeber 1984 sagt "ab 1981" | Berlin, Düsseldorf/Neuss | 3 | [^11][^12][^13] |
+| 1980-06 | Beginn der Feldversuche (Quellen uneinheitlich, u. a. Amiga-Buch); Ratgeber 1984 sagt "ab 1981" | Berlin, Düsseldorf/Neuss | 3 | [^11][^12][^13] |
 | 1981 | CEPT-Profil "CEPT1"; IBM erhält Zuschlag für das Netz | Europa / Deutschland | 2, 4 | [^14][^15] |
 | 1981-07-09 | Vélizy offiziell eröffnet | Vélizy-Villacoublay | 8 | [^9] |
 | 1982-04-28 | Gscheidle scheidet aus dem Amt | - | 2 | [^16] |

@@ -7,7 +7,7 @@
 | 1909 | Founding of the Post Office research station as a department of the General Post Office | London | 1 | [^1] |
 | 1921 | Research station moves to Dollis Hill | London | 1 | [^1] |
 | 1943 | Colossus is built at Dollis Hill | London | 1 | [^1] |
-| 1968 | Announcement of the move to Martlesham Heath; according to Wikipedia, Fedida is said to have had the Viewdata idea | Suffolk / London | 1 | [^1][^2] |
+| 1968 | Announcement of the move to Martlesham Heath; according to one account, Fedida is said to have had the Viewdata idea | Suffolk / London | 1 | [^1][^2] |
 | 1970 | Fedida joins the Post Office | London | 1 | [^3] |
 | 1973 (early) | Post Office decides on a trial system; cooperation with BBC and IBA on standards | London | 1 | [^3] |
 | 1974-09-23 | BBC launches Ceefax with 30 pages | London | 1 | [^4] |
@@ -27,7 +27,7 @@
 | 1979-09 | Prestel commercial (130,000 pages, 1,363 devices) | GB | 1 | [^3] |
 | 1980-03-18 | North Rhine-Westphalia Bildschirmtext trial act | North Rhine-Westphalia | 3 | [^10] |
 | 1980-05-29 | Berlin Bildschirmtext trial act | Berlin | 3 | [^10] |
-| 1980-06 | Start of the field trials (Wikipedia, Amiga book); 1984 guide says "from 1981" | Berlin, Düsseldorf/Neuss | 3 | [^11][^12][^13] |
+| 1980-06 | Start of the field trials (sources differ, among them the Amiga book); 1984 guide says "from 1981" | Berlin, Düsseldorf/Neuss | 3 | [^11][^12][^13] |
 | 1981 | CEPT profile "CEPT1"; IBM wins the contract for the network | Europe / Germany | 2, 4 | [^14][^15] |
 | 1981-07-09 | Vélizy officially opened | Vélizy-Villacoublay | 8 | [^9] |
 | 1982-04-28 | Gscheidle leaves office | - | 2 | [^16] |

@@ -1,6 +1,6 @@
 # Orte: Index mit Koordinaten
 
-Alle Orte der Geschichte, mit WGS84-Koordinaten (Dezimalgrad, Breite/Länge) für die spätere Kartengrafik. Koordinaten stammen aus den Wikipedia-Koordinatenfeldern (Abfrage über die MediaWiki-API, siehe Quellen); bei Gebäuden und Einrichtungen ist der Stadtmittelpunkt nur dann angegeben, wenn keine genauere Koordinate in den gelesenen Quellen stand. Das ist in der Spalte "Genauigkeit" vermerkt.[^1] Rückverweise auf Kapitel: [1](01-viewdata-in-martlesham-heath.md), [2](02-darmstadt-und-bonn.md), [3](03-feldversuche.md), [4](04-die-zentrale-in-ulm.md), [5](05-start-1983.md), [6](06-der-haspa-hack.md), [7](07-geraete-und-decoder.md), [8](08-minitel-und-die-nachbarn.md), [9](09-niedergang-und-t-online.md), [10](10-wiederbelebung.md).
+Alle Orte der Geschichte, mit WGS84-Koordinaten (Dezimalgrad, Breite/Länge) für die spätere Kartengrafik. Koordinaten stammen aus den Koordinatenfeldern der Quellen (Abfrage über die MediaWiki-API, siehe Quellen); bei Gebäuden und Einrichtungen ist der Stadtmittelpunkt nur dann angegeben, wenn keine genauere Koordinate in den gelesenen Quellen stand. Das ist in der Spalte "Genauigkeit" vermerkt.[^1] Rückverweise auf Kapitel: [1](01-viewdata-in-martlesham-heath.md), [2](02-darmstadt-und-bonn.md), [3](03-feldversuche.md), [4](04-die-zentrale-in-ulm.md), [5](05-start-1983.md), [6](06-der-haspa-hack.md), [7](07-geraete-und-decoder.md), [8](08-minitel-und-die-nachbarn.md), [9](09-niedergang-und-t-online.md), [10](10-wiederbelebung.md).
 
 | Ort | Land | Breite | Länge | Genauigkeit | Bedeutung | Kapitel |
 |---|---|---|---|---|---|---|
@@ -17,7 +17,7 @@ Alle Orte der Geschichte, mit WGS84-Koordinaten (Dezimalgrad, Breite/Länge) fü
 | Neu-Ulm | DE | 48.38333 | 10.0 | Stadt[^1] | Namensbestandteil des modernen Servers neu-ulm.py[^13] | 4, 10 |
 | Frankfurt am Main | DE | 50.11056 | 8.68222 | Stadt[^1] | Vermittlungsstelle[^14] | 4 |
 | Hamburg | DE | 53.55 | 10.0 | Stadt[^1] | Haspa-Hack, CCC, Vermittlungsstelle[^15][^14] | 4, 6 |
-| Hamburger Sparkasse (Haspa) | DE | 53.54897 | 9.99101 | Institution laut Wikipedia-Koordinate[^10] | Opfer des Hacks 1984; historische Zentrale am Adolphsplatz[^16] | 6 |
+| Hamburger Sparkasse (Haspa) | DE | 53.54897 | 9.99101 | Institution laut Koordinate der Quelle[^10] | Opfer des Hacks 1984; historische Zentrale am Adolphsplatz[^16] | 6 |
 | München | DE | 48.1375 | 11.575 | Stadt[^1] | Vermittlungsstelle[^14] | 4 |
 | Stuttgart | DE | 48.7775 | 9.18 | Stadt[^1] | Vermittlungsstelle[^14] | 4 |
 | Köln | DE | 50.93639 | 6.95278 | Stadt[^1] | Dafta 1984 (8. Datenschutz-Fachtagung)[^17] | 6 |
@@ -31,7 +31,7 @@ Alle Orte der Geschichte, mit WGS84-Koordinaten (Dezimalgrad, Breite/Länge) fü
 
 ## Nicht belegte Orte
 
-Folgende Orte wurden bewusst nicht aufgenommen, weil die gelesenen Quellen sie nicht stützen: Versailles (als Schloss des G7-Gipfels 1982 in der chronologischen Übersicht nur erwähnt, ohne Koordinate),[^23] der Ort der Unterzeichnung des Staatsvertrags 1983 (Bonn nur in Wikipedia, nicht belegt),[^14] die Anschrift des CCC 1984 und die Ulmer Gebäudeadresse der Leitzentrale.[^12]
+Folgende Orte wurden bewusst nicht aufgenommen, weil die gelesenen Quellen sie nicht stützen: Versailles (als Schloss des G7-Gipfels 1982 in der chronologischen Übersicht nur erwähnt, ohne Koordinate),[^23] der Ort der Unterzeichnung des Staatsvertrags 1983 (Bonn nur in einer Darstellung, nicht belegt),[^14] die Anschrift des CCC 1984 und die Ulmer Gebäudeadresse der Leitzentrale.[^12]
 
 ## Quellen
 

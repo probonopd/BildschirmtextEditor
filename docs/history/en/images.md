@@ -16,7 +16,7 @@ With CC BY 3.0 and CC BY-SA (2.0, 2.5, 3.0, 4.0), the author must be credited, t
 | File:MUPID front.jpg[^1] | MUPID from the front | seebart (Deskthority) | Public domain (as stated on Commons) | Verify the public domain claim before use |
 | File:MUPID PCB.jpg[^1] | MUPID circuit board | seebart (Deskthority) | Public domain (as stated on Commons) | as above; more files in Category:MUPID |
 | File:Mupid.jpg[^1] | MUPID (2009 photo, "Mupid 1983") | Reinraum (own work) | Public domain (as stated on Commons) | Chapter 8 |
-| File:Prestel-Terminal.jpg[^1] | Tandata TD1400 Prestel terminal (Nottingham Building Society) | Wiffy (en.wikipedia) | CC BY-SA 3.0 | Chapter 1 |
+| File:Prestel-Terminal.jpg[^1] | Tandata TD1400 Prestel terminal (Nottingham Building Society) | Wiffy | CC BY-SA 3.0 | Chapter 1 |
 | File:Viewdata Graphics 1.jpg[^1] | Viewdata page from 1978 from the BPO trial service | Bernard Marti | CC BY-SA 2.5 | good for comparing Prestel/Btx, Chapter 1 |
 | File:Minitel1980.jpg[^1] | Minitel | Jef Poskanzer (Flickr) | CC BY-SA 4.0 | Chapter 8 |
 | File:Minitel vers 1980 (CNAM-IMG 0572).jpg[^1] | Minitel around 1980 (CNAM) | Rama | CC BY-SA 3.0 fr | Note the license variant "3.0 fr" |
@@ -29,7 +29,7 @@ With CC BY 3.0 and CC BY-SA (2.0, 2.5, 3.0, 4.0), the author must be credited, t
 | File:Adastral Park, Martlesham Heath - geograph.org.uk - 6497502.jpg[^1] | Adastral Park (Martlesham Heath), 2018 | Helen Steed (Geograph) | CC BY-SA 2.0 | Chapter 1 |
 | File:The Post Office Research Station, Dollis Hill 13.jpg[^1] | Post Office Research Station, Dollis Hill (2023) | Spudgun67 | CC BY-SA 4.0 | Chapter 1; more numbers 01 to 14 |
 | File:Berlin Funkturm Messe Juni 2022.jpg[^1] | Radio tower at the Berlin exhibition grounds | Kasa Fue | CC BY-SA 4.0 | Berlin; link to the IFA not documented in the sources read |
-| File:Hamburg Adolphsplatz Mönkedamm Hamburger Sparkasse.jpg[^1] | Former Haspa headquarters at Adolphsplatz | User Staro1 (de.wikipedia) | CC BY-SA 3.0 | Chapter 6 |
+| File:Hamburg Adolphsplatz Mönkedamm Hamburger Sparkasse.jpg[^1] | Former Haspa headquarters at Adolphsplatz | User Staro1 | CC BY-SA 3.0 | Chapter 6 |
 | File:Berlin - Messe Berlin4.jpg[^1] | Main entrance of Messe Berlin | Taxiarchos228 | FAL (Free Art License) | different license than CC; check the obligations of the FAL |
 
 ## Graphics and pages

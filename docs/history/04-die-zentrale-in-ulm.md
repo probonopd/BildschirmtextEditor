@@ -4,13 +4,13 @@
 
 ## IBM baut das Netz
 
-Für den bundesweiten Dienst brauchte die Post mehr als die englischen Versuchsrechner. 1981 erhielt der US-Konzern IBM den Zuschlag für die Netzentwicklung, und die Bundespost beschloss, Btx im Herbst 1983 bundesweit einzuführen.[^1] Das Konzept des deutschen Netzes stammt nach einem zeitgenössischen Ratgeber von IBM und beruht auf einer "Rechner- und Datenbankhierarchie".[^2] Die englische Wikipedia ergänzt, die deutsche Spezifikation sei von einer kleinen britischen Firma, Systems Designers Ltd, im Auftrag von IBM Deutschland nach den Prestel-Vorgaben entwickelt worden.[^3]
+Für den bundesweiten Dienst brauchte die Post mehr als die englischen Versuchsrechner. 1981 erhielt der US-Konzern IBM den Zuschlag für die Netzentwicklung, und die Bundespost beschloss, Btx im Herbst 1983 bundesweit einzuführen.[^1] Das Konzept des deutschen Netzes stammt nach einem zeitgenössischen Ratgeber von IBM und beruht auf einer "Rechner- und Datenbankhierarchie".[^2] Eine Darstellung ergänzt, die deutsche Spezifikation sei von einer kleinen britischen Firma, Systems Designers Ltd, im Auftrag von IBM Deutschland nach den Prestel-Vorgaben entwickelt worden.[^3]
 
 ## Ulm an der Donau
 
 Im Zentrum dieser Hierarchie stand die Btx-Leitzentrale in Ulm an der Donau. Sie brauchte, so Klaus Peter Ziegler 1984, einen Raum, in dem man bequem eine Turnhalle einrichten könnte; sie war das Kontrollzentrum des Dienstes und führte alle Btx-Seiten in einer zentralen Original-Datenbank, damit keine Seite verloren gehen konnte.[^4] Das "Große Buch zu Btx" von 1987 beschreibt es ähnlich: Die Leitzentrale in Ulm verwaltet den Datenbestand sämtlicher von den Anbietern eingegebenen Seiten; um sie herum sind an rund 50 Orten der Bundesrepublik örtliche Vermittlungsstellen aufgebaut, über die die Teilnehmer einer Region über das gewöhnliche Telefonnetz auf den Datenbestand zugreifen.[^5]
 
-Warum ausgerechnet Ulm zum Standort wurde, sagen die gelesenen Quellen nicht; das bleibt offen. Die deutsche Wikipedia nennt für 1983 die Leitzentrale in Ulm und Vermittlungsstellen in Düsseldorf, Hamburg, Frankfurt am Main, München und Stuttgart; geplant gewesen seien 150 Vermittlungsstellen.[^6] Ziegler nennt als Standorte regionaler Vermittlungsstellen "z. B." Frankfurt, Hamburg, Stuttgart und München.[^7]
+Warum ausgerechnet Ulm zum Standort wurde, sagen die gelesenen Quellen nicht; das bleibt offen. Eine Quelle nennt für 1983 die Leitzentrale in Ulm und Vermittlungsstellen in Düsseldorf, Hamburg, Frankfurt am Main, München und Stuttgart; geplant gewesen seien 150 Vermittlungsstellen.[^6] Ziegler nennt als Standorte regionaler Vermittlungsstellen "z. B." Frankfurt, Hamburg, Stuttgart und München.[^7]
 
 ## Zwei Welten in einer Software
 
@@ -37,7 +37,7 @@ Das moderne Open-Source-Projekt "bildschirmtext" nennt seinen Server `neu-ulm.py
 | Ulm/Donau | Btx-Leitzentrale mit Original-Datenbank[^4] | 4 |
 | Düsseldorf, Hamburg, Frankfurt, München, Stuttgart | Vermittlungsstellen 1983[^6] | 4 |
 | IBM Deutschland | Entwicklung des Netzes, Zuschlag 1981[^1] | 4 |
-| Systems Designers Ltd | Brit. Firma, Spezifikation im Auftrag von IBM Deutschland (laut Wikipedia)[^3] | 4 |
+| Systems Designers Ltd | Brit. Firma, Spezifikation im Auftrag von IBM Deutschland (nach einer Darstellung)[^3] | 4 |
 | Klaus Peter Ziegler | Autor des Ravensburger Btx-Taschenbuchs 1984[^15] | 4 |
 
 ## Quellen
