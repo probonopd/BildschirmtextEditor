@@ -17,6 +17,8 @@ The core of the story in one paragraph: The Briton Sam Fedida invented Viewdata 
 9. [Decline and T-Online](09-decline-and-t-online.md): forecasts, Datex-J, shutdown
 10. [The Revival](10-revival.md): XCept from Erlangen, GitHub project, 36C3, FOSDEM 2025
 
+Supplement: [Btx on the ICE and Inhouse Btx](inhouse-btx-ice.md): passenger information in the InterCityExperimental and ICE 1, cached Btx pages on the train, private Btx systems of companies
+
 Index and materials: [People](people.md), [Places with coordinates](places.md), [Timeline](timeline.md), [Image candidates](images.md).
 
 ## How to Read
