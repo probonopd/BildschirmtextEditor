@@ -17,6 +17,7 @@ import { viewState } from './model.js';
 import { computeHighlight } from './highlight.js';
 import { intentText, intentFinder } from './intent.js';
 import { BYTES_PER_LINE, parseHexInput, splitLines, hexText, tokenRange } from './editor/byteedit.js';
+import { ARRIVED_EVENT } from './stepper.js';
 
 /** @typedef {import('./model.js').AppState} AppState */
 /** @typedef {ReturnType<typeof import('./store.js').createStore<AppState>>} Store */
@@ -226,6 +227,22 @@ export function createByteView(root, store, actions) {
     return tok.kind === 'char' && tok.byte >= 0x20 && tok.byte < 0x7f;
   }
 
+  /**
+   * While playing, keep the arriving bytes in view, in step with the screen. Only the list
+   * scrolls: scrollIntoView would also scroll the window and move the page out of sight.
+   *
+   * @param {HTMLElement} row
+   */
+  function followRow(row) {
+    const box = root.getBoundingClientRect();
+    const r = row.getBoundingClientRect();
+    if (r.bottom > box.bottom) {
+      root.scrollTop += r.bottom - box.bottom;
+    } else if (r.top < box.top) {
+      root.scrollTop -= box.top - r.top;
+    }
+  }
+
   /** @param {AppState} app */
   function updateFuture(app) {
     const doc = app.doc;
@@ -254,6 +271,10 @@ export function createByteView(root, store, actions) {
     if (app.step > 0) {
       tokenEls.get(app.step - 1)?.classList.add('current');
       rowEls.get(app.step - 1)?.classList.add('current');
+      const row = rowEls.get(app.step - 1);
+      if (app.playing && row) {
+        followRow(row);
+      }
     }
     renderedStep = app.step;
   }
@@ -507,6 +528,37 @@ export function createByteView(root, store, actions) {
         /** @type {HTMLElement} */ (next).focus();
       }
     }
+  });
+
+  /** The row whose bytes are arriving while playing in real time. */
+  /** @type {HTMLElement | null} */
+  let receiving = null;
+  function stopReceiving() {
+    if (receiving) {
+      receiving.classList.remove('receiving');
+      receiving.querySelectorAll('.hx-b.arrived').forEach((b) => b.classList.remove('arrived'));
+      receiving = null;
+    }
+  }
+  document.addEventListener(ARRIVED_EVENT, (e) => {
+    const arrived = /** @type {CustomEvent<number | null>} */ (e).detail;
+    const app = store.get();
+    const row = arrived === null || !app.doc ? null : rowEls.get(app.step) ?? null;
+    const range = row ? ranges.get(row) : undefined;
+    if (!row || !range || arrived === null) {
+      stopReceiving();
+      return;
+    }
+    if (row !== receiving) {
+      stopReceiving();
+      receiving = row;
+      row.classList.add('receiving');
+    }
+    const have = arrived - range.offset;
+    row.querySelectorAll('.hx-b').forEach((b) => {
+      b.classList.toggle('arrived', Number(/** @type {HTMLElement} */ (b).dataset.i) < have);
+    });
+    followRow(row);
   });
 
   store.subscribe((app, prev) => {

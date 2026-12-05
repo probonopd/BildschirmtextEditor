@@ -28,6 +28,8 @@ export default {
   // Stepper
   'viewer.stepper.executed': 'Tokens executed',
   'viewer.stepper.speed': 'Playback speed',
+  'viewer.stepper.realtime': '1200 bit/s',
+  'viewer.stepper.realtime.title': 'Play as fast as the bytes arrived over a 1200 bit/s line, 120 bytes per second',
   'viewer.stepper.slow': 'Slow',
   'viewer.stepper.normal': 'Normal',
   'viewer.stepper.fast': 'Fast',

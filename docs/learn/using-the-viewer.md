@@ -51,7 +51,7 @@ The hovered or selected cell: enlarged glyph, character set and code, all attrib
 
 ### Stepper and decoder state
 
-The slider and the buttons execute the stream token by token: first, previous, play or pause, next, last. Dimmed rows in the byte list have not run yet; the highlighted row is the token that ran last. Keys when no field has focus: Left and Right step by one token (Shift: ten), Home and End jump, Space plays.
+The slider and the buttons execute the stream token by token: first, previous, play or pause, next, last. Dimmed rows in the byte list have not run yet; the highlighted row is the token that ran last. Play runs at **1200 bit/s** by default, as fast as the bytes came over the line (120 per second): the byte list follows along, the bytes of the unit on the line light up one by one, so a long unit such as a DRCS definition visibly takes its time, and the unit takes effect on the screen when its last byte is in. Slow, Normal and Fast step one token at a fixed pace instead. Keys when no field has focus: Left and Right step by one token (Shift: ten), Home and End jump, Space plays.
 
 The decoder state panel shows what the decoder remembers at this step:
 
