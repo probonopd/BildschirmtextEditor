@@ -542,6 +542,15 @@ details > summary { cursor: pointer; font-size: 13px; margin: 8px 0 4px; }
 .linkmap-dialog[open] { display: flex; }
 .lm-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
 .lm-head h2 { margin: 0; font-size: 16px; text-transform: none; letter-spacing: 0; color: var(--text); }
+.lm-folded { flex: 1 1 100%; order: 3; }
+.lm-searchwrap { position: relative; }
+.lm-search { width: 190px; padding: 3px 8px; font-size: 13px; }
+.lm-results { position: absolute; z-index: 5; top: 100%; left: 0; width: 360px; max-height: 320px; overflow: auto; margin: 2px 0 0; padding: 4px; list-style: none; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25); }
+.lm-results[hidden] { display: none; }
+.lm-results li { padding: 0; }
+.lm-results li.none { padding: 4px 8px; color: var(--muted); }
+.lm-results .link { text-decoration: none; color: var(--text); display: flex; gap: 8px; width: 100%; text-align: left; padding: 3px 6px; }
+.lm-results .rid { font: 600 12px var(--mono); flex: none; }
 .lm-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-left: auto; }
 .lm-zoom { min-width: 48px; text-align: center; font: 12px var(--mono); color: var(--muted); }
 .lm-check { display: flex; align-items: center; gap: 4px; font-size: 13px; }
@@ -554,6 +563,7 @@ details > summary { cursor: pointer; font-size: 13px; margin: 8px 0 4px; }
 .lm-legend { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-direction: column; gap: 4px; }
 .lm-legend li { padding-left: 10px; border-left: 4px solid var(--muted); }
 .lm-legend .lg-start { border-color: var(--accent); }
+.lm-legend .lg-chain { border-color: var(--accent-2); }
 .lm-legend .lg-bad { border-color: var(--error); }
 .lm-legend .lg-lost { border-color: var(--note-border); border-left-style: dashed; }
 .lm { width: 100%; height: 100%; display: block; }
@@ -561,6 +571,15 @@ details > summary { cursor: pointer; font-size: 13px; margin: 8px 0 4px; }
 .lm .box { fill: var(--panel); stroke: var(--swatch-border); stroke-width: 1.5; }
 .lm .thumb-bg { fill: #000; }
 .lm .node { cursor: pointer; outline: none; }
+.lm .box.behind { fill: var(--panel-2); }
+.lm .pill { cursor: pointer; }
+.lm .pill rect { fill: var(--panel); stroke: var(--muted); stroke-width: 1.5; }
+.lm .pill text { font: 700 13px var(--ui); fill: var(--text); }
+.lm .pill.chain rect { fill: var(--sel-bg-weak); stroke: var(--accent-2); }
+.lm .pill.kids rect { fill: var(--accent-2); stroke: var(--accent-2); }
+.lm .pill.kids text { fill: #fff; }
+.lm .pill:hover rect { stroke-width: 2.5; }
+.lm .node.found .box { stroke: var(--accent); stroke-width: 5; }
 .lm .node.start .box { stroke: var(--accent); stroke-width: 3; }
 .lm .node.current .box { fill: var(--sel-bg); stroke: var(--accent-2); stroke-width: 3; }
 .lm .node.unreachable .box { stroke: var(--note-border); stroke-dasharray: 7 4; }
@@ -583,6 +602,11 @@ details > summary { cursor: pointer; font-size: 13px; margin: 8px 0 4px; }
 .lm .edge.broken path { stroke: var(--error); stroke-dasharray: 6 4; }
 .lm .edge.back { display: none; }
 .lm.show-back .edge.back, .lm .edge.back.hl { display: inline; }
+/* In a big offering the links that are not the menu tree are the clutter: only on request or under the pointer. */
+.lm.many .edge.cross { display: none; }
+.lm.many.show-back .edge.cross, .lm.many .edge.cross.hl { display: inline; }
+.lm .edge.cross path { stroke-opacity: 0.5; }
+.lm .edge.tree path, .lm .edge.chain path { stroke-linejoin: round; }
 .lm .edge.back path { stroke-opacity: 0.55; }
 .lm .lm-key-bg { fill: var(--panel); stroke: var(--muted); stroke-width: 1; }
 .lm .lm-key { font: 600 12px var(--mono); }
@@ -602,7 +626,7 @@ details > summary { cursor: pointer; font-size: 13px; margin: 8px 0 4px; }
 .lm .lm-band-line { stroke: var(--note-border); stroke-dasharray: 8 6; }
 /* Zoomed far out the pictures and titles are specks: keep only the page number, at a size
    that stays readable (--inv is 1 / zoom). */
-.lm.compact .thumb, .lm.compact .thumb-bg, .lm.compact .ttl, .lm.compact .tag, .lm.compact .lm-key, .lm.compact .lm-key-bg, .lm.compact .ghost { display: none; }
+.lm.compact .pill text, .lm.compact .thumb, .lm.compact .thumb-bg, .lm.compact .ttl, .lm.compact .tag, .lm.compact .lm-key, .lm.compact .lm-key-bg, .lm.compact .ghost { display: none; }
 .lm.compact .nid { font-size: min(calc(11px * var(--inv, 1)), 26px); text-anchor: middle; transform: translate(65px, -28px); }
 .lm.compact .node .box { stroke-width: 3; }
 @media (max-width: 800px) {
