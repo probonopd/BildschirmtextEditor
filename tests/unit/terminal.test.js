@@ -89,6 +89,13 @@ test('a G2 diacritic combines with the next letter in one cell (4.3)', () => {
   assert.equal(s.cells[0][1].glyph.code, 0x62);
 });
 
+test('G2 4/0, the diaeresis with acute accent, is a diacritic too (3.4.2, as XCept)', () => {
+  const s = run('19 40 61 41');
+  assert.equal(s.cells[0][0].glyph.code, 0x61);
+  assert.equal(s.cells[0][0].glyph.diacritic, 0x40);
+  assert.equal(s.cells[0][1].glyph.code, 0x41);
+});
+
 test('SS2 shows one character from G2 (2.5)', () => {
   const s = run('19 23 41');
   assert.equal(s.cells[0][0].glyph.set, 'supplementary');

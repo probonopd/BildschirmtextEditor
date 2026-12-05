@@ -325,9 +325,10 @@ function receiveGraphic(ctx, byte) {
     }
   }
 
-  // A diacritical mark from G2 column 4 does not take a cell: it combines with the next
-  // character (reference 4.3).
-  if (glyph.set === 'supplementary' && code >= 0x41 && code <= 0x4f) {
+  // A diacritical mark from G2 column 4 (4/0 to 4/15, ETS 300 072 3.4.2) does not take a
+  // cell: it combines with the next character (reference 4.3). XCept treats 4/0, the
+  // diaeresis with acute accent, the same way.
+  if (glyph.set === 'supplementary' && code >= 0x40 && code <= 0x4f) {
     s.pendingDiacritic = code;
     return;
   }

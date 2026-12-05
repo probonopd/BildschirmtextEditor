@@ -57,6 +57,8 @@ G2_CODE.set('\u03bc', 0x35);
 
 /** Combining mark (Unicode) to the G2 diacritic code, and the isolated (spacing) form. */
 const MARKS = [
+  // Diaeresis with acute accent, meant for Greek letters (ETS 300 072 Table 9, note 3).
+  { combining: '\u0344', code: 0x40, spacing: '\u0385' },
   { combining: '\u0300', code: 0x41, spacing: '`' },
   { combining: '\u0301', code: 0x42, spacing: '\u00b4' },
   { combining: '\u0302', code: 0x43, spacing: '^' },

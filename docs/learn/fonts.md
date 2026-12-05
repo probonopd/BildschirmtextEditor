@@ -12,7 +12,7 @@ Pixels are on or off per glyph; color is applied per cell from the attributes.
 |---|---|---|
 | `primary` | G0 | ASCII-like letters, digits, punctuation |
 | `mosaic2` | G1 | Block mosaics (2x3 "sextants") |
-| `supplementary` | G2 | Special characters, accents and the non-spacing diacritics at 0x41-0x4F |
+| `supplementary` | G2 | Special characters, accents and the non-spacing diacritics at 0x40-0x4F |
 | `mosaic3` | G3 | Smooth mosaics and line drawing |
 
 Each set has 96 glyphs for codes 0x20-0x7F. Surprise: XCept stores the G1 mosaics as bitmaps

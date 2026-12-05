@@ -39,7 +39,7 @@
  * Layout: each set has 96 glyphs (code 0x20-0x7F, index = code - 0x20). A glyph is
  * 10 rows, top to bottom; a row is a 12-bit integer, bit 11 = leftmost pixel.
  * Sets: primary = G0, mosaic2 = G1 (stored in XCept, not generated),
- * supplementary = G2 (0x41-0x4F are non-spacing diacritics), mosaic3 = G3.
+ * supplementary = G2 (0x40-0x4F are non-spacing diacritics), mosaic3 = G3.
  */
 
 /** @typedef {number[][]} GlyphSet 96 glyphs of 10 row bitmasks each */
