@@ -22,6 +22,8 @@ import { render, WIDTH } from '../../core/render.js';
 import { createDocument } from '../../core/document.js';
 import { exampleParts, groupParts, placeParts } from '../../tools/docs-to-btx/pictures.mjs';
 import { EXAMPLES, germanExamples } from '../../docs/images/format/examples.mjs';
+import { LAYOUT } from '../../core/templates.js';
+import { glyphsToText } from '../../core/text.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -310,8 +312,16 @@ test('btx-docs pictures: a native page shows the example cell for cell', () => {
     const parts = exampleParts(example);
     const page = render(project.pages[g.page].doc);
     if (!g.regions) {
-      // a whole page: identical to the example
-      assert.deepEqual(Array.from(page), Array.from(render(parts[0].doc)), g.page);
+      // A whole page: identical to the example, except for the navigation hints the page
+      // adds in its hint row. Compare by index: a deepEqual of two whole pictures builds a
+      // diff of half a million numbers when it fails.
+      const want = render(parts[0].doc);
+      const hintTop = (LAYOUT.hintRow - 1) * 10 * WIDTH * 4;
+      const hintBottom = LAYOUT.hintRow * 10 * WIDTH * 4;
+      const at = page.findIndex((v, i) => (i < hintTop || i >= hintBottom) && v !== want[i]);
+      assert.equal(at, -1, `${g.page} differs from its example at pixel ${Math.floor(at / 4) % WIDTH},${Math.floor(at / 4 / WIDTH)}`);
+      const hints = glyphsToText(project.pages[g.page].doc.cells[LAYOUT.hintRow - 1].map((c) => c.glyph));
+      assert.match(hints, /\*#/, `${g.page} says how to go back`);
       continue;
     }
     for (const region of g.regions) {

@@ -117,14 +117,29 @@ export function createPageView(root, store) {
     }
   }
 
+  /** Show the way out of full screen again and let it fade. */
+  function showHint() {
+    hint.style.animation = 'none';
+    void hint.offsetWidth;
+    hint.style.animation = '';
+  }
+  let hintShown = 0;
+  // Moving the mouse brings the hint back, so nobody is left in full screen without knowing
+  // how to leave it; at most every few seconds, or it would never fade.
+  stage.addEventListener('pointermove', () => {
+    const now = performance.now();
+    if (document.fullscreenElement === stage && now - hintShown > 4000) {
+      hintShown = now;
+      showHint();
+    }
+  });
+
   document.addEventListener('fullscreenchange', () => {
     const on = document.fullscreenElement === stage;
     if (on) {
       stage.append(hint);
-      // Restart the fade-out each time the page goes fullscreen.
-      hint.style.animation = 'none';
-      void hint.offsetWidth;
-      hint.style.animation = '';
+      hintShown = performance.now();
+      showHint();
       stage.focus();
     } else {
       hint.remove();

@@ -14,10 +14,26 @@
  */
 
 import { resolveTarget, nextSubPage } from '../core/project.js';
-import { textToGlyphs } from '../core/text.js';
+import { textToGlyphs, glyphsToText } from '../core/text.js';
 import { applyOp } from '../core/edit.js';
 import { cloneDocument } from '../core/document.js';
 import { spaceGlyph, defaultAttributes } from '../core/terminal.js';
+
+/**
+ * Shown in the input row while nothing is typed, on pages that do not say themselves how to
+ * go on: many recorded pages of the corpus (and sample pages) have no such line, and a reader
+ * must never be left without a way back. The keys are the system's own, as in the books.
+ */
+const IDLE_HINT = '*# zurück  *0# Übersicht';
+
+/**
+ * @param {PageDocument} doc
+ * @returns {string} the hint, or '' when the page's own last rows already name a key
+ */
+function idleHint(doc) {
+  const own = [doc.rows - 2, doc.rows - 3].some((r) => r >= 0 && glyphsToText(doc.cells[r].map((c) => c.glyph)).includes('#'));
+  return own ? '' : IDLE_HINT;
+}
 
 /** @typedef {import('../core/types').Project} Project */
 /** @typedef {import('../core/types').PageDocument} PageDocument */
@@ -170,7 +186,7 @@ export function browseFrame(b) {
   // The price, right-aligned in the system's header row, written as in recorded sessions of
   // the time ("0,00 DM"); pages themselves do not repeat it.
   put(0, doc.cols - 8, '0,00 DM', 7);
-  put(last, 1, b.message || (b.input === '' ? '' : b.input), b.message ? 1 : 7);
+  put(last, 1, b.message || (b.input === '' ? idleHint(page.doc) : b.input), b.message ? 1 : 7);
   put(last, doc.cols - b.id.length - 1, b.id, 6);
   ops.push({ type: 'cells', changes });
   for (const op of ops) {

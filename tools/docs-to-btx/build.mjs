@@ -25,6 +25,7 @@ import { createProject, validateProject } from '../../core/project.js';
 import { Sheet, LAYOUT } from '../../core/templates.js';
 import { cloneDocument } from '../../core/document.js';
 import { applyOp } from '../../core/edit.js';
+import { TRANSPARENT } from '../../core/terminal.js';
 import { encode } from '../../core/encoder.js';
 import { importImage } from '../../core/imageimport.js';
 import { decode } from '../../core/decode.js';
@@ -588,7 +589,7 @@ function graphicPage(config, texts, baseDir, title, counter, graphic, links, id,
   const pictureRows = opts.rows ?? PICTURE_ROWS;
   const captionLines = opts.captionLines ?? CAPTION_LINES;
   if (graphic.native?.page) {
-    return wholePage(graphic.native, links, id, report, graphic.src);
+    return wholePage(texts, graphic.native, links, id, report, graphic.src);
   }
   const sheet = frame(texts, title, opts.label ?? texts.graphic, counter, navHints(texts, '#' in links));
   for (const l of opts.lines ?? []) {
@@ -701,8 +702,11 @@ function bestImport(doc, image, rect, modes, dither) {
 }
 
 /**
- * The page of an example that needs the whole screen (a sample page): it is the page.
+ * The page of an example that needs the whole screen (a sample page): it is the page, with
+ * the navigation hints in the hint row as on every other page, so that the reader always
+ * sees how to go on or back.
  *
+ * @param {import('./style.mjs').Texts} texts
  * @param {import('./layout.mjs').NativePicture} native
  * @param {Record<string, string>} links
  * @param {string} id
@@ -710,9 +714,22 @@ function bestImport(doc, image, rect, modes, dither) {
  * @param {string} src
  * @returns {PageDocument}
  */
-function wholePage(native, links, id, report, src) {
+function wholePage(texts, native, links, id, report, src) {
   const part = exampleParts(native.example)[native.group[0]];
   const doc = documentFromState(/** @type {any} */ (part.doc), { links });
+  // Sheet rows and columns count from 1, the document's from 0.
+  const hintRow = LAYOUT.hintRow - 1;
+  if (doc.cells[hintRow].some((c) => c.glyph.set !== 'primary' || c.glyph.code !== 0x20) || doc.rowBg[hintRow] != null) {
+    throw new Error(`${id}: the example ${src} uses row ${LAYOUT.hintRow}, where the navigation hints belong.`);
+  }
+  const hints = navHints(texts, '#' in links);
+  const left = textToGlyphs(hints.left);
+  const right = textToGlyphs(hints.right);
+  const put = (/** @type {number} */ col, /** @type {import('../../core/types').Glyph[]} */ glyphs, /** @type {number} */ fg) => {
+    applyOp(doc, { type: 'cells', changes: glyphs.map((glyph, i) => ({ row: hintRow, col: col - 1 + i, glyph, attr: { fg, bg: TRANSPARENT } })) });
+  };
+  put(LEFT, left, COLORS.hint);
+  put(RIGHT - right.length + 1, right, COLORS.text);
   report.graphics.push({ page: id, src, mode: 'native', bytes: encode(doc).bytes.length, error: 0 });
   return doc;
 }

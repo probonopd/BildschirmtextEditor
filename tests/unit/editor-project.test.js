@@ -79,6 +79,15 @@ test('the frame draws publisher and page number in the system rows only', () => 
   assert.equal(doc.cells[0][1].attr.fg, 7);
 });
 
+test('a page that does not say how to go on gets the way back in the input row', () => {
+  const b = createBrowser(sample());
+  const row = (/** @type {number} */ r) => glyphsToText(browseFrame(b).cells[r].map((c) => c.glyph));
+  assert.match(row(23), /\*# zurück {2}\*0# Übersicht/);
+  // Once something is typed, the input row shows the input instead.
+  type(b, '*7');
+  assert.doesNotMatch(row(23), /zurück/);
+});
+
 test('link map puts pages by distance and unreachable pages last', () => {
   const p = sample();
   const g = layoutGraph(linkGraph(p), p.start);
