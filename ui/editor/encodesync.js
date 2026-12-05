@@ -65,7 +65,14 @@ export function createEncodeSync(app, session, catalog) {
   }
 
   function schedule() {
-    if (app.get().mode !== 'edit') {
+    const now = app.get();
+    if (now.mode === 'view' && now.project && now.currentPage) {
+      // A click in View mode opened another page of the project: show it at once, with its
+      // bytes and its clickable spots.
+      flush();
+      return;
+    }
+    if (now.mode !== 'edit') {
       return;
     }
     if (timer) {

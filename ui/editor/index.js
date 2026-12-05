@@ -280,6 +280,14 @@ export function createEditor({ app, catalog, pageView, say, corpus, openOverview
     app.set({ mode });
     if (mode === 'edit') {
       enterEdit();
+    } else if (mode === 'view' && projects.project) {
+      // View shows the project page as bytes, with its clickable spots; Browse drew its own
+      // frame and left neither.
+      const current = app.get().currentPage;
+      if (current) {
+        projects.select(current);
+      }
+      sync.flush();
     } else if (mode === 'bytes') {
       stream.enter();
     } else if (mode === 'browse') {
