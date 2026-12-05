@@ -27,24 +27,42 @@ function baseName(name) {
 }
 
 /**
- * Saves the page at 4:3 (960 x 720): the dots of the real display were not square, so the
- * native 480 x 240 bitmap would look squashed.
+ * The page at 4:3 (960 x 720): the dots of the real display were not square, so the native
+ * 480 x 240 bitmap would look squashed.
  *
  * @param {HTMLCanvasElement} source
- * @param {string} name
+ * @returns {Promise<Blob>}
  */
-export function exportPng(source, name) {
+function pagePng(source) {
   const out = document.createElement('canvas');
   out.width = 960;
   out.height = 720;
   const g = /** @type {CanvasRenderingContext2D} */ (out.getContext('2d'));
   g.imageSmoothingEnabled = false;
   g.drawImage(source, 0, 0, 960, 720);
-  out.toBlob((blob) => {
-    if (blob) {
-      download(blob, `${baseName(name)}.png`);
-    }
-  }, 'image/png');
+  return new Promise((resolve, reject) => {
+    out.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('PNG encoding failed'))), 'image/png'); // i18n-ok internal, callers show their own message
+  });
+}
+
+/**
+ * @param {HTMLCanvasElement} source
+ * @param {string} name
+ */
+export async function exportPng(source, name) {
+  download(await pagePng(source), `${baseName(name)}.png`);
+}
+
+/**
+ * Puts the page picture on the clipboard, to paste it into a document or chat.
+ *
+ * @param {HTMLCanvasElement} source
+ * @returns {Promise<void>}
+ */
+export async function copyPng(source) {
+  // ClipboardItem takes the promise itself, so Safari keeps the user gesture while the PNG
+  // is encoded.
+  await navigator.clipboard.write([new ClipboardItem({ 'image/png': pagePng(source) })]);
 }
 
 /**

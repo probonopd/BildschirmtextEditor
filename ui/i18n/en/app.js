@@ -149,6 +149,8 @@ export default {
   'app.context.paste': 'Paste',
   'app.context.selectAll': 'Select all',
   'app.context.explain': 'Explain cell',
+  'app.context.copyPng': 'Copy as PNG',
+  'app.context.copyPngFailed': 'The picture could not be copied to the clipboard.',
   'app.context.savePng': 'Save as PNG',
   'app.context.back': 'Back *#',
   'app.context.zoomReset': 'Reset zoom',

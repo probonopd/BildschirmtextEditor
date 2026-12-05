@@ -27,7 +27,7 @@ import { loadFiles, wireFileInputs } from './files.js';
 import { SAMPLES, fetchSamplePage, isValidSamplePath, sampleLabel, corpusBase } from './samples.js';
 import { createCorpusSource, corpusPage } from './corpus-source.js';
 import { interpretKeys } from './corpus-nav.js';
-import { exportPng, exportCept, exportPageJson } from './export.js';
+import { exportPng, exportCept, exportPageJson, copyPng } from './export.js';
 import { createEditor } from './editor/index.js';
 import { demoStream, DEMO_NAME } from './demo.js';
 import { welcomeDocument } from './welcome.js';
@@ -459,6 +459,9 @@ async function main() {
         { label: t('app.context.back'), run: () => document.dispatchEvent(new CustomEvent('btx-hotspot', { detail: { keys: ['*', '#'], mode: 'browse' } })) },
         { label: t('app.context.savePng'), run: exportPicture },
       ];
+    }
+    if (!document.fullscreenElement && app.doc) {
+      items.push({ label: t('app.context.copyPng'), run: () => copyPng(page.canvas).catch(() => say(t('app.context.copyPngFailed'), true)) });
     }
     items.push({ label: t('app.context.zoomReset'), hint: shortcutLabel('zoomReset', keyNames), disabled: page.getZoom() === 1, run: () => page.resetZoom() });
     contextMenu.open(e.clientX, e.clientY, items);

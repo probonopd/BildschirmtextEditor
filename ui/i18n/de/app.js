@@ -149,6 +149,8 @@ export default {
   'app.context.paste': 'Einfügen',
   'app.context.selectAll': 'Alles auswählen',
   'app.context.explain': 'Zelle erklären',
+  'app.context.copyPng': 'Als PNG kopieren',
+  'app.context.copyPngFailed': 'Das Bild konnte nicht in die Zwischenablage kopiert werden.',
   'app.context.savePng': 'Als PNG speichern',
   'app.context.back': 'Zurück *#',
   'app.context.zoomReset': 'Zoom zurücksetzen',
