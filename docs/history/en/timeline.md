@@ -108,7 +108,7 @@
 
 [^22]: Martin Milwich and Albert Ruff, "Bildschirmtext erfolgreich einsetzen. Einsatzmöglichkeiten in Klein- und Mittelbetrieben", Kiehl Verlag, Ludwigshafen 1986 (ISBN 3-470-56741-3; digitized: https://www.pagetable.com/docs/btx/books/Bildschirmtext%20erfolgreich%20einsetzen.pdf), p. 14.
 
-[^23]: Olaf Winkler, "Amiga & BTX. Bildschirmtext leichtgemacht", Markt&Technik Verlag, Haar bei München 1991 (ISBN 3-87791-182-X; digitized: https://www.pagetable.com/docs/btx/books/Amiga%20%26%20BTX.%20Bildschirmtext%20leichtgemacht.pdf), p. 12.
+[^23]: Winkler, Amiga & BTX (1991), p. 12.
 
 [^24]: Wikipedia (de), "Fernmeldetechnisches Zentralamt", https://de.wikipedia.org/wiki/Fernmeldetechnisches_Zentralamt (cited there, among others: Michael Reuter, "40 Jahre FTZ und PTZ in Darmstadt", 1989), retrieved 2026-12.
 

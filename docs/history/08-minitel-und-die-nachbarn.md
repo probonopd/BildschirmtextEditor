@@ -51,7 +51,7 @@ Auch das britische Beispiel diente als Maßstab. Ein deutscher Ratgeber von 1984
 
 [^3]: Olaf Winkler, "Amiga & BTX. Bildschirmtext leichtgemacht", Markt&Technik Verlag, Haar bei München 1991 (ISBN 3-87791-182-X; Digitalisat: https://www.pagetable.com/docs/btx/books/Amiga%20%26%20BTX.%20Bildschirmtext%20leichtgemacht.pdf), S. 10.
 
-[^4]: Olaf Winkler, "Amiga & BTX. Bildschirmtext leichtgemacht", Markt&Technik Verlag, Haar bei München 1991 (ISBN 3-87791-182-X; Digitalisat: https://www.pagetable.com/docs/btx/books/Amiga%20%26%20BTX.%20Bildschirmtext%20leichtgemacht.pdf), S. 12.
+[^4]: Ebd., S. 12.
 
 [^5]: Museum für Kommunikation Nürnberg (Museumsstiftung Post und Telekommunikation), "Bildschirmtext, ein Videotex-System: Ein Netzwerk vor dem Internet" (Google Arts & Culture, Kuratorin Elke Schimanski), https://artsandculture.google.com/story/mwVROPu6jgAeLA, abgerufen 2026-12.
 

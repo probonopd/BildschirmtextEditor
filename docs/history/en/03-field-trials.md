@@ -55,15 +55,15 @@ The trial did not end with a bang but gradually. According to a 1984 guidebook i
 
 [^6]: Klaus Peter Ziegler, "Bildschirmtext. Ihr Fernsehgerät wird zum Computer" (Ravensburger Freizeit-Taschenbücher 174), Otto Maier Verlag, Ravensburg 1984 (ISBN 3-473-43174-5; digitized copy: https://www.pagetable.com/docs/btx/books/Bildschirmtext.%20Ihr%20Fernsehgeraet%20wird%20zum%20Computer.pdf), p. 43.
 
-[^7]: Klaus Peter Ziegler, "Bildschirmtext. Ihr Fernsehgerät wird zum Computer" (Ravensburger Freizeit-Taschenbücher 174), Otto Maier Verlag, Ravensburg 1984 (ISBN 3-473-43174-5; digitized copy: https://www.pagetable.com/docs/btx/books/Bildschirmtext.%20Ihr%20Fernsehgeraet%20wird%20zum%20Computer.pdf), p. 43 f.
+[^7]: Ibid., p. 43 f.
 
-[^8]: Klaus Peter Ziegler, "Bildschirmtext. Ihr Fernsehgerät wird zum Computer" (Ravensburger Freizeit-Taschenbücher 174), Otto Maier Verlag, Ravensburg 1984 (ISBN 3-473-43174-5; digitized copy: https://www.pagetable.com/docs/btx/books/Bildschirmtext.%20Ihr%20Fernsehgeraet%20wird%20zum%20Computer.pdf), p. 44.
+[^8]: Ibid., p. 44.
 
-[^9]: Klaus Peter Ziegler, "Bildschirmtext. Ihr Fernsehgerät wird zum Computer" (Ravensburger Freizeit-Taschenbücher 174), Otto Maier Verlag, Ravensburg 1984 (ISBN 3-473-43174-5; digitized copy: https://www.pagetable.com/docs/btx/books/Bildschirmtext.%20Ihr%20Fernsehgeraet%20wird%20zum%20Computer.pdf), p. 46.
+[^9]: Ibid., p. 46.
 
-[^10]: Klaus Peter Ziegler, "Bildschirmtext. Ihr Fernsehgerät wird zum Computer" (Ravensburger Freizeit-Taschenbücher 174), Otto Maier Verlag, Ravensburg 1984 (ISBN 3-473-43174-5; digitized copy: https://www.pagetable.com/docs/btx/books/Bildschirmtext.%20Ihr%20Fernsehgeraet%20wird%20zum%20Computer.pdf), p. 22.
+[^10]: Ibid., p. 22.
 
-[^11]: Klaus Peter Ziegler, "Bildschirmtext. Ihr Fernsehgerät wird zum Computer" (Ravensburger Freizeit-Taschenbücher 174), Otto Maier Verlag, Ravensburg 1984 (ISBN 3-473-43174-5; digitized copy: https://www.pagetable.com/docs/btx/books/Bildschirmtext.%20Ihr%20Fernsehgeraet%20wird%20zum%20Computer.pdf), p. 22 f.
+[^11]: Ibid., p. 22 f.
 
 [^12]: "Quelques jalons concernant la naissance et le développement de la télématique et du Minitel en France jusqu'en 1985" (Chronologie télématique France), Universität Bordeaux Montaigne (resendem), https://resendem.u-bordeaux-montaigne.fr/IMG/pdf/Chronologie_telematique_France.pdf (downloaded as PDF and read with pdftotext), accessed 2026-12.
 

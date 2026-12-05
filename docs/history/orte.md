@@ -71,7 +71,7 @@ Alle Orte der Geschichte, mit WGS84-Koordinaten (Dezimalgrad, Breite/Länge) fü
 
 [^19]: "Loewe behält die Nase vorn", Computerwoche, 16.9.1983, https://www.computerwoche.de/article/2855250/loewe-behaelt-die-nase-vorn.html, abgerufen 2026-12.
 
-[^20]: Jürgen Baums, "Das große Buch zu Btx", DATA BECKER, Düsseldorf 1987 (ISBN 3-89011-056-8; Digitalisat: https://www.pagetable.com/docs/btx/books/Das%20grosse%20Buch%20zu%20BTX.pdf), S. 26.
+[^20]: Baums, Das große Buch zu Btx (1987), S. 26.
 
 [^21]: GitHub, bildschirmtext/btx_decoder (README), https://github.com/bildschirmtext/btx_decoder, abgerufen 2026-12.
 

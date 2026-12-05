@@ -48,29 +48,29 @@ The modern open-source project "bildschirmtext" calls its server `neu-ulm.py`; i
 
 [^3]: Wikipedia (en), "Bildschirmtext", https://en.wikipedia.org/wiki/Bildschirmtext (cited there among others: ETSI ETS 300 072 and Der Spiegel of 13.3.1983), accessed 2026-12.
 
-[^4]: Klaus Peter Ziegler, "Bildschirmtext. Ihr Fernsehgerät wird zum Computer" (Ravensburger Freizeit-Taschenbücher 174), Otto Maier Verlag, Ravensburg 1984 (ISBN 3-473-43174-5; digitized copy: https://www.pagetable.com/docs/btx/books/Bildschirmtext.%20Ihr%20Fernsehgeraet%20wird%20zum%20Computer.pdf), p. 24 f.
+[^4]: Ziegler, Bildschirmtext (1984), p. 24 f.
 
 [^5]: Jürgen Baums, "Das große Buch zu Btx", DATA BECKER, Düsseldorf 1987 (ISBN 3-89011-056-8; digitized copy: https://www.pagetable.com/docs/btx/books/Das%20grosse%20Buch%20zu%20BTX.pdf), p. 16.
 
 [^6]: Wikipedia (de), "Bildschirmtext", https://de.wikipedia.org/wiki/Bildschirmtext (cited there among others: Der Spiegel No. 32/1980), accessed 2026-12.
 
-[^7]: Klaus Peter Ziegler, "Bildschirmtext. Ihr Fernsehgerät wird zum Computer" (Ravensburger Freizeit-Taschenbücher 174), Otto Maier Verlag, Ravensburg 1984 (ISBN 3-473-43174-5; digitized copy: https://www.pagetable.com/docs/btx/books/Bildschirmtext.%20Ihr%20Fernsehgeraet%20wird%20zum%20Computer.pdf), p. 25.
+[^7]: Ziegler, Bildschirmtext (1984), p. 25.
 
-[^8]: Jürgen Baums, "Das große Buch zu Btx", DATA BECKER, Düsseldorf 1987 (ISBN 3-89011-056-8; digitized copy: https://www.pagetable.com/docs/btx/books/Das%20grosse%20Buch%20zu%20BTX.pdf), p. 16 f.
+[^8]: Baums, Das große Buch zu Btx (1987), p. 16 f.
 
 [^9]: Martin Milwich und Albert Ruff, "Bildschirmtext erfolgreich einsetzen. Einsatzmöglichkeiten in Klein- und Mittelbetrieben", Kiehl Verlag, Ludwigshafen 1986 (ISBN 3-470-56741-3; digitized copy: https://www.pagetable.com/docs/btx/books/Bildschirmtext%20erfolgreich%20einsetzen.pdf), p. 14.
 
 [^10]: Column on IBM and the Bundespost (title according to the URL: "btx aufschibm"), Computerwoche, 1.4.1983, https://www.computerwoche.de/article/2847561/btx-aufschibm.html, accessed 2026-12.
 
-[^11]: Klaus Peter Ziegler, "Bildschirmtext. Ihr Fernsehgerät wird zum Computer" (Ravensburger Freizeit-Taschenbücher 174), Otto Maier Verlag, Ravensburg 1984 (ISBN 3-473-43174-5; digitized copy: https://www.pagetable.com/docs/btx/books/Bildschirmtext.%20Ihr%20Fernsehgeraet%20wird%20zum%20Computer.pdf), p. 23.
+[^11]: Ziegler, Bildschirmtext (1984), p. 23.
 
-[^12]: Klaus Peter Ziegler, "Bildschirmtext. Ihr Fernsehgerät wird zum Computer" (Ravensburger Freizeit-Taschenbücher 174), Otto Maier Verlag, Ravensburg 1984 (ISBN 3-473-43174-5; digitized copy: https://www.pagetable.com/docs/btx/books/Bildschirmtext.%20Ihr%20Fernsehgeraet%20wird%20zum%20Computer.pdf), p. 23 f.
+[^12]: Ibid., p. 23 f.
 
 [^13]: "Loewe behält die Nase vorn", Computerwoche, 16.9.1983, https://www.computerwoche.de/article/2855250/loewe-behaelt-die-nase-vorn.html, accessed 2026-12.
 
 [^14]: GitHub, bildschirmtext/bildschirmtext (README; maintainer Michael Steil), https://github.com/bildschirmtext/bildschirmtext, accessed 2026-12.
 
-[^15]: Klaus Peter Ziegler, "Bildschirmtext. Ihr Fernsehgerät wird zum Computer" (Ravensburger Freizeit-Taschenbücher 174), Otto Maier Verlag, Ravensburg 1984 (ISBN 3-473-43174-5; digitized copy: https://www.pagetable.com/docs/btx/books/Bildschirmtext.%20Ihr%20Fernsehgeraet%20wird%20zum%20Computer.pdf), front matter (Titelei).
+[^15]: Ziegler, Bildschirmtext (1984).
 
 ---
 

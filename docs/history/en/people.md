@@ -107,7 +107,7 @@
 
 [^14]: "Feeling für den Bildschirmtext", Computerwoche, 25.1.1980, https://www.computerwoche.de/article/2886070/feeling-fuer-den-bildschirmtext.html, retrieved 2026-12.
 
-[^15]: Jürgen Baums, "Das große Buch zu Btx", DATA BECKER, Düsseldorf 1987 (ISBN 3-89011-056-8; digitized: https://www.pagetable.com/docs/btx/books/Das%20grosse%20Buch%20zu%20BTX.pdf), p. 26.
+[^15]: Baums, Das große Buch zu Btx (1987), p. 26.
 
 [^16]: Report on the 8th Dafta in Köln (title according to the URL: "dafta mit lifetest hacker knacken btx system"), Computerwoche, 23.11.1984, https://www.computerwoche.de/article/2843663/dafta-mit-lifetest-hacker-knacken-btx-system.html, retrieved 2026-12.
 

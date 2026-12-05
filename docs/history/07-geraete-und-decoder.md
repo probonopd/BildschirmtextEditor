@@ -54,15 +54,15 @@ Die Österreicher bauten sich einen eigenen, intelligenteren Decoder, den MUPID 
 
 [^6]: "Btx-Decoder für CEPT kostet tausend Mark", Computerwoche, 11.2.1983, https://www.computerwoche.de/article/2846314/btx-decoder-fuer-cept-kostet-tausend-mark.html, abgerufen 2026-12.
 
-[^7]: Klaus Peter Ziegler, "Bildschirmtext. Ihr Fernsehgerät wird zum Computer" (Ravensburger Freizeit-Taschenbücher 174), Otto Maier Verlag, Ravensburg 1984 (ISBN 3-473-43174-5; Digitalisat: https://www.pagetable.com/docs/btx/books/Bildschirmtext.%20Ihr%20Fernsehgeraet%20wird%20zum%20Computer.pdf), S. 13.
+[^7]: Ziegler, Bildschirmtext (1984), S. 13.
 
 [^8]: "Loewe behält die Nase vorn", Computerwoche, 16.9.1983, https://www.computerwoche.de/article/2855250/loewe-behaelt-die-nase-vorn.html, abgerufen 2026-12.
 
 [^9]: Hagen Schönrich, "Mit der Post in die Zukunft. Der Bildschirmtext in der Bundesrepublik Deutschland von 1977 bis 2001" (Geschichte der technischen Kultur 12, Paderborn 2021), Zusammenfassung der Dissertationsschrift, https://tu-dresden.de/gsw/phil/ige/tgwg/ressourcen/dateien/gh/Schoenrich-Bildschirmtext_Abstract.pdf, abgerufen 2026-12.
 
-[^10]: Jürgen Baums, "Das große Buch zu Btx", DATA BECKER, Düsseldorf 1987 (ISBN 3-89011-056-8; Digitalisat: https://www.pagetable.com/docs/btx/books/Das%20grosse%20Buch%20zu%20BTX.pdf), S. 26.
+[^10]: Baums, Das große Buch zu Btx (1987), S. 26.
 
-[^11]: Jürgen Baums, "Das große Buch zu Btx", DATA BECKER, Düsseldorf 1987 (ISBN 3-89011-056-8; Digitalisat: https://www.pagetable.com/docs/btx/books/Das%20grosse%20Buch%20zu%20BTX.pdf), S. 13.
+[^11]: Ebd., S. 13.
 
 [^12]: Museum für Kommunikation Nürnberg (Museumsstiftung Post und Telekommunikation), "Bildschirmtext, ein Videotex-System: Ein Netzwerk vor dem Internet" (Google Arts & Culture, Kuratorin Elke Schimanski), https://artsandculture.google.com/story/mwVROPu6jgAeLA, abgerufen 2026-12.
 
