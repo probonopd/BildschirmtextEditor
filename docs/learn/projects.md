@@ -42,6 +42,10 @@ Functions: `createProject`, `addPage`, `removePage` (also removes the links to t
 
 `validateProject` reports: links to missing pages (error), pages outside the base (error), unreachable pages (they still work with `*number#`), content in rows 1 or 24 (the server overwrites it), a follow-up sub-page without a `#` link (the export adds it), publisher names that are too long, link keys that are not 0-99 or `#`, and pages the encoder cannot encode.
 
+## Overview and directories
+
+Our offerings are part of the Gesamtuebersicht: `*01#` (providers), `*02#` (keywords A-Z) and `*03#` (subjects) are generated pages (core/directory.js) that list the offerings first. Their page numbers (`*1983#`, `*1977#`, `*1985#` and every sub-page) resolve from corpus browsing, and `*0#` can be typed on any page of an offering in Browse mode.
+
 ## Templates
 
 `core/templates.js` builds pages in the period style. Rows 1 and 24 stay free; the page background is a row background in rows 2-23 so the server's header and footer keep their black rows.

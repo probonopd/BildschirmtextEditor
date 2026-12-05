@@ -22,6 +22,7 @@ export default {
   'app.sample.label': 'Beispiel',
   'app.sample.placeholder': 'Beispiel laden ...',
   'app.offeringGroup': 'Btx-Angebote',
+  'app.overviewOption': 'Gesamtübersicht aller Angebote (*0#)',
   'app.offering.btx-docs': 'Btx-Lehrgang ({page})',
   'app.offering.btx-history': 'Die Geschichte von Bildschirmtext ({page})',
   'app.offering.btx-quiz': 'Btx-Quiz ({page})',
@@ -109,6 +110,7 @@ export default {
   'app.welcome.tutorial': 'Lehrgang',
   'app.welcome.history': 'Geschichte',
   'app.welcome.quiz': 'Quiz',
+  'app.welcome.overview': 'Gesamtübersicht *0#',
   'app.welcome.hint': 'Ihre Wahl',
 
   // Beispiele

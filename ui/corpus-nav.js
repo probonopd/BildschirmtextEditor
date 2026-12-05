@@ -80,7 +80,8 @@ export function resolvePageId(index, pageId, contextRoot = '') {
  * @returns {string} the page id a user types for it: "57575a", "10490531a"
  */
 export function pageIdOfPath(path) {
-  return path.replace(/^hist\/\d+\//, '').replaceAll('/', '');
+  // "virt/..." are pages of our own (ui/directory-source.js): the directories and the offerings.
+  return path.replace(/^(hist\/\d+|virt\/[a-z]+)\//, '').replaceAll('/', '');
 }
 
 /**

@@ -15,6 +15,7 @@
 import { t } from './i18n.js';
 import { assembleServerPage, parseMeta } from '../core/io/serverpage.js';
 import { indexFromTree, resolvePageId } from './corpus-nav.js';
+import { fetchVirtualPage, findVirtualPage, withOverviewLinks } from './directory-source.js';
 
 // Keep in step with the bildschirmtext pin in tools/fetch-corpus.sh, so what the viewer
 // shows is what the oracle tests compared against.
@@ -26,7 +27,7 @@ const DEFAULT_BASE = `https://raw.githubusercontent.com/bildschirmtext/bildschir
  * .cache/corpus for development and offline use.
  * @returns {string}
  */
-function corpusBase() {
+export function corpusBase() {
   const custom = new URLSearchParams(location.search).get('corpus');
   if (custom) {
     return custom.endsWith('/') ? custom : `${custom}/`;
@@ -104,6 +105,10 @@ export async function fetchSamplePage(path) {
   if (!isValidSamplePath(path)) {
     throw new Error(t('app.error.samplePath', { path }));
   }
+  const virtual = await fetchVirtualPage(path);
+  if (virtual) {
+    return virtual;
+  }
   const base = corpusBase();
   const dir = path.includes('/') ? path.slice(0, path.lastIndexOf('/') + 1) : '';
   const meta = parseMeta(text(/** @type {ArrayBuffer} */ (await get(`${base}${path}.meta`, false))));
@@ -125,7 +130,7 @@ export async function fetchSamplePage(path) {
     include: incBuffer ? new Uint8Array(incBuffer) : undefined,
     cept: new Uint8Array(cept),
   });
-  return { bytes, meta: effective };
+  return { bytes, meta: withOverviewLinks(path, effective) };
 }
 
 const INDEX_KEY = `btx-editor:corpus-index:${CORPUS_COMMIT}`;
@@ -176,5 +181,7 @@ export function loadCorpusIndex() {
  * @returns {Promise<string | null>} path of the page in the corpus, or null if there is none
  */
 export async function findCorpusPage(pageId, contextRoot) {
-  return resolvePageId(await loadCorpusIndex(), pageId, contextRoot);
+  // Our directories and offerings answer first: their numbers are not in the corpus, and
+  // that keeps them working when the corpus listing cannot be fetched.
+  return (await findVirtualPage(pageId)) ?? resolvePageId(await loadCorpusIndex(), pageId, contextRoot);
 }

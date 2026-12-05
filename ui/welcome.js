@@ -19,18 +19,23 @@ const SKYLINE_COLORS = [1, 3, 2, 6, 4, 5];
 /** Block mosaic codes: bottom row only, bottom two rows, all three rows (reference 4.4). */
 const SKYLINE_BLOCKS = [0x70, 0x7c, 0x5f];
 
-/** @returns {import('../core/types').PageDocument} */
-export function welcomeDocument() {
+/**
+ * @param {{samples?: boolean}} [options] samples false leaves out the entry for the sample pages
+ *   (they come from the internet and are only offered while it can be reached)
+ * @returns {import('../core/types').PageDocument}
+ */
+export function welcomeDocument({ samples = true } = {}) {
   const doc = menuPage({
     title: 'Bildschirmtext Editor', // i18n-ok
     subtitle: pageText('app.welcome.subtitle'),
     items: [
-      { key: '1', label: pageText('app.welcome.samples'), target: '1a' },
+      ...(samples ? [{ key: '1', label: pageText('app.welcome.samples'), target: '1a' }] : []),
       { key: '2', label: pageText('app.welcome.new'), target: '2a' },
       { key: '3', label: pageText('app.welcome.import'), target: '3a' },
       { key: '4', label: pageText('app.welcome.tutorial'), target: '4a' },
       { key: '5', label: pageText('app.welcome.history'), target: '5a' },
       { key: '6', label: pageText('app.welcome.quiz'), target: '6a' },
+      { key: '7', label: pageText('app.welcome.overview'), target: '7a' },
     ],
     leaders: true,
     hint: pageText('app.welcome.hint'),
@@ -41,7 +46,7 @@ export function welcomeDocument() {
   const changes = [];
   for (let c = 2; c < 38; c++) {
     const code = SKYLINE_BLOCKS[(c * 7 + (c >> 2)) % 3];
-    changes.push({ row: 19, col: c, glyph: { set: 'mosaic2', code }, attr: { fg: SKYLINE_COLORS[Math.floor(c / 3) % SKYLINE_COLORS.length] } });
+    changes.push({ row: 20, col: c, glyph: { set: 'mosaic2', code }, attr: { fg: SKYLINE_COLORS[Math.floor(c / 3) % SKYLINE_COLORS.length] } });
   }
   applyOp(doc, { type: 'cells', changes });
   return doc;

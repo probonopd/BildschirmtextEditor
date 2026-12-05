@@ -22,13 +22,14 @@ import { createExplain } from './explain.js';
 import { createStepper } from './stepper.js';
 import { createStatePanel } from './decoder-view.js';
 import { loadFiles, wireFileInputs } from './files.js';
-import { SAMPLES, fetchSamplePage, isValidSamplePath, sampleLabel } from './samples.js';
+import { SAMPLES, fetchSamplePage, isValidSamplePath, sampleLabel, corpusBase } from './samples.js';
 import { createCorpusSource, corpusPage } from './corpus-source.js';
 import { interpretKeys } from './corpus-nav.js';
 import { exportPng, exportCept, exportPageJson } from './export.js';
 import { createEditor } from './editor/index.js';
 import { demoStream, DEMO_NAME } from './demo.js';
 import { welcomeDocument } from './welcome.js';
+import { corpusStatus, startCorpusStatus } from './online.js';
 import { createDisplayControl } from './crt/display-control.js';
 import { findHotspots } from './page-links.js';
 import { documentFromState } from '../core/document.js';
@@ -39,7 +40,11 @@ const HASH_KEY = 'sample';
 const OFFERING_KEY = 'offering';
 const WELCOME_NAME = 'welcome.cept';
 /** The welcome page's choices, as links so that ui/page-links.js finds them on the page. */
-const WELCOME_LINKS = { 1: 'samples', 2: 'new', 3: 'import', 4: 'course', 5: 'history', 6: 'quiz' };
+/** The corpus page *0#, whose keys 1 to 3 lead to the directories (ui/directory-source.js). */
+const OVERVIEW_PAGE = '0/a';
+/** The same entry while the corpus cannot be reached: the directories (ours only) stand in for it. */
+const OVERVIEW_OFFLINE = 'virt/dir/01a';
+const WELCOME_LINKS = { 1: 'samples', 2: 'new', 3: 'import', 4: 'course', 5: 'history', 6: 'quiz', 7: 'overview' };
 const DEMO_OPTION = '__demo__';
 
 /**
@@ -138,13 +143,15 @@ async function main() {
   // Samples
   const select = /** @type {HTMLSelectElement} */ ($('#sample'));
   select.append(el('option', { value: DEMO_OPTION, text: t('app.demoOption') }));
-  for (const s of SAMPLES) {
-    select.append(el('option', { value: s.path, text: sampleLabel(s) }));
-  }
+  const sampleOptions = SAMPLES.map((s) => /** @type {HTMLOptionElement} */ (el('option', { value: s.path, text: sampleLabel(s) })));
+  select.append(...sampleOptions);
   // Offerings are whole projects, not single pages; the prefix keeps their values apart
   // from the sample paths.
   const OFFERING_PREFIX = 'offering:';
   const offeringGroup = el('optgroup', { label: t('app.offeringGroup') });
+  // First, so that the directories of all Btx offerings (and ours among them) are one click away.
+  const overviewOption = /** @type {HTMLOptionElement} */ (el('option', { value: OVERVIEW_OFFLINE, text: t('app.overviewOption') }));
+  offeringGroup.append(overviewOption);
   for (const o of OFFERINGS) {
     offeringGroup.append(el('option', { value: OFFERING_PREFIX + o.id, text: offeringLabel(o) }));
   }
@@ -358,12 +365,18 @@ async function main() {
    */
   function welcomeChoice(key) {
     switch (key) {
-      case '1': select.focus(); break;
+      case '1':
+        if (!corpusStatus.online) {
+          return false;
+        }
+        select.focus();
+        break;
       case '2': editor.newPage(); break;
       case '3': editor.importImage(); break;
       case '4': location.hash = `${OFFERING_KEY}=${OFFERINGS[0].id}`; break;
       case '5': location.hash = `${OFFERING_KEY}=${OFFERINGS[1].id}`; break;
       case '6': location.hash = `${OFFERING_KEY}=${OFFERINGS[2].id}`; break;
+      case '7': location.hash = `${HASH_KEY}=${corpusStatus.online ? OVERVIEW_PAGE : OVERVIEW_OFFLINE}`; break;
       default: return false;
     }
     return true;
@@ -437,13 +450,35 @@ async function main() {
     }
   });
 
+  // Pages from the internet are only offered while they can be reached (ui/online.js); our own
+  // offerings ship with the editor and always are.
+  function showWelcome() {
+    show(encode(welcomeDocument({ samples: corpusStatus.online })).bytes, WELCOME_NAME);
+  }
+  function applyCorpusStatus() {
+    const online = corpusStatus.online;
+    for (const o of sampleOptions) {
+      o.hidden = !online;
+      o.disabled = !online;
+    }
+    overviewOption.value = online ? OVERVIEW_PAGE : OVERVIEW_OFFLINE;
+    if (store.get().doc?.name === WELCOME_NAME && !store.get().project) {
+      showWelcome();
+    }
+  }
+  corpusStatus.subscribe(applyCorpusStatus);
+  // Brief wait at startup so that the first welcome page already knows; a page named by the
+  // address does not depend on it.
+  await startCorpusStatus(`${corpusBase()}0/a.meta`);
+  applyCorpusStatus();
+
   const handoff = takeHandoff();
   if (handoff) {
     if (!(await fromHash())) {
       if (handoff.bytes) {
         show(Uint8Array.from(atob(handoff.bytes), (c) => c.charCodeAt(0)), handoff.name);
       } else {
-        show(encode(welcomeDocument()).bytes, WELCOME_NAME);
+        showWelcome();
       }
     }
     if (handoff.project) {
@@ -453,7 +488,7 @@ async function main() {
     }
     await editor.setMode(handoff.mode);
   } else if (!(await fromHash())) {
-    show(encode(welcomeDocument()).bytes, WELCOME_NAME);
+    showWelcome();
     editor.offerRestore();
   }
 }

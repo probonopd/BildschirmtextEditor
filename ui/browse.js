@@ -14,6 +14,7 @@
 import { el, clear } from './dom.js';
 import { t } from './i18n.js';
 import { createBrowser, pressKey, browseFrame } from './browse-model.js';
+import { resolveTarget } from '../core/project.js';
 import { encode, to4 } from '../core/encoder.js';
 import { TRANSPARENT } from '../core/terminal.js';
 import { decodeWithSnapshots } from '../core/decode.js';
@@ -243,6 +244,17 @@ export function createBrowse(root, app, pageView, restoreEditor, corpus, openPag
           const id = pageToFetch(browser, key);
           if (id) {
             await corpus.loadInto(browser.project, id);
+          }
+        } else if (key === '#' && /^\*[0-9]+[a-z]?$/.test(browser.input) && !browser.project.pages[resolveTarget(browser.input.slice(1))]) {
+          // A page number the open project does not have: the corpus may (*0#, another offering).
+          const jumped = await corpus.openFrom(browser.input.slice(1), browser.id);
+          if (jumped) {
+            browser = createBrowser(jumped.project, jumped.id);
+            if (jumped.origin) {
+              browser.history.push(jumped.origin);
+            }
+            show();
+            return;
           }
         }
         pressKey(browser, key);

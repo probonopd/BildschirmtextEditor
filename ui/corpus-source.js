@@ -11,6 +11,7 @@
  */
 
 import { fetchSamplePage, findCorpusPage } from './samples.js';
+import { findVirtualPage } from './directory-source.js';
 import { pageIdOfPath, rootOfPath } from './corpus-nav.js';
 import { decodeWithSnapshots } from '../core/decode.js';
 import { documentFromState } from '../core/document.js';
@@ -127,6 +128,40 @@ export function createCorpusSource() {
         paths.set(current.id, current.path);
       }
       return virtual;
+    },
+
+    /**
+     * Leave an offering that is open in the editor for a page it does not have, such as the
+     * overview *0#: the corpus is browsed from there on, in the same Browse session.
+     *
+     * @param {string} target page number as typed after "*"
+     * @param {string} originId page the user comes from; it is carried over when it is one of
+     *   ours, so that "*#" returns to it
+     * @returns {Promise<{project: Project, id: string, origin: string | null} | null>} null when no page has that number
+     */
+    async openFrom(target, originId) {
+      const path = await findCorpusPage(target, '');
+      if (!path) {
+        return null;
+      }
+      const id = pageIdOfPath(path);
+      virtual = {
+        format: 'btx-project',
+        version: 1,
+        name: 'bildschirmtext',
+        base: '',
+        publisher: { name: 'Bildschirmtext', color: 7 },
+        start: id,
+        pages: {},
+      };
+      paths.clear();
+      await this.loadInto(virtual, id);
+      // A page of the user's own project is not ours to fetch; only our offerings can be returned to.
+      const origin = (await findVirtualPage(originId)) ? originId : null;
+      if (origin) {
+        await this.loadInto(virtual, origin);
+      }
+      return { project: virtual, id, origin };
     },
 
     /**
