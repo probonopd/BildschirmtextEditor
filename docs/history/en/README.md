@@ -2,7 +2,7 @@
 
 A history of German Bildschirmtext (Btx) and its roots, told through people and places: from the heath in Suffolk via the Technisches Zentralamt in Darmstadt, the ministries in Bonn, the trial cities Berlin and Düsseldorf/Neuss and the control center in Ulm to the Hamburg Haspa hack and the revival by retro computing projects. The material is later to serve as a basis for Btx pages, a map graphic and image adaptations.
 
-The core of the story in one paragraph: The Briton Sam Fedida invented Viewdata at the Post Office, which became Prestel in 1979;[^1][^2] the Deutsche Bundespost (German Federal Post Office) introduced the system nationwide on September 1, 1983, after field trials in Berlin and Düsseldorf/Neuss (from 1980), with an IBM center in Ulm;[^3][^4][^5] user numbers stayed far below the forecasts;[^6] the CCC showed security flaws in 1984;[^7] from 1993 the service was called Datex-J, from 1995 T-Online, and on December 31, 2001 classic Btx ended.[^8][^9][^10]
+The core of the story in one paragraph: The Briton Sam Fedida invented Viewdata at the Post Office, which became Prestel in 1979;[^1][^2] the Deutsche Bundespost (German Federal Post Office) introduced the system nationwide on September 1, 1983, after field trials in Berlin and Düsseldorf/Neuss (from 1980), with an IBM center in Ulm;[^3][^4][^5] user numbers stayed far below the forecasts;[^6] the CCC showed security flaws in 1984;[^7] from 1993 the service was called Datex-J, from 1995 T-Online, and at the turn of 2001/2002 classic Btx ended.[^8][^9]
 
 ## Table of Contents
 
@@ -14,7 +14,7 @@ The core of the story in one paragraph: The Briton Sam Fedida invented Viewdata 
 6. [The Haspa Hack](06-the-haspa-hack.md): Chaos Computer Club, November 1984
 7. [Devices and Decoders](07-devices-and-decoders.md): Loewe, DBT-03, Siemens/Commodore, MOSAIK 2
 8. [Minitel and the Neighbors](08-minitel-and-the-neighbors.md): France, Austria (MUPID), Switzerland
-9. [Decline and T-Online](09-decline-and-t-online.md): forecasts, Datex-J, shutdown
+9. [From Btx to the Internet](09-from-btx-to-the-internet.md): forecasts, Datex-J, T-Online, HBCI, All-IP
 10. [The Revival](10-revival.md): XCept from Erlangen, GitHub project, 36C3, FOSDEM 2025
 
 Supplement: [Btx on the ICE and Inhouse Btx](inhouse-btx-ice.md): passenger information in the InterCityExperimental and ICE 1, cached Btx pages on the train, private Btx systems of companies
@@ -64,4 +64,3 @@ Research and text: Claude Code (Sonnet 5.5), as of December 2026 for the Bildsch
 
 [^9]: Jürgen Hill, "Btx: Als Content noch Geld kostete", Computerwoche, 7.1.2002, https://www.computerwoche.de/article/2640911/btx-als-content-noch-geld-kostete.html, retrieved 2026-12.
 
-[^10]: Wikipedia (de), "Bildschirmtext", https://de.wikipedia.org/wiki/Bildschirmtext (cited there among others: Der Spiegel Nr. 32/1980), retrieved 2026-12.

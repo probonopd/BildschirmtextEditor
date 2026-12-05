@@ -2,7 +2,7 @@
 
 Eine Geschichte des deutschen Bildschirmtextes (Btx) und seiner Wurzeln, erzählt über Personen und Orte: von der Heide in Suffolk über das Technische Zentralamt in Darmstadt, die Ministerien in Bonn, die Versuchsstädte Berlin und Düsseldorf/Neuss und die Leitzentrale in Ulm bis zum Hamburger Haspa-Hack und zur Wiederbelebung durch Retro-Computing-Projekte. Das Material soll später als Grundlage für Btx-Seiten, eine Kartengrafik und Bildumsetzungen dienen.
 
-Der Kern der Geschichte in einem Absatz: Der Brite Sam Fedida erfand bei der Post Viewdata, aus dem 1979 Prestel wurde;[^1][^2] die Deutsche Bundespost führte das System nach Feldversuchen in Berlin und Düsseldorf/Neuss (ab 1980) am 1. September 1983 bundesweit ein, mit IBM-Zentrale in Ulm;[^3][^4][^5] die Nutzerzahlen blieben weit hinter den Prognosen zurück;[^6] der CCC zeigte 1984 Sicherheitslücken;[^7] ab 1993 hieß der Dienst Datex-J, ab 1995 T-Online, und am 31. Dezember 2001 endete das klassische Btx.[^8][^9][^10]
+Der Kern der Geschichte in einem Absatz: Der Brite Sam Fedida erfand bei der Post Viewdata, aus dem 1979 Prestel wurde;[^1][^2] die Deutsche Bundespost führte das System nach Feldversuchen in Berlin und Düsseldorf/Neuss (ab 1980) am 1. September 1983 bundesweit ein, mit IBM-Zentrale in Ulm;[^3][^4][^5] die Nutzerzahlen blieben weit hinter den Prognosen zurück;[^6] der CCC zeigte 1984 Sicherheitslücken;[^7] ab 1993 hieß der Dienst Datex-J, ab 1995 T-Online, und zum Jahreswechsel 2001/2002 endete das klassische Btx.[^8][^9]
 
 English translation: [docs/history/en/](en/README.md).
 
@@ -16,7 +16,7 @@ English translation: [docs/history/en/](en/README.md).
 6. [Der Haspa-Hack](06-der-haspa-hack.md): Chaos Computer Club, November 1984
 7. [Geräte und Decoder](07-geraete-und-decoder.md): Loewe, DBT-03, Siemens/Commodore, MOSAIK 2
 8. [Minitel und die Nachbarn](08-minitel-und-die-nachbarn.md): Frankreich, Österreich (MUPID), Schweiz
-9. [Niedergang und T-Online](09-niedergang-und-t-online.md): Prognosen, Datex-J, Abschaltung
+9. [Vom Btx ins Internet](09-vom-btx-ins-internet.md): Prognosen, Datex-J, T-Online, HBCI, All-IP
 10. [Die Wiederbelebung](10-wiederbelebung.md): XCept aus Erlangen, GitHub-Projekt, 36C3, FOSDEM 2025
 
 Ergänzung: [Btx im ICE und Inhouse-Btx](inhouse-btx-ice.md): Fahrgastinformation im InterCityExperimental und ICE 1, zwischengespeicherte Btx-Seiten im Zug, private Btx-Systeme von Unternehmen
@@ -66,4 +66,3 @@ Recherche und Text: Claude Code (Sonnet 5.5), Stand Dezember 2026 für das Proje
 
 [^9]: Jürgen Hill, "Btx: Als Content noch Geld kostete", Computerwoche, 7.1.2002, https://www.computerwoche.de/article/2640911/btx-als-content-noch-geld-kostete.html, abgerufen 2026-12.
 
-[^10]: Wikipedia (de), "Bildschirmtext", https://de.wikipedia.org/wiki/Bildschirmtext (dort zitiert u. a. Der Spiegel Nr. 32/1980), abgerufen 2026-12.

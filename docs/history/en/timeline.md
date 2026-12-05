@@ -1,6 +1,6 @@
 # Timeline
 
-*Chronology from the beginnings to the revival. Differing statements from different sources are noted in the "Event" column. Chapter links: [1](01-viewdata-in-martlesham-heath.md), [2](02-darmstadt-and-bonn.md), [3](03-field-trials.md), [4](04-the-ulm-center.md), [5](05-launch-1983.md), [6](06-the-haspa-hack.md), [7](07-devices-and-decoders.md), [8](08-minitel-and-the-neighbors.md), [9](09-decline-and-t-online.md), [10](10-revival.md).*
+*Chronology from the beginnings to the revival. Differing statements from different sources are noted in the "Event" column. Chapter links: [1](01-viewdata-in-martlesham-heath.md), [2](02-darmstadt-and-bonn.md), [3](03-field-trials.md), [4](04-the-ulm-center.md), [5](05-launch-1983.md), [6](06-the-haspa-hack.md), [7](07-devices-and-decoders.md), [8](08-minitel-and-the-neighbors.md), [9](09-from-btx-to-the-internet.md), [10](10-revival.md).*
 
 | Date | Event | Place | Ch. | Source |
 |---|---|---|---|---|
@@ -44,23 +44,38 @@
 | 1985 | Regular operation in Switzerland | CH | 8 | [^17] |
 | 1986-02-16 | 42,005 Btx connections | DE | 9 | [^22] |
 | 1988 (early) | 100,000th connection | DE | 9 | [^23] |
-| 1989-07-01 | Terminal equipment market liberalized; FTZ placed under Telekom | DE | 9 | [^11][^24] |
-| 1990 | Software decoder permitted (if printable) | DE | 7 | [^25] |
+| 1990 | Software decoder permitted (if printable) | DE | 7 | [^24] |
 | 1990 (end) | 5.6 million Minitel, around 260,000 Btx connections | FR / DE | 8, 9 | [^23] |
-| 1992-11-20 | Telekom announces usage fee for the Datex-J launch | DE | 9 | [^26] |
-| 1993-01-01 | Datex-J starts | DE | 9 | [^26] |
+| 1992-11-20 | Telekom announces usage fee for the Datex-J launch | DE | 9 | [^25] |
+| 1993-01-01 | Datex-J starts | DE | 9 | [^25] |
 | 1994 (spring) | BT closes Prestel | GB | 1 | [^3][^5] |
-| 1995 | T-Online launches at the IFA | Berlin | 9 | [^27] |
+| 1995-03 | Telekom board approves Internet access with e-mail for the mass market | DE | 9 | [^26] |
+| 1995 | Telekom demonstrates Internet access and e-mail at CeBIT for the first time | - | 9 | [^27] |
+| 1995 | T-Online launches at the IFA | Berlin | 9 | [^28] |
+| 1996 | ZKA publishes the home banking standard HBCI | DE | 9 | [^29] |
 | 1996-02 | One millionth subscriber | DE | 9 | [^7] |
-| 2000-01-01 | T-Online becomes a stock corporation (AG); Danke board member | DE | 9 | [^27] |
+| 1997 (end) | T-Online with more than 1.6 million subscribers | DE | 9 | [^27] |
+| 1998-03 | T-Online with more than 2 million subscribers | DE | 9 | [^27] |
+| 1998-07 | T-DSL ADSL pilot in North Rhine-Westphalia, up to 8 Mbit/s | Cologne, Düsseldorf, Bonn | 9 | [^30] |
+| 1999-04 | Telekom sells DSL connections for the first time, at first to companies | DE | 9 | [^31] |
+| 1999-07 | DSL for private customers | DE | 9 | [^31] |
+| 2000-01-01 | T-Online becomes a stock corporation (AG); Danke board member | DE | 9 | [^28] |
+| 2000-04 | T-Online goes public at 27 euros per share | DE | 9 | [^32] |
+| 2000 (end) | T-Online with more than 4.5 million customers | DE | 9 | [^27] |
 | 2000-09-30 | Swiss videotex shut down | CH | 8 | [^17] |
 | 2001-11 | Austrian Btx ends | AT | 8 | [^11] |
-| 2001-12-31 | Classic Btx shut down in Germany | DE | 9 | [^11][^7] |
-| 2007-05-10 | End of the reduced online banking variant | DE | 9 | [^11] |
-| 2012 | Minitel gateways shut down | FR | 8 | [^28] |
-| 2019-05-17 | pagetable.com article on the Commodore decoder | - | 10 | [^25] |
-| 2019 | Btx at 36C3 | - | 10 | [^29] |
-| 2025-02-02 | FOSDEM talk by Hans Hübner | - | 10 | [^30] |
+| 2001/2002 (turn of the year) | Classic Btx discontinued; the platform remains for online banking | DE | 9 | [^7][^33] |
+| 2004 | FinTS 4.0 describes the standard in XML | DE | 9 | [^29] |
+| 2004-10 | Telekom announces taking T-Online back | DE | 9 | [^32] |
+| 2006-06-06 | Merger of T-Online International AG into Deutsche Telekom AG | DE | 9 | [^34] |
+| 2007-05 | Many banks run their offerings on Btx technology until May 2007 | DE | 9 | [^35] |
+| 2012 | Minitel gateways shut down | FR | 8 | [^36] |
+| 2018 (target) | Telekom wants to convert all networks to All-IP by the end of 2018 | DE | 9 | [^37] |
+| 2019-05-17 | pagetable.com article on the Commodore decoder | - | 10 | [^24] |
+| 2019 | Btx at 36C3 | - | 10 | [^38] |
+| 2020-03 | About 25 million customers (99 percent) migrated to IP | DE | 9 | [^39] |
+| 2024-02 | IP telephony platform in the cloud, more than 17 million customers | DE | 9 | [^40] |
+| 2025-02-02 | FOSDEM talk by Hans Hübner | - | 10 | [^41] |
 
 ## Sources
 
@@ -110,16 +125,38 @@
 
 [^23]: Winkler, Amiga & BTX (1991), p. 12.
 
-[^24]: Wikipedia (de), "Fernmeldetechnisches Zentralamt", https://de.wikipedia.org/wiki/Fernmeldetechnisches_Zentralamt (cited there, among others: Michael Reuter, "40 Jahre FTZ und PTZ in Darmstadt", 1989), retrieved 2026-12.
+[^24]: Michael Steil, "Commodore Bildschirmtext II Decoder Cartridge", pagetable.com, 17.5.2019, https://www.pagetable.com/?p=1310, retrieved 2026-12.
 
-[^25]: Michael Steil, "Commodore Bildschirmtext II Decoder Cartridge", pagetable.com, 17.5.2019, https://www.pagetable.com/?p=1310, retrieved 2026-12.
+[^25]: Article on the Datex-J launch (headline as retrieved: "Zum Datex-J-Start erhebt die Telekom eine Nutzungsgebühr"; URL title: "Comeback für Btx im Datex-J mit überarbeiteter Konzeption"), Computerwoche, 20.11.1992, https://www.computerwoche.de/article/2828641/comeback-fuer-btx-im-datex-j-mit-ueberarbeiteter-konzeption.html, retrieved 2026-12.
 
-[^26]: Article on the Datex-J launch (headline as retrieved: "Zum Datex-J-Start erhebt die Telekom eine Nutzungsgebühr"; URL title: "Comeback für Btx im Datex-J mit überarbeiteter Konzeption"), Computerwoche, 20.11.1992, https://www.computerwoche.de/article/2828641/comeback-fuer-btx-im-datex-j-mit-ueberarbeiteter-konzeption.html, retrieved 2026-12.
+[^26]: Deutsche Telekom, "Ähm ... was ist dieses Internet?" (series "Ein Bild und seine Geschichte"), telekom.com, 3.3.2020, https://www.telekom.com/de/newsroom/aktuelles/news/2020/03/aehm-was-ist-dieses-internet, retrieved 2026-12.
 
-[^27]: "T-ONLINE: BTX-Urgestein geht", CIO.de, 28.1.2002, https://www.cio.de/article/3653315/btx-urgestein-geht.html, retrieved 2026-12.
+[^27]: "T-Online International AG History", FundingUniverse (International Directory of Company Histories), https://www.fundinguniverse.com/company-histories/t-online-international-ag-history/, retrieved 2026-12.
 
-[^28]: Julien Mailland and Kevin Driscoll, "Minitel: The Online World France Built Before the Web", IEEE Spectrum, 20.6.2017, https://spectrum.ieee.org/tech-history/cyberspace/minitel-the-online-world-france-built-before-the-web, retrieved 2026-12.
+[^28]: "T-ONLINE: BTX-Urgestein geht", CIO.de, 28.1.2002, https://www.cio.de/article/3653315/btx-urgestein-geht.html, retrieved 2026-12.
 
-[^29]: 36C3 Wiki, "Projects:Bildschirmtext" (archived, last modified 28.12.2019), https://events.ccc.de/congress/2019/wiki/index.php/Projects:Bildschirmtext, retrieved 2026-12.
+[^29]: Renate Oettinger, "Datenübertragung beim Online-Banking: HBCI - Sicherheit mit digitaler Signatur", Computerwoche, 29.10.2010, https://www.computerwoche.de/article/2647144/hbci-sicherheit-mit-digitaler-signatur.html, retrieved 2026-12.
 
-[^30]: FOSDEM 2025, Retrocomputing track, "Bildschirmtext - Reeenacting an ancient communication system using Javascript and Common Lisp" (Hans Hübner, 2.2.2025, room UB4.136), https://archive.fosdem.org/2025/schedule/event/fosdem-2025-4783-bildschirmtext-reeenacting-an-ancient-communication-system-using-javascript-and-common-lisp/, retrieved 2026-12.
+[^30]: md, "Telekom startet ADSL in Nordrhein-Westfalen", Computerwoche, 22.7.1998, https://www.computerwoche.de/article/2647551/telekom-startet-adsl-in-nordrhein-westfalen.html, retrieved 2026-12.
+
+[^31]: Jörg Schieb, "Zehn Jahre DSL - eine Erfolgsstory", schieb.de, 27.3.2009, https://www.schieb.de/?p=706102, retrieved 2026-12.
+
+[^32]: "Deutsche Telekom to swallow T-Online" (report on the merger plans), The Register, 11.10.2004, https://www.theregister.com/2004/10/11/deutsche_merger/, retrieved 2026-12.
+
+[^33]: "Btx nur noch für Online-Banking", CIO.de, 28.1.2002, https://www.cio.de/article/3653377/btx-nur-noch-fuer-online-banking.html, retrieved 2026-12.
+
+[^34]: Deutsche Telekom, press release "Verschmelzung der T-Online International AG auf die Deutsche Telekom AG vollzogen", 6.6.2006, https://www.telekom.com/de/newsroom/aktuelles/medieninformationen/2006/06/verschmelzung-der-t-online-international-ag-auf-die-deutsche-tel, retrieved 2026-12.
+
+[^35]: dpa, "Pixel-Grafiken und tröpfelnde Daten: BTX startete vor 30 Jahren", CIO.de, 27.8.2013, https://www.cio.de/article/3667885/btx-startete-vor-30-jahren-2.html, retrieved 2026-12.
+
+[^36]: Julien Mailland and Kevin Driscoll, "Minitel: The Online World France Built Before the Web", IEEE Spectrum, 20.6.2017, https://spectrum.ieee.org/tech-history/cyberspace/minitel-the-online-world-france-built-before-the-web, retrieved 2026-12.
+
+[^37]: Jürgen Hill, "FAQ zur All-IP-Umstellung", Computerwoche, 3.9.2015, https://www.computerwoche.de/article/2716957/faq-zur-all-ip-umstellung.html, retrieved 2026-12.
+
+[^38]: 36C3 Wiki, "Projects:Bildschirmtext" (archived, last modified 28.12.2019), https://events.ccc.de/congress/2019/wiki/index.php/Projects:Bildschirmtext, retrieved 2026-12.
+
+[^39]: Deutsche Telekom, press release "Licht aus für ATM und GbE, Spot an für IP", 4.3.2020, https://www.telekom.com/de/newsroom/aktuelles/medieninformationen/2020/03/licht-aus-fuer-atm-und-gbe-spot-an-fuer-ip, retrieved 2026-12.
+
+[^40]: Deutsche Telekom, press release "Telekom schließt Transformation zur Umstellung auf Cloud-basierte Sprachtelefonie ab", 16.2.2024, https://www.telekom.com/de/newsroom/aktuelles/medieninformationen/2024/02/telekom-schliesst-transformation-zur-umstellung-auf-cloud-basier, retrieved 2026-12.
+
+[^41]: FOSDEM 2025, Retrocomputing track, "Bildschirmtext - Reeenacting an ancient communication system using Javascript and Common Lisp" (Hans Hübner, 2.2.2025, room UB4.136), https://archive.fosdem.org/2025/schedule/event/fosdem-2025-4783-bildschirmtext-reeenacting-an-ancient-communication-system-using-javascript-and-common-lisp/, retrieved 2026-12.
