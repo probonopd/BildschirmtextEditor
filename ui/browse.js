@@ -60,8 +60,10 @@ function saveSpeedChoice(on) {
  *   that is shown in View mode when no project is open
  * @param {(id: string) => void} [openPage] opens a project page in the editor, so that other
  *   modes continue with the page last read in Browse mode
+ * @param {HTMLElement} [actions] the top bar's place for the full screen and 1200 bit/s
+ *   controls, so that they are at hand without scrolling
  */
-export function createBrowse(root, app, pageView, restoreEditor, corpus, openPage = () => {}) {
+export function createBrowse(root, app, pageView, restoreEditor, corpus, openPage = () => {}, actions = root) {
   /** @type {import('./browse-model.js').Browser | null} */
   let browser = null;
   const screen = el('div', { class: 'browse-info' });
@@ -79,11 +81,10 @@ export function createBrowse(root, app, pageView, restoreEditor, corpus, openPag
     class: 'btn', type: 'button', text: t('project.browse.fullscreen'),
     title: t('project.browse.fullscreen.title'), onclick: () => pageView.toggleFullscreen(),
   });
-  root.append(
-    el('p', { class: 'hint', text: t('project.browse.hint') }),
-    fullscreen,
-    el('label', { class: 'check', title: t('project.browse.speed.title') }, speed, ` ${t('project.browse.speed')}`),
-    screen, keypad, links);
+  actions.append(
+    el('label', { class: 'check browse-only', title: t('project.browse.speed.title') }, speed, ` ${t('project.browse.speed')}`),
+    fullscreen);
+  root.append(keypad, screen, links, el('p', { class: 'hint', text: t('project.browse.hint') }));
 
   /**
    * The page being transmitted: its bytes, when the transfer started, and the decoder with

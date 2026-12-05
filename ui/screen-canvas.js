@@ -134,7 +134,16 @@ export function createPageView(root, store) {
 
   function layout() {
     const pad = parseFloat(getComputedStyle(root).paddingLeft) + parseFloat(getComputedStyle(root).paddingRight);
-    const available = Math.max(240, Math.min(MAX_WIDTH, Math.floor(root.clientWidth - pad)));
+    // The whole page should be visible without scrolling: below the canvas come the stepper
+    // and the main area's padding, so the height left in the window limits the width too.
+    let below = 0;
+    for (let n = root.nextElementSibling; n; n = n.nextElementSibling) {
+      below += n instanceof HTMLElement ? n.offsetHeight : 0;
+    }
+    const padY = parseFloat(getComputedStyle(root).paddingTop) + parseFloat(getComputedStyle(root).paddingBottom);
+    const heightLeft = window.innerHeight - root.getBoundingClientRect().top - padY - below - 20;
+    const byHeight = Math.floor((heightLeft * 4) / 3);
+    const available = Math.max(240, Math.min(MAX_WIDTH, Math.floor(root.clientWidth - pad), byHeight));
     cssWidth = available;
     const cssHeight = Math.round((available * 3) / 4);
     stage.style.width = `${available}px`;
@@ -390,7 +399,13 @@ export function createPageView(root, store) {
     drawOverlay();
   });
 
-  new ResizeObserver(layout).observe(root);
+  // The panel changes height when a mode shows or hides the stepper; the window when resized.
+  const observer = new ResizeObserver(layout);
+  observer.observe(root);
+  if (root.parentElement) {
+    observer.observe(root.parentElement);
+  }
+  window.addEventListener('resize', layout);
   layout();
   applyDisplay();
   requestAnimationFrame(frame);

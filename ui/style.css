@@ -464,10 +464,15 @@ body[data-mode="edit"] .col-edit { display: flex; }
 .browse-only { display: none; }
 body[data-mode="browse"] .browse-only { display: block; }
 body[data-mode="browse"] .viewer-only { display: none; }
-body[data-mode="browse"] main { grid-template-columns: minmax(440px, 960px); justify-content: center; }
-body[data-mode="browse"] .col-left { overflow: visible; }
+/* Browse: the keypad beside the screen, as on a terminal, so nothing needs scrolling. */
+body[data-mode="browse"] main { grid-template-columns: minmax(0, 1fr); }
+body[data-mode="browse"] .col-left { display: grid; grid-template-columns: minmax(0, 1fr) 236px; align-items: start; overflow: visible; }
+body[data-mode="browse"] .browse-only.panel { display: block; }
+.topbar-actions { display: flex; align-items: center; gap: 10px; }
+.topbar-actions .browse-only { display: none; }
+body[data-mode="browse"] .topbar-actions .browse-only { display: inline-flex; align-items: center; gap: 4px; }
 
-.keypad { display: grid; grid-template-columns: repeat(3, 64px); gap: 6px; margin: 8px 0; }
+.keypad { display: grid; grid-template-columns: repeat(3, 64px); gap: 6px; margin: 0 0 10px; }
 .keypad .btn { font: 600 16px var(--mono); padding: 8px 0; }
 .keypad .btn.wide { grid-column: 1 / 4; font: 13px var(--ui); }
 .browse-info { font: 13px var(--mono); color: var(--accent-2); }
