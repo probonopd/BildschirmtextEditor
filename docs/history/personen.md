@@ -48,7 +48,7 @@
 | Klaus Anzinger | Deutsche Krankenversicherung, verglich Btx 1983 mit dem ITS-Projekt der Bundesbahn[^41] | Köln | 5 |
 | Dieter Lazak | Siemens, Sonderprojekte Bildschirmtext-Systeme, Autor zum Netzkonzept 1981[^42] | - | 3, 4 |
 | Franz Brunner | Siemens, Kommunikations-Endgeräte, Anforderungen an Btx-Endgeräte 1982[^43] | München | 7 |
-| Klaus Nahr | Autor des T-Online-Decoders 1.2 (April 1996), FUN Kommunikationssysteme[^46] | Karlsruhe | 9 |
+| Klaus Nahr | Autor des T-Online-Decoders 1.2 (April 1996), FUN Kommunikationssysteme[^46]; 1993 Btx-Angebot für das Internet (*Internet#), später Sammler von Btx-Geräten[^47] | Karlsruhe | 9 |
 | J. Feulner | Mit Nahr Gründer der GbR, aus der FUN hervorging (Vorname nicht ermittelt)[^46] | Karlsruhe | 9 |
 | Tobias Erichsen | Schrieb die ISDN-Schnittstelle CAPI.DLL des Decoders[^46] | - | 9 |
 
@@ -188,3 +188,5 @@
 [^45]: "Kammerer-Untersuchung: Btx repräsentativ", Computerwoche, 26.11.1982, https://www.computerwoche.de/article/2871615/kammerer-untersuchung-btx-repraesentativ.html, abgerufen 2026-12.
 
 [^46]: Versions- und Copyright-Angaben in den Programmdateien des T-Online-Decoders 1.2 (ONLINETO.DLL, DBSERVER.DLL, CAPI.DLL u. a.), CD PC Journal 1/1999, https://discmaster.textfiles.com/browse/21706/PCJ0199CD2.iso/T-ONLINE/DECODER.Z, abgerufen 2026-12.
+
+[^47]: Anne Haeming, "25 Jahre BTX: Das Netz der Pixelklötze", Der Spiegel (Spiegel Online), 25.8.2008, https://www.spiegel.de/netzwelt/tech/25-jahre-btx-das-netz-der-pixelkloetze-a-573665.html, abgerufen 2026-12.

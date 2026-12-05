@@ -24,7 +24,7 @@ Ende 1994 bekam bei der Telekom ein Mitarbeiter, Guido Weishaupt, den Auftrag, e
 
 Der geschickteste Zug war, die Zugangssoftware allen Btx-Nutzern zur Verfügung zu stellen; drei Tage nach dem Start zählte T-Online 500.000 Nutzer, und tatsächlich waren es später sieben Millionen statt der erwarteten 70.000.[^17] Neben den bekannten Btx- und KIT-Decodern eroberte sich ein Browser seinen Platz auf den PCs, damals noch von Netscape.[^18] Ende 1997 hatte T-Online mehr als 1,6 Millionen Teilnehmer, im März 1998 über 2 Millionen und Ende 2000 mehr als 4,5 Millionen.[^19]
 
-Die Decoder-Software der Telekom stammte von zwei kleinen Firmen. Die FUN Kommunikationssysteme GmbH in Karlsruhe, die als GbR von J. Feulner und Klaus Nahr begonnen hatte, schrieb die Oberfläche des T-Online-Decoders 1.2 vom April 1996; ihr Autor war Klaus Nahr. Von FUN stammt auch das Startprogramm für den Internet- und E-Mail-Zugang.[^51] Die Drews EDV+Btx GmbH in Heidelberg lieferte den Server-Kern und die Protokollschicht sowie Bibliotheken für die Einrichtung des Zugangs und für Z-Modem; von Drews stammen außerdem der BTX/VTX-Manager für Atari-Rechner und für MS-DOS (Version 1.2 vom Juli 1991) und das Programm "Bank online".[^52] Die ISDN-Schnittstelle (CAPI.DLL) schrieb Tobias Erichsen.[^51]
+Die Decoder-Software der Telekom stammte von zwei kleinen Firmen. Die FUN Kommunikationssysteme GmbH in Karlsruhe, die als GbR von J. Feulner und Klaus Nahr begonnen hatte, schrieb die Oberfläche des T-Online-Decoders 1.2 vom April 1996; ihr Autor war Klaus Nahr. Von FUN stammt auch das Startprogramm für den Internet- und E-Mail-Zugang.[^51] Nahr war beim Start von Btx 1983 neunzehn Jahre alt; als Informatikstudent in Karlsruhe programmierte er bei einer Softwarefirma Chat-Anwendungen für Btx. 1993 entwickelte er mit einem Freund ein Btx-Angebot, über das Btx-Teilnehmer im Internet surfen konnten, und die beiden sicherten sich das Kürzel *Internet#. Später sammelte Nahr mehr als hundert Btx-Endgeräte; das erste Stück war ein Loewe MultiTel TV 10.[^53] Die Drews EDV+Btx GmbH in Heidelberg lieferte den Server-Kern und die Protokollschicht sowie Bibliotheken für die Einrichtung des Zugangs und für Z-Modem; von Drews stammen außerdem der BTX/VTX-Manager für Atari-Rechner und für MS-DOS (Version 1.2 vom Juli 1991) und das Programm "Bank online".[^52] Die ISDN-Schnittstelle (CAPI.DLL) schrieb Tobias Erichsen.[^51]
 
 Der Schwerpunkt verschob sich dabei vollständig: Die Entwicklung konzentrierte sich auf das Internet, und das ursprüngliche Btx beziehungsweise Datex-J spielte als "T-Online Classic" nur noch eine untergeordnete Rolle.[^20]
 
@@ -169,6 +169,8 @@ Homebanking war die "Killer-Applikation" des Btx gewesen.[^32] 1996 veröffentli
 [^51]: Versions- und Copyright-Angaben in den Programmdateien des T-Online-Decoders 1.2 (ONLINETO.DLL, DBSERVER.DLL, DAPI.DLL, FS32SRV.DLL, CAPI.DLL u. a.), CD PC Journal 1/1999, https://discmaster.textfiles.com/browse/21706/PCJ0199CD2.iso/T-ONLINE/DECODER.Z, abgerufen 2026-12.
 
 [^52]: Atari Up-to-Date, Autorenseite "Drews EDV" und "Bank online", https://atariuptodate.de/en/authors/drews-edv-5165 und https://atariuptodate.de/en/9557/bank-online; "BTX/VTX Manager V1 für MS-DOS", Disketten-Abbilder, Internet Archive, https://archive.org/details/BTXVTXManagerV1FrMS-DOS; beide abgerufen 2026-12.
+
+[^53]: Anne Haeming, "25 Jahre BTX: Das Netz der Pixelklötze", Der Spiegel (Spiegel Online), 25.8.2008, https://www.spiegel.de/netzwelt/tech/25-jahre-btx-das-netz-der-pixelkloetze-a-573665.html, abgerufen 2026-12.
 
 ---
 
