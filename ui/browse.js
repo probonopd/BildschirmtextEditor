@@ -57,8 +57,10 @@ function saveSpeedChoice(on) {
  * @param {() => void} restoreEditor draws the edited document on the canvas again
  * @param {import('./corpus-source.js').CorpusSource} corpus lets Browse walk the corpus page
  *   that is shown in View mode when no project is open
+ * @param {(id: string) => void} [openPage] opens a project page in the editor, so that other
+ *   modes continue with the page last read in Browse mode
  */
-export function createBrowse(root, app, pageView, restoreEditor, corpus) {
+export function createBrowse(root, app, pageView, restoreEditor, corpus, openPage = () => {}) {
   /** @type {import('./browse-model.js').Browser | null} */
   let browser = null;
   const screen = el('div', { class: 'browse-info' });
@@ -298,13 +300,28 @@ export function createBrowse(root, app, pageView, restoreEditor, corpus) {
         cancelAnimationFrame(transfer.raf);
         transfer = null;
       }
+      // Other modes continue with the page that was being read, not with the one Browse
+      // started from.
+      const lastId = browser?.id;
+      const lastProject = browser?.project;
       browser = null;
       shownPageId = '';
       terminal = null;
-      if (corpus.current) {
-        history.replaceState(null, '', `#sample=${corpus.current.path}`);
-      }
       app.set({ hotspots: [] });
+      if (lastProject && lastId && corpus.owns(lastProject)) {
+        const path = corpus.pathOf(lastId) ?? corpus.current?.path;
+        if (path) {
+          // The address already names the page (show() keeps it current); announce it so the
+          // viewer loads that page.
+          history.replaceState(null, '', `#sample=${path}`);
+          if (path !== corpus.current?.path) {
+            window.dispatchEvent(new HashChangeEvent('hashchange'));
+            return;
+          }
+        }
+      } else if (lastId && lastProject && lastProject === app.get().project && lastId !== app.get().currentPage) {
+        openPage(lastId);
+      }
       restoreEditor();
     },
   };
