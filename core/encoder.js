@@ -102,11 +102,13 @@ export function validate(doc) {
       }
     }
   }
-  if (JSON.stringify(doc.dclut16) !== JSON.stringify(Array.from({ length: 16 }, (_, i) => 16 + i))) {
-    problems.push({ severity: 'warning', code: 'dclut16', message: 'A changed 16-color lookup table is not written; redefine colors 16-31 instead.' });
+  if (doc.dclut16.join() !== DEFAULT_DCLUT16.join()) {
+    problems.push({ severity: 'warning', code: 'dclut16', message: 'A changed 16-color lookup table is written, but Profile 1 decoders only have to load the 4-color one; redefine colors 16-31 for safety.' });
   }
   return problems;
 }
+
+const DEFAULT_DCLUT16 = Array.from({ length: 16 }, (_, i) => 16 + i);
 
 /**
  * @param {number} width
@@ -244,6 +246,12 @@ function writeColors(w, doc) {
     // color map indexes (4/0).
     w.emit([0x1f, 0x26, 0x20, 0x22, 0x20, 0x35, 0x40], { why: 'dclut-header' });
     w.emit([0x1f, 0x26, 0x30, ...doc.dclut4.map((v) => 0x40 | (v & 0x1f))], { why: 'dclut' });
+  }
+  if (doc.dclut16.join() !== DEFAULT_DCLUT16.join()) {
+    // The 16-color table is DCLUT unit 1 (ICT 2/2 2/1), so that it cannot be mixed up with
+    // the 4-color table (unit 0), which is the only one Profile 1 requires to be loadable.
+    w.emit([0x1f, 0x26, 0x20, 0x22, 0x21, 0x35, 0x40], { why: 'dclut-header' });
+    w.emit([0x1f, 0x26, 0x30, ...doc.dclut16.map((v) => 0x40 | (v & 0x1f))], { why: 'dclut' });
   }
 }
 

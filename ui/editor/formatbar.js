@@ -26,6 +26,85 @@ const CHARSETS = ['primary', 'mosaic2', 'supplementary', 'mosaic3', 'drcs'];
 const STYLES = /** @type {const} */ (['lined', 'invert', 'conceal']);
 
 /**
+ * The popover with the 32 entries of the color map, keyboard accessible (arrow keys, Home,
+ * End, Escape). Shared by the toolbar color buttons and the custom character editor.
+ *
+ * @param {Session} session
+ * @param {{label: string, getCurrent: () => number, onPick: (index: number) => void,
+ *   inside: () => Node, onOpen?: () => void, onClose?: (refocus: boolean) => void}} o
+ *   `inside` is the element whose pointer events must not count as clicks outside.
+ * @returns {{node: HTMLElement, open: () => void, close: (refocus: boolean) => void, isOpen: () => boolean, refresh: () => void}}
+ */
+export function createColorPopover(session, o) {
+  /** @type {HTMLButtonElement[]} */
+  const swatches = [];
+  const pop = el('div', { class: 'color-pop', role: 'group', 'aria-label': o.label, hidden: true });
+  for (let i = 0; i < COLOR_COUNT; i++) {
+    const sw = /** @type {HTMLButtonElement} */ (el('button', { class: 'pal-sw', type: 'button', 'aria-label': t('editor.palette.colorAria', { i }), 'aria-pressed': 'false' }));
+    sw.addEventListener('click', () => {
+      o.onPick(i);
+      close(true);
+    });
+    swatches.push(sw);
+    pop.append(sw);
+  }
+
+  /** @param {boolean} refocus */
+  function close(refocus) {
+    pop.hidden = true;
+    document.removeEventListener('pointerdown', outside, true);
+    o.onClose?.(refocus);
+  }
+
+  /** @param {Event} e */
+  function outside(e) {
+    if (!o.inside().contains(/** @type {Node} */ (e.target))) {
+      close(false);
+    }
+  }
+
+  function open() {
+    pop.hidden = false;
+    document.addEventListener('pointerdown', outside, true);
+    o.onOpen?.();
+    refresh();
+    swatches[o.getCurrent()].focus();
+  }
+
+  pop.addEventListener('keydown', (e) => {
+    const at = swatches.indexOf(/** @type {HTMLButtonElement} */ (document.activeElement));
+    /** @type {Record<string, number>} */
+    const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -COLUMNS, ArrowDown: COLUMNS };
+    if (e.key === 'Escape') {
+      // Prevented below, so that a dialog around the popover stays open.
+      close(true);
+    } else if (e.key in step && at >= 0) {
+      swatches[Math.max(0, Math.min(COLOR_COUNT - 1, at + step[e.key]))].focus();
+    } else if (e.key === 'Home') {
+      swatches[0].focus();
+    } else if (e.key === 'End') {
+      swatches[COLOR_COUNT - 1].focus();
+    } else {
+      return;
+    }
+    e.preventDefault();
+  });
+
+  function refresh() {
+    if (pop.hidden) {
+      return;
+    }
+    const current = o.getCurrent();
+    swatches.forEach((sw, i) => {
+      paintSwatch(sw, session.doc, i);
+      sw.setAttribute('aria-pressed', String(i === current));
+      sw.title = i === TRANSPARENT ? t('editor.palette.transparent') : `${i}: ${rgbHex(session.doc.colorMap[i])}`;
+    });
+  }
+  return { node: pop, open, close, isOpen: () => !pop.hidden, refresh };
+}
+
+/**
  * A swatch button that opens a popover with the color map, like a word processor's text
  * color button.
  *
@@ -44,81 +123,32 @@ function colorControl(session, key) {
     'aria-haspopup': 'true',
     'aria-expanded': 'false',
   }, el('span', { text: t(`editor.bar.${key}.label`) }), chip, el('span', { class: 'caret', 'aria-hidden': 'true' })));
-  /** @type {HTMLButtonElement[]} */
-  const swatches = [];
-  const pop = el('div', { class: 'color-pop', role: 'group', 'aria-label': t(`editor.bar.${key}.title`), hidden: true });
-  for (let i = 0; i < COLOR_COUNT; i++) {
-    const sw = /** @type {HTMLButtonElement} */ (el('button', { class: 'pal-sw', type: 'button', 'aria-label': t('editor.palette.colorAria', { i }), 'aria-pressed': 'false' }));
-    sw.addEventListener('click', () => {
-      applyFormat(session, { [key]: i });
-      close(true);
-    });
-    swatches.push(sw);
-    pop.append(sw);
-  }
-  const node = el('div', { class: 'color-ctl' }, button, pop);
-
-  /** @param {boolean} refocus */
-  function close(refocus) {
-    pop.hidden = true;
-    button.setAttribute('aria-expanded', 'false');
-    document.removeEventListener('pointerdown', outside, true);
-    if (refocus) {
-      button.focus();
-    }
-  }
-
-  /** @param {Event} e */
-  function outside(e) {
-    if (!node.contains(/** @type {Node} */ (e.target))) {
-      close(false);
-    }
-  }
-
-  function open() {
-    pop.hidden = false;
-    button.setAttribute('aria-expanded', 'true');
-    document.addEventListener('pointerdown', outside, true);
-    refresh();
-    swatches[ed.get()[key]].focus();
-  }
+  const popover = createColorPopover(session, {
+    label: t(`editor.bar.${key}.title`),
+    getCurrent: () => ed.get()[key],
+    onPick: (i) => applyFormat(session, { [key]: i }),
+    inside: () => node,
+    onOpen: () => button.setAttribute('aria-expanded', 'true'),
+    onClose: (refocus) => {
+      button.setAttribute('aria-expanded', 'false');
+      if (refocus) {
+        button.focus();
+      }
+    },
+  });
+  const node = el('div', { class: 'color-ctl' }, button, popover.node);
 
   button.addEventListener('click', () => {
-    if (pop.hidden) {
-      open();
+    if (popover.isOpen()) {
+      popover.close(true);
     } else {
-      close(true);
+      popover.open();
     }
-  });
-  pop.addEventListener('keydown', (e) => {
-    const at = swatches.indexOf(/** @type {HTMLButtonElement} */ (document.activeElement));
-    /** @type {Record<string, number>} */
-    const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -COLUMNS, ArrowDown: COLUMNS };
-    if (e.key === 'Escape') {
-      close(true);
-    } else if (e.key in step && at >= 0) {
-      swatches[Math.max(0, Math.min(COLOR_COUNT - 1, at + step[e.key]))].focus();
-    } else if (e.key === 'Home') {
-      swatches[0].focus();
-    } else if (e.key === 'End') {
-      swatches[COLOR_COUNT - 1].focus();
-    } else {
-      return;
-    }
-    e.preventDefault();
   });
 
   function refresh() {
-    const current = ed.get()[key];
-    paintSwatch(chip, session.doc, current);
-    if (pop.hidden) {
-      return;
-    }
-    swatches.forEach((sw, i) => {
-      paintSwatch(sw, session.doc, i);
-      sw.setAttribute('aria-pressed', String(i === current));
-      sw.title = i === TRANSPARENT ? t('editor.palette.transparent') : `${i}: ${rgbHex(session.doc.colorMap[i])}`;
-    });
+    paintSwatch(chip, session.doc, ed.get()[key]);
+    popover.refresh();
   }
   return { node, refresh };
 }

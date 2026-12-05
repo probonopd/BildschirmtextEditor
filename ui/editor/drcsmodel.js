@@ -11,6 +11,7 @@
 
 /** @typedef {import('../../core/types').DrcsGlyph} DrcsGlyph */
 /** @typedef {import('../../core/types').DrcsSet} DrcsSet */
+/** @typedef {import('../../core/types').PageDocument} PageDocument */
 
 /** The dot matrices Btx decoders know, with their headers in the stream (reference 3.9.6);
  * `size` names the dictionary variant that describes the matrix to the user. */
@@ -132,4 +133,187 @@ export function transformGlyph(g, how) {
     }
   }
   return out;
+}
+
+/**
+ * Flood fill (4-connected) of the area of equal values around a dot.
+ *
+ * @param {DrcsGlyph} g
+ * @param {number} x
+ * @param {number} y
+ * @param {number} value
+ * @returns {DrcsGlyph}
+ */
+export function floodFill(g, x, y, value) {
+  const out = cloneGlyph(g);
+  const old = g.pixels[y]?.[x];
+  if (old === undefined || old === value) {
+    return out;
+  }
+  /** @type {[number, number][]} */
+  const todo = [[x, y]];
+  while (todo.length > 0) {
+    const [px, py] = /** @type {[number, number]} */ (todo.pop());
+    if (px < 0 || py < 0 || px >= g.width || py >= g.height || out.pixels[py][px] !== old) {
+      continue;
+    }
+    out.pixels[py][px] = value;
+    todo.push([px + 1, py], [px - 1, py], [px, py + 1], [px, py - 1]);
+  }
+  return out;
+}
+
+/**
+ * Nearest-neighbor resampling: each new dot copies the old dot that covers its center, so
+ * a shrunk character loses dots and an enlarged one repeats them, without new values.
+ *
+ * @param {DrcsGlyph} g
+ * @param {number} width
+ * @param {number} height
+ * @returns {DrcsGlyph}
+ */
+export function resampleGlyph(g, width, height) {
+  const out = blankDrcsGlyph(width, height, g.bits);
+  for (let y = 0; y < height; y++) {
+    const sy = Math.min(g.height - 1, Math.floor(((y + 0.5) * g.height) / height));
+    for (let x = 0; x < width; x++) {
+      const sx = Math.min(g.width - 1, Math.floor(((x + 0.5) * g.width) / width));
+      out.pixels[y][x] = g.pixels[sy]?.[sx] ?? 0;
+    }
+  }
+  return out;
+}
+
+/** The transparent entry of the color map. */
+const TRANSPARENT_INDEX = 8;
+
+/**
+ * Color map index shown by a value of a multicolor character, null for 1 bit (the cell's
+ * own colors).
+ *
+ * @param {Pick<PageDocument, 'dclut4' | 'dclut16'>} doc
+ * @param {number} bits
+ * @param {number} v
+ * @returns {number | null}
+ */
+export function valueIndex(doc, bits, v) {
+  if (bits === 1) {
+    return null;
+  }
+  return (bits === 2 ? doc.dclut4[v] : doc.dclut16[v]) ?? 0;
+}
+
+/**
+ * Map the dot values of a character to another color depth. To more colors the values are
+ * kept (they still mean the same lookup table entries or, from 1 bit, background and
+ * foreground as values 0 and 1). To fewer colors every old value goes to the new value whose
+ * color map entry is nearest in RGB (ties: the lower value); a transparent old value goes to
+ * a transparent new value, else to 0, and an opaque one never to a transparent value. To
+ * 1 bit, 0 stays 0 and every other value becomes 1 unless its color is black or transparent.
+ *
+ * @param {DrcsGlyph} g
+ * @param {Pick<PageDocument, 'dclut4' | 'dclut16' | 'colorMap'>} doc
+ * @param {number} bits new depth
+ * @returns {DrcsGlyph}
+ */
+export function convertDepth(g, doc, bits) {
+  if (bits === g.bits) {
+    return cloneGlyph(g);
+  }
+  const out = cloneGlyph(g);
+  out.bits = bits;
+  if (bits > g.bits) {
+    return out;
+  }
+  const rgbOf = (/** @type {number} */ index) => doc.colorMap[index] ?? [0, 0, 0];
+  /** @type {number[]} */
+  const map = [];
+  for (let v = 0; v < 1 << g.bits; v++) {
+    const from = valueIndex(doc, g.bits, v) ?? v;
+    if (bits === 1) {
+      const rgb = rgbOf(from);
+      map.push(v === 0 || from === TRANSPARENT_INDEX || (rgb[0] === 0 && rgb[1] === 0 && rgb[2] === 0) ? 0 : 1);
+      continue;
+    }
+    const targets = Array.from({ length: 1 << bits }, (_, w) => /** @type {number} */ (valueIndex(doc, bits, w)));
+    if (from === TRANSPARENT_INDEX) {
+      const t = targets.indexOf(TRANSPARENT_INDEX);
+      map.push(t < 0 ? 0 : t);
+      continue;
+    }
+    let best = 0;
+    let bestDistance = Infinity;
+    const a = rgbOf(from);
+    targets.forEach((index, w) => {
+      if (index === TRANSPARENT_INDEX) {
+        return;
+      }
+      const b = rgbOf(index);
+      const d = (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2;
+      if (d < bestDistance) {
+        bestDistance = d;
+        best = w;
+      }
+    });
+    map.push(best);
+  }
+  out.pixels = g.pixels.map((row) => row.map((v) => map[v] ?? 0));
+  return out;
+}
+
+/**
+ * @param {Pick<PageDocument, 'dclut4' | 'dclut16' | 'colorMap'>} doc
+ * @param {DrcsGlyph} g
+ * @param {{width: number, height: number, bits: number}} to
+ * @returns {DrcsGlyph}
+ */
+export function convertGlyph(doc, g, to) {
+  return resampleGlyph(convertDepth(g, doc, to.bits), to.width, to.height);
+}
+
+/**
+ * Operations that convert characters of a set to another format, or the reason why that is
+ * not possible. A converted character may need two code positions where it needed one; it
+ * is refused (nothing changes) when that runs over code 7E or into another character,
+ * because moving it would change the codes the page's text uses.
+ *
+ * @param {PageDocument} doc
+ * @param {string} key
+ * @param {number[]} codes characters to convert
+ * @param {{width: number, height: number, bits: number}} to
+ * @param {boolean} setFormat also make `to` the format of new characters of the set
+ * @returns {{ok: true, ops: import('../../core/types').EditOp[]} | {ok: false, reason: 'none' | 'budget', code?: number}}
+ */
+export function planConversion(doc, key, codes, to, setFormat) {
+  const set = doc.drcs[key];
+  const selected = codes.filter((c) => set?.glyphs[c]);
+  if (!set || selected.length === 0) {
+    return { ok: false, reason: 'none' };
+  }
+  const step = drcsStep(to.width, to.height, to.bits);
+  /** @type {Map<number, number>} */
+  const owner = new Map();
+  for (const [code, g] of Object.entries(set.glyphs)) {
+    const c = Number(code);
+    if (selected.includes(c)) {
+      continue;
+    }
+    for (let k = 0; k < drcsStep(g.width, g.height, g.bits); k++) {
+      owner.set(c + k, c);
+    }
+  }
+  for (const c of selected) {
+    for (let k = 0; k < step; k++) {
+      if (c + k > DRCS_LAST_CODE || owner.has(c + k)) {
+        return { ok: false, reason: 'budget', code: c };
+      }
+      owner.set(c + k, c);
+    }
+  }
+  /** @type {import('../../core/types').EditOp[]} */
+  const ops = selected.map((code) => ({ type: 'drcsGlyph', key, code, glyph: convertGlyph(doc, set.glyphs[code], to) }));
+  if (setFormat) {
+    ops.push({ type: 'drcsFormat', key, width: to.width, height: to.height, bits: to.bits });
+  }
+  return { ok: true, ops };
 }

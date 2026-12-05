@@ -1402,7 +1402,9 @@ function colorUnit(ctx, p) {
   for (const d of data) {
     const value = d & mask & 0x1f;
     if (h.target === 'dclut') {
-      const table = h.unit === 0 && s.drcsHeader.bits === 4 ? s.dclut16 : s.dclut4;
+      // Unit 1 is the 16-color table; unit 0 is shared and follows the current format,
+      // as older streams of ours expect.
+      const table = h.unit === 1 || (h.unit === 0 && s.drcsHeader.bits === 4) ? s.dclut16 : s.dclut4;
       if (entry < table.length) {
         table[entry] = value;
       }

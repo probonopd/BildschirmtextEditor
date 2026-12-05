@@ -718,3 +718,17 @@ details > summary { cursor: pointer; font-size: 13px; margin: 8px 0 4px; }
 }
 .color-pop[hidden] { display: none; }
 .color-pop .pal-sw { width: 24px; }
+
+/* custom character editor: value swatches with lookup table editing, conversion */
+.drcs-palette { position: relative; align-self: stretch; }
+.drcs-palette .color-pop { z-index: 30; }
+.drcs-colors { gap: 6px; }
+.drcs-val { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; }
+.drcs-val .pal-sw { width: 26px; }
+.drcs-edit { padding: 0 4px; line-height: 1; min-height: 14px; }
+.drcs-edit .caret { display: inline-block; border: 4px solid transparent; border-top-color: currentColor; border-bottom-width: 0; }
+.drcs-val-n { font-size: 11px; color: var(--muted); }
+.drcs-convert { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); }
+.drcs-convert .hint.warn { color: var(--note-text); }
+.drcs-right { max-width: 340px; }
+.drcs-right .hint { margin: 0; }
