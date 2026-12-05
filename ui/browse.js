@@ -79,7 +79,7 @@ export function createBrowse(root, app, pageView, restoreEditor, corpus, openPag
     }
   });
   const fullscreen = el('button', {
-    class: 'btn primary', type: 'button',
+    class: 'btn primary browse-only', type: 'button',
     title: t('project.browse.fullscreen.title'), onclick: () => pageView.toggleFullscreen(),
   }, icon('fullscreen'), el('span', { text: t('project.browse.fullscreen') }));
   actions.append(
