@@ -16,7 +16,7 @@
  */
 
 import {
-  resolveParams, layoutTube, canvasToPage, NEUTRAL, settleFrames,
+  resolveParams, layoutTube, canvasToPage, NEUTRAL, settleFrames, DEFAULT_PRESET,
 } from './crt-math.js';
 import { VERTEX, SIGNAL, PHOSPHOR, BLUR, TUBE } from './crt-shaders.js';
 
@@ -45,7 +45,7 @@ const SRC_H = 240;
  * @returns {CrtView}
  */
 export function createCrtView(canvas, opts = {}) {
-  const preset = opts.preset ?? 'tv-scart';
+  const preset = opts.preset ?? DEFAULT_PRESET;
   const strength = opts.strength ?? 1;
   const gl = /** @type {WebGLRenderingContext | null} */ (
     canvas.getContext('webgl', { antialias: false, alpha: false, preserveDrawingBuffer: false })

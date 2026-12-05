@@ -238,8 +238,9 @@ export const PRESETS = [
   },
 ];
 
-/** The preset used when nothing else was chosen in Browse. */
-export const DEFAULT_BROWSE_PRESET = 'tv-scart';
+/** The preset used when nothing else was chosen: a television on the composite input, the
+ * way most people saw Btx at home. */
+export const DEFAULT_PRESET = 'tv-composite';
 
 /**
  * @param {string} id

@@ -13,12 +13,12 @@ test('editing modes always show the exact pixels, whatever was chosen', () => {
   assert.equal(effectivePreset('bytes', 'tv-scart'), 'sharp');
 });
 
-test('defaults: View sharp, Browse television over SCART, the choice wins in both', () => {
-  assert.equal(effectivePreset('view', null), 'sharp');
-  assert.equal(effectivePreset('browse', null), 'tv-scart');
+test('defaults: a television on the composite input in View and Browse, the choice wins in both', () => {
+  assert.equal(effectivePreset('view', null), 'tv-composite');
+  assert.equal(effectivePreset('browse', null), 'tv-composite');
   assert.equal(effectivePreset('view', 'rgb-monitor'), 'rgb-monitor');
   assert.equal(effectivePreset('browse', 'sharp'), 'sharp');
-  assert.equal(effectivePreset('browse', 'no-such-preset'), 'tv-scart');
+  assert.equal(effectivePreset('browse', 'no-such-preset'), 'tv-composite');
 });
 
 test('without browser storage the choice falls back and saving does not throw', () => {

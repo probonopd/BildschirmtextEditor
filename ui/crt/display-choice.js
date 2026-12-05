@@ -9,13 +9,14 @@
  * is remembered in the browser.
  */
 
-import { DEFAULT_BROWSE_PRESET, findPreset } from './crt-math.js';
+import { DEFAULT_PRESET, findPreset } from './crt-math.js';
 
 const KEY = 'btx.display';
 
 /**
  * Editing needs the exact pixels, so the editing modes always show the plain picture. In
- * Browse the page should look like a terminal of the time unless the user chose otherwise.
+ * Browse and View the page should look like a terminal of the time unless the user chose
+ * otherwise.
  *
  * @param {string} mode
  * @param {string | null} choice the user's preset, null if none was chosen
@@ -28,7 +29,7 @@ export function effectivePreset(mode, choice) {
   if (choice && findPreset(choice)) {
     return choice;
   }
-  return mode === 'browse' ? DEFAULT_BROWSE_PRESET : 'sharp';
+  return DEFAULT_PRESET;
 }
 
 /** @returns {{preset: string | null, strength: number}} */
