@@ -58,6 +58,7 @@ export default {
   'viewer.explain.tokenInfo': 'token {index}, offset {offset}, {bytes}',
   'viewer.explain.modeAttributes': '{mode} attributes',
   'viewer.explain.reference': 'Reference:',
+  'viewer.explain.referenceOpen': 'Open the document ({ref}: Part and clause as printed in the document)',
   'viewer.explain.notes': 'Decoder notes:',
   'viewer.effect.none': 'Writes no cell: this token only changes decoder state or has no effect.',
   'viewer.effect.changes': 'Changes {what} on the page.',

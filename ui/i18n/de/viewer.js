@@ -58,6 +58,7 @@ export default {
   'viewer.explain.tokenInfo': 'Token {index}, Offset {offset}, {bytes}',
   'viewer.explain.modeAttributes': 'Attribute: {mode}',
   'viewer.explain.reference': 'Quelle:',
+  'viewer.explain.referenceOpen': 'Dokument öffnen ({ref}: Teil und Abschnitt wie im Dokument gedruckt)',
   'viewer.explain.notes': 'Hinweise des Dekoders:',
   'viewer.effect.none': 'Beschreibt keine Zelle: Dieses Token ändert nur den Dekoderzustand oder hat keine Wirkung.',
   'viewer.effect.changes': 'Ändert {what} auf der Seite.',

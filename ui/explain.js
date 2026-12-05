@@ -62,7 +62,7 @@ export function createExplain(root, store) {
       el('p', { class: 'short', text: pick(entry.short) }),
       el('p', { class: 'long', text: pick(entry.long) }),
       entry.spec.length
-        ? el('p', { class: 'spec' }, `${t('viewer.explain.reference')} `, ...entry.spec.map((s) => el('span', { class: 'chip', text: s })))
+        ? el('p', { class: 'spec' }, `${t('viewer.explain.reference')} `, ...specLinks(entry.spec))
         : null,
       trace?.notes.length
         ? el('p', { class: 'spec' }, `${t('viewer.explain.notes')} `, ...trace.notes.map((n) => el('span', { class: 'note', text: noteText(n) })))
@@ -97,3 +97,35 @@ export function createExplain(root, store) {
   });
   refresh();
 }
+
+/**
+ * Where the documents behind the catalog's references can be read. The standards are free
+ * downloads; the repository cannot carry them because their copyright forbids redistribution.
+ */
+const SPEC_DOCUMENTS = [
+  { prefix: 'ETS 300 072', url: 'https://www.etsi.org/deliver/etsi_i_ets/300001_300099/300072/01_60/ets_300072e01p.pdf' },
+  { prefix: 'T.101 Annex C', url: 'https://search.itu.int/history/HistoryDigitalCollectionDocLibrary/4.260.43.en.1045.pdf' },
+  { prefix: 'CEPT-Codes', url: 'https://github.com/bildschirmtext/bildschirmtext/blob/master/doc/CEPT-Codes%20f%C3%BCr%20BTX.md' },
+];
+
+/**
+ * References as links to their documents, separated so that copied text stays readable.
+ *
+ * @param {string[]} refs e.g. "ETS 300 072 P1 3.3"
+ * @returns {(HTMLElement | string)[]}
+ */
+function specLinks(refs) {
+  /** @type {(HTMLElement | string)[]} */
+  const out = [];
+  refs.forEach((ref, i) => {
+    if (i > 0) {
+      out.push(', ');
+    }
+    const doc = SPEC_DOCUMENTS.find((d) => ref.startsWith(d.prefix));
+    out.push(doc
+      ? el('a', { class: 'chip', href: doc.url, target: '_blank', rel: 'noopener', title: t('viewer.explain.referenceOpen', { ref }), text: ref })
+      : el('span', { class: 'chip', text: ref }));
+  });
+  return out;
+}
+
