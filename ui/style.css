@@ -6,30 +6,41 @@
 
 :root {
   color-scheme: light;
-  --bg: #eef0f4;
-  --panel: #ffffff;
-  --panel-2: #f1f3f7;
-  --line: #d3d8e2;
-  --text: #1c2230;
-  --muted: #5b6477;
+  --bg: #e9e9e6;
+  --panel: #fafaf8;
+  --panel-2: #f0f0ed;
+  --line: #cfcfca;
+  --text: #1d1d22;
+  --muted: #66666d;
   --accent: #b86e00;
-  --accent-2: #0b6bcb;
+  --accent-2: #3a6cc4;
   --link: #0b5cad;
   --hex: #2c4f84;
-  --frame: #c9ced9;
+  --frame: #b5b5af;
   --hover-bg: #fff0c2;
   --hover-bg-weak: #fff7de;
   --sel-bg: #cfe6fb;
   --sel-bg-weak: #e6f2fd;
   --current-bg: #dbe7fb;
-  --toggle-on-bg: #dcebfb;
+  --toggle-on-bg: #dfe7f6;
   --note-border: #d9a441;
   --note-text: #8a5a00;
   --error: #c0243a;
   --swatch-border: #8a93a6;
   --check-a: #b8bec9;
   --check-b: #e9ecf1;
-  --ui: "Segoe UI", Roboto, "Helvetica Neue", Arial, "DejaVu Sans", "Liberation Sans", system-ui, sans-serif;
+  /* System fonts only: nothing to download, so the editor looks the same offline. */
+  --ui: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "DejaVu Sans", "Liberation Sans", Arial, sans-serif;
+  --btn-top: #ffffff;
+  --btn-bottom: #ebebe8;
+  --btn-line: #a9a9a3;
+  --on-top: #5a5a66;
+  --on-bottom: #3b3b45;
+  --primary-top: #5d8fe0;
+  --primary-bottom: #3a6cc4;
+  --primary-line: #2f5fb3;
+  --bar-top: #fafaf8;
+  --bar-bottom: #e8e8e5;
   --mono: ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace;
   --cat-cursor: #1d63c9;
   --cat-charset: #8a3fc2;
@@ -90,25 +101,33 @@ h4 { margin: 12px 0 6px; font-size: 12px; color: var(--muted); }
   align-items: center;
   gap: 10px 14px;
   padding: 8px 14px;
-  background: var(--panel);
-  border-bottom: 1px solid var(--line);
+  background: linear-gradient(var(--bar-top), var(--bar-bottom));
+  border-bottom: 1px solid var(--frame);
 }
 
 .field { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; }
 #sample { max-width: 240px; }
 
+/* Raised controls with a soft gradient and a hairline edge, pressed ones dark: the calm,
+   tactile look of desktop software, drawn crisply at any resolution. */
 select, .btn {
   font: inherit;
   color: var(--text);
-  background: var(--panel-2);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 4px 9px;
+  background: linear-gradient(var(--btn-top), var(--btn-bottom));
+  border: 1px solid var(--btn-line);
+  border-radius: 7px;
+  padding: 4px 10px;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.06);
 }
 select { max-width: 340px; }
-.btn { cursor: pointer; }
-.btn:hover { border-color: var(--muted); }
-.btn[aria-pressed="true"] { background: var(--toggle-on-bg); border-color: var(--accent-2); color: var(--text); }
+.btn { cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.btn:hover { border-color: #808079; }
+.btn:active { background: linear-gradient(var(--btn-bottom), var(--btn-top)); box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12); }
+.btn[aria-pressed="true"] { background: linear-gradient(var(--on-top), var(--on-bottom)); border-color: var(--on-bottom); color: #fff; }
+.btn.primary { background: linear-gradient(var(--primary-top), var(--primary-bottom)); border-color: var(--primary-line); color: #fff; }
+.btn.primary:hover { border-color: #1f4a94; }
+.btn .icon { width: 15px; height: 15px; flex: none; }
+.btn.check input { margin: 0; }
 .btn:disabled { opacity: 0.4; cursor: default; }
 .file-btn input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .file-btn:focus-within { outline: 2px solid var(--accent-2); outline-offset: 2px; }
@@ -137,7 +156,8 @@ main {
 .panel {
   background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 9px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
   min-width: 0;
 }
 .panel-head {
@@ -168,8 +188,8 @@ details[open] > summary.panel-head::before { content: "-"; }
   position: relative;
   margin: 0 auto;
   background: #000;
-  border-radius: 2px;
-  box-shadow: 0 0 0 6px var(--panel-2), 0 0 0 7px var(--frame);
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px #2a2a2a, 0 0 0 6px #dcdcd7, 0 0 0 7px var(--frame);
   cursor: crosshair;
 }
 .page-canvas, .page-overlay {
@@ -358,12 +378,11 @@ details[open] > summary.panel-head::before { content: "-"; }
 }
 
 /* ---- editor ---------------------------------------------------------------------- */
-.modes { display: inline-flex; }
-.modes .mode { border-radius: 0; margin-left: -1px; }
-.modes .mode:first-child { border-radius: 6px 0 0 6px; margin-left: 0; }
-.modes .mode:last-child { border-radius: 0 6px 6px 0; }
+.modes { display: inline-flex; border-radius: 7px; box-shadow: 0 1px 1px rgba(0, 0, 0, 0.06); }
+.modes .mode { border-radius: 0; margin-left: -1px; box-shadow: none; }
+.modes .mode:first-child { border-radius: 7px 0 0 7px; margin-left: 0; }
+.modes .mode:last-child { border-radius: 0 7px 7px 0; }
 .btn.small { padding: 2px 8px; font-size: 12px; }
-.btn.seg[aria-pressed="true"], .btn.tool[aria-pressed="true"] { background: var(--toggle-on-bg); border-color: var(--accent-2); }
 
 .edit-only, .bytes-only { display: none; }
 body[data-mode="edit"] .edit-only { display: block; }
@@ -384,7 +403,7 @@ body[data-mode="edit"] main { grid-template-columns: minmax(300px, 340px) minmax
 .toolbar {
   flex-wrap: wrap; align-items: center; gap: 8px 14px;
   padding: 6px 14px;
-  background: var(--panel);
+  background: var(--panel-2);
   border-bottom: 1px solid var(--line);
 }
 .tool-group { display: inline-flex; gap: 4px; flex-wrap: wrap; }
@@ -473,12 +492,12 @@ body[data-mode="browse"] .viewer-only { display: none; }
 body[data-mode="browse"] main { grid-template-columns: minmax(0, 1fr); }
 body[data-mode="browse"] .col-left { display: grid; grid-template-columns: minmax(0, 1fr) 236px; align-items: start; overflow: visible; }
 body[data-mode="browse"] .browse-only.panel { display: block; }
-.topbar-actions { display: flex; align-items: center; gap: 10px; }
+.topbar-actions { display: flex; align-items: center; gap: 8px; }
 .topbar-actions .browse-only { display: none; }
 body[data-mode="browse"] .topbar-actions .browse-only { display: inline-flex; align-items: center; gap: 4px; }
 
 .keypad { display: grid; grid-template-columns: repeat(3, 64px); gap: 6px; margin: 0 0 10px; }
-.keypad .btn { font: 600 16px var(--mono); padding: 8px 0; }
+.keypad .btn { font: 600 16px var(--mono); padding: 8px 0; justify-content: center; }
 .keypad .btn.wide { grid-column: 1 / 4; font: 13px var(--ui); }
 .browse-info { font: 13px var(--mono); color: var(--accent-2); }
 .browse-links { display: flex; flex-wrap: wrap; gap: 4px; }

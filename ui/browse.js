@@ -15,6 +15,7 @@ import { el, clear } from './dom.js';
 import { t } from './i18n.js';
 import { createBrowser, pressKey, browseFrame } from './browse-model.js';
 import { resolveTarget } from '../core/project.js';
+import { icon } from './icons.js';
 import { encode, to4 } from '../core/encoder.js';
 import { TRANSPARENT } from '../core/terminal.js';
 import { decodeWithSnapshots } from '../core/decode.js';
@@ -78,11 +79,11 @@ export function createBrowse(root, app, pageView, restoreEditor, corpus, openPag
     }
   });
   const fullscreen = el('button', {
-    class: 'btn', type: 'button', text: t('project.browse.fullscreen'),
+    class: 'btn primary', type: 'button',
     title: t('project.browse.fullscreen.title'), onclick: () => pageView.toggleFullscreen(),
-  });
+  }, icon('fullscreen'), el('span', { text: t('project.browse.fullscreen') }));
   actions.append(
-    el('label', { class: 'check browse-only', title: t('project.browse.speed.title') }, speed, ` ${t('project.browse.speed')}`),
+    el('label', { class: 'btn check browse-only', title: t('project.browse.speed.title') }, speed, icon('modem'), el('span', { text: t('project.browse.speed') })),
     fullscreen);
   root.append(keypad, screen, links, el('p', { class: 'hint', text: t('project.browse.hint') }));
 

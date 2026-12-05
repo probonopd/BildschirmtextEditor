@@ -35,6 +35,7 @@ import { findHotspots } from './page-links.js';
 import { documentFromState } from '../core/document.js';
 import { OFFERINGS, isOffering, offeringLabel, fetchOffering } from './offerings.js';
 import { encode } from '../core/encoder.js';
+import { decorateModes } from './icons.js';
 
 const HASH_KEY = 'sample';
 const OFFERING_KEY = 'offering';
@@ -66,6 +67,7 @@ async function main() {
   // The notice for browsers that blocked this module watches for this flag (index.html).
   /** @type {any} */ (window).__btxStarted = true;
   initI18n();
+  decorateModes(document);
   const catalog = await loadCatalog();
   const store = createStore({ ...INITIAL_STATE, lang: getLang() });
   const status = $('#status');
