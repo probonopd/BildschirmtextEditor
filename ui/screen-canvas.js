@@ -13,7 +13,7 @@ import { render, WIDTH, HEIGHT } from '../core/render.js';
 import { el } from './dom.js';
 import { t } from './i18n.js';
 import { viewState, displayState } from './model.js';
-import { computeHighlight, cellKey } from './highlight.js';
+import { computeHighlight, cellKey, originCell } from './highlight.js';
 import { hotspotAt } from './page-links.js';
 import { createCrtView } from './crt/crt-view.js';
 import { effectivePreset } from './crt/display-choice.js';
@@ -345,26 +345,7 @@ export function createPageView(root, store) {
    */
   function toOrigin(cell) {
     const s = displayState(store.get());
-    if (!s) {
-      return cell;
-    }
-    let [r, c] = cell;
-    for (const [dr, dc] of [[0, 0], [0, -1], [-1, 0], [-1, -1]]) {
-      const rr = r + dr;
-      const cc = c + dc;
-      if (rr < 0 || cc < 0) {
-        continue;
-      }
-      const size = s.cells[rr][cc].attr.size;
-      const wide = size === 'dw' || size === 'ds';
-      const tall = size === 'dh' || size === 'ds';
-      if ((dc === 0 || wide) && (dr === 0 || tall)) {
-        r = rr;
-        c = cc;
-        break;
-      }
-    }
-    return [r, c];
+    return s ? originCell(s, cell) : cell;
   }
 
   /**

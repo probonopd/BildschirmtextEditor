@@ -14,13 +14,13 @@
  */
 
 import { el, clear } from './dom.js';
-import { t, pick } from './i18n.js';
-import { hexBytes, detail } from './format.js';
+import { t } from './i18n.js';
+import { hexBytes, detail, entryName } from './format.js';
 import { viewState } from './model.js';
 import { computeHighlight } from './highlight.js';
 import { hotspotAt } from './page-links.js';
 import { ARRIVED_EVENT } from './stepper.js';
-import { isTextToken, runEnd, runText, tokenText, composingTokens } from './text-run.js';
+import { isTextToken, runEnd, runText, tokenText } from './text-run.js';
 
 /** Bytes shown on a chip before it is cut off; the bubble and the byte list have the rest. */
 const CHIP_BYTES = 12;
@@ -78,7 +78,7 @@ export function createViewTape(pageView, store, togglePlay) {
           el('span', { class: 'cu-mn', text: isText ? 'TEXT' : (entry.mnemonic || '?') }), // i18n-ok mnemonic
           el('span', { class: 'cu-off', text: String(tok.offset) })),
         el('span', { class: 'cu-hex', text: hexBytes(bytes, CHIP_BYTES) }),
-        text ? el('span', { class: 'cu-text', text }) : el('span', { class: 'cu-name', text: pick(entry.name) }));
+        text ? el('span', { class: 'cu-text', text }) : el('span', { class: 'cu-name', text: entryName(entry, tok, doc, i) }));
       for (let k = i; k < j; k++) {
         chips.set(k, chip);
       }
@@ -104,16 +104,7 @@ export function createViewTape(pageView, store, togglePlay) {
       bubble.hidden = true;
       return;
     }
-    const found = computeHighlight(app.doc, s, app.hoverCell, null).tokens;
-    /** @type {Set<number>} */
-    const all = new Set();
-    for (const [k, role] of found) {
-      // A letter with an accent was made by the shift and the mark before it, too.
-      for (const c of role === 'glyph' ? composingTokens(app.doc, k) : [k]) {
-        all.add(c);
-      }
-    }
-    const tokens = [...all].sort((a, b) => a - b);
+    const tokens = [...computeHighlight(app.doc, s, app.hoverCell, null).tokens.keys()].sort((a, b) => a - b);
     for (const k of tokens) {
       const chip = chips.get(k);
       if (chip && !lit.includes(chip)) {
@@ -144,7 +135,7 @@ export function createViewTape(pageView, store, togglePlay) {
       const char = tokenText(doc, k);
       const name = char
         ? t('viewer.tape.char', { char })
-        : [pick(entry.name), detail(tok)].filter(Boolean).join(': ');
+        : [entryName(entry, tok, doc, k), detail(tok, doc, k)].filter(Boolean).join(': ');
       bubble.append(el('div', { class: 'tb-line' },
         el('b', { text: hexBytes(doc.bytes.subarray(tok.offset, tok.offset + tok.length), CHIP_BYTES) }),
         ` ${name}`));

@@ -12,13 +12,13 @@
 
 import { el, clear } from './dom.js';
 import { t, pick, getLang } from './i18n.js';
-import { detail, hex2, noteText, positionText } from './format.js';
+import { detail, entryName, glyphLabel, hex2, noteText, positionText } from './format.js';
 import { viewState } from './model.js';
 import { computeHighlight } from './highlight.js';
 import { intentText, intentFinder } from './intent.js';
 import { BYTES_PER_LINE, parseHexInput, splitLines, hexText, tokenRange } from './editor/byteedit.js';
 import { ARRIVED_EVENT } from './stepper.js';
-import { isTextToken, runEnd, tokenText } from './text-run.js';
+import { isTextToken, runEnd, tokenText, tokenGlyph, drawnCount } from './text-run.js';
 
 /** @typedef {import('./model.js').AppState} AppState */
 /** @typedef {ReturnType<typeof import('./store.js').createStore<AppState>>} Store */
@@ -95,8 +95,8 @@ export function createByteView(root, store, actions) {
         hexCell(raw, tok.offset),
         el('span', { class: 'mn', text: entry.mnemonic || (tok.kind === 'char' ? 'CHR' : '?') }),
         el('span', { class: 'desc' },
-          el('span', { class: 'name', text: pick(entry.name) }),
-          detail(tok) || glyphNote(doc, i) ? el('span', { class: 'param', text: detail(tok) || glyphNote(doc, i) }) : null,
+          el('span', { class: 'name', text: entryName(entry, tok, doc, i) }),
+          detail(tok, doc, i) ? el('span', { class: 'param', text: detail(tok, doc, i) }) : null,
           el('span', { class: 'short', text: pick(entry.short) })),
         intentLine(why(tok.offset)),
         doc.traces[i]?.notes.length
@@ -180,8 +180,8 @@ export function createByteView(root, store, actions) {
     for (let k = from; k < to; k++) {
       const tok = doc.tokens[k];
       const note = glyphNote(doc, k);
-      // A character that landed in another set (mosaic, DRCS, G2) is not the letter it looks like.
-      const span = el('span', { class: `ch${note && !note.startsWith('primary') ? ' ch-other' : ''}`, 'data-t': k, text: tokenText(doc, k), title: [note, charWhy(why(tok.offset))].filter(Boolean).join(' - ') || null });
+      // A character from the supplementary set is not the letter it looks like in ASCII.
+      const span = el('span', { class: `ch${tokenGlyph(doc, k)?.set === 'supplementary' ? ' ch-other' : ''}`, 'data-t': k, text: tokenText(doc, k), title: [note, charWhy(why(tok.offset))].filter(Boolean).join(' - ') || null });
       tokenEls.set(k, span);
       text.append(span);
     }
@@ -189,7 +189,7 @@ export function createByteView(root, store, actions) {
       el('span', { class: 'off', text: String(first.offset) }),
       hexCell(raw, first.offset),
       el('span', { class: 'mn', text: 'TEXT' }), // i18n-ok mnemonic
-      el('span', { class: 'desc' }, el('span', { class: 'name', text: t('viewer.characters', { count: to - from }) }), text, intentLine(why(first.offset))),
+      el('span', { class: 'desc' }, el('span', { class: 'name', text: t('viewer.characters', { count: drawnCount(doc, from, to) }) }), text, intentLine(why(first.offset))),
       actionButtons());
     ranges.set(row, tokenRange(doc.tokens, from, to));
     for (let k = from; k < to; k++) {
@@ -204,20 +204,13 @@ export function createByteView(root, store, actions) {
   }
 
   /**
-   * What a character token turned into on screen, e.g. "mosaic2 0x35".
+   * What a character token turned into on screen, e.g. "Mosaic 0x35".
    * @param {import('./model.js').Doc} doc
    * @param {number} i
    */
   function glyphNote(doc, i) {
-    if (doc.tokens[i].kind !== 'char') {
-      return '';
-    }
-    const first = doc.traces[i]?.cells[0];
-    const glyph = first && doc.finalState.cells[first[0]]?.[first[1]];
-    if (!glyph || glyph.glyphToken !== i) {
-      return '';
-    }
-    return `${glyph.glyph.set} 0x${hex2(glyph.glyph.code)}`;
+    const g = tokenGlyph(doc, i);
+    return g ? glyphLabel(g) : '';
   }
 
   /**

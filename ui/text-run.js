@@ -20,6 +20,100 @@ import { glyphsToText } from '../core/text.js';
 const SS2 = 0x19;
 const SS3 = 0x1d;
 
+/** @typedef {import('../core/types').Glyph} Glyph */
+
+/** @type {WeakMap<Doc, Map<number, Glyph | null>>} glyphs recovered by replaying the decoder */
+const replayed = new WeakMap();
+
+/**
+ * The glyph token i drew, as the decoder put it into its cell. Null for a unit that drew
+ * nothing by itself (a character that is not a character, a diacritical mark waiting for
+ * its letter).
+ *
+ * @param {Doc} doc
+ * @param {number} i
+ * @returns {Glyph | null}
+ */
+export function tokenGlyph(doc, i) {
+  return doc.tokens[i].kind === 'char' ? drawnGlyph(doc, i) : null;
+}
+
+/**
+ * The glyph token i left in its cell, whatever kind of token it is (a serial attribute
+ * occupies a cell, too).
+ *
+ * @param {Doc} doc
+ * @param {number} i
+ * @returns {Glyph | null}
+ */
+export function drawnGlyph(doc, i) {
+  const at = doc.traces[i]?.cells[0];
+  if (!at) {
+    return null;
+  }
+  const cell = doc.finalState.cells[at[0]]?.[at[1]];
+  if (cell && cell.glyphToken === i) {
+    return cell.glyph;
+  }
+  // The cell was written again later; only the state right after the token still knows what
+  // it drew. The byte cannot tell: shifts and locked sets change what it means.
+  let cache = replayed.get(doc);
+  if (!cache) {
+    cache = new Map();
+    replayed.set(doc, cache);
+  }
+  if (!cache.has(i)) {
+    const then = doc.stateAt(i + 1).cells[at[0]]?.[at[1]];
+    cache.set(i, then && then.glyphToken === i ? then.glyph : null);
+  }
+  return cache.get(i) ?? null;
+}
+
+/**
+ * Whether a glyph reads as text: a letter, digit or sign of the primary set, or a character
+ * of the supplementary set. Mosaics, downloaded characters and Greek do not.
+ *
+ * @param {Glyph} g
+ * @returns {boolean}
+ */
+export function isTextGlyph(g) {
+  if (g.set === 'primary') {
+    return g.code >= 0x20 && g.code < 0x7f;
+  }
+  // glyphsToText shows unassigned supplementary codes as "?", which no G2 character is.
+  return g.set === 'supplementary' && glyphsToText([g]) !== '?';
+}
+
+/**
+ * @param {Doc} doc
+ * @param {number} i
+ */
+function isShift(doc, i) {
+  const tok = doc.tokens[i];
+  return tok.kind === 'c0' && (tok.code === SS2 || tok.code === SS3);
+}
+
+/**
+ * @param {Doc} doc
+ * @param {number} i
+ */
+function drewNothing(doc, i) {
+  return doc.tokens[i].kind === 'char' && (doc.traces[i]?.cells.length ?? 0) === 0;
+}
+
+/**
+ * The first token from k on that is not a shift or a mark before a letter.
+ *
+ * @param {Doc} doc
+ * @param {number} k
+ */
+function skipComposing(doc, k) {
+  while (k < doc.tokens.length && (isShift(doc, k) || drewNothing(doc, k))) {
+    k++;
+  }
+  return k;
+}
+
 /**
  * @param {Doc} doc
  * @param {number} i
@@ -28,11 +122,17 @@ const SS3 = 0x1d;
 export function isTextToken(doc, i) {
   const tok = doc.tokens[i];
   if (tok.kind === 'char') {
-    return tok.byte >= 0x20 && tok.byte < 0x7f;
+    const g = tokenGlyph(doc, i);
+    if (g) {
+      return isTextGlyph(g);
+    }
+  } else if (!isShift(doc, i)) {
+    return false;
   }
-  // A single shift belongs to the character it fetches.
-  const next = doc.tokens[i + 1];
-  return tok.kind === 'c0' && (tok.code === SS2 || tok.code === SS3) && next?.kind === 'char';
+  // A shift or a mark belongs to the character it composes, when that is text.
+  const letter = skipComposing(doc, i);
+  const g = letter < doc.tokens.length ? tokenGlyph(doc, letter) : null;
+  return g !== null && isTextGlyph(g);
 }
 
 /**
@@ -50,30 +150,16 @@ export function runEnd(doc, i) {
 }
 
 /**
- * The character token i put on the screen, or '' for a unit that drew nothing by itself
- * (a single shift, a diacritical mark waiting for its letter).
+ * The character token i put on the screen, or '' for a unit that drew no text by itself (a
+ * single shift, a diacritical mark waiting for its letter, a mosaic).
  *
  * @param {Doc} doc
  * @param {number} i
  * @returns {string}
  */
 export function tokenText(doc, i) {
-  const tok = doc.tokens[i];
-  if (tok.kind !== 'char') {
-    return '';
-  }
-  const at = doc.traces[i]?.cells[0];
-  if (!at) {
-    return '';
-  }
-  const cell = doc.finalState.cells[at[0]]?.[at[1]];
-  if (cell && cell.glyphToken === i) {
-    return glyphsToText([cell.glyph]);
-  }
-  // Overwritten later: the byte is the best remaining clue, unless a shift changed its set.
-  const prev = doc.tokens[i - 1];
-  const shifted = prev?.kind === 'c0' && (prev.code === SS2 || prev.code === SS3);
-  return shifted ? '' : String.fromCharCode(tok.byte);
+  const g = tokenGlyph(doc, i);
+  return g && isTextGlyph(g) ? glyphsToText([g]) : '';
 }
 
 /**
@@ -111,4 +197,37 @@ export function composingTokens(doc, i) {
     k--;
   }
   return out;
+}
+
+/**
+ * How many characters the tokens from..to draw; a letter with a mark takes three tokens.
+ *
+ * @param {Doc} doc
+ * @param {number} from
+ * @param {number} to exclusive
+ */
+export function drawnCount(doc, from, to) {
+  let count = 0;
+  for (let k = from; k < to; k++) {
+    if (tokenText(doc, k) !== '') {
+      count++;
+    }
+  }
+  return count;
+}
+
+/**
+ * The token that draws what token i prepares: a shift or a mark leads to its letter. Any
+ * other token stands for itself.
+ *
+ * @param {Doc} doc
+ * @param {number} i
+ * @returns {number}
+ */
+export function composedInto(doc, i) {
+  if (!isShift(doc, i) && !drewNothing(doc, i)) {
+    return i;
+  }
+  const letter = skipComposing(doc, i);
+  return letter < doc.tokens.length && doc.tokens[letter].kind === 'char' ? letter : i;
 }

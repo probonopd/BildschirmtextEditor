@@ -6,11 +6,15 @@
 
 /** @file Text helpers shared by the panels. */
 
-import { t, getLang } from './i18n.js';
+import { t, pick, getLang } from './i18n.js';
+import { glyphsToText } from '../core/text.js';
+import { drawnGlyph, isTextGlyph } from './text-run.js';
 
 /** @typedef {import('../core/types').Token} Token */
 /** @typedef {import('../core/types').Glyph} Glyph */
 /** @typedef {import('../core/types').Rgb} Rgb */
+/** @typedef {import('./model.js').Doc} Doc */
+/** @typedef {import('../core/catalog.js').CatalogEntry} CatalogEntry */
 
 /** @param {number} n */
 export function hex2(n) {
@@ -68,6 +72,7 @@ function names(ids, prefix) {
 }
 
 export const CHARSET_NAMES = names(CHARSET_IDS, 'viewer.charset');
+const GLYPH_SET_NAMES = names(CHARSET_IDS, 'viewer.glyphSet');
 // "other" is stored as "rest": the key suffix .other is reserved for plural variants (ui/i18n.js).
 export const CATEGORY_NAMES = Object.fromEntries(CATEGORY_IDS.map((id) => [id, t(`viewer.category.${id === 'other' ? 'rest' : id}`)]));
 
@@ -130,13 +135,23 @@ export function positionText(row, col) {
 }
 
 /**
+ * A glyph that is no text, in a few words: the set and the code, e.g. "Mosaic 0x35".
+ *
+ * @param {Glyph} g
+ * @returns {string}
+ */
+export function glyphLabel(g) {
+  return t('viewer.glyph.label', { set: GLYPH_SET_NAMES[g.set] ?? g.set, code: hex2(g.code) });
+}
+
+/**
  * @param {Glyph} g
  * @returns {string}
  */
 export function describeGlyph(g) {
   let text = t('viewer.glyph.code', { set: CHARSET_NAMES[g.set] ?? g.set, code: hex2(g.code) });
-  if (g.set === 'primary' && g.code >= 0x20 && g.code < 0x7f) {
-    text += ` "${String.fromCharCode(g.code)}"`;
+  if (isTextGlyph(g)) {
+    text += ` "${glyphsToText([g])}"`;
   }
   if (g.diacritic) {
     text += t('viewer.glyph.diacritic', { code: hex2(g.diacritic) });
@@ -148,14 +163,65 @@ export function describeGlyph(g) {
 }
 
 /**
- * Parameters worth showing next to a token's name.
+ * The name of a token's catalog entry, corrected where the entry cannot know: a designation
+ * names the register it loads, and a graphic character that is not from the primary set is
+ * named after what it drew, not after the byte's primary meaning (0x7F is not DEL after a shift).
+ *
+ * @param {CatalogEntry} entry
  * @param {Token} tok
+ * @param {Doc} [doc]
+ * @param {number} [index]
  * @returns {string}
  */
-export function detail(tok) {
+export function entryName(entry, tok, doc, index) {
+  const name = pick(entry.name);
+  if (tok.kind === 'designate') {
+    return name.replace(/\(G[0-3]\)/, `(G${tok.register})`);
+  }
+  if (tok.kind === 'char' && doc && index !== undefined) {
+    const g = drawnGlyph(doc, index);
+    if (g && g.set !== 'primary') {
+      return glyphLabel(g);
+    }
+  }
+  return name;
+}
+
+/**
+ * What the repeat token at `index` repeats: the glyph the token before it that drew a cell
+ * left there.
+ *
+ * @param {Doc} doc
+ * @param {number} index
+ * @returns {string} '' when nothing is known
+ */
+function repeatedWhat(doc, index) {
+  for (let k = index - 1; k >= 0; k--) {
+    if (doc.tokens[k].kind !== 'repeat' && (doc.traces[k]?.cells.length ?? 0) > 0) {
+      const g = drawnGlyph(doc, k);
+      if (!g) {
+        return '';
+      }
+      return isTextGlyph(g) ? `"${glyphsToText([g])}"` : glyphLabel(g);
+    }
+  }
+  return '';
+}
+
+/**
+ * Parameters worth showing next to a token's name.
+ * @param {Token} tok
+ * @param {Doc} [doc] with `index`, lets a repeat name what it repeats
+ * @param {number} [index]
+ * @returns {string}
+ */
+export function detail(tok, doc, index) {
   switch (tok.kind) {
     case 'apa': return t('viewer.detail.apa', { row: tok.row, col: tok.col });
-    case 'repeat': return t('viewer.detail.repeat', { count: tok.count });
+    case 'repeat': {
+      const what = doc && index !== undefined ? repeatedWhat(doc, index) : '';
+      return what ? t('viewer.detail.repeatOf', { count: tok.count, what }) : t('viewer.detail.repeat', { count: tok.count });
+    }
     case 'csi': return tok.params.map((p) => (p === null ? '' : String(p))).join(';');
     case 'designate': return `G${tok.register} = ${tok.set}`;
     case 'shift': return t('viewer.detail.shift', { register: tok.register, area: tok.area });
@@ -191,7 +257,7 @@ export function byteRoles(tok) {
       roles.push(...(tok.sevenBit ? [t('viewer.role.escSevenBit'), t('viewer.role.c1Code')] : [t('viewer.role.c1EightBit')]));
       break;
     case 'csi':
-      roles.push(...(tok.sevenBit ? ['ESC', 'CSI ('] : [t('viewer.role.csiEightBit')]));
+      roles.push(...(tok.sevenBit ? ['ESC', 'CSI'] : [t('viewer.role.csiEightBit')]));
       for (const p of tok.paramBytes) {
         roles.push(t(p === 0x3b ? 'viewer.role.paramSeparator' : 'viewer.role.paramDigit'));
       }
