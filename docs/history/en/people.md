@@ -24,7 +24,7 @@
 | Edmund Stoiber | Bavarian interior minister, pushed in 1992 for blocking certain offerings[^12] | München (state chancellery) | 9 |
 | Ron Sommer | Telekom CEO, thanked Danke in 2002[^8] | - | 9 |
 | Andreas Kindt | Danke's successor as T-Online chief technology officer[^8] | - | 9 |
-| Baum (first name not given) | "Interior minister", quoted in 1980 on the Btx debate[^13] | - | 3 |
+| Gerhart Baum | Federal Interior Minister 1978 to 1982, quoted in 1980 on the Btx debate[^13][^34] | - | 3 |
 
 ## Industry, Manufacturers, Providers
 
@@ -144,3 +144,5 @@
 [^32]: 36C3 Wiki, "Projects:Bildschirmtext" (archived, last modified 28.12.2019), https://events.ccc.de/congress/2019/wiki/index.php/Projects:Bildschirmtext, retrieved 2026-12.
 
 [^33]: FOSDEM 2025, Retrocomputing track, "Bildschirmtext - Reeenacting an ancient communication system using Javascript and Common Lisp" (Hans Hübner, 2.2.2025, room UB4.136), https://archive.fosdem.org/2025/schedule/event/fosdem-2025-4783-bildschirmtext-reeenacting-an-ancient-communication-system-using-javascript-and-common-lisp/, retrieved 2026-12.
+
+[^34]: Wikipedia (de), "Gerhart Baum", https://de.wikipedia.org/wiki/Gerhart_Baum, retrieved 2026-12.

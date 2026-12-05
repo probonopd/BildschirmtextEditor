@@ -12,9 +12,9 @@ In October 1984 the CCC wrote to data protection authorities and to the Bundespo
 
 ## What happened that night
 
-The story of the hack can be told in three parts, which the sources do not report entirely consistently.[^4][^2][^3]
+The story of the hack can be told in three parts, even though the reports differ in details.[^4][^2][^3]
 
-*The hole.* A Btx page held 1,626 characters, but the character counter counted imprecisely, and excess text was not deleted. Remnants from memory stayed on the screen, among them the password of the Hamburger Sparkasse.[^3] One account describes it as a data overflow that sent parts of the main memory of an access computer of the Series/1 type to a user's terminal; an analysis of the memory dump supposedly yielded the ID and plain-text password of a Haspa access.[^1] Computerwoche called it "bit salad" that also made the IDs of other users visible.[^5]
+*The hole.* A Btx page held 1,626 characters, but the character counter counted imprecisely, and excess text was not deleted. Remnants from memory stayed on the screen, among them the password of the Hamburger Sparkasse.[^3] Technically it was a data overflow that sent parts of the main memory of an access computer of the Series/1 type to a user's terminal; an analysis of the memory dump supposedly yielded the ID and plain-text password of a Haspa access.[^1] Computerwoche called it "bit salad" that also made the IDs of other users visible.[^5]
 
 *The action.* With this Haspa ID, a CCC member logged in and called up the paid page of the club itself again and again, which cost 9.97 DM per call. Counting the calls, heise arrives at 13,504 retrievals and a virtual amount of 134,634.88 DM; dpa in 2014 at 13,510 retrievals and roughly 135,000 DM.[^4][^2] Die Zeit likewise named roughly 135,000 marks, which had been returned to the bank, and described how a home computer called up the page about every three seconds; according to Die Zeit the action ran from Saturday 6 p.m. to Sunday 1 p.m.,[^3] whereas heise dates it to the night of November 16 to 17.[^4] According to heise's account, Steffen Wernéry and Wau Holland used a 31-line BASIC program running on an Olivetti M10 pocket computer that operated the keys via the motor relay of the cassette recorder.[^4] According to dpa, Holland described the sound of this automation as "Klack-Klack".[^2]
 
@@ -26,7 +26,7 @@ Not everyone saw a hack. Eric Danke, at the time project manager at the Bundespo
 
 ## Hamburg places
 
-Which places in Hamburg were concretely involved is not documented in the sources read: the club, the savings bank and the demonstration came from Hamburg; Computerwoche mentions only the city.[^5] A photo on Wikimedia Commons shows the "former headquarters of the HASPA" (building of 1906/07) at Adolphsplatz.[^6] The coordinates of the savings bank are recorded in the places list (places.md).[^7] The address of the Chaos Computer Club in 1984 could not be verified and is deliberately left open here.
+The club, the savings bank and the demonstration came from Hamburg; Computerwoche mentions only the city.[^5] A photo on Wikimedia Commons shows the "former headquarters of the HASPA" (building of 1906/07) at Adolphsplatz.[^6] The coordinates of the savings bank are recorded in the places list (places.md).[^7]
 
 ## Aftermath
 

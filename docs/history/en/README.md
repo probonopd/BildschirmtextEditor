@@ -31,7 +31,7 @@ Every factual claim (names, dates, numbers, places) has a footnote. Contemporary
 
 ## Known Gaps and Contradictions
 
-- Not supported: who represented Germany at the CEPT agreement in 1981; where the Staatsvertrag was signed in 1983 (one account names Bonn); why Ulm was chosen as the site of the control center; where exactly Fedida's department worked in Martlesham Heath; the CCC's address in 1984; specific Hamburg locations of the hack.
+- Not supported: who represented Germany at the CEPT agreement in 1981; why Ulm was chosen as the site of the control center; where exactly Fedida's department worked in Martlesham Heath; the CCC's address in 1984; specific Hamburg locations of the hack.
 - Contradictions: start of the field trials (June 1980 or "from 1981"); time of the first Viewdata demonstration (late 1974 or 1975); duration and timing of the Haspa action (night of November 16/17 or Saturday to Sunday); fees in 1983 (8 DM monthly plus 55 DM, or 8 DM connection plus 4 DM usage); year of the Multitel terminal (1986 or 1987).
 - Not reachable: the Spiegel article "Bildschirmtext - Computerwissen für alle?" (Computer Knowledge for All?) of 3/13/1983 (spiegel.de blocked), History Today (error 403), the Wayback archive (access denied). These sources are not cited.
 - Various spellings of names: Eric/Erik Danke.

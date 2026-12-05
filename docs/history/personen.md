@@ -24,7 +24,7 @@
 | Edmund Stoiber | Bayerischer Innenminister, drängte 1992 auf Sperre von Angeboten[^12] | München (Staatskanzlei) | 9 |
 | Ron Sommer | Telekom-Chef, dankte Danke 2002[^8] | - | 9 |
 | Andreas Kindt | Nachfolger Dankes als Technikvorstand T-Online[^8] | - | 9 |
-| Baum (Vorname nicht genannt) | "Innenminister", zitiert 1980 zur Btx-Debatte[^13] | - | 3 |
+| Gerhart Baum | Bundesinnenminister 1978 bis 1982, zitiert 1980 zur Btx-Debatte[^13][^34] | - | 3 |
 
 ## Wirtschaft, Hersteller, Anbieter
 
@@ -144,3 +144,5 @@
 [^32]: 36C3 Wiki, "Projects:Bildschirmtext" (archiviert, letzte Änderung 28.12.2019), https://events.ccc.de/congress/2019/wiki/index.php/Projects:Bildschirmtext, abgerufen 2026-12.
 
 [^33]: FOSDEM 2025, Retrocomputing-Track, "Bildschirmtext - Reeenacting an ancient communication system using Javascript and Common Lisp" (Hans Hübner, 2.2.2025, Raum UB4.136), https://archive.fosdem.org/2025/schedule/event/fosdem-2025-4783-bildschirmtext-reeenacting-an-ancient-communication-system-using-javascript-and-common-lisp/, abgerufen 2026-12.
+
+[^34]: Wikipedia (de), "Gerhart Baum", https://de.wikipedia.org/wiki/Gerhart_Baum, abgerufen 2026-12.

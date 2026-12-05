@@ -10,9 +10,9 @@ Der Rückblick im Amiga-Handbuch von 1991 zählt auf: Jahresende 1984 gut 21.000
 
 ## Warum nicht? Die Erklärungen
 
-Die Historiker nennen mehrere Gründe. Nach Schönrich fokussierte die Post einseitig auf den Fernseher als Endgerät, der im Haushalt Telefon und Fernsehabend blockierte; Fernsehfachgeschäfte wurden zu den Hauptverkaufsstellen ohne ausreichende Schulung; die späte Umstellung auf den aufwendigen CEPT-Standard verdross Hersteller, die doppelt investieren mussten; erst ab 1985 entwickelte sich ein vielfältiger Gerätemarkt.[^4] Das Museum für Kommunikation nennt teure Geräte und hohe Nutzungsgebühren.[^7] Maurer (für Österreich) nennt Telefongebühren und ein Standardkonzept, das Heimcomputer nicht erfüllen konnten.[^8] Eine weitere Darstellung zählt restriktive Politik, hohe Gebühren, einen festen Postvertrag und Hardwarezwang auf.[^9]
+Die Historiker nennen mehrere Gründe. Nach Schönrich fokussierte die Post einseitig auf den Fernseher als Endgerät, der im Haushalt Telefon und Fernsehabend blockierte; Fernsehfachgeschäfte wurden zu den Hauptverkaufsstellen ohne ausreichende Schulung; die späte Umstellung auf den aufwendigen CEPT-Standard verdross Hersteller, die doppelt investieren mussten; erst ab 1985 entwickelte sich ein vielfältiger Gerätemarkt.[^4] Das Museum für Kommunikation nennt teure Geräte und hohe Nutzungsgebühren.[^7] Maurer (für Österreich) nennt Telefongebühren und ein Standardkonzept, das Heimcomputer nicht erfüllen konnten.[^8] Weitere genannte Gründe sind restriktive Politik, hohe Gebühren, ein fester Postvertrag und Hardwarezwang.[^9]
 
-Eine Wende kam erst mit den Personal Computern: Der Btx-Durchbruch auf breiter Basis erfolgte nach Schönrich Ende der 1980er Jahre mit der Auflösung der festen Verbindung Fernseher-Telefon; an die Stelle des Fernsehers traten Heimcomputer.[^4] Am 1. Juli 1989 wurde der Endgerätemarkt liberalisiert, das Monopol der Post auf Endgeräte und Modems fiel; zum selben Datum wurde das FTZ in Darmstadt der Deutschen Bundespost Telekom unterstellt.[^9][^10] Damit konnten private Mailboxnetze wie FidoNet und MausNet wachsen, so eine Darstellung.[^9]
+Eine Wende kam erst mit den Personal Computern: Der Btx-Durchbruch auf breiter Basis erfolgte nach Schönrich Ende der 1980er Jahre mit der Auflösung der festen Verbindung Fernseher-Telefon; an die Stelle des Fernsehers traten Heimcomputer.[^4] Am 1. Juli 1989 wurde der Endgerätemarkt liberalisiert, das Monopol der Post auf Endgeräte und Modems fiel; zum selben Datum wurde das FTZ in Darmstadt der Deutschen Bundespost Telekom unterstellt.[^9][^10] Damit konnten private Mailboxnetze wie FidoNet und MausNet wachsen.[^9]
 
 ## Datex-J und der Streit mit den Ländern
 
@@ -26,7 +26,7 @@ Homebanking war die "Killer-Anwendung": Banken und Sparkassen waren die großen 
 
 ## Das Ende
 
-Die Computerwoche schrieb am 7. Januar 2002, das klassische Btx, inzwischen "T-Online Classic", werde zum Jahreswechsel eingestellt; die technische Plattform lebe für Online-Banking weiter.[^5] Eine Darstellung nennt als Datum den 31. Dezember 2001 und als Ende der "reduzierten Online-Banking-Variante" den 10. Mai 2007; eine dpa-Meldung von 2013 sagt, viele Banken hätten das Btx-basierte System bis Mai 2007 genutzt.[^9][^6] In Österreich endete der Dienst im November 2001, in der Schweiz bereits am 30. September 2000.[^9][^8] Das Museum für Kommunikation Nürnberg sieht die Abschaltung 2001 als Folge des ausbleibenden Erfolgs.[^7]
+Die Computerwoche schrieb am 7. Januar 2002, das klassische Btx, inzwischen "T-Online Classic", werde zum Jahreswechsel eingestellt; die technische Plattform lebe für Online-Banking weiter.[^5] Als Datum wird der 31. Dezember 2001 genannt, als Ende der "reduzierten Online-Banking-Variante" den 10. Mai 2007; eine dpa-Meldung von 2013 sagt, viele Banken hätten das Btx-basierte System bis Mai 2007 genutzt.[^9][^6] In Österreich endete der Dienst im November 2001, in der Schweiz bereits am 30. September 2000.[^9][^8] Das Museum für Kommunikation Nürnberg sieht die Abschaltung 2001 als Folge des ausbleibenden Erfolgs.[^7]
 
 ## Personen und Orte
 

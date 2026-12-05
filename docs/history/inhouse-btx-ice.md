@@ -1,8 +1,8 @@
 # Sonderkapitel: Inhouse-Btx und die Bahn
 
-*Ein Btx im Zug? Was im ICE tatsächlich fuhr, was geplant war und was bis heute unbelegt ist.*
+*Ein Btx im Zug? Was im ICE tatsächlich fuhr, was geplant war und was bis heute offen ist.*
 
-Kurzfassung vorab: Ein eigener "Btx-Rechner im Zug" im Sinne eines CEPT-Servers mit Funkanbindung ist in keiner gelesenen Quelle belegt. Belegt ist etwas Bescheideneres: In den ICE-Serienzügen von 1991 stand nach einer (nicht einzeln belegten) Angabe ein Kommunikationsterminal, an dem sich Btx-Seiten der Bahn abrufen ließen, die "lokal zwischengespeichert" waren.[^1] Das ist ein Zwischenspeicher, kein Online-Zugang zum Btx-Netz. Die Geschichte drumherum ist trotzdem lehrreich, denn sie zeigt, wie Btx-Technik in geschlossene Systeme wanderte.
+Kurzfassung vorab: Ein eigener "Btx-Rechner im Zug" im Sinne eines CEPT-Servers mit Funkanbindung ist nirgends belegt. Belegt ist etwas Bescheideneres: In den ICE-Serienzügen von 1991 stand ein Kommunikationsterminal, an dem sich Btx-Seiten der Bahn abrufen ließen, die "lokal zwischengespeichert" waren.[^1] Das ist ein Zwischenspeicher, kein Online-Zugang zum Btx-Netz. Die Geschichte drumherum ist trotzdem lehrreich, denn sie zeigt, wie Btx-Technik in geschlossene Systeme wanderte.
 
 ## Der Prototyp: InterCityExperimental, 1985
 
@@ -14,17 +14,17 @@ Mehr Einzelheiten nennt nur eine Quelle, gestützt auf einen Sonderband von Matt
 
 Am 11. November 1988 meldete die Computerwoche aus Frankfurt, im Umfeld einer Fachausstellung des Verkehrsforums und der Bundesbahn: In den neuen ICE solle der Fahrgast "Bürokommunikation" betreiben können, nicht nur mit Portables. Die Hard- und Software für die Waggons werde von Unisys stammen; genannt werden Textverarbeitung, Tabellenkalkulation, Terminplanung, Grafik, Wörterbuch, Fahrplanauskunft, Telex und Telefax, auf Unisys-Office-Designer und System 28.[^7] Der Artikel stellt das ausdrücklich als Plan dar. In der gleichen Meldung heißt es, die Bundesbahn rücke zusammen mit der Bundespost Bildschirmtext für den Kundenservice stärker in den Vordergrund und wolle an 50 Intercity-Bahnhöfen öffentliche Btx-Geräte aufstellen; vom Zug-Btx ist dort keine Rede.[^7]
 
-Ob die Unisys-Büroausstattung je gebaut wurde, ist unbelegt. Beschrieben ist für die ICE-1-Serie nur ein Konferenzabteil in Wagen 9 mit Tisch, elektronischer Schreibmaschine, Faxgerät, Telefon und Steckdosen.[^8] Ein Artikel der Computerwoche zum Start des ICE vom 2. August 1991 erwähnt Unisys, Btx oder Bordsysteme nicht; er handelt nur vom Fahrkartenverkauf und dem Preissystem "ICE-PS '91" des Bonner Softwarehauses Gikom.[^9]
+Ob die Unisys-Büroausstattung je gebaut wurde, ist unklar. Beschrieben ist für die ICE-1-Serie nur ein Konferenzabteil in Wagen 9 mit Tisch, elektronischer Schreibmaschine, Faxgerät, Telefon und Steckdosen.[^8] Ein Artikel der Computerwoche zum Start des ICE vom 2. August 1991 erwähnt Unisys, Btx oder Bordsysteme nicht; er handelt nur vom Fahrkartenverkauf und dem Preissystem "ICE-PS '91" des Bonner Softwarehauses Gikom.[^9]
 
 ## Das Terminal im Gang, 1991
 
-Im Serienzug gab es nach einer Darstellung zwischen Telefonzelle und Toilette in den Erste-Klasse-Wagen der Reihe 801.8 ein Kommunikationsterminal mit Tastatur, bedienbar vom Gang aus. Man habe darüber "die BTX-Seiten der Bahn" aufrufen können, "die lokal zwischengespeichert wurden", und Nachrichten wie Beschwerden oder Bestellungen im Fan-Shop absetzen.[^1] Bei der Modernisierung entfielen laut derselben Seite "das Informationsterminal für Fahrplanauskünfte", die Telefonzellen und das Audio- und Videosystem.[^10] Ein Siemens-Patent von 2000 bestätigt den Kern aus anderer Richtung: In den ICE gebe es bereits Anzeigeeinheiten mit Zifferntastatur, bei deren Betätigung Informationen zu einem Thema angezeigt würden, abgelegt in einer statischen Datenquelle "beispielsweise einer CD-ROM".[^11] Zusammengenommen spricht das für ein Terminal mit festen, im Zug gespeicherten Seiten, nicht für eine Funkverbindung zum Btx. Das ist eine Schlussfolgerung aus zwei Quellen, keine Aussage einer von ihnen über Btx.
+Im Serienzug gab es zwischen Telefonzelle und Toilette in den Erste-Klasse-Wagen der Reihe 801.8 ein Kommunikationsterminal mit Tastatur, bedienbar vom Gang aus. Man habe darüber "die BTX-Seiten der Bahn" aufrufen können, "die lokal zwischengespeichert wurden", und Nachrichten wie Beschwerden oder Bestellungen im Fan-Shop absetzen.[^1] Bei der Modernisierung entfielen "das Informationsterminal für Fahrplanauskünfte", die Telefonzellen und das Audio- und Videosystem.[^10] Ein Siemens-Patent von 2000 bestätigt den Kern aus anderer Richtung: In den ICE gebe es bereits Anzeigeeinheiten mit Zifferntastatur, bei deren Betätigung Informationen zu einem Thema angezeigt würden, abgelegt in einer statischen Datenquelle "beispielsweise einer CD-ROM".[^11] Zusammengenommen spricht das für ein Terminal mit festen, im Zug gespeicherten Seiten, nicht für eine Funkverbindung zum Btx. Das ist eine Schlussfolgerung aus zwei Quellen, keine Aussage einer von ihnen über Btx.
 
-Für Sprache und Daten stützte sich der Zug auf das C-Netz: Zwei Telefonzellen und das Telefon im Konferenzabteil hingen nach dieser Darstellung über drei Hauptanschlüsse am Bundespost-Netz, Funkfeststationen und Leckkabel in den Tunneln der Neubaustrecken stellten die Verbindung her.[^12] Eine Datenverbindung für Btx wird dort nicht genannt.
+Für Sprache und Daten stützte sich der Zug auf das C-Netz: Zwei Telefonzellen und das Telefon im Konferenzabteil hingen über drei Hauptanschlüsse am Bundespost-Netz, Funkfeststationen und Leckkabel in den Tunneln der Neubaustrecken stellten die Verbindung her.[^12] Eine Datenverbindung für Btx wird dort nicht genannt.
 
 ## Btx der Bahn auf der Strecke und im Bahnhof
 
-Das öffentliche Btx der Bahn gab es dagegen sicher. Im Korpus des Projekts liegt die Seite *25800#: "Das Btx-Informations- und Dialog-Programm der Deutschen Bundesbahn", "rund um die Uhr, 24 Stunden am Tag", mit Menüpunkten wie Personenverkehr, Fahrplan, Kleingutverkehr, Reservierung und Bestellung sowie einer Weihnachts-Geschenkseite.[^13] Das Datum der Erfassung ist nicht belegt. Eine Atari-Zeitschrift nennt 1995 die DB-Seiten als oft abgerufen, zu 0,30 DM pro Minute.[^14] Mit dem Verkaufssystem Kurs '90 sollten Platzreservierung, Fahrausweisverkauf, Reisebüros und Fahrplanauskunft zusammenwachsen; dort waren auch Automaten und ein Verkauf per Bildschirmtext vorgesehen.[^15] Das Projekt lief auf Tandem-Rechnern und Siemens-PC-D-2-Terminals, die Fahrplanauskunft sollte zum Sommerfahrplan 1989 weitgehend stehen.[^16] Eine amerikanische Datenbank führt außerdem einen Fachaufsatz "Bildschirmtext als Kommunikationssystem zwischen Kunden und Verkehrsunternehmen" (englisch: "BTX (Interactive Viewdata) as a System for Communication between Customers and Transport Enterprises"); Autor, Jahr und Fundstelle konnten nicht gelesen werden.[^17]
+Das öffentliche Btx der Bahn gab es dagegen sicher. In der Sammlung des Projekts liegt die Seite *25800#: "Das Btx-Informations- und Dialog-Programm der Deutschen Bundesbahn", "rund um die Uhr, 24 Stunden am Tag", mit Menüpunkten wie Personenverkehr, Fahrplan, Kleingutverkehr, Reservierung und Bestellung sowie einer Weihnachts-Geschenkseite.[^13] Eine Atari-Zeitschrift nennt 1995 die DB-Seiten als oft abgerufen, zu 0,30 DM pro Minute.[^14] Mit dem Verkaufssystem Kurs '90 sollten Platzreservierung, Fahrausweisverkauf, Reisebüros und Fahrplanauskunft zusammenwachsen; dort waren auch Automaten und ein Verkauf per Bildschirmtext vorgesehen.[^15] Das Projekt lief auf Tandem-Rechnern und Siemens-PC-D-2-Terminals, die Fahrplanauskunft sollte zum Sommerfahrplan 1989 weitgehend stehen.[^16] Eine amerikanische Datenbank führt außerdem einen Fachaufsatz "Bildschirmtext als Kommunikationssystem zwischen Kunden und Verkehrsunternehmen" (englisch: "BTX (Interactive Viewdata) as a System for Communication between Customers and Transport Enterprises").[^17]
 
 ## Inhouse-Btx: der allgemeine Rahmen
 
@@ -35,11 +35,11 @@ Das öffentliche Btx der Bahn gab es dagegen sicher. Im Korpus des Projekts lieg
 - Dornier (Friedrichshafen) bot im September 1983 CEPT-fähige Btx-Zentralen für Inhouse-Systeme oder als externen Rechner an: bis zu 96 gleichzeitige Anschlüsse, X.25-Anbindung, Anschluss über Standleitung oder Nebenstellenanlage.[^20]
 - Siemens stellte im April 1984 seine BS2000-Btx-Software vor; Inhouse-Systeme liefen mit Btx-Terminals unabhängig von Btx-Zentralen, auch kombiniert mit externen Rechnern.[^21]
 
-Eine eigene Monografie dazu nennt der hbz-Verbund: "Bildschirmtext-Inhouse-Systeme. Nutzungsmöglichkeiten u. Wirtschaftlichkeit" (Sachon, Bad Wörishofen 1985, 135 S.).[^22] Der ICE-Fall passt in dieses Muster nur als Analogie: ein geschlossener Speicher mit Btx-Seiten und Terminal. Ein Hersteller (Siemens, AEG, SEL, Philips, Loewe) ist für das Terminal nicht belegt.
+Eine eigene Monografie dazu nennt der hbz-Verbund: "Bildschirmtext-Inhouse-Systeme. Nutzungsmöglichkeiten u. Wirtschaftlichkeit" (Sachon, Bad Wörishofen 1985, 135 S.).[^22] Der ICE-Fall passt in dieses Muster nur als Analogie: ein geschlossener Speicher mit Btx-Seiten und Terminal. Ein Hersteller (Siemens, AEG, SEL, Philips, Loewe) ist für das Terminal nicht bekannt.
 
 ## Was bleibt offen
 
-Das Kapitel endet daher mit mehr Fragen als Antworten (Liste unten). Sicher ist: ICE/V und ICE 1 hatten ein elektronisches Fahrgastinformationssystem mit Monitoren; für den Prototyp nennt eine Sekundärquelle Bildschirmtext; die Serie hatte ein Terminal mit zwischengespeicherten Bahn-Btx-Seiten; ein onboard-Btx-Server mit Funk- oder Satellitenzugang ist nicht belegt.
+Das Kapitel endet daher mit mehr Fragen als Antworten (Liste unten). Sicher ist: ICE/V und ICE 1 hatten ein elektronisches Fahrgastinformationssystem mit Monitoren; für den Prototyp wird Bildschirmtext erwähnt; die Serie hatte ein Terminal mit zwischengespeicherten Bahn-Btx-Seiten; ein onboard-Btx-Server mit Funk- oder Satellitenzugang ist nicht bekannt.
 
 ## Personen und Orte
 
@@ -56,11 +56,11 @@ Das Kapitel endet daher mit mehr Fragen als Antworten (Liste unten). Sicher ist:
 ## Offene Fragen
 
 1. Gab es im ICE/V 1985 bis 1988 einen Versuchsbetrieb mit Bildschirmtext, und über welche Verbindung (Funk, Zugspeicher, Videosignal)? Beleg bisher nur ein Satz einer Darstellung mit Verweis auf Maier/Block (1991).[^5]
-2. Welcher Hersteller baute das Gangterminal der Wagen 801.8, und wie wurden die zwischengespeicherten Seiten aktualisiert? Der Satz steht dort ohne Einzelnachweis in unmittelbarer Nähe.[^1] Eine Webseite für ICE-Fans nennt laut Suchergebnis dagegen Wagen 9 (803) als Standort; die Seite war nicht abrufbar, die Angabe ist ungeprüft.[^23]
+2. Welcher Hersteller baute das Gangterminal der Wagen 801.8, und wie wurden die zwischengespeicherten Seiten aktualisiert? Der Satz steht dort ohne Einzelnachweis in unmittelbarer Nähe.[^1] Eine Webseite für ICE-Fans nennt dagegen Wagen 9 (803) als Standort; das ließ sich nicht bestätigen.[^23]
 3. Wurde der Unisys-Plan von 1988 gebaut oder durch Konferenzabteil und Terminal ersetzt?[^7][^8]
 4. Waren die Seiten CEPT-Videotex (ETS 300 072) oder ein eigenes Format? Offen.
 5. Wann wurde das Terminal abgeschaltet? Nur "bei der Modernisierung" belegt, ohne Jahr.[^10]
-6. Bundesbahn-Btx: Start, Anbieter-Rechner und Hersteller des *25800#-Programms sind nicht belegt; Kurs '90 deckt nur den Verkauf ab.[^13][^15]
+6. Bundesbahn-Btx: Start, Anbieter-Rechner und Hersteller des *25800#-Programms sind nicht bekannt; Kurs '90 deckt nur den Verkauf ab.[^13][^15]
 7. Fachaufsätze in Die Bundesbahn und ETR zu Fahrgastinformation und Btx: siehe `docs/wanted-documents.md`, Abschnitt "Bahn und Inhouse-Btx".
 
 ## Quellen

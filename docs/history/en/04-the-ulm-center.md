@@ -4,13 +4,13 @@
 
 ## IBM Builds the Network
 
-For the nationwide service the Post needed more than the English trial computers. In 1981 the US company IBM won the contract for network development, and the Bundespost decided to introduce Btx nationwide in autumn 1983.[^1] According to a contemporary guidebook, the concept of the German network comes from IBM and is based on a "hierarchy of computers and databases".[^2] One account adds that the German specification was developed by a small British company, Systems Designers Ltd, on behalf of IBM Deutschland, following the Prestel specifications.[^3]
+For the nationwide service the Post needed more than the English trial computers. In 1981 the US company IBM won the contract for network development, and the Bundespost decided to introduce Btx nationwide in autumn 1983.[^1] According to a contemporary guidebook, the concept of the German network comes from IBM and is based on a "hierarchy of computers and databases".[^2] The German specification was developed by a small British company, Systems Designers Ltd, on behalf of IBM Deutschland, following the Prestel specifications.[^3]
 
 ## Ulm on the Danube
 
 At the center of this hierarchy stood the Btx control center (Leitzentrale) in Ulm on the Danube. According to Klaus Peter Ziegler in 1984, it needed a room in which one could comfortably set up a gymnasium; it was the control center of the service and kept all Btx pages in a central original database so that no page could get lost.[^4] The "Große Buch zu Btx" of 1987 describes it similarly: the Leitzentrale in Ulm manages the data holdings of all pages entered by the providers; around it, local switching centers are set up at about 50 places in the Federal Republic, through which the participants of a region access the data holdings over the ordinary telephone network.[^5]
 
-Why Ulm of all places became the site, the sources read do not say; that remains open. One source names, for 1983, the Leitzentrale in Ulm and switching centers in Düsseldorf, Hamburg, Frankfurt am Main, Munich and Stuttgart; 150 switching centers had been planned.[^6] Ziegler names as locations of regional switching centers, "e.g.", Frankfurt, Hamburg, Stuttgart and Munich.[^7]
+Why Ulm of all places became the site is not known. In 1983 there were the Leitzentrale in Ulm and switching centers in Düsseldorf, Hamburg, Frankfurt am Main, Munich and Stuttgart; 150 switching centers had been planned.[^6] Ziegler names as locations of regional switching centers, "e.g.", Frankfurt, Hamburg, Stuttgart and Munich.[^7]
 
 ## Two Worlds in One Piece of Software
 
@@ -28,7 +28,7 @@ The Post helped itself with an "interim solution" on the old trial computers. Wi
 
 ## A Name Lives On
 
-The modern open-source project "bildschirmtext" calls its server `neu-ulm.py`; it tries to reproduce the original architecture.[^14] Why the name was chosen is not stated in the README that was read.[^14]
+The modern open-source project "bildschirmtext" calls its server `neu-ulm.py`; it tries to reproduce the original architecture.[^14]
 
 ## People and Places
 

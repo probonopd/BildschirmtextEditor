@@ -33,7 +33,7 @@ Jede Tatsachenbehauptung (Namen, Daten, Zahlen, Orte) hat eine Fußnote. Bevorzu
 
 ## Bekannte Lücken und Widersprüche
 
-- Nicht belegt: Wer Deutschland bei der CEPT-Einigung 1981 vertrat; wo der Staatsvertrag 1983 unterzeichnet wurde (eine Darstellung nennt Bonn); warum Ulm als Standort der Leitzentrale gewählt wurde; wo genau Fedidas Abteilung in Martlesham Heath arbeitete; die Anschrift des CCC 1984; konkrete Hamburger Tatorte des Hacks.
+- Nicht belegt: Wer Deutschland bei der CEPT-Einigung 1981 vertrat; warum Ulm als Standort der Leitzentrale gewählt wurde; wo genau Fedidas Abteilung in Martlesham Heath arbeitete; die Anschrift des CCC 1984; konkrete Hamburger Tatorte des Hacks.
 - Widersprüche: Beginn der Feldversuche (Juni 1980 oder "ab 1981"); Zeitpunkt der ersten Viewdata-Vorführung (Ende 1974 oder 1975); Dauer und Zeitpunkt der Haspa-Aktion (Nacht 16./17. November oder Samstag bis Sonntag); Gebühren 1983 (8 DM monatlich plus 55 DM oder 8 DM Anschluss plus 4 DM Nutzung); Jahr des Multitel-Terminals (1986 oder 1987).
 - Nicht erreichbar: Der Spiegel-Artikel "Bildschirmtext - Computerwissen für alle?" vom 13.3.1983 (spiegel.de gesperrt), History Today (Fehler 403), das Wayback-Archiv (Zugriff verweigert). Diese Quellen werden nicht zitiert.
 - Verschiedene Namensschreibungen: Eric/Erik Danke.

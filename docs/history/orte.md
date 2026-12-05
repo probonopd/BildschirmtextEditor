@@ -31,7 +31,7 @@ Alle Orte der Geschichte, mit WGS84-Koordinaten (Dezimalgrad, Breite/Länge) fü
 
 ## Nicht belegte Orte
 
-Folgende Orte wurden bewusst nicht aufgenommen, weil die gelesenen Quellen sie nicht stützen: Versailles (als Schloss des G7-Gipfels 1982 in der chronologischen Übersicht nur erwähnt, ohne Koordinate),[^23] der Ort der Unterzeichnung des Staatsvertrags 1983 (Bonn nur in einer Darstellung, nicht belegt),[^14] die Anschrift des CCC 1984 und die Ulmer Gebäudeadresse der Leitzentrale.[^12]
+Folgende Orte wurden bewusst nicht aufgenommen, weil die gelesenen Quellen sie nicht stützen: Versailles (als Schloss des G7-Gipfels 1982 in der chronologischen Übersicht nur erwähnt, ohne Koordinate),[^23] die Anschrift des CCC 1984 und die Ulmer Gebäudeadresse der Leitzentrale.[^12]
 
 ## Quellen
 

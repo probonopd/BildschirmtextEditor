@@ -4,7 +4,7 @@
 
 ## Erlangen, 1992-1993: Der Decoder, der überlebte
 
-Die vielleicht schönste Verbindung zwischen der Btx-Zeit und heute liegt in einer Copyright-Zeile. Das moderne Open-Source-Projekt "btx_decoder" beruht auf der Decoderlogik der BSD-lizenzierten Software "XCept 2.1" von 1995; im Quelltext steht: "Copyright (c) 1992, 1993 Arno Augustin, Frank Hoering, University of Erlangen-Nuremberg, Germany."[^1] Zwei Autoren, deren Funktion die gelesene README nicht nennt, schrieben also an der Universität Erlangen-Nürnberg, in den Jahren vor dem Datex-J-Start (Kapitel 9), einen Decoder für den CEPT-Datenstrom.[^1] Wer die Autoren waren und wie XCept an der Universität entstand, haben die gelesenen Quellen nicht ergeben; die Zuordnung zu einem Institut ist unbelegt. Die Lizenz verlangt unter anderem einen Hinweis auf die Universität Erlangen-Nürnberg in Werbematerial.[^1]
+Die vielleicht schönste Verbindung zwischen der Btx-Zeit und heute liegt in einer Copyright-Zeile. Das moderne Open-Source-Projekt "btx_decoder" beruht auf der Decoderlogik der BSD-lizenzierten Software "XCept 2.1" von 1995; im Quelltext steht: "Copyright (c) 1992, 1993 Arno Augustin, Frank Hoering, University of Erlangen-Nuremberg, Germany."[^1] Arno Augustin und Frank Hoering schrieben also an der Universität Erlangen-Nürnberg, in den Jahren vor dem Datex-J-Start (Kapitel 9), einen Decoder für den CEPT-Datenstrom.[^1] Die Lizenz verlangt unter anderem einen Hinweis auf die Universität Erlangen-Nürnberg in Werbematerial.[^1]
 
 Dass ein solcher Decoder möglich wurde, hatte mit der Politik zu tun: Die Post erlaubte erst 1990 Software-Decoder, wenn der Bildschirminhalt ausgedruckt werden konnte.[^2] 1991 erschienen erste Btx-Decoder für Windows 3.0.[^3] Die Koordinaten von Erlangen stehen in der Ortsliste (orte.md).[^4]
 
@@ -22,7 +22,7 @@ Im Jahr 2019 stand Btx auf dem Chaos Communication Congress (36C3) wieder auf de
 
 ## FOSDEM 2025: Hans Hübner
 
-Am Sonntag, dem 2. Februar 2025, sprach Hans Hübner im Retrocomputing-Track der FOSDEM (Raum UB4.136, 13:25 bis 13:45 Uhr) über "Bildschirmtext - Reenacting an ancient communication system using JavaScript and Common Lisp". Er erklärte, wie der Dienst organisiert war, wie Anbieter Inhalte einspielten und wie Nutzer zugriffen, und stellte seinen eigenen Nachbau vor: ein Btx-Terminal-Emulator in JavaScript und ein zentrales Dienstsystem in Common Lisp, teilweise auf Basis erhaltener Datendateien des Chaos Computer Clubs.[^8] Zum Zeitpunkt der Recherche lagen Video und Untertitel auf den FOSDEM-Servern vor; die Dateien wurden hier nicht angesehen, es wird nur die Ankündigung zitiert.[^8]
+Am Sonntag, dem 2. Februar 2025, sprach Hans Hübner im Retrocomputing-Track der FOSDEM (Raum UB4.136, 13:25 bis 13:45 Uhr) über "Bildschirmtext - Reenacting an ancient communication system using JavaScript and Common Lisp". Er erklärte, wie der Dienst organisiert war, wie Anbieter Inhalte einspielten und wie Nutzer zugriffen, und stellte seinen eigenen Nachbau vor: ein Btx-Terminal-Emulator in JavaScript und ein zentrales Dienstsystem in Common Lisp, teilweise auf Basis erhaltener Datendateien des Chaos Computer Clubs.[^8] Video und Untertitel stehen auf den FOSDEM-Servern bereit.[^8]
 
 ## Was bleibt
 

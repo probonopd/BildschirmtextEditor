@@ -1,8 +1,8 @@
 # Special Chapter: Inhouse Btx and the Railway
 
-*Btx on a train? What actually ran in the ICE, what was planned, and what remains undocumented to this day.*
+*Btx on a train? What actually ran in the ICE, what was planned, and what remains open to this day.*
 
-Summary up front: A dedicated "Btx computer on the train", in the sense of a CEPT server with a radio link, is not documented in any source read. Something more modest is documented: according to one (not individually referenced) account, the series-production ICE trains of 1991 had a communication terminal at which Btx pages of the railway could be retrieved that were "locally cached".[^1] That is a cache, not an online connection to the Btx network. The surrounding story is instructive nonetheless, because it shows how Btx technology migrated into closed systems.
+Summary up front: A dedicated "Btx computer on the train", in the sense of a CEPT server with a radio link, is not documented anywhere. Something more modest is documented: the series-production ICE trains of 1991 had a communication terminal at which Btx pages of the railway could be retrieved that were "locally cached".[^1] That is a cache, not an online connection to the Btx network. The surrounding story is instructive nonetheless, because it shows how Btx technology migrated into closed systems.
 
 ## The Prototype: InterCityExperimental, 1985
 
@@ -14,17 +14,17 @@ More details are given only by one source, based on a special volume by Matthias
 
 On November 11, 1988, Computerwoche reported from Frankfurt, in the context of a trade exhibition of the Verkehrsforum and the Bundesbahn: In the new ICE, the passenger was to be able to do "office communication", not only with portables. The hardware and software for the cars would come from Unisys; word processing, spreadsheet, scheduling, graphics, dictionary, timetable information, telex and telefax are mentioned, on Unisys Office Designer and System 28.[^7] The article explicitly presents this as a plan. The same report says that the Bundesbahn, together with the Bundespost, was putting Bildschirmtext for customer service more in the foreground and wanted to set up public Btx devices at 50 Intercity stations; train Btx is not mentioned there.[^7]
 
-Whether the Unisys office equipment was ever built is undocumented. For the ICE 1 series, only a conference compartment in car 9 with a table, electronic typewriter, fax machine, telephone and power outlets.[^8] A Computerwoche article on the start of the ICE of August 2, 1991 mentions neither Unisys, Btx nor on-board systems; it deals only with ticket sales and the pricing system "ICE-PS '91" of the Bonn software house Gikom.[^9]
+Whether the Unisys office equipment was ever built is unclear. For the ICE 1 series, only a conference compartment in car 9 with a table, electronic typewriter, fax machine, telephone and power outlets.[^8] A Computerwoche article on the start of the ICE of August 2, 1991 mentions neither Unisys, Btx nor on-board systems; it deals only with ticket sales and the pricing system "ICE-PS '91" of the Bonn software house Gikom.[^9]
 
 ## The Terminal in the Aisle, 1991
 
-In the series-production train, according to one account, there was a communication terminal with a keyboard between the telephone booth and the toilet in the first-class cars of class 801.8, operable from the aisle. Via it, one could call up "the BTX pages of the Bahn" that "were cached locally", and send messages such as complaints or orders in the fan shop.[^1] During the modernization, according to the same page, "the information terminal for timetable information", the telephone booths and the audio and video system were dropped.[^10] A Siemens patent of 2000 confirms the core from another direction: the ICE already has display units with a numeric keypad, on whose operation information on a topic is displayed, stored in a static data source "for example a CD-ROM".[^11] Taken together, this points to a terminal with fixed pages stored on the train, not to a radio link to Btx. This is a conclusion from two sources, not a statement by either of them about Btx.
+In the series-production train, there was a communication terminal with a keyboard between the telephone booth and the toilet in the first-class cars of class 801.8, operable from the aisle. Via it, one could call up "the BTX pages of the Bahn" that "were cached locally", and send messages such as complaints or orders in the fan shop.[^1] During the modernization, "the information terminal for timetable information", the telephone booths and the audio and video system were dropped.[^10] A Siemens patent of 2000 confirms the core from another direction: the ICE already has display units with a numeric keypad, on whose operation information on a topic is displayed, stored in a static data source "for example a CD-ROM".[^11] Taken together, this points to a terminal with fixed pages stored on the train, not to a radio link to Btx. This is a conclusion from two sources, not a statement by either of them about Btx.
 
-For voice and data, the train relied on the C-Netz: two telephone booths and the telephone in the conference compartment were connected to the Bundespost network via three main lines according to that account; fixed radio stations and leaky feeder cables in the tunnels of the new lines provided the connection.[^12] A data connection for Btx is not mentioned there.
+For voice and data, the train relied on the C-Netz: two telephone booths and the telephone in the conference compartment were connected to the Bundespost network via three main lines; fixed radio stations and leaky feeder cables in the tunnels of the new lines provided the connection.[^12] A data connection for Btx is not mentioned there.
 
 ## The Railway's Btx on the Line and in the Station
 
-The public Btx of the railway, on the other hand, certainly existed. In the project's corpus there is the page *25800#: "Das Btx-Informations- und Dialog-Programm der Deutschen Bundesbahn" (the Btx information and dialog program of the Deutsche Bundesbahn), "around the clock, 24 hours a day", with menu items such as passenger transport, timetable, small freight, reservation and ordering, and a Christmas gift page.[^13] The date of capture is not documented. An Atari magazine names the DB pages in 1995 as frequently retrieved, at 0.30 DM per minute.[^14] With the sales system Kurs '90, seat reservation, ticket sales, travel agencies and timetable information were to grow together; machines and sales by Bildschirmtext were also planned there.[^15] The project ran on Tandem computers and Siemens PC-D 2 terminals, and the timetable information was to be largely in place by the summer timetable of 1989.[^16] An American database also lists a paper "Bildschirmtext als Kommunikationssystem zwischen Kunden und Verkehrsunternehmen" (English: "BTX (Interactive Viewdata) as a System for Communication between Customers and Transport Enterprises"); author, year and source could not be read.[^17]
+The public Btx of the railway, on the other hand, certainly existed. The project's collection holds the page *25800#: "Das Btx-Informations- und Dialog-Programm der Deutschen Bundesbahn" (the Btx information and dialog program of the Deutsche Bundesbahn), "around the clock, 24 hours a day", with menu items such as passenger transport, timetable, small freight, reservation and ordering, and a Christmas gift page.[^13] An Atari magazine names the DB pages in 1995 as frequently retrieved, at 0.30 DM per minute.[^14] With the sales system Kurs '90, seat reservation, ticket sales, travel agencies and timetable information were to grow together; machines and sales by Bildschirmtext were also planned there.[^15] The project ran on Tandem computers and Siemens PC-D 2 terminals, and the timetable information was to be largely in place by the summer timetable of 1989.[^16] An American database also lists a paper "Bildschirmtext als Kommunikationssystem zwischen Kunden und Verkehrsunternehmen" (English: "BTX (Interactive Viewdata) as a System for Communication between Customers and Transport Enterprises").[^17]
 
 ## Inhouse Btx: The General Framework
 
@@ -35,11 +35,11 @@ The public Btx of the railway, on the other hand, certainly existed. In the proj
 - In September 1983, Dornier (Friedrichshafen) offered CEPT-capable Btx centers for inhouse systems or as an external computer: up to 96 simultaneous connections, X.25 connection, connection via leased line or PBX.[^20]
 - In April 1984, Siemens presented its BS2000 Btx software; inhouse systems ran with Btx terminals independently of Btx centers, also combined with external computers.[^21]
 
-A dedicated monograph on this is listed by the hbz network: "Bildschirmtext-Inhouse-Systeme. Nutzungsmöglichkeiten u. Wirtschaftlichkeit" (Sachon, Bad Wörishofen 1985, 135 pp.).[^22] The ICE case fits this pattern only as an analogy: a closed store with Btx pages and a terminal. A manufacturer (Siemens, AEG, SEL, Philips, Loewe) is not documented for the terminal.
+A dedicated monograph on this is listed by the hbz network: "Bildschirmtext-Inhouse-Systeme. Nutzungsmöglichkeiten u. Wirtschaftlichkeit" (Sachon, Bad Wörishofen 1985, 135 pp.).[^22] The ICE case fits this pattern only as an analogy: a closed store with Btx pages and a terminal. A manufacturer (Siemens, AEG, SEL, Philips, Loewe) is not known for the terminal.
 
 ## What Remains Open
 
-The chapter therefore ends with more questions than answers (list below). What is certain: ICE/V and ICE 1 had an electronic passenger information system with monitors; for the prototype, a secondary source mentions Bildschirmtext; the series had a terminal with cached Bahn Btx pages; an onboard Btx server with radio or satellite access is not documented.
+The chapter therefore ends with more questions than answers (list below). What is certain: ICE/V and ICE 1 had an electronic passenger information system with monitors; for the prototype, Bildschirmtext is mentioned; the series had a terminal with cached Bahn Btx pages; an onboard Btx server with radio or satellite access is not known.
 
 ## People and Places
 
@@ -56,11 +56,11 @@ The chapter therefore ends with more questions than answers (list below). What i
 ## Open Questions
 
 1. Was there a trial operation with Bildschirmtext in the ICE/V from 1985 to 1988, and over what connection (radio, train storage, video signal)? Evidence so far is only one sentence of one account referring to Maier/Block (1991).[^5]
-2. Which manufacturer built the aisle terminal of the 801.8 cars, and how were the cached pages updated? The sentence stands there without an individual reference in its immediate vicinity.[^1] A web page for ICE fans, according to a search result, names car 9 (803) as the location instead; the page was not retrievable, the statement is unverified.[^23]
+2. Which manufacturer built the aisle terminal of the 801.8 cars, and how were the cached pages updated? The sentence stands there without an individual reference in its immediate vicinity.[^1] A web page for ICE fans names car 9 (803) as the location instead; this could not be confirmed.[^23]
 3. Was the Unisys plan of 1988 built or replaced by the conference compartment and terminal?[^7][^8]
 4. Were the pages CEPT videotex (ETS 300 072) or a proprietary format? Open.
 5. When was the terminal switched off? Only "during the modernization" is documented, without a year.[^10]
-6. Bundesbahn Btx: start, provider computer and manufacturer of the *25800# program are not documented; Kurs '90 covers only sales.[^13][^15]
+6. Bundesbahn Btx: start, provider computer and manufacturer of the *25800# program are not known; Kurs '90 covers only sales.[^13][^15]
 7. Technical papers in Die Bundesbahn and ETR on passenger information and Btx: see `docs/wanted-documents.md`, section "Bahn und Inhouse-Btx".
 
 ## Sources

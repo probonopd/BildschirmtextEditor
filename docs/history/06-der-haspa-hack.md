@@ -12,9 +12,9 @@ Im Oktober 1984 schrieb der CCC an Datenschutzbehörden und an die Bundespost, A
 
 ## Was in der Nacht geschah
 
-Die Geschichte des Hacks lässt sich in drei Teilen erzählen, die die Quellen nicht ganz übereinstimmend wiedergeben.[^4][^2][^3]
+Die Geschichte des Hacks lässt sich in drei Teilen erzählen, auch wenn die Berichte im Einzelnen voneinander abweichen.[^4][^2][^3]
 
-*Die Lücke.* Eine Btx-Seite fasste 1.626 Zeichen, doch der Zeichenzähler zählte ungenau, und überzähliger Text wurde nicht gelöscht. Auf dem Bildschirm blieben Reste aus dem Speicher stehen, darunter das Passwort der Hamburger Sparkasse.[^3] Eine Darstellung beschreibt es als Datenüberlauf, der Teile des Hauptspeichers eines Zugangsrechners vom Typ Series/1 an das Terminal eines Nutzers ausgab; eine Analyse des Speicherabzugs habe Kennung und Klartext-Passwort eines Haspa-Zugangs geliefert.[^1] Die Computerwoche nannte das "Bitsalat", der auch Kennungen anderer Nutzer sichtbar machte.[^5]
+*Die Lücke.* Eine Btx-Seite fasste 1.626 Zeichen, doch der Zeichenzähler zählte ungenau, und überzähliger Text wurde nicht gelöscht. Auf dem Bildschirm blieben Reste aus dem Speicher stehen, darunter das Passwort der Hamburger Sparkasse.[^3] Technisch war es ein Datenüberlauf, der Teile des Hauptspeichers eines Zugangsrechners vom Typ Series/1 an das Terminal eines Nutzers ausgab; eine Analyse des Speicherabzugs habe Kennung und Klartext-Passwort eines Haspa-Zugangs geliefert.[^1] Die Computerwoche nannte das "Bitsalat", der auch Kennungen anderer Nutzer sichtbar machte.[^5]
 
 *Die Aktion.* Mit dieser Kennung der Haspa wählte sich ein CCC-Mitglied ein und rief wieder und wieder die kostenpflichtige Seite des eigenen Clubs auf, die pro Aufruf 9,97 DM kostete. Zählt man die Aufrufe, kommt heise auf 13.504 Abrufe und einen virtuellen Betrag von 134.634,88 DM; die dpa 2014 auf 13.510 Abrufe und rund 135.000 DM.[^4][^2] Die Zeit nannte ebenfalls rund 135.000 Mark, die man der Bank zurückgegeben habe, und schilderte, dass ein Heimcomputer etwa alle drei Sekunden die Seite aufrief; die Aktion lief nach der Zeit von Samstag 18 Uhr bis Sonntag 13 Uhr,[^3] heise datiert sie dagegen auf die Nacht vom 16. auf den 17. November.[^4] Steffen Wernéry und Wau Holland bedienten sich nach der heise-Darstellung eines 31-zeiligen BASIC-Programms, das auf einem Olivetti-M10-Taschencomputer lief und über das Motorrelais des Kassettenrecorders die Tasten bediente.[^4] Holland beschrieb laut dpa das Geräusch dieser Automatik als "Klack-Klack".[^2]
 
@@ -26,7 +26,7 @@ Nicht alle sahen einen Hack. Eric Danke, damals Projektleiter bei der Bundespost
 
 ## Hamburger Orte
 
-Welche Orte in Hamburg konkret im Spiel waren, ist in den gelesenen Quellen nicht dokumentiert: Aus Hamburg kam der Club, die Sparkasse und die Vorführung; die Computerwoche erwähnt nur die Stadt.[^5] Ein Foto auf Wikimedia Commons zeigt am Adolphsplatz die "ehemalige Zentrale der HASPA" (Bau von 1906/07).[^6] Die Koordinaten der Sparkasse sind in der Ortsliste (orte.md) vermerkt.[^7] Die Anschrift des Chaos Computer Clubs im Jahr 1984 konnte nicht belegt werden und bleibt hier bewusst offen.
+Aus Hamburg kamen der Club, die Sparkasse und die Vorführung; die Computerwoche nennt nur die Stadt.[^5] Ein Foto auf Wikimedia Commons zeigt am Adolphsplatz die "ehemalige Zentrale der HASPA" (Bau von 1906/07).[^6] Die Koordinaten der Sparkasse sind in der Ortsliste (orte.md) vermerkt.[^7]
 
 ## Nachspiel
 

@@ -31,7 +31,7 @@ All places in the story, with WGS84 coordinates (decimal degrees, latitude/longi
 
 ## Places not documented
 
-The following places were deliberately not included because the sources read do not support them: Versailles (mentioned only as the castle of the 1982 G7 summit in the chronological overview, without a coordinate),[^23] the place where the Staatsvertrag (interstate treaty) was signed in 1983 (Bonn only in one account, not documented),[^14] the CCC's address in 1984 and the Ulm building address of the control center.[^12]
+The following places were deliberately not included because the sources read do not support them: Versailles (mentioned only as the castle of the 1982 G7 summit in the chronological overview, without a coordinate),[^23] the CCC's address in 1984 and the Ulm building address of the control center.[^12]
 
 ## Sources
 
