@@ -59,7 +59,7 @@
 | Herwart "Wau" Holland (†2001) | CCC cofounder, Dafta talk and hack program[^19][^9][^20] | Hamburg | 6 |
 | Steffen Wernéry | CCC, took part in carrying out the action[^9] | - | 6 |
 | Klaus Schleisiek | CCC cofounder[^19] | Hamburg | 6 |
-| Hans Scheicher | ZDF heute journal anchor, named in the hack report according to dpa 2014[^20] | - | 6 |
+| Hans Scheicher | ZDF heute journal anchor, mentioned in the 2014 hack report[^20] | - | 6 |
 | Ulrich Kranz | SCS, called Datex-P in 1984 "the medium for the advanced hacker"[^44] | Essen | 6 |
 
 ## France, Austria, Switzerland

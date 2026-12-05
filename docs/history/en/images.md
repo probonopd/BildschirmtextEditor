@@ -40,8 +40,8 @@ With CC BY 3.0 and CC BY-SA (2.0, 2.5, 3.0, 4.0), the author must be credited, t
 
 ## Not recommended (license doubtful)
 
-- File:Bildschirmtext Logo.svg: Commons states "Public domain" with an unknown author (vectorization of a logo of the Deutsche Bundespost or Deutsche Post); the legal situation for a company logo is unclear. Do not use without further checking.[^1]
-- File:BTX - Wir und unsere Polizei.jpg: Commons states CC BY-SA 3.0 for the scan of an information brochure of the Federal Ministry for Post and Telecommunications from 1985; it is not apparent whether a third party was allowed to release the brochure under this license. Do not use without further checking.[^1]
+- File:Bildschirmtext Logo.svg: "Public domain" with an unknown author (vectorization of a logo of the Deutsche Bundespost or Deutsche Post); the legal situation for a company logo is unclear. Do not use without further checking.[^1]
+- File:BTX - Wir und unsere Polizei.jpg: The scan of an information brochure of the Federal Ministry for Post and Telecommunications from 1985 is under CC BY-SA 3.0; it is not apparent whether a third party was allowed to release the brochure under this license. Do not use without further checking.[^1]
 - The file File:Prestel Deccafax-viewdata-terminal +-Cherry-Editing-Keyboard.jpg returned no metadata in the query (page missing) and was not included.[^1]
 
 ## Best candidates

@@ -17,7 +17,7 @@ All places in the story, with WGS84 coordinates (decimal degrees, latitude/longi
 | Neu-Ulm | DE | 48.38333 | 10.0 | City[^1] | Part of the name of the modern server neu-ulm.py[^15] | 4, 10 |
 | Frankfurt am Main | DE | 50.11056 | 8.68222 | City[^1] | Switching center[^16]; Diebold congress in the Alte Oper 1982[^30] | 4, 5 |
 | Hamburg | DE | 53.55 | 10.0 | City[^1] | Haspa hack, CCC, switching center[^17][^16] | 4, 6 |
-| Hamburger Sparkasse (Haspa) | DE | 53.54897 | 9.99101 | Institution per the source coordinate[^12] | Victim of the 1984 hack; historical headquarters at Adolphsplatz[^18] | 6 |
+| Hamburger Sparkasse (Haspa) | DE | 53.54897 | 9.99101 | Institution, own coordinate[^12] | Victim of the 1984 hack; historical headquarters at Adolphsplatz[^18] | 6 |
 | München | DE | 48.1375 | 11.575 | City[^1] | Switching center[^16]; Siemens communication terminals[^31]; Forschungsgruppe Kammerer[^32] | 3, 4, 7 |
 | Stuttgart | DE | 48.7775 | 9.18 | City[^1] | Switching center[^16]; telematica '92, presentation of Datex-J[^33] | 4, 9 |
 | Karlsruhe | DE | 49.0092 | 8.40395 | City[^1] | FUN Kommunikationssysteme, authors of T-Online Decoder 1.2[^34] | 9 |

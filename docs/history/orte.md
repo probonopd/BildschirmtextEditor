@@ -17,7 +17,7 @@ Alle Orte der Geschichte, mit WGS84-Koordinaten (Dezimalgrad, Breite/Länge) fü
 | Neu-Ulm | DE | 48.38333 | 10.0 | Stadt[^1] | Namensbestandteil des modernen Servers neu-ulm.py[^15] | 4, 10 |
 | Frankfurt am Main | DE | 50.11056 | 8.68222 | Stadt[^1] | Vermittlungsstelle[^16]; Diebold-Kongress in der Alten Oper 1982[^30] | 4, 5 |
 | Hamburg | DE | 53.55 | 10.0 | Stadt[^1] | Haspa-Hack, CCC, Vermittlungsstelle[^17][^16] | 4, 6 |
-| Hamburger Sparkasse (Haspa) | DE | 53.54897 | 9.99101 | Institution laut Koordinate der Quelle[^12] | Opfer des Hacks 1984; historische Zentrale am Adolphsplatz[^18] | 6 |
+| Hamburger Sparkasse (Haspa) | DE | 53.54897 | 9.99101 | Institution, eigene Koordinate[^12] | Opfer des Hacks 1984; historische Zentrale am Adolphsplatz[^18] | 6 |
 | München | DE | 48.1375 | 11.575 | Stadt[^1] | Vermittlungsstelle[^16]; Siemens Kommunikations-Endgeräte[^31]; Forschungsgruppe Kammerer[^32] | 3, 4, 7 |
 | Stuttgart | DE | 48.7775 | 9.18 | Stadt[^1] | Vermittlungsstelle[^16]; telematica '92, Vorstellung von Datex-J[^33] | 4, 9 |
 | Karlsruhe | DE | 49.0092 | 8.40395 | Stadt[^1] | FUN Kommunikationssysteme, Autoren des T-Online-Decoders 1.2[^34] | 9 |

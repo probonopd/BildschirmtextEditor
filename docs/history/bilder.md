@@ -40,8 +40,8 @@ Bei CC BY 3.0 und CC BY-SA (2.0, 2.5, 3.0, 4.0) muss der Urheber genannt, die Li
 
 ## Nicht empfohlen (Lizenz zweifelhaft)
 
-- File:Bildschirmtext Logo.svg: Commons nennt "Public domain" mit unbekanntem Urheber (Vektorisierung eines Logos der Deutschen Bundespost bzw. Deutschen Post); die Rechtslage bei einem Firmenlogo ist unklar. Nicht ohne weitere Prüfung nutzen.[^1]
-- File:BTX - Wir und unsere Polizei.jpg: Commons nennt CC BY-SA 3.0 für den Scan einer Informationsbroschüre des Bundesministeriums für das Post- und Fernmeldewesen von 1985; ob ein Dritter die Broschüre unter dieser Lizenz freigeben durfte, ist nicht erkennbar. Nicht ohne weitere Prüfung nutzen.[^1]
+- File:Bildschirmtext Logo.svg: Als Lizenz ist "Public domain" angegeben, der Urheber ist unbekannt (Vektorisierung eines Logos der Deutschen Bundespost bzw. Deutschen Post); die Rechtslage bei einem Firmenlogo ist unklar. Nicht ohne weitere Prüfung nutzen.[^1]
+- File:BTX - Wir und unsere Polizei.jpg: Der Scan einer Informationsbroschüre des Bundesministeriums für das Post- und Fernmeldewesen von 1985 steht unter CC BY-SA 3.0; ob ein Dritter die Broschüre unter dieser Lizenz freigeben durfte, ist nicht erkennbar. Nicht ohne weitere Prüfung nutzen.[^1]
 - Die Datei File:Prestel Deccafax-viewdata-terminal +-Cherry-Editing-Keyboard.jpg lieferte bei der Abfrage keine Metadaten (Seite fehlt) und wurde nicht aufgenommen.[^1]
 
 ## Beste Kandidaten

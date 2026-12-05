@@ -59,7 +59,7 @@
 | Herwart "Wau" Holland (†2001) | CCC-Mitgründer, Dafta-Vortrag und Hack-Programm[^19][^9][^20] | Hamburg | 6 |
 | Steffen Wernéry | CCC, führte die Aktion mit aus[^9] | - | 6 |
 | Klaus Schleisiek | CCC-Mitgründer[^19] | Hamburg | 6 |
-| Hans Scheicher | ZDF-heute-journal-Moderator, nach dpa 2014 im Hack-Bericht genannt[^20] | - | 6 |
+| Hans Scheicher | ZDF-heute-journal-Moderator, im Hack-Bericht 2014 genannt[^20] | - | 6 |
 | Ulrich Kranz | SCS, nannte Datex-P 1984 "das Medium für den fortgeschrittenen Hacker"[^44] | Essen | 6 |
 
 ## Frankreich, Österreich, Schweiz

@@ -1,18 +1,18 @@
 # Zeitleiste
 
-*Chronologie von den Anfängen bis zur Wiederbelebung. Abweichende Angaben verschiedener Quellen sind in der Spalte "Ereignis" vermerkt. Kapitel-Links: [1](01-viewdata-in-martlesham-heath.md), [2](02-darmstadt-und-bonn.md), [3](03-feldversuche.md), [4](04-die-zentrale-in-ulm.md), [5](05-start-1983.md), [6](06-der-haspa-hack.md), [7](07-geraete-und-decoder.md), [8](08-minitel-und-die-nachbarn.md), [9](09-vom-btx-ins-internet.md), [10](10-wiederbelebung.md).*
+*Chronologie von den Anfängen bis zur Wiederbelebung. Abweichende Datierungen sind in der Spalte "Ereignis" vermerkt. Kapitel-Links: [1](01-viewdata-in-martlesham-heath.md), [2](02-darmstadt-und-bonn.md), [3](03-feldversuche.md), [4](04-die-zentrale-in-ulm.md), [5](05-start-1983.md), [6](06-der-haspa-hack.md), [7](07-geraete-und-decoder.md), [8](08-minitel-und-die-nachbarn.md), [9](09-vom-btx-ins-internet.md), [10](10-wiederbelebung.md).*
 
 | Datum | Ereignis | Ort | Kap. | Quelle |
 |---|---|---|---|---|
 | 1909 | Gründung der Post-Forschungsstation als Abteilung des General Post Office | London | 1 | [^1] |
 | 1921 | Umzug der Forschungsstation nach Dollis Hill | London | 1 | [^1] |
 | 1943 | Colossus entsteht in Dollis Hill | London | 1 | [^1] |
-| 1968 | Ankündigung des Umzugs nach Martlesham Heath; Fedida soll nach einer Darstellung die Viewdata-Idee gehabt haben | Suffolk / London | 1 | [^1][^2] |
+| 1968 | Ankündigung des Umzugs nach Martlesham Heath; Fedida soll die Viewdata-Idee gehabt haben | Suffolk / London | 1 | [^1][^2] |
 | 1970 | Fedida kommt zur Post | London | 1 | [^3] |
 | 1973 (früh) | Post beschließt Versuchssystem; Zusammenarbeit mit BBC und IBA bei Standards | London | 1 | [^3] |
 | 1974-09-23 | Ceefax-Start der BBC mit 30 Seiten | London | 1 | [^4] |
 | 1974 | Viewdata-Prototyp läuft; Post beschließt Kommerzialisierung | London | 1 | [^2][^3] |
-| 1975 | Eurocomp-Vorführung in London (andere Quelle: Ende 1974) | London | 1 | [^3][^5] |
+| 1975 | Eurocomp-Vorführung in London (möglicherweise schon Ende 1974) | London | 1 | [^3][^5] |
 | 1975-11-21 | Eröffnung des Forschungszentrums Martlesham Heath | Martlesham Heath | 1 | [^1] |
 | 1976-01 | Beginn des zweijährigen Pilotversuchs | GB | 1 | [^3] |
 | 1976-01-27 | KtK-Bericht empfiehlt Pilotprojekte | - | 2 | [^6] |
@@ -29,7 +29,7 @@
 | 1979-09 | Prestel kommerziell (130.000 Seiten, 1.363 Geräte) | GB | 1 | [^3] |
 | 1980-03-18 | NRW-Bildschirmtextversuchsgesetz | Nordrhein-Westfalen | 3 | [^10] |
 | 1980-05-29 | Berliner Bildschirmtexterprobungsgesetz | Berlin | 3 | [^10] |
-| 1980-06 | Beginn der Feldversuche (Quellen uneinheitlich, u. a. Amiga-Buch); Ratgeber 1984 sagt "ab 1981" | Berlin, Düsseldorf/Neuss | 3 | [^11][^12][^13] |
+| 1980-06 | Beginn der Feldversuche (mitunter erst "ab 1981" datiert) | Berlin, Düsseldorf/Neuss | 3 | [^11][^12][^13] |
 | 1980-07 | Datex-P hat 17 Knoten; Netzkontrollzentrum in Düsseldorf | Düsseldorf | 3 | [^47] |
 | 1980-12-01 | Btx-Kongress von Diebold in Düsseldorf (bis 2.12.), rund 600 Teilnehmer | Düsseldorf | 3 | [^48][^49] |
 | 1981 | CEPT-Profil "CEPT1"; IBM erhält Zuschlag für das Netz | Europa / Deutschland | 2, 4 | [^14][^15] |
@@ -52,7 +52,7 @@
 | 1983-09-01 | Btx-Start auf der IFA | Berlin | 5 | [^15] |
 | 1984-03 | System für alle Anbieter geöffnet | DE | 5 | [^61] |
 | 1984-02 | Nixdorf stellt auf dem Online-Kongress sein Btx-System mit NBTX und XTAM vor | - | - | [^44] |
-| 1984-11-16/17 | Haspa-Hack (andere Quelle: Sa. 17.11., 18 Uhr bis So. 13 Uhr) | Hamburg (CCC, Haspa) | 6 | [^20][^21] |
+| 1984-11-16/17 | Haspa-Hack (oder Sa. 17.11., 18 Uhr bis So. 13 Uhr) | Hamburg (CCC, Haspa) | 6 | [^20][^21] |
 | 1984-11-19 | Pressemitteilung "Bank robbery" des CCC | - | 6 | [^20] |
 | 1984-11-30 | Zeit-Artikel von Randows | Hamburg | 6 | [^21] |
 | 1984 (Jahresende) | Etwa 21.000 Btx-Anschlüsse; 530.000 Minitel | DE / FR | 5, 8 | [^12][^9] |
