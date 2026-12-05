@@ -21,7 +21,13 @@ export function showBanner(text, actions = []) {
   if (!host) {
     return () => {};
   }
-  const node = el('div', { class: 'banner', role: 'status' }, el('span', { text }));
+  // The same note can be asked for again (every switch to Edit mode, every byte edit); it is
+  // shown once, so notes never pile up.
+  const shown = Array.from(host.children).find((n) => n instanceof HTMLElement && n.dataset.text === text);
+  if (shown) {
+    return () => shown.remove();
+  }
+  const node = el('div', { class: 'banner', role: 'status', 'data-text': text }, el('span', { text }));
   const dismiss = () => node.remove();
   for (const a of actions) {
     node.append(el('button', { class: 'btn small', type: 'button', text: a.label, onclick: () => {
