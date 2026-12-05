@@ -40,3 +40,23 @@ test('a page after another one looks like itself, and the clear screen keeps the
   assert.equal(decode(bytes.slice(0, csAt + 1), { initial: first }).state.screenBg, 4);
   assert.equal(firstDifference(pageB(), decode(bytes, { initial: first }).state), null);
 });
+
+test('colors and DRCS the decoder already holds are not sent again, as the server skipped them', () => {
+  const withDrcs = () => {
+    const doc = pageA();
+    doc.drcs['1/40'] = { width: 12, height: 10, bits: 1, glyphs: {} };
+    const pixels = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => ((x + y) % 3 === 0 ? 1 : 0)));
+    applyOp(doc, { type: 'drcsGlyph', key: '1/40', code: 0x21, glyph: { width: 12, height: 10, bits: 1, pixels } });
+    applyOp(doc, { type: 'cells', changes: [{ row: 7, col: 7, glyph: { set: 'drcs', code: 0x21, drcs: '1/40' } }] });
+    return doc;
+  };
+  const fresh = pageStream(withDrcs(), null);
+  const first = decode(fresh).state;
+  const again = pageStream(withDrcs(), first);
+  // Neither the color definition (US 26) nor the DRCS (US 23) is in the second stream.
+  const has = (/** @type {Uint8Array} */ b, /** @type {number} */ code) => b.some((v, i) => v === 0x1f && b[i + 1] === code);
+  assert.ok(has(fresh, 0x23) && has(fresh, 0x26));
+  assert.ok(!has(again, 0x23) && !has(again, 0x26));
+  assert.ok(again.length < fresh.length);
+  assert.equal(firstDifference(withDrcs(), decode(again, { initial: first }).state), null);
+});

@@ -18,7 +18,7 @@ import { resolveTarget } from '../core/project.js';
 import { icon } from './icons.js';
 import { encode, to4 } from '../core/encoder.js';
 import { TRANSPARENT } from '../core/terminal.js';
-import { decodeWithSnapshots } from '../core/decode.js';
+import { decode, decodeWithSnapshots } from '../core/decode.js';
 import { documentFromState } from '../core/document.js';
 import { findHotspots } from './page-links.js';
 
@@ -352,6 +352,11 @@ export function createBrowse(root, app, pageView, restoreEditor, corpus, openPag
  * corrects what the previous page left that the new page would not overwrite: backgrounds and
  * redefined colors.
  *
+ * Like the server, which sent a page's palette and its include (the DRCS) only when they
+ * differed from the previous page's (last_filename_palette, last_filename_include), the stream
+ * leaves out color definitions and DRCS the decoder already holds: it kept them from page to
+ * page, and sending them again only delayed the first character.
+ *
  * @param {import('../core/types').PageDocument} doc
  * @param {import('../core/types').TerminalState | null} prev the decoder after the previous page
  * @returns {Uint8Array}
@@ -366,8 +371,24 @@ export function pageStream(doc, prev) {
   if (prev) {
     out.push(...leftovers(doc, prev));
   }
-  out.push(...parts.colors, ...parts.drcs, ...parts.content);
+  const held = prev ? decode(Uint8Array.from(out), { initial: prev }).state : null;
+  out.push(...(held && holds(held, parts.colors, (s) => s.colorMap) ? [] : parts.colors));
+  out.push(...(held && holds(held, parts.drcs, (s) => s.drcs) ? [] : parts.drcs));
+  out.push(...parts.content);
   return Uint8Array.from(out);
+}
+
+/**
+ * @param {import('../core/types').TerminalState} state the decoder before the bytes
+ * @param {Uint8Array} bytes definitions (colors or DRCS)
+ * @param {(s: import('../core/types').TerminalState) => unknown} part what they define
+ * @returns {boolean} whether the decoder already holds what the bytes would define
+ */
+function holds(state, bytes, part) {
+  if (bytes.length === 0) {
+    return true;
+  }
+  return JSON.stringify(part(decode(bytes, { initial: state }).state)) === JSON.stringify(part(state));
 }
 
 /**

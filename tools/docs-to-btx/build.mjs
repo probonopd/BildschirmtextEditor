@@ -37,6 +37,7 @@ import { periodBlocks } from './period-filter.mjs';
 import { layoutBlock, paginate, textLines } from './layout.mjs';
 import { substitute, cellsOf, wrapWords, toWords } from './wrap.mjs';
 import { COLORS, TEXTS, WIDTH, BODY_FIRST, BODY_LAST, TITLE_MAX, shorten, fitLabel, colorOfStyle } from './style.mjs';
+import { compactBackgrounds } from './backgrounds.mjs';
 
 /** @typedef {import('../../core/types').Project} Project */
 /** @typedef {import('../../core/types').PageDocument} PageDocument */
@@ -138,9 +139,19 @@ const pad = (n, width) => String(n).padStart(width, '0');
  * @returns {{project: Project, report: Report}}
  */
 export function buildSite(config, root) {
-  if (config.build) {
-    return config.build(config, root);
+  const built = config.build ? config.build(config, root) : buildChapters(config, root);
+  for (const page of Object.values(built.project.pages)) {
+    compactBackgrounds(page.doc);
   }
+  return built;
+}
+
+/**
+ * @param {SiteConfig} config
+ * @param {string} root
+ * @returns {{project: Project, report: Report}}
+ */
+function buildChapters(config, root) {
   const texts = TEXTS[config.lang];
   /** @type {Report} */
   const report = { warnings: [], unmapped: new Map(), graphics: [], dropped: [] };
