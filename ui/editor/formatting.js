@@ -19,8 +19,8 @@ import { cellsIn, PAINTABLE } from './ops.js';
 /** @typedef {import('./ops.js').Rect} Rect */
 /** @typedef {import('./session.js').Session} Session */
 
-/** The attributes the bar edits; box stays in the attributes panel. */
-export const BAR_ATTRIBUTES = /** @type {const} */ (['fg', 'bg', 'size', 'flash', 'lined', 'invert', 'conceal']);
+/** The attributes the bar edits: everything the text written next carries. */
+export const BAR_ATTRIBUTES = /** @type {const} */ (['fg', 'bg', 'size', 'flash', 'lined', 'invert', 'conceal', 'box']);
 
 /** @typedef {Partial<Pick<Attributes, typeof BAR_ATTRIBUTES[number]>>} FormatPatch */
 
@@ -85,8 +85,19 @@ export function adoptCell(session, pos, withGlyph = true) {
 }
 
 /**
+ * The character set the bar and the Characters panel show for a glyph. An isolated accent
+ * is a space with a mark, but it is picked from the supplementary set, so that is its set.
+ *
+ * @param {Glyph} glyph
+ * @returns {string}
+ */
+export function charsetOf(glyph) {
+  return glyph.diacritic ? 'supplementary' : glyph.set;
+}
+
+/**
  * The glyph the character set menu selects when a set is chosen: the first one the
- * character picker lists for it, or null for a custom set that has no characters yet.
+ * Characters panel lists for it, or null for a custom set that has no characters yet.
  *
  * @param {PageDocument} doc
  * @param {string} set

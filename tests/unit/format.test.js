@@ -59,3 +59,13 @@ test('0x7F after a single shift is not named DEL', () => {
   const entry = /** @type {any} */ ({ name: { en: 'DEL', de: 'DEL' } });
   assert.notEqual(entryName(entry, doc.tokens[2], doc, 2), 'DEL');
 });
+
+test('a typed hex color snaps to the 16 levels per channel a page can hold', async () => {
+  const { parseRgbHex } = await import('../../ui/format.js');
+  assert.deepEqual(parseRgbHex('#f80'), [255, 136, 0]);
+  assert.deepEqual(parseRgbHex(' 102030 '), [17, 34, 51]);
+  assert.deepEqual(parseRgbHex('#ffffff'), [255, 255, 255]);
+  assert.deepEqual(parseRgbHex('#7f7f7f'), [119, 119, 119]);
+  assert.equal(parseRgbHex('#12'), null);
+  assert.equal(parseRgbHex('red'), null);
+});

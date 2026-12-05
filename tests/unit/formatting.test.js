@@ -61,3 +61,17 @@ test('the character set menu picks the first glyph of a set, and none for an emp
   doc.drcs['1/40'] = { width: 12, height: 10, bits: 1, glyphs: { 0x23: /** @type {any} */ ({}) } };
   assert.deepEqual(firstGlyphOf(doc, 'drcs'), { set: 'drcs', code: 0x23, drcs: '1/40' });
 });
+
+test('an isolated accent belongs to the supplementary set, any other glyph to its own', async () => {
+  const { charsetOf } = await import('../../ui/editor/formatting.js');
+  assert.equal(charsetOf({ set: 'primary', code: 0x20, diacritic: 0x42 }), 'supplementary');
+  assert.equal(charsetOf({ set: 'mosaic2', code: 0x35 }), 'mosaic2');
+  assert.equal(charsetOf({ set: 'drcs', code: 0x21, drcs: '1/40' }), 'drcs');
+});
+
+test('box is formatted like any other text attribute', () => {
+  const doc = createDocument();
+  new History(doc).apply(formatOp(doc, { r0: 0, c0: 0, r1: 0, c1: 1 }, { box: true }));
+  assert.equal(doc.cells[0][1].attr.box, true);
+  assert.equal(doc.cells[0][2].attr.box, false);
+});

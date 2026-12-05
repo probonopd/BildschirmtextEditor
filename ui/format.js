@@ -43,6 +43,22 @@ export function rgbHex(rgb) {
   return '#' + rgb.map((v) => hex2(v)).join('').toLowerCase();
 }
 
+/**
+ * Read a color typed as #rgb or #rrggbb. Btx color definitions have 4 bits per channel, so
+ * every channel snaps to the nearest of the 16 levels (multiples of 17) the page can hold.
+ *
+ * @param {string} text
+ * @returns {Rgb | null} null when the text is not a hex color
+ */
+export function parseRgbHex(text) {
+  const m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(text.trim());
+  if (!m) {
+    return null;
+  }
+  const digits = m[1].length === 3 ? [...m[1]].map((d) => d + d) : m[1].match(/../g) ?? [];
+  return /** @type {Rgb} */ (digits.map((d) => Math.round(parseInt(d, 16) / 17) * 17));
+}
+
 /** Character set ids as the decoder reports them. */
 export const CHARSET_IDS = ['primary', 'mosaic2', 'supplementary', 'mosaic3', 'drcs', 'greek', 'unknown'];
 

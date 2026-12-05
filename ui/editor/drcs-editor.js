@@ -17,7 +17,7 @@ import { linePixels } from './sextant-grid.js';
 import { createColorPopover } from './formatbar.js';
 import {
   DRCS_SIZES, DRCS_DEPTHS, DRCS_CODE_COUNT, drcsStep, blankDrcsGlyph, codeBudget, nextFreeCode, transformGlyph, cloneGlyph,
-  floodFill, planConversion, valueIndex,
+  floodFill, planConversion, valueIndex, dclutOp,
 } from './drcsmodel.js';
 
 /** @typedef {import('./session.js').Session} Session */
@@ -29,7 +29,7 @@ const DEFAULT_KEYS = ['1/40', '1/41', '2/40', '2/41'];
 
 /**
  * @param {Session} session
- * @returns {{open: () => void}}
+ * @returns {{edit: (key: string, code: number) => void, create: () => void}}
  */
 export function createDrcsEditor(session) {
   const ed = session.ed;
@@ -140,6 +140,8 @@ export function createDrcsEditor(session) {
     }
     code = free;
     session.apply({ type: 'drcsGlyph', key, code, glyph: blankDrcsGlyph(f.width, f.height, f.bits) });
+    // The Characters panel then shows the new character as the chosen one.
+    ed.set({ glyph: { set: 'drcs', code, drcs: key } });
   }
 
   /** @param {DrcsGlyph} g */
@@ -255,10 +257,10 @@ export function createDrcsEditor(session) {
     if (!g || g.bits === 1) {
       return;
     }
-    const table = g.bits === 2 ? 'dclut4' : 'dclut16';
-    const entries = [...session.doc[table]];
-    entries[value] = index;
-    session.apply({ type: 'dclut', table, entries });
+    const op = dclutOp(session.doc, g.bits, value, index);
+    if (op) {
+      session.apply(op);
+    }
   }
 
   /** The format chosen for conversion. @returns {{width: number, height: number, bits: number}} */
@@ -507,14 +509,28 @@ export function createDrcsEditor(session) {
     }
   });
 
+  /** @param {string} key */
+  function show(key) {
+    ed.set({ drcsKey: key });
+    syncFormatControls();
+    dialog.showModal();
+    refresh();
+  }
+
   return {
-    open() {
-      const key = ed.get().drcsKey;
-      const set = setOf(key);
-      code = Number(Object.keys(set?.glyphs ?? {}).sort((a, b) => Number(a) - Number(b))[0] ?? 0x21);
-      syncFormatControls();
-      dialog.showModal();
-      refresh();
+    /**
+     * Open the editor on a character.
+     * @param {string} key
+     * @param {number} character
+     */
+    edit(key, character) {
+      code = character;
+      show(key);
+    },
+    /** Open the editor on a new character of the set that is current. */
+    create() {
+      show(ed.get().drcsKey);
+      newCharacter();
     },
   };
 }

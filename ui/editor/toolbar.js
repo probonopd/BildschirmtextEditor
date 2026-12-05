@@ -11,6 +11,7 @@
 import { el } from '../dom.js';
 import { TOOL_INFO } from './tools.js';
 import { createFormatBar } from './formatbar.js';
+import { createToolOptions } from './tool-options.js';
 import { t } from '../i18n.js';
 
 /** @typedef {import('./session.js').Session} Session */
@@ -22,9 +23,8 @@ const MOD = t('editor.toolbar.mod');
  * @param {HTMLElement} root
  * @param {Session} session
  * @param {ReturnType<typeof import('./tools.js').createTools>} tools
- * @param {() => void} openDrcs
  */
-export function createToolbar(root, session, tools, openDrcs) {
+export function createToolbar(root, session, tools) {
   const ed = session.ed;
 
   /** @type {Map<string, HTMLButtonElement>} */
@@ -51,7 +51,7 @@ export function createToolbar(root, session, tools, openDrcs) {
   formatBar.append(message, el('div', { class: 'tool-group' }, undo, redo));
   root.append(group,
     clip,
-    el('button', { class: 'btn', type: 'button', text: t('editor.toolbar.custom'), title: t('editor.toolbar.customTitle'), onclick: openDrcs }),
+    createToolOptions(session),
     formatBar);
 
   function refresh() {

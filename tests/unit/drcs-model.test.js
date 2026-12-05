@@ -136,3 +136,18 @@ test('conversion refuses when the code budget does not suffice', () => {
   // Nothing was changed by the refusals.
   assert.equal(set.glyphs[0x21].bits, 1);
 });
+
+test('a lookup table edit changes one entry of the table of that depth, in one undo step', async () => {
+  const { dclutOp } = await import('../../ui/editor/drcsmodel.js');
+  const doc = createDocument();
+  const before = [...doc.dclut16];
+  const op = dclutOp(doc, 4, 3, 20);
+  assert.equal(op?.type, 'dclut');
+  const history = new History(doc);
+  history.apply(/** @type {any} */ (op));
+  assert.equal(doc.dclut16[3], 20);
+  assert.deepEqual(doc.dclut4, createDocument().dclut4);
+  history.undo();
+  assert.deepEqual(doc.dclut16, before);
+  assert.equal(dclutOp(doc, 1, 1, 2), null);
+});

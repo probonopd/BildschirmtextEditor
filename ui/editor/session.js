@@ -15,7 +15,7 @@ import { createDocument } from '../../core/document.js';
 import { createStore } from '../store.js';
 import { viewState } from '../model.js';
 import { attributesFrom } from './ops.js';
-import { adoptCell } from './formatting.js';
+import { adoptCell, charsetOf } from './formatting.js';
 import { t } from '../i18n.js';
 
 /** @typedef {import('../../core/types').PageDocument} PageDocument */
@@ -52,6 +52,8 @@ import { t } from '../i18n.js';
  * @property {boolean} canUndo
  * @property {boolean} canRedo
  * @property {number} rev document revision, for panels that depend on the document
+ * @property {string} charset the character set the bar and the Characters panel show; follows
+ *   the glyph, but can be a custom set that has no character yet
  * @property {string} drcsKey custom character set the DRCS editor works on
  * @property {string} message short note for the user ("refused", "copied")
  */
@@ -78,6 +80,7 @@ function initialEditorState() {
     canUndo: false,
     canRedo: false,
     rev: 0,
+    charset: 'primary',
     drcsKey: '1/40',
     message: '',
   };
@@ -94,6 +97,13 @@ export function createSession(app) {
   /** @type {EditOp[] | null} */
   let stroke = null;
   const ed = createStore(initialEditorState());
+  // The eyedropper, the text cursor and the Characters panel all change the glyph; the set
+  // shown has to follow without each of them knowing about it.
+  ed.subscribe((now, prev) => {
+    if (now.glyph !== prev.glyph) {
+      ed.set({ charset: charsetOf(now.glyph) });
+    }
+  });
   /** @type {WeakMap<PageDocument, History>} */
   const histories = new WeakMap();
   /** @type {Set<() => void>} */

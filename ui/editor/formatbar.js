@@ -5,16 +5,16 @@
  */
 
 /**
- * @file The formatting part of the edit toolbar, like a word processor's: text and
- * background color, size, flash, lined, invert, conceal and character set. It shows the
- * attributes of the editor state (which follow the text cursor) and changes them through
- * applyFormat(), so the side panels stay in sync and a selection is formatted in one step.
+ * @file The formatting part of the edit toolbar, like a word processor's, and the one place
+ * where what is written is chosen: text and background color, size, flash, lined, invert,
+ * conceal, box and character set. It shows the attributes of the editor state (which follow
+ * the text cursor) and changes them through applyFormat(), so a selection is formatted in
+ * one step and the Characters panel follows the character set.
  */
 
 import { el } from '../dom.js';
 import { t } from '../i18n.js';
 import { rgbHex } from '../format.js';
-import { SIZES, FLASHES } from './attributes.js';
 import { paintSwatch, TRANSPARENT } from './palette.js';
 import { applyFormat, firstGlyphOf } from './formatting.js';
 
@@ -23,7 +23,24 @@ import { applyFormat, firstGlyphOf } from './formatting.js';
 const COLOR_COUNT = 32;
 const COLUMNS = 8;
 const CHARSETS = ['primary', 'mosaic2', 'supplementary', 'mosaic3', 'drcs'];
-const STYLES = /** @type {const} */ (['lined', 'invert', 'conceal']);
+const STYLES = /** @type {const} */ (['lined', 'invert', 'conceal', 'box']);
+
+/** @type {{value: string, labelKey: string, tipKey: string}[]} */
+const SIZES = ['normal', 'dh', 'dw', 'ds'].map((value) => ({ value, labelKey: `editor.attr.size.${value}`, tipKey: `editor.attr.size.${value}.tip` }));
+
+/**
+ * The control codes are not translated; the description is optional.
+ * @type {{value: string, code: string, described: boolean}[]}
+ */
+const FLASHES = [
+  { value: 'steady', code: 'STD: 89', described: false },
+  { value: 'normal', code: 'FSH: 88', described: true },
+  { value: 'inverted', code: 'IVF: 9B 30 41', described: true },
+  { value: 'reduced', code: 'RIF: 9B 31 41', described: true },
+  { value: 'fast1', code: 'FF1: 9B 32 41', described: true },
+  { value: 'fast2', code: 'FF2: 9B 33 41', described: false },
+  { value: 'fast3', code: 'FF3: 9B 34 41', described: false },
+];
 
 /**
  * The popover with the 32 entries of the color map, keyboard accessible (arrow keys, Home,
@@ -171,7 +188,7 @@ export function createFormatBar(session) {
   const flashToggle = /** @type {HTMLButtonElement} */ (el('button', { class: 'btn', type: 'button', text: t('editor.attr.flash.normal'), title: t('editor.bar.flashTitle'), 'aria-pressed': 'false' }));
   flashToggle.addEventListener('click', () => applyFormat(session, { flash: ed.get().flash === 'steady' ? flashKind : 'steady' }));
   const flashMenu = /** @type {HTMLSelectElement} */ (el('select', { class: 'flash-menu', 'aria-label': t('editor.attr.flashAria'), title: t('editor.attr.flashTitle') },
-    ...FLASHES.filter((f) => f.value !== 'steady').map((f) => el('option', { value: f.value, text: t(`editor.attr.flash.${f.value}`), title: f.code }))));
+    ...FLASHES.filter((f) => f.value !== 'steady').map((f) => el('option', { value: f.value, text: t(`editor.attr.flash.${f.value}`), title: f.described ? `${f.code} - ${t(`editor.attr.flash.${f.value}.tip`)}` : f.code }))));
   flashMenu.addEventListener('change', () => applyFormat(session, { flash: /** @type {any} */ (flashMenu.value) }));
 
   /** @type {Map<string, HTMLButtonElement>} */
@@ -185,10 +202,9 @@ export function createFormatBar(session) {
   const charset = /** @type {HTMLSelectElement} */ (el('select', { 'aria-label': t('editor.bar.charset'), title: t('editor.bar.charsetTitle') },
     ...CHARSETS.map((id) => el('option', { value: id, text: t(`editor.picker.tab.${id}`), title: t(`editor.picker.tab.${id}.tip`) }))));
   charset.addEventListener('change', () => {
+    // A custom set without characters has no glyph to select; the panel then offers "+".
     const glyph = firstGlyphOf(session.doc, charset.value);
-    if (glyph) {
-      ed.set({ glyph });
-    }
+    ed.set(glyph ? { glyph, charset: charset.value } : { charset: charset.value });
   });
 
   const group = el('div', { class: 'tool-group format-bar', role: 'toolbar', 'aria-label': t('editor.bar.aria') },
@@ -209,8 +225,7 @@ export function createFormatBar(session) {
     for (const [key, b] of styleButtons) {
       b.setAttribute('aria-pressed', String(e[/** @type {typeof STYLES[number]} */ (key)]));
     }
-    charset.value = e.glyph.set;
-    /** @type {HTMLOptionElement} */ (charset.querySelector('option[value="drcs"]')).disabled = firstGlyphOf(session.doc, 'drcs') === null && e.glyph.set !== 'drcs';
+    charset.value = e.charset;
   }
   ed.subscribe(refresh);
   session.onChange(refresh);

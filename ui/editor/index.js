@@ -17,7 +17,6 @@ import { createSession } from './session.js';
 import { createTools, TOOL_INFO } from './tools.js';
 import { createToolbar } from './toolbar.js';
 import { createPalette } from './palette.js';
-import { createAttributes } from './attributes.js';
 import { createCharPicker } from './charpicker.js';
 import { createDrcsEditor } from './drcs-editor.js';
 import { createProblems } from './problems.js';
@@ -52,12 +51,11 @@ export function createEditor({ app, catalog, pageView, say, corpus, openOverview
 
   const drcs = createDrcsEditor(session);
   const importer = createImageImport(session);
-  createToolbar($('#toolbar'), session, tools, () => drcs.open());
+  createToolbar($('#toolbar'), session, tools);
   createPagesPanel($('#pages-body'), app, session, projects, say);
   const browse = createBrowse($('#browse-body'), app, pageView, () => session.refresh(), corpus, (id) => projects.select(id), $('#topbar-actions'));
   createPalette($('#palette-body'), session);
-  createAttributes($('#attributes-body'), session);
-  createCharPicker($('#chars-body'), session, () => ({ catalog }));
+  createCharPicker($('#chars-body'), session, () => ({ catalog }), drcs);
   createProblems($('#problems-body'), app, session, () => pageView.stage.focus({ preventScroll: true }));
 
   /** Whether the document came from a byte stream whose re-encoding has not been explained yet. */

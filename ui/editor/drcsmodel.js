@@ -12,6 +12,7 @@
 /** @typedef {import('../../core/types').DrcsGlyph} DrcsGlyph */
 /** @typedef {import('../../core/types').DrcsSet} DrcsSet */
 /** @typedef {import('../../core/types').PageDocument} PageDocument */
+/** @typedef {import('../../core/types').EditOp} EditOp */
 
 /** The dot matrices Btx decoders know, with their headers in the stream (reference 3.9.6);
  * `size` names the dictionary variant that describes the matrix to the user. */
@@ -201,6 +202,26 @@ export function valueIndex(doc, bits, v) {
     return null;
   }
   return (bits === 2 ? doc.dclut4[v] : doc.dclut16[v]) ?? 0;
+}
+
+/**
+ * The operation that makes a dot value of a multicolor character show another color map
+ * entry. The lookup table belongs to the page, so every character of that depth changes.
+ *
+ * @param {PageDocument} doc
+ * @param {number} bits 2 or 4
+ * @param {number} value
+ * @param {number} index color map entry
+ * @returns {EditOp | null} null for a character depth without a lookup table
+ */
+export function dclutOp(doc, bits, value, index) {
+  if (bits !== 2 && bits !== 4) {
+    return null;
+  }
+  const table = bits === 2 ? 'dclut4' : 'dclut16';
+  const entries = [...doc[table]];
+  entries[value] = index;
+  return { type: 'dclut', table, entries };
 }
 
 /**
