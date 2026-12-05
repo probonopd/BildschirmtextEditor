@@ -51,6 +51,8 @@ html, body { height: 100%; }
 
 body {
   margin: 0;
+  /* The I-beam promises that text can be typed; over labels and read-only text it would lie. */
+  cursor: default;
   display: flex;
   flex-direction: column;
   background: var(--bg);
@@ -71,6 +73,8 @@ body.dragging::after {
   font-size: 22px;
   z-index: 10;
 }
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]), textarea, [contenteditable="true"] { cursor: text; }
 
 :focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
 
@@ -236,7 +240,8 @@ details[open] > summary.panel-head::before { content: "-"; }
 }
 .tok:hover { background: var(--panel-2); }
 .tok .off { color: var(--muted); text-align: right; }
-.tok .hex { color: var(--hex); white-space: nowrap; cursor: text; min-width: 0; }
+.tok .hex { color: var(--hex); white-space: nowrap; min-width: 0; }
+.tok .hex.editable { cursor: text; }
 .tok .hx-line { display: block; position: relative; }
 .tok .hx-off { position: absolute; left: -48px; width: 40px; text-align: right; color: var(--muted); font-size: 10px; }
 .tok .acts { position: absolute; right: 6px; top: 1px; display: none; gap: 2px; }
@@ -394,11 +399,11 @@ body[data-mode="edit"] main { grid-template-columns: minmax(300px, 340px) minmax
 .toggle-row { display: flex; flex-wrap: wrap; gap: 4px 12px; }
 .check { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; }
 
-.page-stage[data-tool="select"] { cursor: text; }
-.page-stage[data-tool="pencil"], .page-stage[data-tool="rect"] { cursor: crosshair; }
-.page-stage[data-tool="stamp"] { cursor: cell; }
-.page-stage[data-tool="brush"] { cursor: copy; }
-.page-stage[data-tool="pick"] { cursor: help; }
+body[data-mode="edit"] .page-stage[data-tool="select"] { cursor: text; }
+body[data-mode="edit"] .page-stage[data-tool="pencil"], body[data-mode="edit"] .page-stage[data-tool="rect"] { cursor: crosshair; }
+body[data-mode="edit"] .page-stage[data-tool="stamp"] { cursor: cell; }
+body[data-mode="edit"] .page-stage[data-tool="brush"] { cursor: copy; }
+body[data-mode="edit"] .page-stage[data-tool="pick"] { cursor: help; }
 body[data-mode="view"] .page-stage, body[data-mode="bytes"] .page-stage { cursor: crosshair; }
 
 /* palette */

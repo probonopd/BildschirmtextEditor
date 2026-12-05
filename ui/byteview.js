@@ -123,7 +123,7 @@ export function createByteView(root, store, actions) {
    * @param {number} offset
    */
   function hexCell(raw, offset) {
-    const cell = el('span', { class: 'hex', title: actions ? t('viewer.byteview.editTitle') : null });
+    const cell = el('span', { class: actions ? 'hex editable' : 'hex', title: actions ? t('viewer.byteview.editTitle') : null });
     fillHex(cell, raw, offset);
     return cell;
   }
