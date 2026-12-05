@@ -1,6 +1,6 @@
 # Places: Index with coordinates
 
-All places in the story, with WGS84 coordinates (decimal degrees, latitude/longitude) for the later map graphic. Coordinates come from the coordinate fields of the sources (queried via the MediaWiki API, see Sources); for buildings and institutions, the city center is given only if no more precise coordinate appeared in the sources read. This is noted in the "Precision" column.[^1] Back-references to chapters: [1](01-viewdata-in-martlesham-heath.md), [2](02-darmstadt-and-bonn.md), [3](03-field-trials.md), [4](04-the-ulm-center.md), [5](05-launch-1983.md), [6](06-the-haspa-hack.md), [7](07-devices-and-decoders.md), [8](08-minitel-and-the-neighbors.md), [9](09-decline-and-t-online.md), [10](10-revival.md).
+All places in the story, with WGS84 coordinates (decimal degrees, latitude/longitude) for the later map graphic. For buildings and institutions the city center is given when no more precise coordinate is known; the "Precision" column says which applies.[^1] Back-references to chapters: [1](01-viewdata-in-martlesham-heath.md), [2](02-darmstadt-and-bonn.md), [3](03-field-trials.md), [4](04-the-ulm-center.md), [5](05-launch-1983.md), [6](06-the-haspa-hack.md), [7](07-devices-and-decoders.md), [8](08-minitel-and-the-neighbors.md), [9](09-decline-and-t-online.md), [10](10-revival.md).
 
 | Place | Country | Latitude | Longitude | Precision | Significance | Chapter |
 |---|---|---|---|---|---|---|
@@ -31,7 +31,7 @@ All places in the story, with WGS84 coordinates (decimal degrees, latitude/longi
 
 ## Places not documented
 
-The following places were deliberately not included because the sources read do not support them: Versailles (mentioned only as the castle of the 1982 G7 summit in the chronological overview, without a coordinate),[^23] the CCC's address in 1984 and the Ulm building address of the control center.[^12]
+Not included are Versailles, which appears only as the venue of the 1982 G7 summit,[^23] and the CCC's address in 1984 and the Ulm address of the control center, which are not on record.[^12]
 
 ## Sources
 

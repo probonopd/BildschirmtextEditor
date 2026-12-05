@@ -28,7 +28,7 @@ Bei CC BY 3.0 und CC BY-SA (2.0, 2.5, 3.0, 4.0) muss der Urheber genannt, die Li
 |---|---|---|---|---|
 | File:Adastral Park, Martlesham Heath - geograph.org.uk - 6497502.jpg[^1] | Adastral Park (Martlesham Heath), 2018 | Helen Steed (Geograph) | CC BY-SA 2.0 | Kapitel 1 |
 | File:The Post Office Research Station, Dollis Hill 13.jpg[^1] | Post Office Research Station, Dollis Hill (2023) | Spudgun67 | CC BY-SA 4.0 | Kapitel 1; weitere Nummern 01 bis 14 |
-| File:Berlin Funkturm Messe Juni 2022.jpg[^1] | Funkturm am Messegelände Berlin | Kasa Fue | CC BY-SA 4.0 | Berlin; Zuordnung zur IFA in den gelesenen Quellen nicht belegt |
+| File:Berlin Funkturm Messe Juni 2022.jpg[^1] | Funkturm am Messegelände Berlin | Kasa Fue | CC BY-SA 4.0 | Berlin |
 | File:Hamburg Adolphsplatz Mönkedamm Hamburger Sparkasse.jpg[^1] | Ehemalige Haspa-Zentrale am Adolphsplatz | User Staro1 | CC BY-SA 3.0 | Kapitel 6 |
 | File:Berlin - Messe Berlin4.jpg[^1] | Haupteingang Messe Berlin | Taxiarchos228 | FAL (Free Art License) | andere Lizenz als CC; Pflichten der FAL prüfen |
 

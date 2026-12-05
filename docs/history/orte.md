@@ -1,6 +1,6 @@
 # Orte: Index mit Koordinaten
 
-Alle Orte der Geschichte, mit WGS84-Koordinaten (Dezimalgrad, Breite/Länge) für die spätere Kartengrafik. Koordinaten stammen aus den Koordinatenfeldern der Quellen (Abfrage über die MediaWiki-API, siehe Quellen); bei Gebäuden und Einrichtungen ist der Stadtmittelpunkt nur dann angegeben, wenn keine genauere Koordinate in den gelesenen Quellen stand. Das ist in der Spalte "Genauigkeit" vermerkt.[^1] Rückverweise auf Kapitel: [1](01-viewdata-in-martlesham-heath.md), [2](02-darmstadt-und-bonn.md), [3](03-feldversuche.md), [4](04-die-zentrale-in-ulm.md), [5](05-start-1983.md), [6](06-der-haspa-hack.md), [7](07-geraete-und-decoder.md), [8](08-minitel-und-die-nachbarn.md), [9](09-niedergang-und-t-online.md), [10](10-wiederbelebung.md).
+Alle Orte der Geschichte, mit WGS84-Koordinaten (Dezimalgrad, Breite/Länge) für die spätere Kartengrafik. Bei Gebäuden und Einrichtungen steht der Stadtmittelpunkt, wenn keine genauere Koordinate bekannt ist; die Spalte "Genauigkeit" sagt, welche Angabe gilt.[^1] Rückverweise auf Kapitel: [1](01-viewdata-in-martlesham-heath.md), [2](02-darmstadt-und-bonn.md), [3](03-feldversuche.md), [4](04-die-zentrale-in-ulm.md), [5](05-start-1983.md), [6](06-der-haspa-hack.md), [7](07-geraete-und-decoder.md), [8](08-minitel-und-die-nachbarn.md), [9](09-niedergang-und-t-online.md), [10](10-wiederbelebung.md).
 
 | Ort | Land | Breite | Länge | Genauigkeit | Bedeutung | Kapitel |
 |---|---|---|---|---|---|---|
@@ -31,7 +31,7 @@ Alle Orte der Geschichte, mit WGS84-Koordinaten (Dezimalgrad, Breite/Länge) fü
 
 ## Nicht belegte Orte
 
-Folgende Orte wurden bewusst nicht aufgenommen, weil die gelesenen Quellen sie nicht stützen: Versailles (als Schloss des G7-Gipfels 1982 in der chronologischen Übersicht nur erwähnt, ohne Koordinate),[^23] die Anschrift des CCC 1984 und die Ulmer Gebäudeadresse der Leitzentrale.[^12]
+Nicht aufgenommen sind Versailles, das nur als Ort des G7-Gipfels 1982 vorkommt,[^23] sowie die Anschrift des CCC 1984 und die Ulmer Adresse der Leitzentrale, die nicht überliefert sind.[^12]
 
 ## Quellen
 
