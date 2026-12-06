@@ -160,7 +160,7 @@ export function placeParts(doc, parts, group, area) {
   // The example brings its own custom characters, which want the code positions of the icon
   // in the title bar: such a page goes without the icon.
   const bare = cloneDocument(doc);
-  removeBtxIcon(bare, { row: LAYOUT.titleRow, col: 1 });
+  removeBtxIcon(bare, { row: LAYOUT.titleRow, col: LAYOUT.iconCol });
   const second = placePartsOn(bare, parts, group, area);
   if (second.ok) {
     applyOp(doc, { type: 'replace', doc: bare });

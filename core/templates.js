@@ -48,16 +48,19 @@ const LAST_BODY_ROW = 21;
 const HINT_ROW = 23;
 /** Columns of the telephone icon at the left of the title bar. */
 const ICON_COLS = 3;
+/** The icon starts where the subtitle starts, so title bar and subtitle share one left edge. */
 /** Columns where text may start and end (1-based); column 1 and 40 stay empty like in the originals. */
 const LEFT = 3;
 const RIGHT = 38;
+/** The icon starts where the subtitle starts, so title bar and subtitle share one left edge. */
+const ICON_COL = LEFT - 1;
 
 /**
  * The page grid shared by every generator, so tools that lay out their own content (the
  * Markdown converter in tools/docs-to-btx) keep the look of the templates. Rows and columns
  * are 1-based.
  */
-export const LAYOUT = { cols: COLS, titleRow: TITLE_ROW, subtitleRow: SUBTITLE_ROW, separatorRow: SEPARATOR_ROW, firstBodyRow: FIRST_BODY_ROW, lastBodyRow: LAST_BODY_ROW, hintRow: HINT_ROW, left: LEFT, right: RIGHT };
+export const LAYOUT = { cols: COLS, titleRow: TITLE_ROW, subtitleRow: SUBTITLE_ROW, separatorRow: SEPARATOR_ROW, firstBodyRow: FIRST_BODY_ROW, lastBodyRow: LAST_BODY_ROW, hintRow: HINT_ROW, left: LEFT, right: RIGHT, iconCol: ICON_COL };
 
 /** Color map entries used when no palette is given, and the palette slots otherwise. */
 const THEME_DEFAULT = { bg: 12, bar: 4, title: 7, subtitle: 6, text: 7, key: 3, hint: 3, line: 6 };
@@ -115,13 +118,13 @@ export class Sheet {
     }
     // Like page *1909# of the RetroText offering: the icon in the two rows of the title bar,
     // one blank column, then the title in double height.
-    const titleCol = style.icon === false ? 2 : ICON_COLS + 2;
+    const titleCol = style.icon === false ? 2 : ICON_COL + ICON_COLS + 1;
     const room = RIGHT - titleCol - (logo.length > 0 ? logo.length + 1 : 0);
     if (titleGlyphs.length > room) {
       throw new RangeError(`The title "${title}" needs ${titleGlyphs.length} columns in double height; at most ${room} fit.`);
     }
     if (style.icon !== false) {
-      placeBtxIcon(this.doc, { row: TITLE_ROW, col: 1 });
+      placeBtxIcon(this.doc, { row: TITLE_ROW, col: ICON_COL });
     }
     this.put(TITLE_ROW, titleCol, titleGlyphs, { fg: this.theme.title, size: 'dh' });
     if (logo.length > 0) {

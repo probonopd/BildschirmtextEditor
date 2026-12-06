@@ -542,8 +542,8 @@ export function historySite(root, lang = 'de') {
       glyphs.forEach((glyph, i) => changes.push({ row: row - 1, col: col - 1 + i, glyph, attr: { bg: 8, ...attr } }));
     };
     const put = (/** @type {number} */ row, /** @type {number} */ col, /** @type {string} */ text, /** @type {Partial<import('../../core/types').Attributes>} */ attr) => putGlyphs(row, col, textToGlyphs(text), attr);
-    placeBtxIcon(doc, { row: 2, col: 1 });
-    put(2, 5, 'Bildschirmtext', { fg: WHITE, size: 'dh' });
+    placeBtxIcon(doc, { row: 2, col: 2 });
+    put(2, 6, 'Bildschirmtext', { fg: WHITE, size: 'dh' });
     placeBtxLogo(doc, { row: 5, col: 14 });
     put(13, LEFT, L.story, { fg: CYAN });
     put(HINT_ROW, LEFT, L.hint, { fg: YELLOW });
