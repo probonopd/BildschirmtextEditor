@@ -4,9 +4,9 @@
  * SPDX-License-Identifier: BSD-2-Clause
  */
 
-// No real BTL file is known to survive, so the byte positions are checked against the field
-// list of retrotex's sk-layout.txt directly (offsets written out here, not taken from
-// core/io/btl.js), and everything else by exporting and importing again.
+// The byte positions are checked against the field list of retrotex's sk-layout.txt (offsets
+// written out here, not taken from core/io/btl.js) and against the one real file known,
+// samples/ccc-1987/ccc-1987.btl (February 1987); everything else by exporting and importing.
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -15,6 +15,7 @@ import { menuPage, textPage } from '../../core/templates.js';
 import { createDocument } from '../../core/document.js';
 import { applyOp } from '../../core/edit.js';
 import { firstDifference } from '../../core/screen.js';
+import { readFileSync } from 'node:fs';
 import { exportBtl, importBtl, encodePageNumber, decodePageNumber, btlPageProblem, BTL_CAPACITY } from '../../core/io/btl.js';
 
 const RECORD = 0x800;
@@ -26,7 +27,7 @@ function smallProject() {
   const project = createProject({ name: 'Stadtwerke', base: '7777', publisherName: 'Stadtwerke Ulm', publisherColor: 3 });
   const items = [
     { key: '1', label: 'Nachrichten', target: '77771a' },
-    { key: '2', label: 'Mehr', target: '7777b' },
+    { key: '2', label: 'Nachrichten', target: '77771a' },
   ];
   project.pages['7777a'] = { title: 'Start', doc: menuPage({ title: 'Stadtwerke Ulm', items }) };
   addPage(project, '7777b', { title: 'Mehr' });
@@ -56,39 +57,45 @@ test('page numbers are BCD+: digit + 1 per nibble, the sheet letter in the ninth
   assert.equal(decodePageNumber(new Uint8Array(9), 0), null);
 });
 
-test('file: 16 KB header with the BCD date at 0x30, then one 2 KB record per page', () => {
-  const file = exportBtl(smallProject(), { date: new Date(1988, 4, 17) });
+test('file: 16 KB header with the BCD date and time at 0x30, then one 2 KB record per page', () => {
+  const file = exportBtl(smallProject(), { date: new Date(1988, 4, 17, 23, 59, 53) });
   assert.equal((file.length - HEADER) % RECORD, 0);
-  assert.deepEqual([...file.subarray(0x30, 0x33)], [0x88, 0x05, 0x17]);
+  assert.deepEqual([...file.subarray(0x30, 0x36)], [0x88, 0x05, 0x17, 0x23, 0x59, 0x53]);
   // Three pages and one decoder definition page for the telephone icon they share.
   assert.equal((file.length - HEADER) / RECORD, 4);
 });
 
-test('record fields sit where sk-layout.txt puts them', () => {
+test('record fields sit where sk-layout.txt puts them, filled like the 1987 file', () => {
   const file = exportBtl(smallProject());
   const r = recordOf(file, '7777a');
   assert.equal(word(r, 18), 24, 'SKOANZBZ rows');
-  assert.equal(r[80], 4, 'SKOSZEST digits of the provider number');
   assert.ok(flag(r, 34, 0), 'SKOISEIT information page');
   assert.ok(flag(r, 28, 0), 'SKOACODV build code present');
   assert.ok(flag(r, 28, 3), 'SKOAWMDA choices present');
-  assert.ok(flag(r, 30, 7), 'SKOQSAM2 choices with sheet letter');
-  assert.ok(flag(r, 27, 2), 'SKOVBLAT: sheet b follows');
-  assert.ok(!flag(r, 27, 0), 'one-digit choices');
-  assert.equal(r[135] >> 4, 3, 'SKOFAZE1 foreground = publisher color');
-  // SKOHQPT1/SKOHQLE1: row 1 holds the publisher name.
-  const name = r.subarray(word(r, 136), word(r, 136) + word(r, 138));
-  assert.equal(new TextDecoder().decode(name), 'Stadtwerke Ulm');
-  // SKOAMPTR/SKOAMLEN: index table for # 0 1-9, then 10-byte slots (region, BCD+ target).
+  assert.ok(!flag(r, 30, 7), 'short slots, as in the 1987 file');
+  assert.ok(flag(r, 30, 1), 'byte 30 bit 1, set on every page of the 1987 file');
+  assert.ok(flag(r, 30, 3), 'SKOFSBGH: the page clears the screen');
+  assert.ok(!flag(r, 27, 3), 'sheet a is no later sheet');
+  assert.ok(flag(recordOf(file, '7777b'), 27, 3), 'sheet b is marked like the later sheets of the 1987 file');
+  assert.equal(r[135], 0x38, 'SKOFAZE1: publisher color 3 on transparent');
+  // SKOHQPT1/SKOHQLE1 and row 24: 34 characters each.
+  const row1 = r.subarray(word(r, 136), word(r, 136) + word(r, 138));
+  assert.equal(new TextDecoder().decode(row1), 'Stadtwerke Ulm'.padEnd(34));
+  assert.equal(word(r, 144), 34);
+  // SKOAMPTR/SKOAMLEN: count of keys (# 0 1-9), count of slots, index table, 8-byte slots.
   const am = r.subarray(word(r, 126), word(r, 126) + word(r, 128));
   assert.equal(am[0], 11);
-  const slotOf = (/** @type {number} */ i) => am[2 + i];
-  const target = (/** @type {number} */ slot) => decodePageNumber(am, 2 + am[0] + (slot - 1) * 10 + 1);
-  assert.equal(target(slotOf(2)), '77771a', 'key 1');
-  assert.equal(target(slotOf(3)), '7777b', 'key 2');
-  assert.equal(target(slotOf(0)), '7777b', "'#' to the next sheet, written down");
+  assert.equal(am[1], 2, "two choices; '#' to sheet b is left to the center");
+  const target = (/** @type {number} */ key) => {
+    const padded = new Uint8Array(9);
+    padded.set(am.subarray(2 + am[0] + (am[2 + key] - 1) * 8, 2 + am[0] + am[2 + key] * 8));
+    padded[8] = 1;
+    return decodePageNumber(padded, 0);
+  };
+  assert.equal(am[2], 0, "no '#' slot");
+  assert.equal(target(2), '77771a', 'key 1');
   assert.ok(word(r, 154) >= 206 && word(r, 156) > 0, 'SKOACPTR/SKOACLEN behind the 206-byte header');
-  assert.ok(word(r, 16) <= RECORD, 'SKOLANGE');
+  assert.equal(word(r, 16) % 2, 0, 'SKOLANGE rounded to even, as in the 1987 file');
 });
 
 test('export and import give back the same pages, choices and provider', () => {
@@ -101,7 +108,7 @@ test('export and import give back the same pages, choices and provider', () => {
   for (const [id, page] of Object.entries(project.pages)) {
     assert.equal(firstDifference(page.doc, back.pages[id].doc), null, id);
   }
-  assert.deepEqual(back.pages['7777a'].doc.meta.links, { 1: '77771a', 2: '7777b', '#': '7777b' });
+  assert.deepEqual(back.pages['7777a'].doc.meta.links, { 1: '77771a', 2: '77771a', '#': '7777b' });
 });
 
 /**
@@ -175,4 +182,45 @@ test('a page whose build code does not fit a record is named', () => {
 
 test('import refuses what is not a BTL file', () => {
   assert.throws(() => importBtl(new Uint8Array(1000)), /not a BTL file/);
+});
+
+const CCC = new URL('../../samples/ccc-1987/ccc-1987.btl', import.meta.url);
+
+test('the real file of February 1987: provider, pages, choices and decoder definitions', () => {
+  const file = new Uint8Array(readFileSync(CCC));
+  assert.deepEqual([...file.subarray(0x30, 0x36)], [0x87, 0x02, 0x20, 0x23, 0x59, 0x53], 'written 20.2.1987, 23:59:53');
+  const { project, warnings } = importBtl(file);
+  assert.equal(project.base, '655321');
+  assert.deepEqual(project.publisher, { name: 'Chaos Computer Club', color: 7 });
+  assert.equal(project.start, '655321a');
+  assert.equal(Object.keys(project.pages).length, 239);
+  assert.match(warnings[0], /^Left out pages of other numbers than 655321: .*\b0a\b.*\b99a\b/);
+  // The start page: choices 0-9 as 8-byte slots, '#' to 65532a.
+  assert.equal(project.pages['655321a'].doc.meta.links['#'], '65532a');
+  assert.equal(project.pages['655321a'].doc.meta.links['2'], '6553212a');
+  // A later sheet: '#' is the center's default, filled in by the import.
+  assert.equal(project.pages['65532111a'].doc.meta.links['#'], '65532111b');
+  // Its text comes out of the build code; the frame line out of the decoder definitions of
+  // 655321000a, which every page names.
+  const text = (/** @type {string} */ id, /** @type {number} */ row) => project.pages[id].doc.cells[row].map((c) => String.fromCharCode(c.glyph.code)).join('');
+  assert.match(text('65532111b', 4), /die Szene/);
+  assert.match(text('65532111b', 23), /ULMER LEITZENTRALE HANDBETRIEB/);
+});
+
+test('the real file survives our export: same pictures, same choices', () => {
+  const { project } = importBtl(new Uint8Array(readFileSync(CCC)));
+  // The file was an update: some choices lead to pages it does not contain, which export
+  // refuses, so they are left out for this check.
+  for (const page of Object.values(project.pages)) {
+    for (const [key, to] of Object.entries(page.doc.meta.links)) {
+      if (to.startsWith(project.base) && !project.pages[to.replace(/[0-9]$/, '$&a')]) {
+        delete page.doc.meta.links[key];
+      }
+    }
+  }
+  const { project: back } = importBtl(exportBtl(project));
+  for (const [id, page] of Object.entries(project.pages)) {
+    assert.equal(firstDifference(page.doc, back.pages[id].doc), null, id);
+    assert.deepEqual(back.pages[id].doc.meta.links, page.doc.meta.links, id);
+  }
 });

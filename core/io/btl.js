@@ -5,29 +5,32 @@
  */
 
 /**
- * @file Import and export a project as a BTL file, the format in which providers and the
- * Btx center exchanged pages.
+ * @file Import and export a project as a BTL file: the page library ("Bibliothek") of
+ * InfoTool, the Btx software of InfoTeSys for PCs (InfoTool/Btx-1 for subscribers,
+ * InfoTool/Btx-3 for providers), whose screens show libraries as C:\INFOTOOL\BTL\*.BTL and
+ * licence numbers of the form ITS10377 ("Das große Buch zu BTX", pp. 376-377).
  *
- * Source of the layout: Hans Hübner's retrotex (code.netzhansa.com/hanshuebner/retrotex),
- * whose sk-layout.txt lists the fields of the page header ("Seitenkopf") with offsets and
- * whose btl-page.lisp reads such files; used with his permission. As far as is known no
- * real BTL files have survived: agencies kept pages in their own tools' formats and BTL
- * only carried them to and from the center. This module therefore follows retrotex's
- * reader exactly, and where the layout leaves something open it is noted below.
+ * Sources: Hans Hübner's retrotex (code.netzhansa.com/hanshuebner/retrotex), used with his
+ * permission: its sk-layout.txt lists the fields of the page header ("Seitenkopf") with
+ * offsets, its btl-page.lisp reads such files, and its history holds ccc.btl, a real file of
+ * the Chaos Computer Club's offering from February 1987 (samples/ccc-1987/). Where the
+ * layout leaves a choice open, export does what that file does.
  *
- * File: a 16 KB file header, of which only the creation date (BCD YY MM DD at 0x30) is
- * known, then one 2 KB record per page. A record starts with the 206-byte page header;
- * the variable parts (choices, row 1, decoder definitions, build code) follow it and are
+ * File: a 16 KB file header, then one 2 KB record per page. Of the header only the creation
+ * date and time are understood (BCD at 0x30); the 1987 file also holds an InfoTool licence
+ * number ("ITS30674") and "InfoCept03" there and keeps an index of its pages, which readers
+ * do not need and export leaves out. A record starts with the 206-byte page header; the variable parts
+ * (choices, rows 1 and 24, decoder definitions, build code) follow it in that order and are
  * found through offset/length pairs counted from the start of the record. Numbers are
- * little endian, flags are numbered from the most significant bit, page numbers are
- * "BCD+" (each digit + 1 in a nibble, 0 ends, the ninth byte is the sheet letter, a = 1).
+ * little endian, flags are numbered from the most significant bit, page numbers are "BCD+"
+ * (each digit + 1 in a nibble, 0 ends, the ninth byte is the sheet letter, a = 1).
  *
- * Custom characters and colors went into separate "decoder definition" pages that a page
- * names in up to three fields (SKOSDRQ1-3); the center sent them before the page and
- * skipped those the terminal already had. Export does the same, which also lets a page with
- * many custom characters fit: its build code alone must fit in the record. Which page
- * numbers agencies gave decoder definition pages is not known; export uses free ids of the
- * form <base>99<n>a.
+ * Custom characters and colors live in "decoder definition" areas that a page names in up
+ * to three fields (SKOSDRQ1-3); the center sent them before the page and skipped those the
+ * terminal already had. In the 1987 file they belong to ordinary pages of the provider
+ * (655321000a, and the start page for its sub-pages). Export writes them as records of
+ * their own, with free ids of the form <base>99<n>a, which also lets a page with many
+ * custom characters fit: its build code alone must fit in the record.
  */
 
 import { encode, drcsDefinitions, drcsUnits } from '../encoder.js';
@@ -47,6 +50,8 @@ const SK_SIZE = 206;
 /** Room for the variable parts of a record. */
 export const BTL_CAPACITY = RECORD - SK_SIZE;
 const DECODER_FIELDS = [95, 105, 115];
+/** Rows 1 and 24 are 34 characters each in every record of the 1987 file. */
+const ROW_AREA = 34;
 
 /** The reset the center sent before a page whose header asks to clear the screen. */
 const RESET = [0x1f, 0x2f, 0x42];
@@ -61,32 +66,39 @@ const TWO_DIGIT_KEYS = ['#', '0', ...Array.from({ length: 90 }, (_, i) => String
  */
 const FLAG = {
   twoDigitChoices: [27, 0], // SKOWM2ST
-  chainedSheetFollows: [27, 2], // SKOVBLAT
-  lastSheet: [27, 6], // SKOLBLAT
+  // SKOCSEIT ("Kz für Combinedseite"): the 1987 file sets it on every sheet after a.
+  laterSheet: [27, 3],
+  ownDecoderDefinitions: [27, 7], // SKODRCSV
   buildCode: [28, 0], // SKOACODV
   fields: [28, 2], // SKOFBEDA
   choices: [28, 3], // SKOAWMDA
   transparent: [28, 5], // SKOTRANS
+  // Not named in the layout; set on every page of the 1987 file.
+  always: [30, 1],
   clearScreen: [30, 3], // SKOFSBGH
   choicesWithSheet: [30, 7], // SKOQSAM2
   information: [34, 0], // SKOISEIT
+  dialog: [34, 1], // SKODSEIT
+  message: [34, 2], // SKOMSEIN
 };
 
 /** Offset/length pairs of the variable parts. */
 const AREA = {
   choices: 126, // SKOAMPTR / SKOAMLEN
   row1: 136, // SKOHQPT1 / SKOHQLE1
+  row24: 142, // SKOHQPT4 / SKOHQLE4
   decoder: 146, // SKODRPTR / SKODRLEN
   buildCode: 154, // SKOACPTR / SKOACLEN
 };
 
-/** Record length (SKOLANGE), rows (SKOANZBZ), row 1 colors (SKOFAZE1), digits of the provider number (SKOSZEST). */
+/** Record length (SKOLANGE), rows (SKOANZBZ), row 1 colors (SKOFAZE1). */
 const LENGTH_FIELD = 16;
 const ROWS_FIELD = 18;
 const ROW1_COLORS = 135;
-const BASE_DIGITS = 80;
 const PAGE_NUMBER = 1;
 const DATE_FIELD = 0x30;
+/** Share of the pages that decides the provider number of an imported file. */
+const PROVIDER_SHARE = 0.8;
 
 export class BtlError extends Error {}
 
@@ -241,6 +253,7 @@ class RecordWriter {
     this.at = SK_SIZE;
     this.buf.set(encodePageNumber(id), PAGE_NUMBER);
     putWord(this.buf, ROWS_FIELD, 24);
+    setFlag(this.buf, FLAG.always);
   }
 
   /**
@@ -260,13 +273,30 @@ class RecordWriter {
     this.at += bytes.length;
   }
 
+  /**
+   * Rows 1 and 24 as the 1987 file has them: the provider name padded to the full width
+   * (the center drew its own header), an empty footer.
+   *
+   * @param {{name: string, color: number}} publisher
+   */
+  rows(publisher) {
+    const name = textBytes(publisher.name);
+    this.buf[ROW1_COLORS] = (publisher.color << 4) | 8;
+    this.area(AREA.row1, [...name, ...new Array(Math.max(0, ROW_AREA - name.length)).fill(0x20)]);
+    this.area(AREA.row24, new Array(ROW_AREA).fill(0x20));
+  }
+
   finish() {
-    putWord(this.buf, LENGTH_FIELD, this.at);
+    // The 1987 file gives the length rounded up to an even number.
+    putWord(this.buf, LENGTH_FIELD, this.at + (this.at % 2));
     return this.buf;
   }
 }
 
 // ---- export ---------------------------------------------------------------------------
+
+/** Room for decoder definitions in a record of their own, behind rows 1 and 24. */
+const DECODER_CAPACITY = BTL_CAPACITY - 2 * ROW_AREA;
 
 /**
  * Colors and custom characters of a page in chunks that each fit a decoder definition
@@ -288,7 +318,7 @@ function decoderChunks(doc, colors) {
       [...def.header(deleting), ...drcsUnits(glyphs, def.step).flat()];
     for (const g of def.glyphs) {
       const current = chunks[chunks.length - 1];
-      if (current.length + bytesOf([...pending, g]).length > BTL_CAPACITY) {
+      if (current.length + bytesOf([...pending, g]).length > DECODER_CAPACITY) {
         if (pending.length > 0) {
           current.push(...bytesOf(pending));
           deleting = false;
@@ -306,12 +336,14 @@ function decoderChunks(doc, colors) {
 }
 
 /**
- * The choices area: an index byte per key (slot number, 0 for none), then 10-byte slots of
- * region (unused, 0) and target page number.
+ * The choices area: the number of keys, the number of slots, an index byte per key (slot
+ * number, 0 for none), then the slots. A slot is the target's digits (8 bytes, sheet a), or,
+ * when a target is another sheet, region and full page number (10 bytes, SKOQSAM2); the
+ * 1987 file only has the short form.
  *
  * @param {string} id
  * @param {Record<string, string>} links
- * @returns {{bytes: number[], twoDigit: boolean}}
+ * @returns {{bytes: number[], twoDigit: boolean, withSheet: boolean}}
  */
 function choicesArea(id, links) {
   const keys = Object.keys(links);
@@ -326,21 +358,24 @@ function choicesArea(id, links) {
   if (unknown.length > 0) {
     throw new BtlError(`Page ${id} has choices a BTL page cannot hold: ${unknown.join(', ')}.`);
   }
+  const targets = Object.fromEntries(keys.map((k) => [k, resolveTarget(links[k])]));
+  const withSheet = Object.values(targets).some((t) => !t.endsWith('a'));
   /** @type {number[]} */
   const slots = [];
+  let count = 0;
   const index = order.map((key) => {
-    if (!(key in links)) {
+    if (!(key in targets)) {
       return 0;
     }
-    slots.push(0, ...encodePageNumber(resolveTarget(links[key])));
-    return slots.length / 10;
+    const number = encodePageNumber(targets[key]);
+    slots.push(...(withSheet ? [0, ...number] : number.slice(0, 8)));
+    return ++count;
   });
-  return { bytes: [order.length, slots.length / 10, ...index, ...slots], twoDigit };
+  return { bytes: [order.length, count, ...index, ...slots], twoDigit, withSheet };
 }
 
 /**
  * @typedef {object} RecordContext
- * @property {string} base provider number
  * @property {{name: string, color: number}} publisher
  * @property {string | null} next the follow-up sheet, when the project has it
  * @property {(chunk: number[]) => string} decoderPage page id of the decoder definition
@@ -369,31 +404,32 @@ function pageRecord(id, doc, ctx) {
   }
 
   const links = { ...doc.meta.links };
-  // Without a '#' choice the center sent the next sheet; written down, the file says the
-  // same as the project.
-  if (ctx.next && !('#' in links)) {
-    links['#'] = ctx.next;
+  // '#' to the next sheet is what the center did anyway; the 1987 file leaves it out.
+  if (ctx.next && links['#'] !== undefined && resolveTarget(links['#']) === ctx.next) {
+    delete links['#'];
   }
   const choices = choicesArea(id, links);
 
   const w = new RecordWriter(id);
   setFlag(w.buf, FLAG.information);
   setFlag(w.buf, FLAG.buildCode);
-  setFlag(w.buf, FLAG.choicesWithSheet);
-  setFlag(w.buf, ctx.next ? FLAG.chainedSheetFollows : FLAG.lastSheet);
+  if (!id.endsWith('a')) {
+    setFlag(w.buf, FLAG.laterSheet);
+  }
   if (doc.meta.clearScreen !== false) {
     setFlag(w.buf, FLAG.clearScreen);
   }
   if (choices.twoDigit) {
     setFlag(w.buf, FLAG.twoDigitChoices);
   }
+  if (choices.withSheet) {
+    setFlag(w.buf, FLAG.choicesWithSheet);
+  }
   if (Object.keys(links).length > 0) {
     setFlag(w.buf, FLAG.choices);
     w.area(AREA.choices, choices.bytes);
   }
-  w.buf[BASE_DIGITS] = ctx.base.length;
-  w.buf[ROW1_COLORS] = ctx.publisher.color << 4;
-  w.area(AREA.row1, textBytes(ctx.publisher.name));
+  w.rows(ctx.publisher);
   chunks.forEach((chunk, i) => {
     w.buf.set(encodePageNumber(ctx.decoderPage(chunk)), DECODER_FIELDS[i]);
   });
@@ -413,7 +449,7 @@ function pageRecord(id, doc, ctx) {
  */
 export function btlPageProblem(doc, publisher, base) {
   try {
-    pageRecord(`${base}a`, doc, { base, publisher, next: null, decoderPage: () => `${base}990a` });
+    pageRecord(`${base}a`, doc, { publisher, next: null, decoderPage: () => `${base}990a` });
     return null;
   } catch (e) {
     if (e instanceof BtlError) {
@@ -425,7 +461,7 @@ export function btlPageProblem(doc, publisher, base) {
 
 /**
  * @param {Project} project
- * @param {{date?: Date}} [opts] creation date written into the file header
+ * @param {{date?: Date}} [opts] creation time written into the file header
  * @returns {Uint8Array}
  */
 export function exportBtl(project, opts = {}) {
@@ -453,6 +489,9 @@ export function exportBtl(project, opts = {}) {
       taken.add(id);
       decoderPages.set(key, id);
       const w = new RecordWriter(id);
+      setFlag(w.buf, FLAG.information);
+      setFlag(w.buf, FLAG.ownDecoderDefinitions);
+      w.rows(project.publisher);
       w.area(AREA.decoder, chunk);
       records.push(w.finish());
     }
@@ -461,20 +500,18 @@ export function exportBtl(project, opts = {}) {
 
   for (const id of ids) {
     const next = nextSubPage(id);
-    const chained = Boolean(next && project.pages[next]);
     records.push(pageRecord(id, project.pages[id].doc, {
-      base: project.base,
       publisher: project.publisher,
-      next: chained ? next : null,
+      next: next && project.pages[next] ? next : null,
       decoderPage,
     }));
   }
 
   const out = new Uint8Array(FILE_HEADER + records.length * RECORD);
   const date = opts.date ?? new Date();
-  // The field holds two-digit years only; the files were written in the 1980s and 1990s.
+  // Two-digit years: the files were written in the 1980s and 1990s.
   const bcd = (/** @type {number} */ n) => ((Math.floor(n / 10) % 10) << 4) | (n % 10);
-  out.set([bcd(date.getFullYear() % 100), bcd(date.getMonth() + 1), bcd(date.getDate())], DATE_FIELD);
+  out.set([date.getFullYear() % 100, date.getMonth() + 1, date.getDate(), date.getHours(), date.getMinutes(), date.getSeconds()].map(bcd), DATE_FIELD);
   records.forEach((r, i) => out.set(r, FILE_HEADER + i * RECORD));
   return out;
 }
@@ -486,12 +523,14 @@ export function exportBtl(project, opts = {}) {
  * @returns {Record<string, string>}
  */
 function readChoices(record) {
-  const area = hasFlag(record, FLAG.choices) ? readArea(record, AREA.choices) : null;
+  // Later sheets of the 1987 file carry choices without the SKOAWMDA flag; the area decides.
+  const area = readArea(record, AREA.choices);
   if (!area) {
     return {};
   }
   const order = hasFlag(record, FLAG.twoDigitChoices) ? TWO_DIGIT_KEYS : ONE_DIGIT_KEYS;
-  const slotLength = hasFlag(record, FLAG.choicesWithSheet) ? 10 : 8;
+  const withSheet = hasFlag(record, FLAG.choicesWithSheet);
+  const slotLength = withSheet ? 10 : 8;
   const count = area[0];
   /** @type {Record<string, string>} */
   const links = {};
@@ -502,10 +541,10 @@ function readChoices(record) {
     }
     const at = 2 + count + slot * slotLength;
     let target;
-    if (slotLength === 10) {
+    if (withSheet) {
       target = decodePageNumber(area, at + 1);
     } else {
-      // Without sheet letters the slot holds 8 bytes of digits; the target is sheet a.
+      // The short slot holds the digits only; the target is sheet a.
       const padded = new Uint8Array(9);
       padded.set(area.subarray(at, at + 8));
       padded[8] = 1;
@@ -516,6 +555,33 @@ function readChoices(record) {
     }
   }
   return links;
+}
+
+/**
+ * The provider number of a file: the longest digit prefix that most of its pages share. A
+ * file can also carry a few pages of other numbers (the 1987 file has 0a and 99a, for
+ * example); those are left out of the project.
+ *
+ * @param {string[]} ids
+ * @returns {string}
+ */
+function providerOf(ids) {
+  let base = '';
+  for (let n = 1; ; n++) {
+    /** @type {Map<string, number>} */
+    const counts = new Map();
+    for (const id of ids) {
+      if (id.length > n) {
+        const p = id.slice(0, n);
+        counts.set(p, (counts.get(p) ?? 0) + 1);
+      }
+    }
+    const best = [...counts].filter(([p]) => /^[0-9]+$/.test(p)).sort((a, b) => b[1] - a[1])[0];
+    if (!best || best[1] < ids.length * PROVIDER_SHARE) {
+      return base;
+    }
+    base = best[0];
+  }
 }
 
 /**
@@ -537,85 +603,92 @@ export function importBtl(bytes) {
       records.set(id, record);
     }
   }
-  const decoderIds = new Set([...records.values()].flatMap((r) =>
-    DECODER_FIELDS.map((f) => decodePageNumber(r, f)).filter((x) => x !== null)));
+  const withBuildCode = [...records.keys()].filter((id) => {
+    const record = /** @type {Uint8Array} */ (records.get(id));
+    // The 1987 file has pages with build code whose SKOACODV flag is not set; the area
+    // decides, as in retrotex.
+    return (readArea(record, AREA.buildCode)?.length ?? 0) > 0;
+  }).sort();
+  if (withBuildCode.length === 0) {
+    throw new BtlError('The BTL file contains no page with build code.');
+  }
+  const base = providerOf(withBuildCode);
+  if (!base) {
+    throw new BtlError(`The pages of the BTL file share no provider number: ${withBuildCode.slice(0, 10).join(', ')}.`);
+  }
+  const others = withBuildCode.filter((id) => !id.startsWith(base));
+  if (others.length > 0) {
+    warnings.push(`Left out pages of other numbers than ${base}: ${others.join(', ')}.`);
+  }
 
-  /** @type {Project['pages']} */
-  const pages = {};
-  let base = '';
-  let publisherName = '';
-  let publisherColor = 7;
-  for (const [id, record] of [...records].sort(([a], [b]) => (a < b ? -1 : 1))) {
-    if (decoderIds.has(id)) {
-      continue;
-    }
-    const build = hasFlag(record, FLAG.buildCode) ? readArea(record, AREA.buildCode) : null;
-    if (!build) {
-      warnings.push(`Skipped ${id}: it has no build code.`);
-      continue;
-    }
-    if (!hasFlag(record, FLAG.information)) {
-      warnings.push(`${id} is not an information page; only its picture and choices are imported.`);
-    }
-    if (hasFlag(record, FLAG.fields) || hasFlag(record, FLAG.transparent)) {
-      warnings.push(`${id} has input fields or transparent data, which are not imported.`);
-    }
+  /** @type {Set<string>} */
+  const missing = new Set();
+  /**
+   * What the center sent for a page: the decoder definitions it names, its own, its build
+   * code. The later sheets of the 1987 file do not clear the screen but redraw all of it.
+   *
+   * @param {string} id
+   * @returns {number[]}
+   */
+  const streamOf = (id) => {
+    const record = /** @type {Uint8Array} */ (records.get(id));
     /** @type {number[]} */
-    const definitions = [];
+    const out = hasFlag(record, FLAG.clearScreen) ? [...RESET] : [];
     for (const field of DECODER_FIELDS) {
       const ref = decodePageNumber(record, field);
-      if (!ref) {
+      if (!ref || ref === id) {
         continue;
       }
       const def = records.get(ref);
       const area = def ? readArea(def, AREA.decoder) : null;
-      if (!area) {
-        throw new BtlError(`Page ${id} needs the decoder definitions of page ${ref}, which the file does not contain.`);
+      if (area) {
+        out.push(...area);
+      } else {
+        missing.add(ref);
       }
-      definitions.push(...area);
     }
-    const clearScreen = hasFlag(record, FLAG.clearScreen);
-    const stream = Uint8Array.from([...(clearScreen ? RESET : []), ...definitions, ...build]);
-    const doc = documentFromState(decode(stream).state, { links: readChoices(record), clearScreen });
-    pages[id] = { title: id, doc };
+    out.push(...(readArea(record, AREA.decoder) ?? []), ...(readArea(record, AREA.buildCode) ?? []));
+    return out;
+  };
 
-    if (!base && record[BASE_DIGITS] > 0 && record[BASE_DIGITS] < id.length) {
-      base = id.slice(0, record[BASE_DIGITS]);
+  /** @type {Project['pages']} */
+  const pages = {};
+  for (const id of withBuildCode.filter((x) => x.startsWith(base))) {
+    const record = /** @type {Uint8Array} */ (records.get(id));
+    if (hasFlag(record, FLAG.dialog) || hasFlag(record, FLAG.message)) {
+      warnings.push(`${id} is a ${hasFlag(record, FLAG.dialog) ? 'dialog' : 'message'} page; only its picture and choices are imported.`);
     }
-    const row1 = readArea(record, AREA.row1);
-    if (!publisherName && row1) {
-      publisherName = bytesText(row1);
-      publisherColor = record[ROW1_COLORS] >> 4 <= 7 ? record[ROW1_COLORS] >> 4 : 7;
+    if (hasFlag(record, FLAG.fields) || hasFlag(record, FLAG.transparent)) {
+      warnings.push(`${id} has input fields or transparent data, which are not imported.`);
     }
+    const links = readChoices(record);
+    const next = nextSubPage(id);
+    if (next && records.has(next) && !('#' in links)) {
+      links['#'] = next;
+    }
+    const doc = documentFromState(decode(Uint8Array.from(streamOf(id))).state, {
+      links,
+      clearScreen: hasFlag(record, FLAG.clearScreen),
+    });
+    pages[id] = { title: id, doc };
+  }
+  if (missing.size > 0) {
+    warnings.push(`The file lacks the decoder definitions of ${[...missing].sort().join(', ')}; pages that use them may miss colors or custom characters.`);
   }
 
   const ids = Object.keys(pages);
-  if (ids.length === 0) {
-    throw new BtlError('The BTL file contains no page with build code.');
-  }
-  if (!base) {
-    // Without the provider number's length, the digits all pages share stand in for it.
-    base = ids.reduce((prefix, id) => {
-      let n = 0;
-      while (n < prefix.length && prefix[n] === id[n]) {
-        n++;
-      }
-      return prefix.slice(0, n);
-    }, ids[0].slice(0, -1)).replace(/[a-z]$/, '');
-  }
-  const outside = ids.filter((id) => !id.startsWith(base));
-  if (outside.length > 0) {
-    throw new BtlError(`Pages ${outside.join(', ')} do not belong to provider ${base}.`);
-  }
-  const name = publisherName || base;
+  const start = pages[`${base}a`] ? `${base}a` : ids[0];
+  const row1 = readArea(/** @type {Uint8Array} */ (records.get(start)), AREA.row1);
+  const name = (row1 && bytesText(row1)) || base;
+  const color = /** @type {Uint8Array} */ (records.get(start))[ROW1_COLORS] >> 4;
   return {
     project: {
       format: 'btx-project',
       version: 1,
       name,
       base,
-      publisher: { name, color: publisherColor },
-      start: pages[`${base}a`] ? `${base}a` : ids.sort()[0],
+      publisher: { name, color: color <= 7 ? color : 7 },
+      start,
       pages,
     },
     warnings,
