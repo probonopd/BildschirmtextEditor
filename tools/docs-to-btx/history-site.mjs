@@ -18,6 +18,7 @@ import { applyOp } from '../../core/edit.js';
 import { textToGlyphs } from '../../core/text.js';
 import { MosaicCanvas } from '../history-graphics/cells.mjs';
 import { placeBtxIcon } from '../../core/btx-icon.js';
+import { choiceKeys } from '../../core/project.js';
 import { placeBtxLogo } from '../history-graphics/btx-logo.mjs';
 import { createDocument } from '../../core/document.js';
 import { MAP, cellOf } from '../history-graphics/projection.mjs';
@@ -343,11 +344,15 @@ export function historySite(root, lang = 'de') {
     // The number of credit pages is known only after the layout; the others follow the first.
     const creditIds = [api.nextExtraId()];
     api.add(ids.chapters, L.chapters, api.menuPageOf(texts, L.chapters, L.chaptersSub,
-      chapters.map((c) => ({ key: String(c.number), label: c.short, target: `${c.prefix}a` })),
+      chapters.map((c, i) => ({ key: choiceKeys(chapters.length)[i], label: c.short, target: `${c.prefix}a` })),
       { '0': home, '#': `${chapters[0].prefix}a` }, texts.home));
 
     // Map: the converted picture, the numbers of the places as text over it.
-    const placeLinks = Object.fromEntries(places.map((p) => [String(p.n), chapterId(p.chapter)]));
+    // The places are numbered on the map in their order; with more than nine they are
+    // two-digit choices, as one page cannot have both kinds.
+    const placeKeys = choiceKeys(places.length);
+    const placeKey = (/** @type {{n: number}} */ p) => placeKeys[p.n - 1];
+    const placeLinks = Object.fromEntries(places.map((p) => [placeKey(p), chapterId(p.chapter)]));
     const mapDoc = api.graphicPage(api.config, texts, root, L.map, '',
       { kind: 'graphic', alt: '', src: 'docs/images/history/map.png' }, links({ '#': ids.legend, ...placeLinks }), ids.map, api.report, {
         rows: MAP.rows, cols: MAP.cols, captionLines: 0, label: L.mapLabel, modes: ['mosaic', '12x10x1', '6x10x16'], dither: 'none',
@@ -358,7 +363,7 @@ export function historySite(root, lang = 'de') {
           const changes = [];
           for (const p of places) {
             const at = cellOf(p.lat, p.lon);
-            textToGlyphs(String(p.n)).forEach((glyph, i) => {
+            textToGlyphs(placeKey(p)).forEach((glyph, i) => {
               const key = `${at.row}/${at.col + i}`;
               if (used.has(key)) {
                 throw new Error(`The label of ${p.name} lands on another label at ${key}.`);
@@ -377,7 +382,7 @@ export function historySite(root, lang = 'de') {
     places.forEach((p, i) => {
       const row = BODY_FIRST + i;
       const page = textToGlyphs(`*${toc[p.chapter - 1].prefix}#`);
-      legend.put(row, LEFT, textToGlyphs(String(p.n).padStart(2)), { fg: COLORS.heading });
+      legend.put(row, LEFT, textToGlyphs(placeKey(p).padStart(2)), { fg: COLORS.heading });
       legend.put(row, LEFT + 3, textToGlyphs(L.placeNames[p.name] ?? p.name), { fg: COLORS.text });
       legend.put(row, RIGHT - page.length + 1, page, { fg: COLORS.code });
     });
@@ -403,16 +408,17 @@ export function historySite(root, lang = 'de') {
     api.add(ids.timeline, L.timelineTitle, tl.finish(links({})));
 
     // Photos.
-    const photoItems = config.images.map((/** @type {any} */ img, /** @type {number} */ i) => ({ key: String(i + 1), label: img[L.imageTitle] ?? img.title, target: photoIds[i] }));
+    const photoKeys = choiceKeys(config.images.length + 1);
+    const photoItems = config.images.map((/** @type {any} */ img, /** @type {number} */ i) => ({ key: photoKeys[i], label: img[L.imageTitle] ?? img.title, target: photoIds[i] }));
     api.add(ids.photos, L.pictures, api.menuPageOf(texts, L.pictures, L.picturesSub,
-      [...photoItems, { key: String(photoItems.length + 1), label: L.credits, target: creditIds[0] }],
+      [...photoItems, { key: photoKeys[photoItems.length], label: L.credits, target: creditIds[0] }],
       { '0': home, '#': photoIds[0] }, texts.home));
     config.images.forEach((/** @type {any} */ img, /** @type {number} */ i) => {
       const next = i < photoIds.length - 1 ? photoIds[i + 1] : creditIds[0];
       const credit = `${L.photoBy} ${img.author}, ${img.license}`;
       const title = img[L.imageTitle] ?? img.title;
       const doc = api.graphicPage(api.config, texts, root, shorten(title, TITLE_MAX), '',
-        { kind: 'graphic', alt: img[L.imageCaption] ?? img.caption, src: `docs/images/history/photo-${img.id}.png` }, links({ '#': next, [String(i + 1)]: photoIds[i] }), photoIds[i], api.report, {
+        { kind: 'graphic', alt: img[L.imageCaption] ?? img.caption, src: `docs/images/history/photo-${img.id}.png` }, links({ '#': next, [photoKeys[i]]: photoIds[i] }), photoIds[i], api.report, {
           first: 7, rows: 11, cols: 22, captionLines: 2, label: L.picture(i + 1, config.images.length),
           lines: [
             { row: 21, col: LEFT, text: credit, fg: COLORS.text },
@@ -508,7 +514,8 @@ export function historySite(root, lang = 'de') {
     // The chart hangs off the menus of the chapters that give its numbers.
     for (const n of [5, 9]) {
       const c = toc[n - 1];
-      const items = [...c.sections.map((sec, i) => ({ key: String(i + 1), label: sec.title, target: sec.first })), { key: String(c.sections.length + 1), label: L.chartMenu, target: ids.chart }];
+      const keys = choiceKeys(c.sections.length + 1);
+      const items = [...c.sections.map((sec, i) => ({ key: keys[i], label: sec.title, target: sec.first })), { key: keys[c.sections.length], label: L.chartMenu, target: ids.chart }];
       api.add(`${c.prefix}a`, c.short, api.menuPageOf(texts, c.short, `${texts.chapter} ${c.number}`, items, { '0': home, '#': items[0].target }, texts.home));
     }
 

@@ -286,13 +286,41 @@ export function packColor([r, g, b]) {
  * @param {PageDocument} doc
  */
 function writeDrcs(w, doc) {
+  for (const def of drcsDefinitions(doc)) {
+    w.emit(def.header(def.deleting), { why: 'drcs-header' });
+    for (const unit of drcsUnits(def.glyphs, def.step)) {
+      w.emit(unit, { why: 'drcs-patterns', row: unit[2] });
+    }
+  }
+}
+
+/**
+ * @typedef {object} DrcsDefinition
+ * @property {(deleting: boolean) => number[]} header the format header; a deleting one
+ *   (ICS 2/8, or 2/9 for the second repertory) clears the set first
+ * @property {boolean} deleting whether this definition is the first of its set
+ * @property {number} step code distance between characters of this format
+ * @property {{code: number, data: number[]}[]} glyphs the pattern bytes of each character
+ */
+
+/**
+ * The custom characters of a document, per set and format, in the order a decoder must
+ * receive them. Kept apart from the bytes so that a stream can be cut between characters,
+ * as BTL export does to fit its 2 KB decoder definition pages.
+ *
+ * @param {PageDocument} doc
+ * @returns {DrcsDefinition[]}
+ */
+export function drcsDefinitions(doc) {
+  /** @type {DrcsDefinition[]} */
+  const defs = [];
   for (const [key, set] of Object.entries(doc.drcs)) {
     const [repertory, finalHex] = key.split('/');
     const final = parseInt(finalHex, 16);
     // Characters keep the format they were defined with, and a set can hold several
     // formats when a page changed the header between definitions. Each format gets its own
-    // header; only the first one deletes the old set (ICS 2/8, or 2/9 for the second
-    // repertory), so characters from earlier pages cannot leak into this one.
+    // header; only the first one deletes the old set, so characters from earlier pages
+    // cannot leak into this one.
     /** @type {Map<string, number[]>} */
     const groups = new Map();
     for (const code of Object.keys(set.glyphs).map(Number).sort((x, y) => x - y)) {
@@ -303,28 +331,42 @@ function writeDrcs(w, doc) {
     let first = true;
     for (const [format, codes] of groups) {
       const [width, height, bits] = format.split('x').map(Number);
-      const ics = (repertory === '2' ? 0x21 : 0x20) + (first ? 8 : 0);
+      const ics = repertory === '2' ? 0x21 : 0x20;
       const size = /** @type {Record<string, number>} */ (DRCS_SIZE_CODES)[`${width}x${height}`];
-      w.emit([0x1f, 0x23, 0x20, ics, 0x20, final, size, 0x40 + bits], { why: 'drcs-header' });
+      defs.push({
+        header: (deleting) => [0x1f, 0x23, 0x20, ics + (deleting ? 8 : 0), 0x20, final, size, 0x40 + bits],
+        deleting: first,
+        step: drcsStep(width, height, bits),
+        glyphs: codes.map((code) => ({ code, data: encodeDrcsGlyph(set.glyphs[code], width, height, bits) })),
+      });
       first = false;
-
-      const step = drcsStep(width, height, bits);
-      let i = 0;
-      while (i < codes.length) {
-        // One pattern unit per run of codes that follow each other at the format's step.
-        /** @type {number[]} */
-        const data = [];
-        const start = codes[i];
-        let expected = start;
-        while (i < codes.length && codes[i] === expected) {
-          data.push(...encodeDrcsGlyph(set.glyphs[codes[i]], width, height, bits));
-          expected += step;
-          i++;
-        }
-        w.emit([0x1f, 0x23, start, ...data], { why: 'drcs-patterns', row: start });
-      }
     }
   }
+  return defs;
+}
+
+/**
+ * One pattern unit per run of codes that follow each other at the format's step.
+ *
+ * @param {{code: number, data: number[]}[]} glyphs sorted by code
+ * @param {number} step
+ * @returns {number[][]}
+ */
+export function drcsUnits(glyphs, step) {
+  /** @type {number[][]} */
+  const units = [];
+  let i = 0;
+  while (i < glyphs.length) {
+    const unit = [0x1f, 0x23, glyphs[i].code];
+    let expected = glyphs[i].code;
+    while (i < glyphs.length && glyphs[i].code === expected) {
+      unit.push(...glyphs[i].data);
+      expected += step;
+      i++;
+    }
+    units.push(unit);
+  }
+  return units;
 }
 
 /**

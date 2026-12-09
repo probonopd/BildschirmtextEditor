@@ -21,7 +21,7 @@ const COLOR_NAMES = ['black', 'red', 'green', 'yellow', 'blue', 'magenta', 'cyan
 /**
  * @param {import('./project.js').ProjectController} projects
  * @param {(message: string, isError?: boolean) => void} say
- * @returns {{newProject: (fromCurrent: boolean) => Promise<boolean>, saveProject: () => void, exportZip: () => void}}
+ * @returns {{newProject: (fromCurrent: boolean) => Promise<boolean>, saveProject: () => void, exportZip: () => void, exportBtl: () => void}}
  */
 export function createProjectActions(projects, say) {
   return {
@@ -62,6 +62,18 @@ export function createProjectActions(projects, say) {
       }
       try {
         exportFile(projects.exportZip(), `${project.base}-server-data.zip`, 'application/zip');
+      } catch (e) {
+        say(errorText(e), true);
+      }
+    },
+
+    exportBtl() {
+      const project = projects.project;
+      if (!project) {
+        return;
+      }
+      try {
+        exportFile(projects.exportBtl(), `${project.base}.btl`, 'application/octet-stream');
       } catch (e) {
         say(errorText(e), true);
       }

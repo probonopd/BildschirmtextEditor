@@ -14,7 +14,7 @@ import { sites } from '../../tools/docs-to-btx/sites.mjs';
 import { generate } from '../../tools/docs-to-btx.mjs';
 import { parseChapter } from '../../tools/docs-to-btx/markdown.mjs';
 import { hyphenPoints } from '../../tools/docs-to-btx/wrap.mjs';
-import { validateProject } from '../../core/project.js';
+import { validateProject, choiceKeys } from '../../core/project.js';
 import { encode } from '../../core/encoder.js';
 import { decode } from '../../core/decode.js';
 import { firstDifference, isBlank } from '../../core/screen.js';
@@ -155,8 +155,9 @@ test('history site: Leitseite, map, timeline, photos and credits are all there a
   assert.equal(report.graphics.length, 3, 'the map and two photos');
   const mapId = home.meta.links['2'];
   const map = project.pages[mapId].doc;
-  assert.deepEqual(Object.keys(map.meta.links).sort(), ['#', '0', '1', '10', '11', '12', '2', '3', '4', '5', '6', '7', '8', '9']);
-  assert.match(rowsOf(map).join('\n'), /12/);
+  // Twelve places: two-digit choices 10-21, as a page cannot mix them with 1-9.
+  assert.deepEqual(Object.keys(map.meta.links).sort(), ['#', '0', ...choiceKeys(12)].sort());
+  assert.match(rowsOf(map).join('\n'), /21/);
   // The credits name every author and license.
   const images = JSON.parse(readFileSync(join(ROOT, 'tools/history-graphics/images.json'), 'utf8'));
   const credits = Object.values(project.pages).filter((p) => p.title.startsWith('Bildnachweis')).map((p) => rowsOf(p.doc).join('\n')).join('\n');

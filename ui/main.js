@@ -290,11 +290,13 @@ async function main() {
     try {
       const json = files.find((f) => f.name.toLowerCase().endsWith('.json'));
       const zip = files.find((f) => f.name.toLowerCase().endsWith('.zip'));
-      if (json || zip) {
+      const btl = files.find((f) => f.name.toLowerCase().endsWith('.btl'));
+      if (json || zip || btl) {
         corpus.clear();
-        const f = /** @type {File} */ (json ?? zip);
-        if (zip && !json) {
-          const warnings = editor.importZip(new Uint8Array(await f.arrayBuffer()));
+        const f = /** @type {File} */ (json ?? zip ?? btl);
+        if (!json) {
+          const bytes = new Uint8Array(await f.arrayBuffer());
+          const warnings = zip ? editor.importZip(bytes) : editor.importBtl(bytes);
           say(warnings.length > 0 ? t('app.status.importedWarnings', { name: f.name, warnings: warnings.join(' ') }) : t('app.status.imported', { name: f.name }));
         } else {
           const text = await f.text();
@@ -393,13 +395,14 @@ async function main() {
     json: () => exportPageJson(editor.json(), editor.session.name),
     project: () => editor.saveProject(),
     zip: () => editor.exportZip(),
+    btl: () => editor.exportBtl(),
     png: exportPicture,
     cept: exportStream,
   };
   // Entries about a project are there only while it makes sense: saving and exporting need one,
   // and a project made from the page needs a page that is not part of a project yet.
   /** @type {[string, string, (hasProject: boolean) => boolean][]} */
-  const projectEntries = [['#menu-open', 'fromPage', (has) => !has], ['#menu-save', 'project', (has) => has], ['#menu-save', 'zip', (has) => has]];
+  const projectEntries = [['#menu-open', 'fromPage', (has) => !has], ['#menu-save', 'project', (has) => has], ['#menu-save', 'zip', (has) => has], ['#menu-save', 'btl', (has) => has]];
   function syncMenus() {
     const has = !!store.get().project;
     for (const [menuId, value, wanted] of projectEntries) {

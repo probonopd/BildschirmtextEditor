@@ -35,6 +35,7 @@ export default {
   'app.savePage': 'Seite (.btxpage.json)',
   'app.saveProject': 'Projekt (.btxproject.json)',
   'app.exportZip': 'Server-ZIP exportieren',
+  'app.exportBtl': 'Angebot exportieren (.btl)',
   'app.importImage': 'Bild importieren',
   'app.exportPng': 'Bild (PNG)',
   'app.exportCept': 'Datenstrom (.cept)',

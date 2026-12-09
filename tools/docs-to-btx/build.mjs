@@ -21,7 +21,7 @@
 
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname, resolve, basename } from 'node:path';
-import { createProject, validateProject } from '../../core/project.js';
+import { createProject, validateProject, choiceKeys } from '../../core/project.js';
 import { Sheet, LAYOUT } from '../../core/templates.js';
 import { cloneDocument } from '../../core/document.js';
 import { applyOp } from '../../core/edit.js';
@@ -39,6 +39,7 @@ import { layoutBlock, paginate, textLines } from './layout.mjs';
 import { substitute, cellsOf, wrapWords, toWords } from './wrap.mjs';
 import { COLORS, TEXTS, WIDTH, BODY_FIRST, BODY_LAST, TITLE_MAX, shorten, fitLabel, colorOfStyle } from './style.mjs';
 import { compactBackgrounds } from './backgrounds.mjs';
+import { btlPageProblem, exportBtl } from '../../core/io/btl.js';
 
 /** @typedef {import('../../core/types').Project} Project */
 /** @typedef {import('../../core/types').PageDocument} PageDocument */
@@ -254,7 +255,8 @@ function buildChapters(config, root) {
     toc.push({ prefix, number, title: chapter.title, short, file: chapter.file, sections: laid.map((l) => ({ title: l.section.title, first: `${l.prefix}a` })) });
 
     // Chapter menu.
-    const menuItems = laid.map((l, si) => ({ key: String(si + 1), label: l.section.title, target: `${l.prefix}a` }));
+    const menuKeys = choiceKeys(laid.length);
+    const menuItems = laid.map((l, si) => ({ key: menuKeys[si], label: l.section.title, target: `${l.prefix}a` }));
     add(`${prefix}a`, `${short}`, menuPageOf(texts, short, `${texts.chapter} ${number}`, menuItems, { '0': home, '#': menuItems[0].target }, texts.home));
 
     // Where '#' leads after the last page of the chapter: the next chapter, or the Leitseite.
@@ -296,9 +298,10 @@ function buildChapters(config, root) {
   config.extend?.(api);
 
   // Leitseite: the chapters, the extras, the index.
+  const leitKeys = choiceKeys(toc.length + extras.length);
   const items = [
-    ...toc.map((c, i) => ({ key: String(i + 1), label: c.short, target: `${c.prefix}a` })),
-    ...extras.map(({ extra, id }, k) => ({ key: String(toc.length + k + 1), label: extra.title, target: id })),
+    ...toc.map((c, i) => ({ key: leitKeys[i], label: c.short, target: `${c.prefix}a` })),
+    ...extras.map(({ extra, id }, k) => ({ key: leitKeys[toc.length + k], label: extra.title, target: id })),
     { key: '0', label: texts.contents, target: `${indexPrefix}a` },
   ];
   /** @type {Record<string, string>} */
@@ -328,6 +331,8 @@ function buildChapters(config, root) {
   if (issues.length > 0) {
     throw new Error(`The generated project is invalid:\n${issues.map((i) => i.message).join('\n')}`);
   }
+  // Our offerings must be pages the center could have taken: the export throws if not.
+  exportBtl(project);
   return { project, report };
 }
 
@@ -640,12 +645,20 @@ function graphicPage(config, texts, baseDir, title, counter, graphic, links, id,
   cols = Math.max(1, Math.min(40, cols));
   const row = (opts.first ?? PICTURE_FIRST) - 1 + Math.floor((pictureRows - rows) / 2);
   const col = Math.floor((40 - cols) / 2);
-  const best = bestImport(doc, image, { row, col, rows, cols }, opts.modes, opts.dither);
+  const rect = { row, col, rows, cols };
+  // Every page must fit one record of a BTL file, the format pages went to the center in;
+  // a technique that does not fit is not chosen (core/io/btl.js).
+  const fits = (/** @type {PageDocument} */ trial) => {
+    const page = cloneDocument(trial);
+    opts.overlay?.(page, rect);
+    return btlPageProblem(page, { name: config.publisherName, color: config.publisherColor }, config.base) === null;
+  };
+  const best = bestImport(doc, image, rect, fits, opts.modes, opts.dither);
   report.graphics.push({ page: id, src: graphic.src, mode: best.mode, bytes: best.bytes, error: best.error });
   for (const op of best.ops) {
     applyOp(doc, op);
   }
-  opts.overlay?.(doc, { row, col, rows, cols });
+  opts.overlay?.(doc, rect);
   return doc;
 }
 
@@ -656,11 +669,12 @@ function graphicPage(config, texts, baseDir, title, counter, graphic, links, id,
  * @param {PageDocument} doc
  * @param {{width: number, height: number, data: Uint8ClampedArray}} image
  * @param {{row: number, col: number, rows: number, cols: number}} rect
+ * @param {(trial: PageDocument) => boolean} fits whether the converted page may be used
  * @param {string[]} [modes] restrict to these modes
  * @param {'none' | 'atkinson'} [dither]
  * @returns {{mode: string, bytes: number, error: number, ops: import('../../core/types').EditOp[]}}
  */
-function bestImport(doc, image, rect, modes, dither) {
+function bestImport(doc, image, rect, fits, modes, dither) {
   /** @type {import('../../core/imageimport.js').ImportOptions[]} */
   const candidates = [
     { mode: 'mosaic', adaptiveColors: true, dither: 'atkinson' },
@@ -687,7 +701,7 @@ function bestImport(doc, image, rect, modes, dither) {
       applyOp(trial, op);
     }
     const { bytes, problems } = encode(trial);
-    if (problems.some((p) => p.severity === 'error')) {
+    if (problems.some((p) => p.severity === 'error') || !fits(trial)) {
       continue;
     }
     const score = result.stats.error + bytes.length / 150;

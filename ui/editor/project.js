@@ -21,6 +21,7 @@ import { interpretKeys } from '../corpus-nav.js';
 import { zipStore } from '../../core/io/zip.js';
 import { exportProject } from '../../core/io/serverexport.js';
 import { importServerZip } from '../../core/io/serverimport.js';
+import { exportBtl, importBtl } from '../../core/io/btl.js';
 
 /** @typedef {import('../../core/types').Project} Project */
 /** @typedef {import('../../core/types').PageDocument} PageDocument */
@@ -327,6 +328,24 @@ export function createProjectController(app, session) {
         throw new Error(t('project.error.noProject'));
       }
       return zipStore(exportProject(project));
+    },
+
+    /** @returns {Uint8Array} the project as a BTL file, the exchange format of the Btx center */
+    exportBtl() {
+      if (!project) {
+        throw new Error(t('project.error.noProject'));
+      }
+      return exportBtl(project);
+    },
+
+    /**
+     * @param {Uint8Array} bytes
+     * @returns {string[]} warnings of the import
+     */
+    importBtl(bytes) {
+      const { project: p, warnings } = importBtl(bytes);
+      load(p);
+      return warnings;
     },
 
     /**

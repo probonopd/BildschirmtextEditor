@@ -226,6 +226,13 @@ export function createEditor({ app, catalog, pageView, say, corpus, openOverview
     return warnings;
   }
 
+  /** @param {Uint8Array} bytes @returns {string[]} warnings */
+  function importBtl(bytes) {
+    const warnings = projects.importBtl(bytes);
+    setMode('edit');
+    return warnings;
+  }
+
   /**
    * @param {string} text
    * @param {string} name
@@ -353,10 +360,12 @@ export function createEditor({ app, catalog, pageView, say, corpus, openOverview
     newProject,
     saveProject: projectActions.saveProject,
     exportZip: projectActions.exportZip,
+    exportBtl: projectActions.exportBtl,
     openJson,
     openProject,
     openOffering,
     importZip,
+    importBtl,
     projects,
     /** @param {Blob} [file] */
     importImage(file) {

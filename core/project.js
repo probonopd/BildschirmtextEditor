@@ -42,6 +42,22 @@ const PAGE_ID_PATTERN = /^[0-9]+[a-z]$/;
 const LINK_KEY_PATTERN = /^(#|[0-9]{1,2})$/;
 
 /**
+ * The keys of a menu with `count` entries. The center let a page have either one-digit
+ * choices 1-9 or two-digit choices 10-99, never both (the SKOWM2ST flag of the page header,
+ * see core/io/btl.js), so a longer menu is numbered from 10.
+ *
+ * @param {number} count
+ * @returns {string[]}
+ */
+export function choiceKeys(count) {
+  if (count > 90) {
+    throw new RangeError(`A menu can have at most 90 entries, not ${count}.`);
+  }
+  const first = count > 9 ? 10 : 1;
+  return Array.from({ length: count }, (_, i) => String(first + i));
+}
+
+/**
  * Page id a link target stands for. The server appends "a" to a target that ends in a
  * digit (neu-ulm.py, main loop), so "77771" and "77771a" are the same page.
  *
@@ -296,6 +312,10 @@ export function validateProject(project) {
       } else if (!to.startsWith(project.base)) {
         issues.push({ severity: 'info', code: 'external-link', page: id, key, message: `Page ${id}: key ${key} leads to ${to}, a page of another provider.` });
       }
+    }
+    const keys = Object.keys(doc.meta.links);
+    if (keys.some((k) => /^[1-9]$/.test(k)) && keys.some((k) => /^[0-9]{2}$/.test(k))) {
+      issues.push({ severity: 'warning', code: 'mixed-choices', page: id, message: `Page ${id} mixes one-digit and two-digit choices; a Btx page has either 1-9 or 10-99, and BTL export refuses it.` });
     }
     const next = nextSubPage(id);
     if (next && project.pages[next] && !('#' in doc.meta.links)) {

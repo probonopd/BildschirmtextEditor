@@ -32,6 +32,7 @@ const ISSUE_RULES = {
   'link-key': { pattern: /^Link key "([\s\S]*)" cannot be typed/, key: 'project.issue.link-key', names: ['key'] },
   'broken-link': { pattern: /^Page (\S+): key ([\s\S]*) leads to (\S+), which does not exist\.$/, key: 'project.issue.broken-link', names: ['page', 'key', 'target'] },
   'external-link': { pattern: /^Page (\S+): key ([\s\S]*) leads to (\S+), a page of another provider\.$/, key: 'project.issue.external-link', names: ['page', 'key', 'target'] },
+  'mixed-choices': { pattern: /^Page (\S+) mixes one-digit and two-digit choices/, key: 'project.issue.mixed-choices', names: ['page'] },
   'missing-next-link': { pattern: /^Page (\S+) has a follow-up page (\S+) but/, key: 'project.issue.missing-next-link', names: ['page', 'next'] },
   'no-clear-screen': { pattern: /^Page (\S+) does not clear the screen/, key: 'project.issue.no-clear-screen', names: ['page'] },
   'encode-error': { pattern: /^Page (\S+): ([\s\S]*)$/, key: 'project.issue.encode-error', names: ['page', 'detail'] },
@@ -126,6 +127,13 @@ const ERROR_RULES = [
   { pattern: /^Project file lacks the publisher name and color\.$/, key: 'project.error.lacksPublisher', names: [] },
   { pattern: /^Project file lacks pages\.$/, key: 'project.error.lacksPages', names: [] },
   { pattern: /^Page (\S+) of the project file is damaged\.$/, key: 'project.error.damaged', names: ['id'] },
+  { pattern: /^Page (\S+) mixes one-digit \(([^)]*)\) and two-digit choices \(([^)]*)\)/, key: 'project.btl.mixed', names: ['page', 'one', 'two'] },
+  { pattern: /^Page (\S+) has choices a BTL page cannot hold: ([\s\S]*)\.$/, key: 'project.btl.keys', names: ['page', 'keys'] },
+  { pattern: /^Page (\S+) needs (\d+) bytes, but a BTL record has room for (\d+)\.$/, key: 'project.btl.tooBig', names: ['page', 'size', 'room'] },
+  { pattern: /^Page (\S+) needs (\d+) decoder definition pages [\s\S]*BTL allows (\d+)\.$/, key: 'project.btl.tooManyDecoderPages', names: ['page', 'count', 'max'] },
+  { pattern: /^This is not a BTL file: (\d+) bytes/, key: 'project.btl.notBtl', names: ['size'] },
+  { pattern: /^Page (\S+) needs the decoder definitions of page (\S+), which the file does not contain\.$/, key: 'project.btl.missingDecoderPage', names: ['page', 'ref'] },
+  { pattern: /^The BTL file contains no page with build code\.$/, key: 'project.btl.empty', names: [] },
 ];
 
 /**

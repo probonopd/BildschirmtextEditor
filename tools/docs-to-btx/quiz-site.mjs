@@ -24,7 +24,8 @@
 
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { createProject, validateProject } from '../../core/project.js';
+import { createProject, validateProject, choiceKeys } from '../../core/project.js';
+import { exportBtl } from '../../core/io/btl.js';
 import { textToGlyphs, unmappedChars } from '../../core/text.js';
 import { findHotspots } from '../../ui/page-links.js';
 import { TEXTS, COLORS, WIDTH, BODY_FIRST, BODY_LAST, shorten } from './style.mjs';
@@ -428,7 +429,8 @@ export function buildQuizSite(config, root) {
   }
 
   // The Leitseite: a short introduction and the groups.
-  const items = groups.map((group, gi) => ({ key: String(gi + 1), label: group.title, target: questionId(gi + 1, 1) }));
+  const groupKeys = choiceKeys(groups.length);
+  const items = groups.map((group, gi) => ({ key: groupKeys[gi], label: group.title, target: questionId(gi + 1, 1) }));
   const leit = frame(texts, qt.title, qt.subtitle, '', { left: texts.choose, right: '' });
   putLines(leit, BODY_FIRST, LEFT, wrapped(qt.intro, WIDTH, qt.hyphenate), WHITE);
   const menuFirst = BODY_FIRST + 5;
@@ -456,5 +458,7 @@ export function buildQuizSite(config, root) {
   if (issues.length > 0) {
     throw new Error(`The generated project is invalid:\n${issues.map((i) => i.message).join('\n')}`);
   }
+  // Our offerings must be pages the center could have taken: the export throws if not.
+  exportBtl(project);
   return { project, report };
 }
